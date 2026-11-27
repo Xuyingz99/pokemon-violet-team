@@ -21,7 +21,7 @@ import {
 import { ALL_POKEMON_TYPES } from '../engine/typeChart';
 import { searchPokedex } from '../engine/search';
 import { evaluateRaidMatchup } from '../engine/raidEngine';
-import { TypeBadge, TypeIcon } from './TypeBadge';
+import { TYPE_META_MAP, TypeBadge, TypeIcon } from './TypeBadge';
 import { PokemonAvatar } from './PokemonAvatar';
 
 interface RaidTabProps {
@@ -119,7 +119,9 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
           <div className="flex items-start gap-3">
             <PokemonAvatar
               rosterId={pokemon.id}
+              spriteId={pokemon.spriteId}
               nameZh={pokemon.nameZh}
+              accentType={pokemon.teraType}
               size="md"
             />
 
@@ -310,13 +312,13 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
       <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
         {/* 星级与单刷/联机切换 */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center bg-slate-100 dark:bg-[#12151c] p-0.5 rounded-lg flex-1">
+          <div className="flex items-center bg-[#f1f2f7] dark:bg-[#12141c] p-0.5 rounded-lg flex-1">
             <button
               type="button"
               onClick={() => setStarLevel('6star')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 starLevel === '6star'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -327,7 +329,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
               onClick={() => setStarLevel('45star')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 starLevel === '45star'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -335,13 +337,13 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
             </button>
           </div>
 
-          <div className="flex items-center bg-slate-100 dark:bg-[#12151c] p-0.5 rounded-lg flex-1">
+          <div className="flex items-center bg-[#f1f2f7] dark:bg-[#12141c] p-0.5 rounded-lg flex-1">
             <button
               type="button"
               onClick={() => setPlayMode('solo')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 playMode === 'solo'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -352,7 +354,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
               onClick={() => setPlayMode('online')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 playMode === 'online'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -361,7 +363,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
           </div>
         </div>
 
-        {/* 18 属性太晶选择网格（柔和中性底 + 精致矢量圆章） */}
+        {/* 18 属性太晶选择网格（平时柔和清爽，选中点亮对应宝可梦属性色彩） */}
         <div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -372,18 +374,22 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
           <div className="grid grid-cols-6 gap-1.5">
             {ALL_POKEMON_TYPES.map((t) => {
               const active = teraType === t;
+              const meta = TYPE_META_MAP[t];
               return (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setTeraType(t)}
+                  style={
+                    active ? { backgroundColor: meta.dotColor, borderColor: meta.dotColor } : undefined
+                  }
                   className={`min-h-[42px] rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium border transition active:scale-95 ${
                     active
-                      ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100 shadow-sm'
-                      : 'bg-slate-50/80 dark:bg-[#14171f] text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      ? 'text-white shadow-sm scale-[1.02]'
+                      : 'bg-slate-50/80 dark:bg-[#141720] text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/70'
                   }`}
                 >
-                  <TypeIcon type={t} size="xs" />
+                  <TypeIcon type={t} size="xs" invertedOnSolid={active} />
                   <span className="leading-none text-[11px]">{t}</span>
                 </button>
               );
@@ -484,6 +490,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
                 <PokemonAvatar
                   spriteId={selectedBoss.spriteId}
                   nameZh={selectedBoss.nameZh}
+                  accentType={selectedBoss.types[0]}
                   size="md"
                 />
                 <div className="min-w-0">
@@ -510,20 +517,20 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
               </button>
             </div>
 
-            {/* 柔和双防对比条 */}
+            {/* 图鉴风柔和双防对比条 */}
             <div className="space-y-1">
               <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
                 <span>
-                  物防 <strong className="text-slate-700 dark:text-slate-200">{bossDef}</strong> · 物攻 {selectedBoss.baseStats.atk}
+                  物防 <strong className="text-[#b85a3a] dark:text-[#f0a084]">{bossDef}</strong> · 物攻 {selectedBoss.baseStats.atk}
                 </span>
                 <span>
-                  特攻 {selectedBoss.baseStats.spa} · 特防 <strong className="text-slate-700 dark:text-slate-200">{bossSpd}</strong>
+                  特攻 {selectedBoss.baseStats.spa} · 特防 <strong className="text-[#4965b0] dark:text-[#9cb4f5]">{bossSpd}</strong>
                 </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden flex">
+              <div className="h-1.5 w-full rounded-full bg-[#cdd8f6] dark:bg-[#2a3659] overflow-hidden flex">
                 <div
                   style={{ width: `${defRatio}%` }}
-                  className="bg-slate-500 dark:bg-slate-400 h-full transition-all"
+                  className="bg-[#df8568] dark:bg-[#c96e53] h-full transition-all"
                 />
               </div>
             </div>

@@ -1,12 +1,21 @@
 import { useState, useEffect, useCallback } from 'react';
-import { RosterPokemon } from '../types/pokemon';
+import { OgerponMaskMode, RosterPokemon } from '../types/pokemon';
 import { DEFAULT_ROSTER } from '../data/roster_default';
 
-const ROSTER_STORAGE_KEY = 'pokemon_sv_violet_roster_v1';
+const ROSTER_STORAGE_KEY_V2 = 'pokemon_sv_violet_team_v2';
+const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v1';
 
-function normalizeRosterItem(item: RosterPokemon, fallback?: RosterPokemon): RosterPokemon {
+function normalizeRosterItem(
+  item: RosterPokemon,
+  fallback?: RosterPokemon
+): RosterPokemon {
   const merged = fallback ? { ...fallback, ...item } : item;
+  // 升级旧版厄诡椪名称与默认面具模式
+  if (merged.id === 'ogerpon-teal') {
+    if (merged.nameZh === '碧草厄诡椪') merged.nameZh = '厄诡椪';
+    if (!merged.ogerponMaskMode) merged.ogerponMaskMode = 'auto';
+  }
   return {
     ...merged,
     role:
@@ -23,45 +32,45 @@ function normalizeRosterItem(item: RosterPokemon, fallback?: RosterPokemon): Ros
   };
 }
 
-function mergeWithDefaultRoster(saved: RosterPokemon[]): RosterPokemon[] {
-  if (!Array.isArray(saved) || saved.length === 0) {
-    return DEFAULT_ROSTER;
-  }
-  const savedMap = new Map(saved.map((item) => [item.id, item]));
-  const merged: RosterPokemon[] = [];
-
-  // 保留默认顺序并合并用户自定义修改（自动补齐 V2 新增字段）
-  for (const def of DEFAULT_ROSTER) {
-    const userModified = savedMap.get(def.id);
-    if (userModified) {
-      merged.push(normalizeRosterItem(userModified, def));
-      savedMap.delete(def.id);
-    } else {
-      merged.push(def);
+function loadInitialRoster(): RosterPokemon[] {
+  try {
+    // 1. 优先读取 V2 精确持久化结构（支持用户删除任意默认成员或清空列表）
+    const rawV2 = localStorage.getItem(ROSTER_STORAGE_KEY_V2);
+    if (rawV2) {
+      const parsed = JSON.parse(rawV2);
+      if (parsed && Array.isArray(parsed.roster)) {
+        const defMap = new Map(DEFAULT_ROSTER.map((d) => [d.id, d]));
+        return parsed.roster
+          .filter((item: RosterPokemon) => !item.isReserveTemplate)
+          .map((item: RosterPokemon) =>
+            normalizeRosterItem(item, defMap.get(item.id))
+          );
+      }
     }
-  }
 
-  // 追加用户新增的自定义宝可梦（忽略旧版候补模板）
-  for (const leftover of savedMap.values()) {
-    if (leftover.isCustom && !leftover.isReserveTemplate) {
-      merged.push(normalizeRosterItem(leftover));
+    // 2. 平滑迁移旧版 V1 数据
+    const rawV1 = localStorage.getItem(LEGACY_ROSTER_KEY_V1);
+    if (rawV1) {
+      const parsedV1 = JSON.parse(rawV1);
+      if (Array.isArray(parsedV1) && parsedV1.length > 0) {
+        const defMap = new Map(DEFAULT_ROSTER.map((d) => [d.id, d]));
+        const migrated = parsedV1
+          .filter((item: RosterPokemon) => !item.isReserveTemplate)
+          .map((item: RosterPokemon) =>
+            normalizeRosterItem(item, defMap.get(item.id))
+          );
+        localStorage.removeItem(LEGACY_ROSTER_KEY_V1);
+        return migrated;
+      }
     }
+  } catch {
+    // Ignore storage read errors
   }
-
-  return merged;
+  return DEFAULT_ROSTER;
 }
 
 export function useAppStore() {
-  const [roster, setRoster] = useState<RosterPokemon[]>(() => {
-    try {
-      const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
-      if (!raw) return DEFAULT_ROSTER;
-      const parsed = JSON.parse(raw);
-      return mergeWithDefaultRoster(parsed);
-    } catch {
-      return DEFAULT_ROSTER;
-    }
-  });
+  const [roster, setRoster] = useState<RosterPokemon[]>(loadInitialRoster);
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -75,9 +84,12 @@ export function useAppStore() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(roster));
+      localStorage.setItem(
+        ROSTER_STORAGE_KEY_V2,
+        JSON.stringify({ version: 2, roster })
+      );
     } catch {
-      // Ignore quota errors in restricted webviews
+      // Ignore quota errors
     }
   }, [roster]);
 
@@ -101,62 +113,97 @@ export function useAppStore() {
     );
   }, []);
 
-  const updatePokemon = useCallback((updated: RosterPokemon) => {
+  const setOgerponMaskMode = useCallback((mode: OgerponMaskMode) => {
     setRoster((prev) =>
-      prev.map((p) => (p.id === updated.id ? updated : p))
+      prev.map((p) =>
+        p.id === 'ogerpon-teal' ? { ...p, ogerponMaskMode: mode } : p
+      )
     );
+  }, []);
+
+  const updatePokemon = useCallback((updated: RosterPokemon) => {
+    setRoster((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
   }, []);
 
   const addCustomPokemon = useCallback((newPoke: RosterPokemon) => {
     setRoster((prev) => [...prev, newPoke]);
   }, []);
 
-  const deleteCustomPokemon = useCallback((id: string) => {
-    setRoster((prev) => prev.filter((p) => !(p.id === id && p.isCustom)));
+  /** 支持删除任意队员（含内置队员与自建队员） */
+  const deletePokemon = useCallback((id: string) => {
+    setRoster((prev) => prev.filter((p) => p.id !== id));
   }, []);
 
+  /** 仅清除自建新增的队员 */
+  const clearCustomOnly = useCallback(() => {
+    setRoster((prev) => prev.filter((p) => !p.isCustom));
+  }, []);
+
+  /** 仅清除已停用的队员 */
+  const clearDisabledOnly = useCallback(() => {
+    setRoster((prev) => prev.filter((p) => p.enabled));
+  }, []);
+
+  /** 清空全部队伍列表（方便玩家从零自建精简队伍） */
+  const clearAllRoster = useCallback(() => {
+    setRoster([]);
+  }, []);
+
+  /** 清除本机所有修改缓存，恢复出厂 23 只初始队伍 */
   const resetRoster = useCallback(() => {
     setRoster(DEFAULT_ROSTER);
     try {
-      localStorage.removeItem(ROSTER_STORAGE_KEY);
+      localStorage.removeItem(ROSTER_STORAGE_KEY_V2);
+      localStorage.removeItem(LEGACY_ROSTER_KEY_V1);
     } catch {
       // Ignore
     }
   }, []);
 
-  const importRosterJson = useCallback((jsonStr: string): { ok: boolean; message: string } => {
-    try {
-      const parsed = JSON.parse(jsonStr);
-      const arr = Array.isArray(parsed) ? parsed : parsed?.roster;
-      if (!Array.isArray(arr) || arr.length === 0) {
-        return { ok: false, message: 'JSON 格式无效：未找到国家队数组数据' };
+  const importRosterJson = useCallback(
+    (jsonStr: string): { ok: boolean; message: string } => {
+      try {
+        const parsed = JSON.parse(jsonStr);
+        const arr = Array.isArray(parsed) ? parsed : parsed?.roster;
+        if (!Array.isArray(arr)) {
+          return { ok: false, message: 'JSON 格式无效：未找到队伍数组数据' };
+        }
+        const valid = arr.every(
+          (item) =>
+            typeof item.id === 'string' &&
+            typeof item.nameZh === 'string' &&
+            Array.isArray(item.types) &&
+            typeof item.teraType === 'string'
+        );
+        if (!valid) {
+          return {
+            ok: false,
+            message: 'JSON 字段缺失：需包含 id、nameZh、types、teraType',
+          };
+        }
+        const defMap = new Map(DEFAULT_ROSTER.map((d) => [d.id, d]));
+        const normalized = arr
+          .filter((item: RosterPokemon) => !item.isReserveTemplate)
+          .map((item: RosterPokemon) =>
+            normalizeRosterItem(item, defMap.get(item.id))
+          );
+        setRoster(normalized);
+        return { ok: true, message: `已恢复 ${normalized.length} 只队伍数据` };
+      } catch (e) {
+        return {
+          ok: false,
+          message: `解析失败：${e instanceof Error ? e.message : '非法 JSON'}`,
+        };
       }
-      const valid = arr.every(
-        (item) =>
-          typeof item.id === 'string' &&
-          typeof item.nameZh === 'string' &&
-          Array.isArray(item.types) &&
-          typeof item.teraType === 'string'
-      );
-      if (!valid) {
-        return { ok: false, message: 'JSON 字段缺失：需包含 id、nameZh、types、teraType' };
-      }
-      const merged = mergeWithDefaultRoster(arr);
-      setRoster(merged);
-      return { ok: true, message: `成功导入并恢复 ${merged.length} 只档案数据！` };
-    } catch (e) {
-      return {
-        ok: false,
-        message: `解析失败：${e instanceof Error ? e.message : '非法 JSON 文本'}`,
-      };
-    }
-  }, []);
+    },
+    []
+  );
 
   const exportRosterJson = useCallback((): string => {
     return JSON.stringify(
       {
-        app: '宝可梦 紫 · 国家队智能选人助手',
-        version: 1,
+        app: '宝可梦 紫 · 我的队伍备份',
+        version: 2,
         exportedAt: new Date().toISOString(),
         roster,
       },
@@ -170,9 +217,13 @@ export function useAppStore() {
     darkMode,
     setDarkMode,
     togglePokemonEnabled,
+    setOgerponMaskMode,
     updatePokemon,
     addCustomPokemon,
-    deleteCustomPokemon,
+    deletePokemon,
+    clearCustomOnly,
+    clearDisabledOnly,
+    clearAllRoster,
     resetRoster,
     importRosterJson,
     exportRosterJson,

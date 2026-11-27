@@ -85,9 +85,19 @@ export type CapabilityTag =
   | 'multi_hit_breaker' // 必中/多段破盾（鼠数儿/迅子利刃/暗冥强击必暴击）
   | 'contrary_boost'; // 唱反调自强化（唱反调飞叶风暴/太晶爆发）
 
+export type OgerponMaskMode =
+  | 'auto' // 根据当前 Boss / NPC 自动推荐最佳面具
+  | 'teal' // 碧草面具（草 · 不服输 · 可带贝壳之铃）
+  | 'wellspring' // 水井面具（草/水 · 储水 · 绑定水井面具）
+  | 'hearthflame' // 火灶面具（草/火 · 破格 · 绑定火灶面具）
+  | 'cornerstone'; // 础石面具（草/岩石 · 结实 · 绑定础石面具）
+
 export interface RosterPokemon {
   id: string;
   order: number;
+  spriteId?: number;
+  /** 厄诡椪专属面具模式（支持四面具切换或交由引擎自动择优） */
+  ogerponMaskMode?: OgerponMaskMode;
   nameZh: string;
   pinyinInitials: string;
   nameEn: string;

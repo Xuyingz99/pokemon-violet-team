@@ -77,7 +77,9 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
           <div className="flex items-start gap-2.5">
             <PokemonAvatar
               rosterId={pokemon.id}
+              spriteId={pokemon.spriteId}
               nameZh={pokemon.nameZh}
+              accentType={pokemon.teraType}
               size="sm"
             />
             <div className="flex-1 min-w-0">
@@ -157,7 +159,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition shrink-0 ${
                   active
-                    ? 'bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900'
+                    ? 'bg-[#5c50b6] text-white dark:bg-indigo-500 dark:text-white shadow-sm'
                     : 'bg-slate-100 dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -200,7 +202,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 }}
                 className={`px-3 py-1.5 rounded-xl border text-left shrink-0 transition ${
                   active
-                    ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
+                    ? 'bg-[#f3f1ff] text-[#4b3fa6] border-[#aba1f0] dark:bg-[#252042] dark:text-indigo-200 dark:border-indigo-500/70'
                     : 'bg-slate-50 dark:bg-[#14171f] border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
@@ -218,19 +220,30 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
 
       {activeTrainer && squad && (
         <>
-          {/* 训练家信息卡（温和石板风格） */}
-          <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
+          {/* 训练家信息卡（葡萄学院柔和紫灰横幅 + 精灵球底纹） */}
+          <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#f4f1ff] via-white to-[#edf4ff] dark:from-[#221d3a] dark:via-[#191d28] dark:to-[#182236] border border-indigo-200/70 dark:border-indigo-900/50 p-3.5 space-y-1.5">
+            <svg
+              viewBox="0 0 100 100"
+              className="absolute -right-4 -bottom-6 w-24 h-24 text-indigo-500/[0.06] dark:text-indigo-300/[0.06] pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="7"
+            >
+              <circle cx="50" cy="50" r="40" />
+              <line x1="10" y1="50" x2="90" y2="50" />
+              <circle cx="50" cy="50" r="13" />
+            </svg>
+            <div className="relative z-10 flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   {activeTrainer.nameZh}
                 </h2>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-[#594eb3] dark:text-indigo-300 font-medium">
                   {activeTrainer.title}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                   {activeTrainer.levelRange}
                 </span>
                 <button
@@ -240,13 +253,13 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                       effectiveFormat === 'doubles' ? 'singles' : 'doubles'
                     )
                   }
-                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700"
+                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-white/80 dark:bg-slate-800/80 text-[#4f44a6] dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60"
                 >
                   {effectiveFormat === 'doubles' ? '双打规则' : '单打规则'}
                 </button>
               </div>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1 border-t border-slate-100 dark:border-slate-800">
+            <p className="relative z-10 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-indigo-100/80 dark:border-slate-800">
               {activeTrainer.summary}
             </p>
           </section>
@@ -305,7 +318,11 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                       : 'border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-[#191d26]/90'
                   }`}
                 >
-                  <PokemonAvatar nameZh={enemy.nameZh} size="sm" />
+                  <PokemonAvatar
+                    nameZh={enemy.nameZh}
+                    accentType={enemy.teraType ?? enemy.types[0]}
+                    size="sm"
+                  />
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center justify-between gap-1 flex-wrap">
                       <div className="flex items-center gap-1.5">

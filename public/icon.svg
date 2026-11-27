@@ -1,8 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="56" fill="#272c3a" />
-  <polygon points="128,36 194,84 168,196 88,196 62,84" fill="#6b78a8" opacity="0.9" />
-  <polygon points="128,36 194,84 128,120" fill="#ffffff" opacity="0.28" />
-  <polygon points="128,36 62,84 128,120" fill="#ffffff" opacity="0.14" />
-  <circle cx="128" cy="124" r="28" fill="#272c3a" stroke="#e2e8f0" stroke-width="6" />
-  <circle cx="128" cy="124" r="10" fill="#cbd5e1" />
+  <defs>
+    <linearGradient id="violetBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5d52b8" />
+      <stop offset="100%" stop-color="#39356b" />
+    </linearGradient>
+    <linearGradient id="crystal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" />
+      <stop offset="50%" stop-color="#93c5fd" />
+      <stop offset="100%" stop-color="#f9a8d4" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#violetBg)" />
+  <circle cx="128" cy="128" r="84" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="10" />
+  <line x1="44" y1="128" x2="212" y2="128" stroke="#ffffff" stroke-opacity="0.14" stroke-width="10" />
+  <polygon points="128,40 192,88 168,194 88,194 64,88" fill="url(#crystal)" opacity="0.92" />
+  <polygon points="128,40 192,88 128,120" fill="#ffffff" opacity="0.32" />
+  <circle cx="128" cy="124" r="28" fill="#39356b" stroke="#ffffff" stroke-width="7" />
+  <circle cx="128" cy="124" r="11" fill="#e0e7ff" />
 </svg>

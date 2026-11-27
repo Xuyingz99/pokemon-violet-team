@@ -7,6 +7,11 @@ import {
   RosterPokemon,
 } from '../types/pokemon';
 import { getTypeEffectiveness } from './typeChart';
+import {
+  OGERPON_MASKS,
+  expandRosterForEvaluation,
+  isOgerponVariantId,
+} from '../data/ogerpon_masks';
 
 const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '黄金之躯',
@@ -228,7 +233,7 @@ export function evaluateRaidMatchup(
     manualHazards = [],
   } = input;
 
-  const activeRoster = roster.filter((p) => p.enabled);
+  const activeRoster = expandRosterForEvaluation(roster);
   const bossBaseTypes: PokemonType[] = bossEntry
     ? bossEntry.types
     : manualBaseTypes;
@@ -494,7 +499,10 @@ export function evaluateRaidMatchup(
       );
     }
 
+    const hasMoldBreaker = traits.cleanAbility === '破格';
+
     if (
+      !hasMoldBreaker &&
       pokemon.teraType !== '星晶' &&
       guaranteedImmuneTypes.has(pokemon.teraType as PokemonType) &&
       traits.role !== 'dedicated_support'
@@ -521,6 +529,7 @@ export function evaluateRaidMatchup(
         ? (pokemon.teraType as PokemonType)
         : bestNonStellarType;
     if (
+      !hasMoldBreaker &&
       mainCheckType &&
       !guaranteedImmuneTypes.has(mainCheckType) &&
       possibleImmuneAbilityByType.has(mainCheckType) &&
@@ -534,7 +543,7 @@ export function evaluateRaidMatchup(
     }
 
     let halfDamagePenalty = 0;
-    if (bossHalfDmgMatches.length > 0 && mainCheckType) {
+    if (!hasMoldBreaker && bossHalfDmgMatches.length > 0 && mainCheckType) {
       if (
         (mainCheckType === '火' || mainCheckType === '冰') &&
         bossAbilities.includes('厚脂肪')
@@ -655,7 +664,11 @@ export function evaluateRaidMatchup(
     }
 
     if (bossHasUnaware) {
-      if (traits.usesSelfBuff && !traits.hasPierceDefDrop && !traits.hasStatusDefDrop) {
+      if (hasMoldBreaker) {
+        score += 22;
+        reasons.push('破格无视敌方纯朴(开太晶前生效)');
+        cautionNotes.push('打纯朴Boss提示：开火太晶后破格会变为面影辉映(+1物攻)，剑舞流注意节奏');
+      } else if (traits.usesSelfBuff && !traits.hasPierceDefDrop && !traits.hasStatusDefDrop) {
         score -= 46;
         trapAlerts.push(
           '纯朴限制：Boss具「纯朴」无视我方腹鼓/剑舞/诡计/冥想强化，纯自强化效率极低。'
@@ -668,6 +681,14 @@ export function evaluateRaidMatchup(
           score += 28;
           reasons.push('降敌方防御无视纯朴');
         }
+      }
+    }
+
+    // 厄诡椪换戴面具提示标签
+    if (pokemon.ogerponMaskMode && pokemon.ogerponMaskMode !== 'auto') {
+      const mSpec = OGERPON_MASKS[pokemon.ogerponMaskMode];
+      if (mSpec) {
+        reasons.unshift(`佩戴${mSpec.shortLabel}`);
       }
     }
 
@@ -1020,29 +1041,56 @@ export function evaluateRaidMatchup(
   yellowPool.sort(sortByScore);
   orangeCandidates.sort(sortByScore);
 
+  // 厄诡椪唯一性去重：同一只厄诡椪四面具展开后，仅保留表现最优的 1 种面具形态参与推荐！
+  let ogerponClaimed = false;
+  const dedupeOgerponPool = (pool: RaidRecommendationItem[]) =>
+    pool.filter((item) => {
+      if (!isOgerponVariantId(item.pokemon.id)) return true;
+      if (!ogerponClaimed) {
+        ogerponClaimed = true;
+        return true;
+      }
+      return false;
+    });
+
+  const finalGreenPool = dedupeOgerponPool(greenPool);
+  const finalYellowPool = dedupeOgerponPool(yellowPool);
+  const finalOrangeCandidates = dedupeOgerponPool(orangeCandidates);
+  const finalRedPool = redPool.filter((item) => {
+    if (!isOgerponVariantId(item.pokemon.id)) return true;
+    if (!ogerponClaimed) {
+      ogerponClaimed = true;
+      return true;
+    }
+    return false;
+  });
+
   const topRecommendations: RaidRecommendationItem[] = [];
 
-  for (const g of greenPool.slice(0, 3)) {
+  for (const g of finalGreenPool.slice(0, 3)) {
     topRecommendations.push(g);
   }
 
-  if (topRecommendations.length < 3 && yellowPool.length > 0) {
+  if (topRecommendations.length < 3 && finalYellowPool.length > 0) {
     const needed = 3 - topRecommendations.length;
-    for (let i = 0; i < Math.min(needed, yellowPool.length); i++) {
+    for (let i = 0; i < Math.min(needed, finalYellowPool.length); i++) {
       const promoted: RaidRecommendationItem = {
-        ...yellowPool[i],
+        ...finalYellowPool[i],
         promotedFallback: 'deadlock_yellow',
-        reasons: ['死局兜底', ...yellowPool[i].reasons].slice(0, 4),
+        reasons: ['死局兜底', ...finalYellowPool[i].reasons].slice(0, 4),
       };
-      yellowPool[i] = promoted;
+      finalYellowPool[i] = promoted;
       topRecommendations.push(promoted);
     }
   }
 
   let orangeList: RaidRecommendationItem[] = [];
-  if (greenPool.length + yellowPool.length < 3 && orangeCandidates.length > 0) {
-    const needed = 3 - (greenPool.length + yellowPool.length);
-    const triggered = orangeCandidates.slice(0, needed).map((item) => ({
+  if (
+    finalGreenPool.length + finalYellowPool.length < 3 &&
+    finalOrangeCandidates.length > 0
+  ) {
+    const needed = 3 - (finalGreenPool.length + finalYellowPool.length);
+    const triggered = finalOrangeCandidates.slice(0, needed).map((item) => ({
       ...item,
       tier: 'orange' as RaidTier,
       promotedFallback: 'extreme_orange' as const,
@@ -1051,16 +1099,16 @@ export function evaluateRaidMatchup(
     orangeList = triggered;
     topRecommendations.push(...triggered);
 
-    for (const rest of orangeCandidates.slice(needed)) {
-      redPool.push({
+    for (const rest of finalOrangeCandidates.slice(needed)) {
+      finalRedPool.push({
         ...rest,
         tier: 'red',
         stars: 0,
       });
     }
   } else {
-    for (const oc of orangeCandidates) {
-      redPool.push({
+    for (const oc of finalOrangeCandidates) {
+      finalRedPool.push({
         ...oc,
         tier: 'red',
         stars: 0,
@@ -1068,19 +1116,21 @@ export function evaluateRaidMatchup(
     }
   }
 
-  if (topRecommendations.length === 0 && redPool.length > 0) {
-    redPool.sort((a, b) => a.maxIncomingMultiplier - b.maxIncomingMultiplier);
+  if (topRecommendations.length === 0 && finalRedPool.length > 0) {
+    finalRedPool.sort(
+      (a, b) => a.maxIncomingMultiplier - b.maxIncomingMultiplier
+    );
     const emergency: RaidRecommendationItem = {
-      ...redPool[0],
+      ...finalRedPool[0],
       tier: 'orange',
       promotedFallback: 'extreme_orange',
-      survivalBanner: '当前启用名单均存在明显克制，请前往国家队名册开启更多主力。',
+      survivalBanner: '当前启用名单均存在明显克制，请前往我的队伍开启或补充主力。',
     };
     orangeList = [emergency];
     topRecommendations.push(emergency);
   }
 
-  redPool.sort(
+  finalRedPool.sort(
     (a, b) =>
       b.maxIncomingMultiplier - a.maxIncomingMultiplier ||
       a.pokemon.order - b.pokemon.order
@@ -1099,10 +1149,10 @@ export function evaluateRaidMatchup(
 
   return {
     topRecommendations,
-    greenList: greenPool,
-    yellowList: yellowPool,
+    greenList: finalGreenPool,
+    yellowList: finalYellowPool,
     orangeList,
-    redList: redPool,
+    redList: finalRedPool,
     bossDefenseHint,
     globalTrapBanners,
     environmentTips,

@@ -8,6 +8,10 @@ import {
 } from '../types/pokemon';
 import { getTypeEffectiveness } from './typeChart';
 import { extractMemberTraits } from './raidEngine';
+import {
+  expandRosterForEvaluation,
+  isOgerponVariantId,
+} from '../data/ogerpon_masks';
 
 export function getFriendlySpreadTypes(pokemon: RosterPokemon): PokemonType[] {
   const set = new Set<PokemonType>(pokemon.friendlySpreadTypes ?? []);
@@ -149,7 +153,7 @@ export function recommendNpcSquad(
   overrideFormat?: 'doubles' | 'singles'
 ): NpcSquadRecommendation {
   const format = overrideFormat ?? trainer.battleFormat;
-  const activeRoster = roster.filter((p) => p.enabled);
+  const activeRoster = expandRosterForEvaluation(roster);
   const pitfalls: string[] = [];
 
   const trickRoomSetters = trainer.team.filter(
@@ -309,7 +313,18 @@ export function recommendNpcSquad(
     (a, b) => b.totalScore - a.totalScore || a.pokemon.order - b.pokemon.order
   );
 
-  const selected6 = candidates.slice(0, 6);
+  // 厄诡椪唯一性保证：4种面具中仅保留对该NPC得分最高的1种面具进入候选队！
+  let ogerponPicked = false;
+  const uniqueCandidates = candidates.filter((c) => {
+    if (!isOgerponVariantId(c.pokemon.id)) return true;
+    if (!ogerponPicked) {
+      ogerponPicked = true;
+      return true;
+    }
+    return false;
+  });
+
+  const selected6 = uniqueCandidates.slice(0, 6);
 
   if (format === 'doubles' && selected6.length >= 2) {
     for (let i = 0; i < selected6.length; i++) {
@@ -319,7 +334,7 @@ export function recommendNpcSquad(
           (c, idx) => idx !== i && isAllyImmuneToSpread(c.pokemon, '地面')
         );
         if (immuneIn6Idx === -1) {
-          const immuneFromPool = candidates.find(
+          const immuneFromPool = uniqueCandidates.find(
             (c) =>
               !selected6.some((s) => s.pokemon.id === c.pokemon.id) &&
               isAllyImmuneToSpread(c.pokemon, '地面')

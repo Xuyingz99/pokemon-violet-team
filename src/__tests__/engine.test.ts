@@ -145,6 +145,64 @@ describe('2. 现役 23 只国家队纯净名册与自定义扩展性测试', () 
     expect(whimRed).toBeDefined();
     expect(whimRed?.trapAlerts.some((a) => a.includes('恶作剧之心'))).toBe(true);
   });
+
+  it('厄诡椪四面具机制：auto 模式下根据敌方属性与特性自动切换最优面具且绝不重复上场', () => {
+    // 1. 打冰太晶高特防 Boss -> 自动切换佩戴「火灶面具」(火太晶 + 破格)
+    const iceRaid = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '冰',
+      bossEntry: null,
+      manualBaseTypes: ['草'],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    const allEvalIce = [
+      ...iceRaid.greenList,
+      ...iceRaid.yellowList,
+      ...iceRaid.orangeList,
+      ...iceRaid.redList,
+    ];
+    const ogerponsInIce = allEvalIce.filter((x) =>
+      x.pokemon.id.startsWith('ogerpon-')
+    );
+    expect(ogerponsInIce).toHaveLength(1); // 唯一性去重：不会出现多只厄诡椪
+    expect(ogerponsInIce[0].pokemon.id).toBe('ogerpon-hearthflame');
+    expect(ogerponsInIce[0].pokemon.teraType).toBe('火');
+    expect(ogerponsInIce[0].pokemon.ability).toBe('破格');
+
+    // 2. 打飞行太晶(原属性水) -> 火灶弱水/碧草弱飞，自动切换「础石面具」(草+岩石，火/水1x，岩石2x克制飞行！)
+    const flyingRaid = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '飞行',
+      bossEntry: null,
+      manualBaseTypes: ['水'],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    const ogerponFlying = flyingRaid.greenList.find((x) =>
+      x.pokemon.id.startsWith('ogerpon-')
+    );
+    expect(ogerponFlying).toBeDefined();
+    expect(ogerponFlying?.pokemon.id).toBe('ogerpon-cornerstone');
+    expect(ogerponFlying?.pokemon.teraType).toBe('岩石');
+
+    // 3. 若玩家手动锁死「水井面具」，则严格按水井面具计算
+    const lockedWellspringRoster = DEFAULT_ROSTER.map((p) =>
+      p.id === 'ogerpon-teal'
+        ? { ...p, ogerponMaskMode: 'wellspring' as const }
+        : p
+    );
+    const fireRaid = evaluateRaidMatchup(lockedWellspringRoster, {
+      teraType: '火',
+      bossEntry: null,
+      manualBaseTypes: ['水'],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    const ogerponFire = fireRaid.greenList.find((x) =>
+      x.pokemon.id.startsWith('ogerpon-')
+    );
+    expect(ogerponFire?.pokemon.id).toBe('ogerpon-wellspring');
+    expect(ogerponFire?.pokemon.ability).toBe('储水'); // 0x免疫原属性水且2x克制太晶火！
+  });
 });
 
 describe('3. V2 3 属性复合死局：绿/黄/橙 3 级降级兜底机制测试', () => {
