@@ -38,11 +38,12 @@ export type RaidHazardTag =
   | '火焰之躯'
   | '静电/毒刺/孢子'
   | '持久力'
-  | '催眠常见'
-  | '鬼火常见'
-  | '广域破坏/威吓'
-  | '欺诈常见'
-  | '黑雾/清烟常见';
+  | '催眠高危'
+  | '鬼火高危'
+  | '降攻/威吓'
+  | '欺诈高危'
+  | '清强化高危'
+  | '改天气常见';
 
 export interface BaseStats {
   hp: number;
@@ -56,6 +57,7 @@ export interface BaseStats {
 export interface PokedexEntry {
   id: string;
   dexNum: number;
+  spriteId: number;
   nameZh: string;
   pinyinInitials: string;
   nameEn: string;
@@ -63,6 +65,7 @@ export interface PokedexEntry {
   baseStats: BaseStats;
   abilities: string[];
   raidHazardTags?: RaidHazardTag[];
+  raidNote?: string;
 }
 
 /** V2 角色定位：支持物攻/特攻/物防扑击/专职辅助 */
@@ -150,7 +153,7 @@ export interface RaidQueryInput {
   manualBaseTypes: PokemonType[];
   starLevel: RaidStarLevel;
   playMode: RaidPlayMode;
-  manualHazards: BossManualHazard[];
+  manualHazards?: BossManualHazard[];
 }
 
 export interface RaidRecommendationItem {

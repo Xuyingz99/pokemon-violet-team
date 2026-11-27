@@ -76,22 +76,60 @@ async function fetchCsv(filename) {
   return parseCsv(text);
 }
 
-// 常见催眠/鬼火/威吓广域破坏/欺诈/黑雾太晶坑 Boss 图鉴号集合（辅助实战预警）
+// 朱紫 5★/6★ 太晶团体战攻略资料库：内置高危干扰技能池映射（无需用户手动勾选，自动参与选人计算）
 const SLEEP_RAID_DEX = new Set([
-  45, 47, 94, 143, 195, 199, 286, 324, 426, 450, 591, 700, 756, 775, 818, 911, 930, 977, 980, 986,
+  40, 45, 47, 49, 80, 94, 131, 134, 143, 189, 195, 199, 232, 282, 286, 289, 324,
+  334, 350, 407, 426, 437, 450, 470, 471, 549, 591, 700, 730, 756, 765, 775, 858,
+  879, 911, 930, 949, 977, 980, 986,
 ]);
 const WOW_RAID_DEX = new Set([
-  38, 59, 94, 229, 302, 354, 356, 426, 442, 477, 479, 609, 637, 851, 887, 911, 937,
+  38, 59, 94, 229, 244, 302, 324, 354, 356, 426, 429, 442, 467, 477, 478, 479,
+  609, 637, 815, 851, 887, 911, 936, 937, 972, 1013,
 ]);
 const BREAKING_SWIPE_DEX = new Set([
-  59, 128, 130, 149, 234, 262, 373, 398, 405, 445, 553, 612, 635, 727, 784, 887, 984, 998, 1005, 1018,
+  59, 128, 130, 149, 197, 199, 234, 262, 282, 373, 398, 405, 445, 553, 612, 635,
+  700, 706, 727, 748, 784, 887, 984, 998, 1005, 1011, 1018,
 ]);
 const FOUL_PLAY_DEX = new Set([
-  197, 198, 229, 302, 430, 442, 571, 625, 630, 707, 748, 861, 904, 983, 1001,
+  197, 198, 229, 302, 430, 442, 510, 553, 560, 571, 591, 625, 630, 707, 861,
+  904, 981, 983,
 ]);
 const CLEAR_SMOG_HAZE_DEX = new Set([
-  73, 89, 110, 134, 194, 195, 324, 423, 591, 609, 748, 936, 937, 966, 980,
+  73, 89, 110, 134, 194, 195, 324, 334, 423, 430, 471, 591, 609, 615, 748, 823,
+  936, 937, 966,
 ]);
+const WEATHER_SETTER_DEX = new Set([
+  38, 130, 134, 136, 149, 186, 229, 230, 248, 279, 324, 450, 460, 467, 470, 471,
+  706, 844, 952, 975,
+]);
+
+// 重点 6★ 恶名太晶坑专属攻略提示库
+const RAID_BOSS_NOTES = {
+  197: '6★坑自带「欺诈 + 挠痒 + 冥想」，严禁腹鼓/剑舞物攻手',
+  286: '坑内高频释放「蘑菇孢子」100%催眠，需草系或防睡场地',
+  324: '6★坑自带「哈欠 + 清除之烟 + 日照」，防睡且勿贪强化',
+  430: '坑内自带「欺诈 + 黑雾 + 挑衅」，避免物攻强化手',
+  450: '6★坑自带「哈欠 + 扬沙」，注意防睡与沙暴磨血',
+  479: '唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式',
+  591: '6★头号毒瘤：同时带「蘑菇孢子 + 欺诈 + 清除之烟」',
+  609: '6★坑自带「鬼火 + 清除之烟」，可能为引火特性',
+  630: '6★坑自带「欺诈 + 铁壁 + 剧毒」，严禁物攻强化',
+  700: '6★坑自带「哈欠 + 撒娇 + 冥想」，妖精皮肤巨声高伤',
+  707: '6★坑自带「欺诈 + 电磁波」，严禁高物攻手',
+  748: '6★坑自带「冷水 + 黑雾 + 碉堡」，物理接触易中毒',
+  823: '自带「镜甲 + 铁壁 + 挑衅 + 扑击」，严禁对其使用降能力招',
+  858: '隐藏特性「魔法镜」反弹一切变化招式，仅可用酸液炸弹破防',
+  911: '6★坑可能为「纯朴」无视我方强化，且带哈欠/唱歌与闪焰高歌越打越痛',
+  936: '自带「鬼火 + 清除之烟」，引火特性免疫火招',
+  937: '自带「鬼火 + 清除之烟 + 悔念剑」，引火特性免疫火招',
+  949: '菌丝之力「蘑菇孢子」可无视黄金之躯强行催眠！优先上草系或电场地',
+  977: '6★坑自带「哈欠 + 诅咒」，纯朴特性无视我方一切强化',
+  979: '6★坑隐藏特性「不服输」+ 愤怒之拳，严禁降其能力且勿用多段刮痧',
+  980: '6★坑自带「哈欠」，且可能为「储水」免水或「纯朴」无视强化',
+  981: '6★坑自带「欺诈 + 诡计」，反刍特性双果续航',
+  983: '隐藏特性「不服输」且可能带欺诈，严禁对其使用降防招式',
+  1018: '特性「持久力」每受击物防+1且带扑击，严禁多段物理攻击',
+};
 
 function getPinyinInitials(zhName) {
   const cleaned = zhName.replace(/[·・\-\s（）()]/g, '');
@@ -119,13 +157,15 @@ function buildHazardTags(abilities, dexNum) {
     if (ab === '火焰之躯') tags.add('火焰之躯');
     if (ab === '静电' || ab === '毒刺' || ab === '孢子') tags.add('静电/毒刺/孢子');
     if (ab === '持久力') tags.add('持久力');
-    if (ab === '威吓') tags.add('广域破坏/威吓');
+    if (ab === '威吓') tags.add('降攻/威吓');
+    if (ab === '日照' || ab === '降雨' || ab === '扬沙' || ab === '降雪') tags.add('改天气常见');
   }
-  if (SLEEP_RAID_DEX.has(dexNum)) tags.add('催眠常见');
-  if (WOW_RAID_DEX.has(dexNum)) tags.add('鬼火常见');
-  if (BREAKING_SWIPE_DEX.has(dexNum)) tags.add('广域破坏/威吓');
-  if (FOUL_PLAY_DEX.has(dexNum)) tags.add('欺诈常见');
-  if (CLEAR_SMOG_HAZE_DEX.has(dexNum)) tags.add('黑雾/清烟常见');
+  if (SLEEP_RAID_DEX.has(dexNum)) tags.add('催眠高危');
+  if (WOW_RAID_DEX.has(dexNum)) tags.add('鬼火高危');
+  if (BREAKING_SWIPE_DEX.has(dexNum)) tags.add('降攻/威吓');
+  if (FOUL_PLAY_DEX.has(dexNum)) tags.add('欺诈高危');
+  if (CLEAR_SMOG_HAZE_DEX.has(dexNum)) tags.add('清强化高危');
+  if (WEATHER_SETTER_DEX.has(dexNum)) tags.add('改天气常见');
   return Array.from(tags);
 }
 
@@ -324,6 +364,7 @@ async function main() {
     const entry = {
       id: String(spId),
       dexNum: spId,
+      spriteId: defPoke.pid,
       nameZh,
       pinyinInitials: getPinyinInitials(nameZh),
       nameEn,
@@ -332,6 +373,7 @@ async function main() {
       abilities,
     };
     if (hazardTags.length > 0) entry.raidHazardTags = hazardTags;
+    if (RAID_BOSS_NOTES[spId]) entry.raidNote = RAID_BOSS_NOTES[spId];
     entries.push(entry);
   }
 
@@ -368,6 +410,7 @@ async function main() {
     const entry = {
       id: form.pokemonIdentifier,
       dexNum: poke.spId,
+      spriteId: poke.pid,
       nameZh,
       pinyinInitials: py,
       nameEn,
@@ -376,6 +419,7 @@ async function main() {
       abilities,
     };
     if (hazardTags.length > 0) entry.raidHazardTags = hazardTags;
+    if (RAID_BOSS_NOTES[poke.spId]) entry.raidNote = RAID_BOSS_NOTES[poke.spId];
     entries.push(entry);
   }
 

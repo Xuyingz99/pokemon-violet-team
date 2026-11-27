@@ -41,9 +41,9 @@ function mergeWithDefaultRoster(saved: RosterPokemon[]): RosterPokemon[] {
     }
   }
 
-  // 追加用户新增的自定义宝可梦
+  // 追加用户新增的自定义宝可梦（忽略旧版候补模板）
   for (const leftover of savedMap.values()) {
-    if (leftover.isCustom) {
+    if (leftover.isCustom && !leftover.isReserveTemplate) {
       merged.push(normalizeRosterItem(leftover));
     }
   }

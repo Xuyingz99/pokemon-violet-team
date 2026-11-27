@@ -68,7 +68,7 @@
       { "nameZh": "双斧战龙", "level": 84, "types": ["龙"], "ability": "破格", "item": "生命宝珠", "note": "高物攻地震（会连沙漠蜻蜓一起配合）" },
       { "nameZh": "雷电斑马", "level": 84, "types": ["电"], "ability": "食草", "item": "气球", "hazardTags": ["食草"], "note": "放电AOE麻痹压制" },
       { "nameZh": "刺龙王", "level": 84, "types": ["水", "龙"], "ability": "悠游自如", "item": "神秘水滴", "note": "仅弱龙与妖精" },
-      { "nameZh": "铝钢桥龙", "level": 85, "types": ["钢", "龙"], "teraType": "龙", "isTeraAce": true, "ability": "持久力", "item": "突击背心", "hazardTags": ["持久力"], "note": "⛔持久力每挨打1次物防+1且自带扑击，严禁一家鼠鼠数儿！" }
+      { "nameZh": "铝钢桥龙", "level": 85, "types": ["钢", "龙"], "teraType": "龙", "isTeraAce": true, "ability": "持久力", "item": "突击背心", "hazardTags": ["持久力"], "note": "持久力每挨打1次物防+1且自带扑击，严禁一家鼠鼠数儿！" }
     ]
   },
 
@@ -123,7 +123,7 @@
       { "nameZh": "伦琴猫", "level": 82, "types": ["电"], "ability": "威吓", "hazardTags": ["威吓"], "note": "威吓降物攻" },
       { "nameZh": "自爆磁怪", "level": 82, "types": ["电", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "结实+加农光炮，4倍弱地" },
       { "nameZh": "电肚蛙", "level": 82, "types": ["电"], "ability": "电力转换", "note": "挨打充电翻倍电系伤害" },
-      { "nameZh": "梦妖魔", "level": 83, "types": ["幽灵"], "teraType": "电", "isTeraAce": true, "ability": "飘浮", "hazardTags": ["飘浮"], "note": "⚠️太晶电+飘浮=零弱点！勿用地面打它，用高特攻强拆" }
+      { "nameZh": "梦妖魔", "level": 83, "types": ["幽灵"], "teraType": "电", "isTeraAce": true, "ability": "飘浮", "hazardTags": ["飘浮"], "note": "太晶电+飘浮=零弱点！勿用地面打它，用高特攻强拆" }
     ]
   },
   {
@@ -249,7 +249,7 @@
       { "nameZh": "青铜钟", "level": 83, "types": ["钢", "超能"], "ability": "飘浮", "hazardTags": ["飘浮"], "note": "飘浮免地，火/鬼/恶克制" },
       { "nameZh": "钢铠鸦", "level": 83, "types": ["飞行", "钢"], "ability": "压迫感", "note": "铁壁扑击" },
       { "nameZh": "自爆磁怪", "level": 83, "types": ["电", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "结实放电" },
-      { "nameZh": "巨锻匠", "level": 84, "types": ["妖精", "钢"], "teraType": "钢", "isTeraAce": true, "ability": "破格", "note": "⚠️破格无视引火！巨力锤威力160" }
+      { "nameZh": "巨锻匠", "level": 84, "types": ["妖精", "钢"], "teraType": "钢", "isTeraAce": true, "ability": "破格", "note": "破格无视引火！巨力锤威力160" }
     ]
   },
   {
@@ -285,7 +285,7 @@
       { "nameZh": "雪妖女", "level": 84, "types": ["冰", "幽灵"], "ability": "雪隐", "note": "鬼火+暴风雪" },
       { "nameZh": "坐骑山羊", "level": 84, "types": ["草"], "ability": "食草", "hazardTags": ["食草"], "note": "食草免草" },
       { "nameZh": "冰岩怪", "level": 84, "types": ["冰"], "ability": "结实", "hazardTags": ["结实"], "note": "结实+扑击" },
-      { "nameZh": "仆刀将军", "level": 85, "types": ["恶", "钢"], "teraType": "飞行", "isTeraAce": true, "ability": "大将", "note": "⚠️压轴大将+50%全伤且开太晶飞行免地！用密勒顿直接秒" }
+      { "nameZh": "仆刀将军", "level": 85, "types": ["恶", "钢"], "teraType": "飞行", "isTeraAce": true, "ability": "大将", "note": "压轴大将+50%全伤且开太晶飞行免地！用密勒顿直接秒" }
     ]
   },
   {
@@ -502,7 +502,7 @@
       { "nameZh": "巨沼怪", "level": 86, "types": ["水", "地面"], "ability": "激流", "note": "地震+水流裂破，4倍弱草" },
       { "nameZh": "蜥蜴王", "level": 86, "types": ["草"], "ability": "轻装", "item": "白色香草", "note": "飞叶风暴消耗香草触发轻装速度翻倍！" },
       { "nameZh": "火焰鸡", "level": 86, "types": ["火", "格斗"], "ability": "加速", "note": "剑舞+加速" },
-      { "nameZh": "君主蛇", "level": 87, "types": ["草"], "teraType": "岩石", "isTeraAce": true, "ability": "唱反调", "item": "气势披带", "hazardTags": ["气势披带"], "note": "⚠️气势披带+唱反调飞叶风暴+太晶岩石反杀火系！用铁臂膀/赛富豪稳解" }
+      { "nameZh": "君主蛇", "level": 87, "types": ["草"], "teraType": "岩石", "isTeraAce": true, "ability": "唱反调", "item": "气势披带", "hazardTags": ["气势披带"], "note": "气势披带+唱反调飞叶风暴+太晶岩石反杀火系！用铁臂膀/赛富豪稳解" }
     ]
   },
   {

@@ -1,34 +1,60 @@
 import React from 'react';
 import { PokemonType, TeraType } from '../types/pokemon';
 
-export const TYPE_STYLE_MAP: Record<
+/**
+ * 低饱和度、温和精致的属性视觉映射（莫兰迪矿石色圆章 + 矢量图标）
+ */
+export const TYPE_META_MAP: Record<
   TeraType,
-  { bg: string; text: string; ring: string; icon: string }
+  { slug: string; dotColor: string }
 > = {
-  一般: { bg: 'bg-stone-500', text: 'text-white', ring: 'ring-stone-400', icon: '⚪' },
-  火: { bg: 'bg-orange-600', text: 'text-white', ring: 'ring-orange-400', icon: '🔥' },
-  水: { bg: 'bg-blue-600', text: 'text-white', ring: 'ring-blue-400', icon: '💧' },
-  电: { bg: 'bg-amber-500', text: 'text-slate-950', ring: 'ring-amber-300', icon: '⚡' },
-  草: { bg: 'bg-emerald-600', text: 'text-white', ring: 'ring-emerald-400', icon: '🌿' },
-  冰: { bg: 'bg-cyan-500', text: 'text-slate-950', ring: 'ring-cyan-300', icon: '❄️' },
-  格斗: { bg: 'bg-red-700', text: 'text-white', ring: 'ring-red-400', icon: '🥊' },
-  毒: { bg: 'bg-purple-600', text: 'text-white', ring: 'ring-purple-400', icon: '☠️' },
-  地面: { bg: 'bg-amber-700', text: 'text-white', ring: 'ring-amber-500', icon: '⛰️' },
-  飞行: { bg: 'bg-sky-500', text: 'text-white', ring: 'ring-sky-300', icon: '🪽' },
-  超能: { bg: 'bg-pink-600', text: 'text-white', ring: 'ring-pink-400', icon: '🔮' },
-  虫: { bg: 'bg-lime-600', text: 'text-white', ring: 'ring-lime-400', icon: '🪲' },
-  岩石: { bg: 'bg-yellow-700', text: 'text-white', ring: 'ring-yellow-500', icon: '🪨' },
-  幽灵: { bg: 'bg-indigo-700', text: 'text-white', ring: 'ring-indigo-400', icon: '👻' },
-  龙: { bg: 'bg-violet-700', text: 'text-white', ring: 'ring-violet-400', icon: '🐉' },
-  恶: { bg: 'bg-neutral-800', text: 'text-white', ring: 'ring-neutral-500', icon: '🌙' },
-  钢: { bg: 'bg-slate-500', text: 'text-white', ring: 'ring-slate-300', icon: '⚙️' },
-  妖精: { bg: 'bg-rose-400', text: 'text-slate-950', ring: 'ring-rose-300', icon: '✨' },
-  星晶: {
-    bg: 'bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500',
-    text: 'text-white',
-    ring: 'ring-purple-300',
-    icon: '💎',
-  },
+  一般: { slug: 'normal', dotColor: '#8B929A' },
+  火: { slug: 'fire', dotColor: '#C86D51' },
+  水: { slug: 'water', dotColor: '#5683C7' },
+  电: { slug: 'electric', dotColor: '#C59B38' },
+  草: { slug: 'grass', dotColor: '#5A9A74' },
+  冰: { slug: 'ice', dotColor: '#5BA3B5' },
+  格斗: { slug: 'fighting', dotColor: '#B85D5D' },
+  毒: { slug: 'poison', dotColor: '#8B6BAE' },
+  地面: { slug: 'ground', dotColor: '#AC7D54' },
+  飞行: { slug: 'flying', dotColor: '#6A8EB8' },
+  超能: { slug: 'psychic', dotColor: '#BE6E86' },
+  虫: { slug: 'bug', dotColor: '#7D9B4E' },
+  岩石: { slug: 'rock', dotColor: '#9C8E69' },
+  幽灵: { slug: 'ghost', dotColor: '#696AA6' },
+  龙: { slug: 'dragon', dotColor: '#5B6FB3' },
+  恶: { slug: 'dark', dotColor: '#565B66' },
+  钢: { slug: 'steel', dotColor: '#668294' },
+  妖精: { slug: 'fairy', dotColor: '#BC79A4' },
+  星晶: { slug: 'stellar', dotColor: '#6E6BC4' },
+};
+
+interface TypeIconProps {
+  type: PokemonType | TeraType;
+  size?: 'xs' | 'sm' | 'md';
+}
+
+export const TypeIcon: React.FC<TypeIconProps> = ({ type, size = 'sm' }) => {
+  const meta = TYPE_META_MAP[type] ?? TYPE_META_MAP['一般'];
+  const boxCls =
+    size === 'xs'
+      ? 'w-3.5 h-3.5 p-[2.5px]'
+      : size === 'sm'
+        ? 'w-4 h-4 p-[3px]'
+        : 'w-5 h-5 p-[3.5px]';
+
+  return (
+    <span
+      style={{ backgroundColor: meta.dotColor }}
+      className={`inline-flex items-center justify-center rounded-full shrink-0 ${boxCls}`}
+    >
+      <img
+        src={`./types/${meta.slug}.svg`}
+        alt={type}
+        className="w-full h-full object-contain brightness-0 invert select-none"
+      />
+    </span>
+  );
 };
 
 interface TypeBadgeProps {
@@ -42,21 +68,22 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
   isTera = false,
   size = 'sm',
 }) => {
-  const style = TYPE_STYLE_MAP[type] ?? TYPE_STYLE_MAP['一般'];
   const sizeCls =
     size === 'xs'
-      ? 'px-1.5 py-0.5 text-[11px]'
+      ? 'px-1.5 py-0.5 text-[11px] gap-1'
       : size === 'sm'
-        ? 'px-2 py-0.5 text-xs'
-        : 'px-2.5 py-1 text-sm';
+        ? 'px-2 py-0.5 text-xs gap-1.5'
+        : 'px-2.5 py-1 text-sm gap-1.5';
 
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded-md font-bold leading-tight whitespace-nowrap shadow-sm ${style.bg} ${style.text} ${sizeCls} ${
-        isTera ? 'ring-1 ring-white/70 dark:ring-white/40' : ''
+      className={`inline-flex items-center rounded-md font-medium leading-tight whitespace-nowrap border ${sizeCls} ${
+        isTera
+          ? 'bg-slate-100 text-slate-800 border-slate-300/90 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600'
+          : 'bg-slate-50 text-slate-600 border-slate-200/80 dark:bg-slate-800/60 dark:text-slate-300 dark:border-slate-700/70'
       }`}
     >
-      {isTera && <span className="text-[10px]">💎</span>}
+      <TypeIcon type={type} size="xs" />
       <span>{isTera ? `太晶${type}` : type}</span>
     </span>
   );

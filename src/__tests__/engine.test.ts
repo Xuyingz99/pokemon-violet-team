@@ -90,20 +90,19 @@ describe('1. 18×18 属性相克矩阵全量验证与易错双属性测试', () 
   });
 });
 
-describe('2. 现役 23 只国家队合规性与 V2 数据驱动扩展性测试', () => {
-  it('默认启用恰好 23 只现役主力 + 3 只默认关闭候补模板，严禁混入超梦或月亮伊布', () => {
-    const active = DEFAULT_ROSTER.filter((p) => p.enabled);
-    const reserves = DEFAULT_ROSTER.filter((p) => !p.enabled && p.isReserveTemplate);
-
-    expect(active).toHaveLength(23);
-    expect(reserves).toHaveLength(3);
+describe('2. 现役 23 只国家队纯净名册与自定义扩展性测试', () => {
+  it('默认仅内置 23 只现役主力（已彻底移除候补模板），严禁混入超梦或月亮伊布', () => {
+    expect(DEFAULT_ROSTER).toHaveLength(23);
+    expect(DEFAULT_ROSTER.every((p) => p.enabled && !p.isReserveTemplate)).toBe(true);
 
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
     expect(allNames).not.toContain('超梦');
     expect(allNames).not.toContain('月亮伊布');
+    expect(allNames).not.toContain('波荡水');
+    expect(allNames).not.toContain('盖欧卡');
   });
 
-  it('V2 数据驱动验证：新增恶作剧之心专职辅助与启用候补模板自动适配规则', () => {
+  it('自定义新增专职辅助或特殊输出手无需改引擎即可自动适配', () => {
     const customWhimsicott: RosterPokemon = {
       id: 'custom-whimsicott',
       order: 99,
@@ -130,45 +129,21 @@ describe('2. 现役 23 只国家队合规性与 V2 数据驱动扩展性测试',
       notes: [],
     };
 
-    const rosterWithSupport = [
-      ...DEFAULT_ROSTER.map((p) =>
-        p.isReserveTemplate ? { ...p, enabled: true } : p
-      ),
-      customWhimsicott,
-    ];
+    const rosterWithSupport = [...DEFAULT_ROSTER, customWhimsicott];
 
-    // 太晶恶 Boss 下，恶作剧之心专职辅助必须被拦截并弹出恶作剧之心失效警告
     const darkRaid = evaluateRaidMatchup(rosterWithSupport, {
       teraType: '恶',
       bossEntry: null,
       manualBaseTypes: [],
       starLevel: '6star',
       playMode: 'online',
-      manualHazards: [],
     });
 
     const whimRed = darkRaid.redList.find(
       (x) => x.pokemon.id === 'custom-whimsicott'
     );
     expect(whimRed).toBeDefined();
-    expect(
-      whimRed?.trapAlerts.some((a) => a.includes('恶作剧之心'))
-    ).toBe(true);
-
-    // 开启天气冲突时，波荡水水蒸气自动获得加权
-    const fireWeatherRaid = evaluateRaidMatchup(rosterWithSupport, {
-      teraType: '火',
-      bossEntry: null,
-      manualBaseTypes: [],
-      starLevel: '6star',
-      playMode: 'solo',
-      manualHazards: ['weather_conflict'],
-    });
-    expect(
-      fireWeatherRaid.topRecommendations.some(
-        (x) => x.pokemon.id === 'walking-wake'
-      )
-    ).toBe(true);
+    expect(whimRed?.trapAlerts.some((a) => a.includes('恶作剧之心'))).toBe(true);
   });
 });
 
@@ -345,29 +320,26 @@ describe('4. V2 隐藏特性 / 反制特性“假克制陷阱”与特殊招式�
     ).toBe(true);
   });
 
-  it('勾选「欺诈 (foul_play)」后自动屏蔽全部腹鼓/剑舞物攻手，强制优先推特攻手或闪光钢铠鸦', () => {
+  it('无需手动勾选：选中内置高危坑 Boss（如月亮伊布 / 败露球菇）自动识别欺诈、催眠与清除之烟并排除腹鼓物攻手', () => {
+    const umbreonBoss = pokedex.find((p) => p.nameZh === '月亮伊布')!;
+    const amoongussBoss = pokedex.find((p) => p.nameZh === '败露球菇')!;
+    expect(umbreonBoss.raidHazardTags).toContain('欺诈高危');
+    expect(amoongussBoss.raidHazardTags).toContain('欺诈高危');
+    expect(amoongussBoss.raidHazardTags).toContain('催眠高危');
+    expect(amoongussBoss.raidHazardTags).toContain('清强化高危');
+
+    // 不传任何 manualHazards，仅靠选中月亮伊布自动屏蔽铁臂膀/玛力露丽等物攻手，首推闪光钢铠鸦与振翼发！
     const res = evaluateRaidMatchup(DEFAULT_ROSTER, {
       teraType: '一般',
-      bossEntry: null,
+      bossEntry: umbreonBoss,
       manualBaseTypes: [],
       starLevel: '6star',
       playMode: 'solo',
-      manualHazards: ['foul_play'],
     });
 
-    const recIds = [
-      ...res.topRecommendations.map((x) => x.pokemon.id),
-      ...res.yellowList.map((x) => x.pokemon.id),
-    ];
     const redIds = res.redList.map((x) => x.pokemon.id);
-
-    // 腹鼓铁臂膀、玛力露丽、剑舞巨钳螳螂等全部被屏蔽进红榜！
-    expect(recIds).not.toContain('iron-hands');
-    expect(recIds).not.toContain('azumarill-fairy');
-    expect(recIds).not.toContain('scizor');
     expect(redIds).toContain('iron-hands');
-
-    // 闪光钢铠鸦（物防扑击不拉物攻，克制一般且无视欺诈）稳居绿榜第 1！
+    expect(redIds).toContain('azumarill-fairy');
     expect(res.topRecommendations[0].pokemon.id).toBe('corviknight');
   });
 

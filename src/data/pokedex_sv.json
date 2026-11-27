@@ -2,6 +2,7 @@
   {
     "id": "1",
     "dexNum": 1,
+    "spriteId": 1,
     "nameZh": "妙蛙种子",
     "pinyinInitials": "mwzz",
     "nameEn": "Bulbasaur",
@@ -25,6 +26,7 @@
   {
     "id": "2",
     "dexNum": 2,
+    "spriteId": 2,
     "nameZh": "妙蛙草",
     "pinyinInitials": "mwc",
     "nameEn": "Ivysaur",
@@ -48,6 +50,7 @@
   {
     "id": "3",
     "dexNum": 3,
+    "spriteId": 3,
     "nameZh": "妙蛙花",
     "pinyinInitials": "mwh",
     "nameEn": "Venusaur",
@@ -71,6 +74,7 @@
   {
     "id": "4",
     "dexNum": 4,
+    "spriteId": 4,
     "nameZh": "小火龙",
     "pinyinInitials": "xhl",
     "nameEn": "Charmander",
@@ -93,6 +97,7 @@
   {
     "id": "5",
     "dexNum": 5,
+    "spriteId": 5,
     "nameZh": "火恐龙",
     "pinyinInitials": "hkl",
     "nameEn": "Charmeleon",
@@ -115,6 +120,7 @@
   {
     "id": "6",
     "dexNum": 6,
+    "spriteId": 6,
     "nameZh": "喷火龙",
     "pinyinInitials": "phl",
     "nameEn": "Charizard",
@@ -138,6 +144,7 @@
   {
     "id": "7",
     "dexNum": 7,
+    "spriteId": 7,
     "nameZh": "杰尼龟",
     "pinyinInitials": "jng",
     "nameEn": "Squirtle",
@@ -160,6 +167,7 @@
   {
     "id": "8",
     "dexNum": 8,
+    "spriteId": 8,
     "nameZh": "卡咪龟",
     "pinyinInitials": "kmg",
     "nameEn": "Wartortle",
@@ -182,6 +190,7 @@
   {
     "id": "9",
     "dexNum": 9,
+    "spriteId": 9,
     "nameZh": "水箭龟",
     "pinyinInitials": "sjg",
     "nameEn": "Blastoise",
@@ -204,6 +213,7 @@
   {
     "id": "23",
     "dexNum": 23,
+    "spriteId": 23,
     "nameZh": "阿柏蛇",
     "pinyinInitials": "abs",
     "nameEn": "Ekans",
@@ -224,12 +234,13 @@
       "紧张感"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "24",
     "dexNum": 24,
+    "spriteId": 24,
     "nameZh": "阿柏怪",
     "pinyinInitials": "abg",
     "nameEn": "Arbok",
@@ -250,12 +261,13 @@
       "紧张感"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "25",
     "dexNum": 25,
+    "spriteId": 25,
     "nameZh": "皮卡丘",
     "pinyinInitials": "pkq",
     "nameEn": "Pikachu",
@@ -282,6 +294,7 @@
   {
     "id": "26",
     "dexNum": 26,
+    "spriteId": 26,
     "nameZh": "雷丘",
     "pinyinInitials": "lq",
     "nameEn": "Raichu",
@@ -308,6 +321,7 @@
   {
     "id": "raichu-alola",
     "dexNum": 26,
+    "spriteId": 10100,
     "nameZh": "雷丘(阿罗拉的样子)",
     "pinyinInitials": "lqalldyz,alllq",
     "nameEn": "Raichu-Alola",
@@ -330,6 +344,7 @@
   {
     "id": "27",
     "dexNum": 27,
+    "spriteId": 27,
     "nameZh": "穿山鼠",
     "pinyinInitials": "css",
     "nameEn": "Sandshrew",
@@ -352,6 +367,7 @@
   {
     "id": "28",
     "dexNum": 28,
+    "spriteId": 28,
     "nameZh": "穿山王",
     "pinyinInitials": "csw",
     "nameEn": "Sandslash",
@@ -374,6 +390,7 @@
   {
     "id": "sandslash-alola",
     "dexNum": 28,
+    "spriteId": 10102,
     "nameZh": "穿山王(阿罗拉的样子)",
     "pinyinInitials": "cswalldyz,allcsw",
     "nameEn": "Sandslash-Alola",
@@ -397,6 +414,7 @@
   {
     "id": "35",
     "dexNum": 35,
+    "spriteId": 35,
     "nameZh": "皮皮",
     "pinyinInitials": "pp",
     "nameEn": "Clefairy",
@@ -420,6 +438,7 @@
   {
     "id": "36",
     "dexNum": 36,
+    "spriteId": 36,
     "nameZh": "皮可西",
     "pinyinInitials": "pkx",
     "nameEn": "Clefable",
@@ -446,6 +465,7 @@
   {
     "id": "37",
     "dexNum": 37,
+    "spriteId": 37,
     "nameZh": "六尾",
     "pinyinInitials": "lw",
     "nameEn": "Vulpix",
@@ -465,12 +485,14 @@
       "日照"
     ],
     "raidHazardTags": [
-      "引火/焦香"
+      "引火/焦香",
+      "改天气常见"
     ]
   },
   {
     "id": "38",
     "dexNum": 38,
+    "spriteId": 38,
     "nameZh": "九尾",
     "pinyinInitials": "jw",
     "nameEn": "Ninetales",
@@ -491,12 +513,14 @@
     ],
     "raidHazardTags": [
       "引火/焦香",
-      "鬼火常见"
+      "改天气常见",
+      "鬼火高危"
     ]
   },
   {
     "id": "ninetales-alola",
     "dexNum": 38,
+    "spriteId": 10104,
     "nameZh": "九尾(阿罗拉的样子)",
     "pinyinInitials": "jwalldyz,alljw",
     "nameEn": "Ninetales-Alola",
@@ -517,12 +541,14 @@
       "降雪"
     ],
     "raidHazardTags": [
-      "鬼火常见"
+      "改天气常见",
+      "鬼火高危"
     ]
   },
   {
     "id": "39",
     "dexNum": 39,
+    "spriteId": 39,
     "nameZh": "胖丁",
     "pinyinInitials": "pd",
     "nameEn": "Jigglypuff",
@@ -550,6 +576,7 @@
   {
     "id": "40",
     "dexNum": 40,
+    "spriteId": 40,
     "nameZh": "胖可丁",
     "pinyinInitials": "pkd",
     "nameEn": "Wigglytuff",
@@ -571,12 +598,14 @@
       "察觉"
     ],
     "raidHazardTags": [
-      "不服输/好胜/镜甲"
+      "不服输/好胜/镜甲",
+      "催眠高危"
     ]
   },
   {
     "id": "43",
     "dexNum": 43,
+    "spriteId": 43,
     "nameZh": "走路草",
     "pinyinInitials": "zlc",
     "nameEn": "Oddish",
@@ -600,6 +629,7 @@
   {
     "id": "44",
     "dexNum": 44,
+    "spriteId": 44,
     "nameZh": "臭臭花",
     "pinyinInitials": "cch",
     "nameEn": "Gloom",
@@ -623,6 +653,7 @@
   {
     "id": "45",
     "dexNum": 45,
+    "spriteId": 45,
     "nameZh": "霸王花",
     "pinyinInitials": "bwh",
     "nameEn": "Vileplume",
@@ -644,12 +675,13 @@
     ],
     "raidHazardTags": [
       "静电/毒刺/孢子",
-      "催眠常见"
+      "催眠高危"
     ]
   },
   {
     "id": "48",
     "dexNum": 48,
+    "spriteId": 48,
     "nameZh": "毛球",
     "pinyinInitials": "mq",
     "nameEn": "Venonat",
@@ -674,6 +706,7 @@
   {
     "id": "49",
     "dexNum": 49,
+    "spriteId": 49,
     "nameZh": "摩鲁蛾",
     "pinyinInitials": "mle",
     "nameEn": "Venomoth",
@@ -693,11 +726,15 @@
       "鳞粉",
       "有色眼镜",
       "奇迹皮肤"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "50",
     "dexNum": 50,
+    "spriteId": 50,
     "nameZh": "地鼠",
     "pinyinInitials": "ds",
     "nameEn": "Diglett",
@@ -721,6 +758,7 @@
   {
     "id": "51",
     "dexNum": 51,
+    "spriteId": 51,
     "nameZh": "三地鼠",
     "pinyinInitials": "sds",
     "nameEn": "Dugtrio",
@@ -744,6 +782,7 @@
   {
     "id": "dugtrio-alola",
     "dexNum": 51,
+    "spriteId": 10106,
     "nameZh": "三地鼠(阿罗拉的样子)",
     "pinyinInitials": "sdsalldyz,allsds",
     "nameEn": "Dugtrio-Alola",
@@ -768,6 +807,7 @@
   {
     "id": "52",
     "dexNum": 52,
+    "spriteId": 52,
     "nameZh": "喵喵",
     "pinyinInitials": "mm",
     "nameEn": "Meowth",
@@ -791,6 +831,7 @@
   {
     "id": "53",
     "dexNum": 53,
+    "spriteId": 53,
     "nameZh": "猫老大",
     "pinyinInitials": "mld",
     "nameEn": "Persian",
@@ -814,6 +855,7 @@
   {
     "id": "persian-alola",
     "dexNum": 53,
+    "spriteId": 10108,
     "nameZh": "猫老大(阿罗拉的样子)",
     "pinyinInitials": "mldalldyz,allmld",
     "nameEn": "Persian-Alola",
@@ -837,6 +879,7 @@
   {
     "id": "54",
     "dexNum": 54,
+    "spriteId": 54,
     "nameZh": "可达鸭",
     "pinyinInitials": "kdy",
     "nameEn": "Psyduck",
@@ -860,6 +903,7 @@
   {
     "id": "55",
     "dexNum": 55,
+    "spriteId": 55,
     "nameZh": "哥达鸭",
     "pinyinInitials": "gdy",
     "nameEn": "Golduck",
@@ -883,6 +927,7 @@
   {
     "id": "56",
     "dexNum": 56,
+    "spriteId": 56,
     "nameZh": "猴怪",
     "pinyinInitials": "hg",
     "nameEn": "Mankey",
@@ -909,6 +954,7 @@
   {
     "id": "57",
     "dexNum": 57,
+    "spriteId": 57,
     "nameZh": "火暴猴",
     "pinyinInitials": "hbh",
     "nameEn": "Primeape",
@@ -935,6 +981,7 @@
   {
     "id": "58",
     "dexNum": 58,
+    "spriteId": 58,
     "nameZh": "卡蒂狗",
     "pinyinInitials": "kdg",
     "nameEn": "Growlithe",
@@ -955,13 +1002,14 @@
       "正义之心"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓",
+      "降攻/威吓",
       "引火/焦香"
     ]
   },
   {
     "id": "59",
     "dexNum": 59,
+    "spriteId": 59,
     "nameZh": "风速狗",
     "pinyinInitials": "fsg",
     "nameEn": "Arcanine",
@@ -982,14 +1030,15 @@
       "正义之心"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓",
+      "降攻/威吓",
       "引火/焦香",
-      "鬼火常见"
+      "鬼火高危"
     ]
   },
   {
     "id": "arcanine-hisui",
     "dexNum": 59,
+    "spriteId": 10230,
     "nameZh": "风速狗(洗翠的样子)",
     "pinyinInitials": "fsgxcdyz,xcfsg",
     "nameEn": "Arcanine-Hisui",
@@ -1011,14 +1060,15 @@
       "坚硬脑袋"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓",
+      "降攻/威吓",
       "引火/焦香",
-      "鬼火常见"
+      "鬼火高危"
     ]
   },
   {
     "id": "60",
     "dexNum": 60,
+    "spriteId": 60,
     "nameZh": "蚊香蝌蚪",
     "pinyinInitials": "wxkd",
     "nameEn": "Poliwag",
@@ -1045,6 +1095,7 @@
   {
     "id": "61",
     "dexNum": 61,
+    "spriteId": 61,
     "nameZh": "蚊香君",
     "pinyinInitials": "wxj",
     "nameEn": "Poliwhirl",
@@ -1071,6 +1122,7 @@
   {
     "id": "62",
     "dexNum": 62,
+    "spriteId": 62,
     "nameZh": "蚊香泳士",
     "pinyinInitials": "wxys",
     "nameEn": "Poliwrath",
@@ -1098,6 +1150,7 @@
   {
     "id": "69",
     "dexNum": 69,
+    "spriteId": 69,
     "nameZh": "喇叭芽",
     "pinyinInitials": "lby",
     "nameEn": "Bellsprout",
@@ -1121,6 +1174,7 @@
   {
     "id": "70",
     "dexNum": 70,
+    "spriteId": 70,
     "nameZh": "口呆花",
     "pinyinInitials": "kdh",
     "nameEn": "Weepinbell",
@@ -1144,6 +1198,7 @@
   {
     "id": "71",
     "dexNum": 71,
+    "spriteId": 71,
     "nameZh": "大食花",
     "pinyinInitials": "dsh",
     "nameEn": "Victreebel",
@@ -1167,6 +1222,7 @@
   {
     "id": "72",
     "dexNum": 72,
+    "spriteId": 72,
     "nameZh": "玛瑙水母",
     "pinyinInitials": "mnsm",
     "nameEn": "Tentacool",
@@ -1191,6 +1247,7 @@
   {
     "id": "73",
     "dexNum": 73,
+    "spriteId": 73,
     "nameZh": "毒刺水母",
     "pinyinInitials": "dcsm",
     "nameEn": "Tentacruel",
@@ -1212,12 +1269,13 @@
       "雨盘"
     ],
     "raidHazardTags": [
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "74",
     "dexNum": 74,
+    "spriteId": 74,
     "nameZh": "小拳石",
     "pinyinInitials": "xqs",
     "nameEn": "Geodude",
@@ -1242,6 +1300,7 @@
   {
     "id": "75",
     "dexNum": 75,
+    "spriteId": 75,
     "nameZh": "隆隆石",
     "pinyinInitials": "lls",
     "nameEn": "Graveler",
@@ -1266,6 +1325,7 @@
   {
     "id": "76",
     "dexNum": 76,
+    "spriteId": 76,
     "nameZh": "隆隆岩",
     "pinyinInitials": "lly",
     "nameEn": "Golem",
@@ -1290,6 +1350,7 @@
   {
     "id": "golem-alola",
     "dexNum": 76,
+    "spriteId": 10111,
     "nameZh": "隆隆岩(阿罗拉的样子)",
     "pinyinInitials": "llyalldyz,alllly",
     "nameEn": "Golem-Alola",
@@ -1314,6 +1375,7 @@
   {
     "id": "79",
     "dexNum": 79,
+    "spriteId": 79,
     "nameZh": "呆呆兽",
     "pinyinInitials": "dds",
     "nameEn": "Slowpoke",
@@ -1338,6 +1400,7 @@
   {
     "id": "80",
     "dexNum": 80,
+    "spriteId": 80,
     "nameZh": "呆壳兽",
     "pinyinInitials": "dks",
     "nameEn": "Slowbro",
@@ -1357,11 +1420,15 @@
       "迟钝",
       "我行我素",
       "再生力"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "slowbro-galar",
     "dexNum": 80,
+    "spriteId": 10165,
     "nameZh": "呆壳兽(伽勒尔的样子)",
     "pinyinInitials": "dksjledyz,jledks",
     "nameEn": "Slowbro-Galar",
@@ -1381,11 +1448,15 @@
       "速击",
       "我行我素",
       "再生力"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "81",
     "dexNum": 81,
+    "spriteId": 81,
     "nameZh": "小磁怪",
     "pinyinInitials": "xcg",
     "nameEn": "Magnemite",
@@ -1410,6 +1481,7 @@
   {
     "id": "82",
     "dexNum": 82,
+    "spriteId": 82,
     "nameZh": "三合一磁怪",
     "pinyinInitials": "shycg",
     "nameEn": "Magneton",
@@ -1434,6 +1506,7 @@
   {
     "id": "84",
     "dexNum": 84,
+    "spriteId": 84,
     "nameZh": "嘟嘟",
     "pinyinInitials": "dd",
     "nameEn": "Doduo",
@@ -1458,6 +1531,7 @@
   {
     "id": "85",
     "dexNum": 85,
+    "spriteId": 85,
     "nameZh": "嘟嘟利",
     "pinyinInitials": "ddl",
     "nameEn": "Dodrio",
@@ -1482,6 +1556,7 @@
   {
     "id": "86",
     "dexNum": 86,
+    "spriteId": 86,
     "nameZh": "小海狮",
     "pinyinInitials": "xhs",
     "nameEn": "Seel",
@@ -1508,6 +1583,7 @@
   {
     "id": "87",
     "dexNum": 87,
+    "spriteId": 87,
     "nameZh": "白海狮",
     "pinyinInitials": "bhs",
     "nameEn": "Dewgong",
@@ -1535,6 +1611,7 @@
   {
     "id": "88",
     "dexNum": 88,
+    "spriteId": 88,
     "nameZh": "臭泥",
     "pinyinInitials": "cn",
     "nameEn": "Grimer",
@@ -1558,6 +1635,7 @@
   {
     "id": "89",
     "dexNum": 89,
+    "spriteId": 89,
     "nameZh": "臭臭泥",
     "pinyinInitials": "ccn",
     "nameEn": "Muk",
@@ -1578,12 +1656,13 @@
       "毒手"
     ],
     "raidHazardTags": [
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "muk-alola",
     "dexNum": 89,
+    "spriteId": 10113,
     "nameZh": "臭臭泥(阿罗拉的样子)",
     "pinyinInitials": "ccnalldyz,allccn",
     "nameEn": "Muk-Alola",
@@ -1605,12 +1684,13 @@
       "化学之力"
     ],
     "raidHazardTags": [
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "90",
     "dexNum": 90,
+    "spriteId": 90,
     "nameZh": "大舌贝",
     "pinyinInitials": "dsb",
     "nameEn": "Shellder",
@@ -1634,6 +1714,7 @@
   {
     "id": "91",
     "dexNum": 91,
+    "spriteId": 91,
     "nameZh": "刺甲贝",
     "pinyinInitials": "cjb",
     "nameEn": "Cloyster",
@@ -1658,6 +1739,7 @@
   {
     "id": "92",
     "dexNum": 92,
+    "spriteId": 92,
     "nameZh": "鬼斯",
     "pinyinInitials": "gs",
     "nameEn": "Gastly",
@@ -1683,6 +1765,7 @@
   {
     "id": "93",
     "dexNum": 93,
+    "spriteId": 93,
     "nameZh": "鬼斯通",
     "pinyinInitials": "gst",
     "nameEn": "Haunter",
@@ -1708,6 +1791,7 @@
   {
     "id": "94",
     "dexNum": 94,
+    "spriteId": 94,
     "nameZh": "耿鬼",
     "pinyinInitials": "gg",
     "nameEn": "Gengar",
@@ -1727,13 +1811,14 @@
       "咒术之躯"
     ],
     "raidHazardTags": [
-      "催眠常见",
-      "鬼火常见"
+      "催眠高危",
+      "鬼火高危"
     ]
   },
   {
     "id": "96",
     "dexNum": 96,
+    "spriteId": 96,
     "nameZh": "催眠貘",
     "pinyinInitials": "cmm",
     "nameEn": "Drowzee",
@@ -1757,6 +1842,7 @@
   {
     "id": "97",
     "dexNum": 97,
+    "spriteId": 97,
     "nameZh": "引梦貘人",
     "pinyinInitials": "ymmr",
     "nameEn": "Hypno",
@@ -1780,6 +1866,7 @@
   {
     "id": "100",
     "dexNum": 100,
+    "spriteId": 100,
     "nameZh": "霹雳电球",
     "pinyinInitials": "pldq",
     "nameEn": "Voltorb",
@@ -1806,6 +1893,7 @@
   {
     "id": "101",
     "dexNum": 101,
+    "spriteId": 101,
     "nameZh": "顽皮雷弹",
     "pinyinInitials": "wplt",
     "nameEn": "Electrode",
@@ -1832,6 +1920,7 @@
   {
     "id": "electrode-hisui",
     "dexNum": 101,
+    "spriteId": 10232,
     "nameZh": "顽皮雷弹(洗翠的样子)",
     "pinyinInitials": "wpltxcdyz,xcwplt",
     "nameEn": "Electrode-Hisui",
@@ -1859,6 +1948,7 @@
   {
     "id": "102",
     "dexNum": 102,
+    "spriteId": 102,
     "nameZh": "蛋蛋",
     "pinyinInitials": "dd",
     "nameEn": "Exeggcute",
@@ -1882,6 +1972,7 @@
   {
     "id": "103",
     "dexNum": 103,
+    "spriteId": 103,
     "nameZh": "椰蛋树",
     "pinyinInitials": "yds",
     "nameEn": "Exeggutor",
@@ -1905,6 +1996,7 @@
   {
     "id": "exeggutor-alola",
     "dexNum": 103,
+    "spriteId": 10114,
     "nameZh": "椰蛋树(阿罗拉的样子)",
     "pinyinInitials": "ydsalldyz,allyds",
     "nameEn": "Exeggutor-Alola",
@@ -1928,6 +2020,7 @@
   {
     "id": "106",
     "dexNum": 106,
+    "spriteId": 106,
     "nameZh": "飞腿郎",
     "pinyinInitials": "ftl",
     "nameEn": "Hitmonlee",
@@ -1951,6 +2044,7 @@
   {
     "id": "107",
     "dexNum": 107,
+    "spriteId": 107,
     "nameZh": "快拳郎",
     "pinyinInitials": "kql",
     "nameEn": "Hitmonchan",
@@ -1974,6 +2068,7 @@
   {
     "id": "109",
     "dexNum": 109,
+    "spriteId": 109,
     "nameZh": "瓦斯弹",
     "pinyinInitials": "wst",
     "nameEn": "Koffing",
@@ -2000,6 +2095,7 @@
   {
     "id": "110",
     "dexNum": 110,
+    "spriteId": 110,
     "nameZh": "双弹瓦斯",
     "pinyinInitials": "stws",
     "nameEn": "Weezing",
@@ -2021,12 +2117,13 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "weezing-galar",
     "dexNum": 110,
+    "spriteId": 10167,
     "nameZh": "双弹瓦斯(伽勒尔的样子)",
     "pinyinInitials": "stwsjledyz,jlestws",
     "nameEn": "Weezing-Galar",
@@ -2049,12 +2146,13 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "111",
     "dexNum": 111,
+    "spriteId": 111,
     "nameZh": "独角犀牛",
     "pinyinInitials": "djxn",
     "nameEn": "Rhyhorn",
@@ -2082,6 +2180,7 @@
   {
     "id": "112",
     "dexNum": 112,
+    "spriteId": 112,
     "nameZh": "钻角犀兽",
     "pinyinInitials": "zjxs",
     "nameEn": "Rhydon",
@@ -2109,6 +2208,7 @@
   {
     "id": "113",
     "dexNum": 113,
+    "spriteId": 113,
     "nameZh": "吉利蛋",
     "pinyinInitials": "jld",
     "nameEn": "Chansey",
@@ -2132,6 +2232,7 @@
   {
     "id": "116",
     "dexNum": 116,
+    "spriteId": 116,
     "nameZh": "墨海马",
     "pinyinInitials": "mhm",
     "nameEn": "Horsea",
@@ -2155,6 +2256,7 @@
   {
     "id": "117",
     "dexNum": 117,
+    "spriteId": 117,
     "nameZh": "海刺龙",
     "pinyinInitials": "hcl",
     "nameEn": "Seadra",
@@ -2181,6 +2283,7 @@
   {
     "id": "123",
     "dexNum": 123,
+    "spriteId": 123,
     "nameZh": "飞天螳螂",
     "pinyinInitials": "fttl",
     "nameEn": "Scyther",
@@ -2205,6 +2308,7 @@
   {
     "id": "125",
     "dexNum": 125,
+    "spriteId": 125,
     "nameZh": "电击兽",
     "pinyinInitials": "djs",
     "nameEn": "Electabuzz",
@@ -2230,6 +2334,7 @@
   {
     "id": "126",
     "dexNum": 126,
+    "spriteId": 126,
     "nameZh": "鸭嘴火兽",
     "pinyinInitials": "yzhs",
     "nameEn": "Magmar",
@@ -2255,6 +2360,7 @@
   {
     "id": "128",
     "dexNum": 128,
+    "spriteId": 128,
     "nameZh": "肯泰罗",
     "pinyinInitials": "ktl",
     "nameEn": "Tauros",
@@ -2275,12 +2381,13 @@
       "强行"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "tauros-paldea-aqua-breed",
     "dexNum": 128,
+    "spriteId": 10252,
     "nameZh": "肯泰罗(帕底亚水澜种)",
     "pinyinInitials": "ktlpdyslz",
     "nameEn": "Tauros-Paldea-Aqua",
@@ -2302,12 +2409,13 @@
       "反刍"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "tauros-paldea-blaze-breed",
     "dexNum": 128,
+    "spriteId": 10251,
     "nameZh": "肯泰罗(帕底亚火炽种)",
     "pinyinInitials": "ktlpdyhcz",
     "nameEn": "Tauros-Paldea-Blaze",
@@ -2329,12 +2437,13 @@
       "反刍"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "tauros-paldea-combat-breed",
     "dexNum": 128,
+    "spriteId": 10250,
     "nameZh": "肯泰罗(帕底亚斗战种)",
     "pinyinInitials": "ktlpdydzz",
     "nameEn": "Tauros-Paldea-Combat",
@@ -2355,12 +2464,13 @@
       "反刍"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "129",
     "dexNum": 129,
+    "spriteId": 129,
     "nameZh": "鲤鱼王",
     "pinyinInitials": "lyw",
     "nameEn": "Magikarp",
@@ -2383,6 +2493,7 @@
   {
     "id": "130",
     "dexNum": 130,
+    "spriteId": 130,
     "nameZh": "暴鲤龙",
     "pinyinInitials": "bll",
     "nameEn": "Gyarados",
@@ -2403,12 +2514,14 @@
       "自信过度"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓",
+      "改天气常见"
     ]
   },
   {
     "id": "131",
     "dexNum": 131,
+    "spriteId": 131,
     "nameZh": "拉普拉斯",
     "pinyinInitials": "lpls",
     "nameEn": "Lapras",
@@ -2430,12 +2543,14 @@
       "湿润之躯"
     ],
     "raidHazardTags": [
-      "储水/引水/干皮"
+      "储水/引水/干皮",
+      "催眠高危"
     ]
   },
   {
     "id": "132",
     "dexNum": 132,
+    "spriteId": 132,
     "nameZh": "百变怪",
     "pinyinInitials": "bbg",
     "nameEn": "Ditto",
@@ -2458,6 +2573,7 @@
   {
     "id": "133",
     "dexNum": 133,
+    "spriteId": 133,
     "nameZh": "伊布",
     "pinyinInitials": "yb",
     "nameEn": "Eevee",
@@ -2481,6 +2597,7 @@
   {
     "id": "134",
     "dexNum": 134,
+    "spriteId": 134,
     "nameZh": "水伊布",
     "pinyinInitials": "syb",
     "nameEn": "Vaporeon",
@@ -2501,12 +2618,15 @@
     ],
     "raidHazardTags": [
       "储水/引水/干皮",
-      "黑雾/清烟常见"
+      "催眠高危",
+      "清强化高危",
+      "改天气常见"
     ]
   },
   {
     "id": "135",
     "dexNum": 135,
+    "spriteId": 135,
     "nameZh": "雷伊布",
     "pinyinInitials": "lyb",
     "nameEn": "Jolteon",
@@ -2532,6 +2652,7 @@
   {
     "id": "136",
     "dexNum": 136,
+    "spriteId": 136,
     "nameZh": "火伊布",
     "pinyinInitials": "hyb",
     "nameEn": "Flareon",
@@ -2551,12 +2672,14 @@
       "毅力"
     ],
     "raidHazardTags": [
-      "引火/焦香"
+      "引火/焦香",
+      "改天气常见"
     ]
   },
   {
     "id": "137",
     "dexNum": 137,
+    "spriteId": 137,
     "nameZh": "多边兽",
     "pinyinInitials": "dbs",
     "nameEn": "Porygon",
@@ -2580,6 +2703,7 @@
   {
     "id": "143",
     "dexNum": 143,
+    "spriteId": 143,
     "nameZh": "卡比兽",
     "pinyinInitials": "kbs",
     "nameEn": "Snorlax",
@@ -2601,12 +2725,13 @@
     ],
     "raidHazardTags": [
       "厚脂肪/耐热",
-      "催眠常见"
+      "催眠高危"
     ]
   },
   {
     "id": "144",
     "dexNum": 144,
+    "spriteId": 144,
     "nameZh": "急冻鸟",
     "pinyinInitials": "jdn",
     "nameEn": "Articuno",
@@ -2630,6 +2755,7 @@
   {
     "id": "articuno-galar",
     "dexNum": 144,
+    "spriteId": 10169,
     "nameZh": "急冻鸟(伽勒尔的样子)",
     "pinyinInitials": "jdnjledyz,jlejdn",
     "nameEn": "Articuno-Galar",
@@ -2655,6 +2781,7 @@
   {
     "id": "145",
     "dexNum": 145,
+    "spriteId": 145,
     "nameZh": "闪电鸟",
     "pinyinInitials": "sdn",
     "nameEn": "Zapdos",
@@ -2681,6 +2808,7 @@
   {
     "id": "zapdos-galar",
     "dexNum": 145,
+    "spriteId": 10170,
     "nameZh": "闪电鸟(伽勒尔的样子)",
     "pinyinInitials": "sdnjledyz,jlesdn",
     "nameEn": "Zapdos-Galar",
@@ -2706,6 +2834,7 @@
   {
     "id": "146",
     "dexNum": 146,
+    "spriteId": 146,
     "nameZh": "火焰鸟",
     "pinyinInitials": "hyn",
     "nameEn": "Moltres",
@@ -2732,6 +2861,7 @@
   {
     "id": "moltres-galar",
     "dexNum": 146,
+    "spriteId": 10171,
     "nameZh": "火焰鸟(伽勒尔的样子)",
     "pinyinInitials": "hynjledyz,jlehyn",
     "nameEn": "Moltres-Galar",
@@ -2754,6 +2884,7 @@
   {
     "id": "147",
     "dexNum": 147,
+    "spriteId": 147,
     "nameZh": "迷你龙",
     "pinyinInitials": "mnl",
     "nameEn": "Dratini",
@@ -2776,6 +2907,7 @@
   {
     "id": "148",
     "dexNum": 148,
+    "spriteId": 148,
     "nameZh": "哈克龙",
     "pinyinInitials": "hkl",
     "nameEn": "Dragonair",
@@ -2798,6 +2930,7 @@
   {
     "id": "149",
     "dexNum": 149,
+    "spriteId": 149,
     "nameZh": "快龙",
     "pinyinInitials": "kl",
     "nameEn": "Dragonite",
@@ -2818,12 +2951,14 @@
       "多重鳞片"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓",
+      "改天气常见"
     ]
   },
   {
     "id": "150",
     "dexNum": 150,
+    "spriteId": 150,
     "nameZh": "超梦",
     "pinyinInitials": "cm",
     "nameEn": "Mewtwo",
@@ -2846,6 +2981,7 @@
   {
     "id": "151",
     "dexNum": 151,
+    "spriteId": 151,
     "nameZh": "梦幻",
     "pinyinInitials": "mh",
     "nameEn": "Mew",
@@ -2867,6 +3003,7 @@
   {
     "id": "152",
     "dexNum": 152,
+    "spriteId": 152,
     "nameZh": "菊草叶",
     "pinyinInitials": "jcy",
     "nameEn": "Chikorita",
@@ -2889,6 +3026,7 @@
   {
     "id": "153",
     "dexNum": 153,
+    "spriteId": 153,
     "nameZh": "月桂叶",
     "pinyinInitials": "ygy",
     "nameEn": "Bayleef",
@@ -2911,6 +3049,7 @@
   {
     "id": "154",
     "dexNum": 154,
+    "spriteId": 154,
     "nameZh": "大竺葵",
     "pinyinInitials": "dzk",
     "nameEn": "Meganium",
@@ -2933,6 +3072,7 @@
   {
     "id": "155",
     "dexNum": 155,
+    "spriteId": 155,
     "nameZh": "火球鼠",
     "pinyinInitials": "hqs",
     "nameEn": "Cyndaquil",
@@ -2958,6 +3098,7 @@
   {
     "id": "156",
     "dexNum": 156,
+    "spriteId": 156,
     "nameZh": "火岩鼠",
     "pinyinInitials": "hys",
     "nameEn": "Quilava",
@@ -2983,6 +3124,7 @@
   {
     "id": "157",
     "dexNum": 157,
+    "spriteId": 157,
     "nameZh": "火暴兽",
     "pinyinInitials": "hbs",
     "nameEn": "Typhlosion",
@@ -3008,6 +3150,7 @@
   {
     "id": "typhlosion-hisui",
     "dexNum": 157,
+    "spriteId": 10233,
     "nameZh": "火暴兽(洗翠的样子)",
     "pinyinInitials": "hbsxcdyz,xchbs",
     "nameEn": "Typhlosion-Hisui",
@@ -3031,6 +3174,7 @@
   {
     "id": "158",
     "dexNum": 158,
+    "spriteId": 158,
     "nameZh": "小锯鳄",
     "pinyinInitials": "xje",
     "nameEn": "Totodile",
@@ -3053,6 +3197,7 @@
   {
     "id": "159",
     "dexNum": 159,
+    "spriteId": 159,
     "nameZh": "蓝鳄",
     "pinyinInitials": "le",
     "nameEn": "Croconaw",
@@ -3075,6 +3220,7 @@
   {
     "id": "160",
     "dexNum": 160,
+    "spriteId": 160,
     "nameZh": "大力鳄",
     "pinyinInitials": "dle",
     "nameEn": "Feraligatr",
@@ -3097,6 +3243,7 @@
   {
     "id": "161",
     "dexNum": 161,
+    "spriteId": 161,
     "nameZh": "尾立",
     "pinyinInitials": "wl",
     "nameEn": "Sentret",
@@ -3120,6 +3267,7 @@
   {
     "id": "162",
     "dexNum": 162,
+    "spriteId": 162,
     "nameZh": "大尾立",
     "pinyinInitials": "dwl",
     "nameEn": "Furret",
@@ -3143,6 +3291,7 @@
   {
     "id": "163",
     "dexNum": 163,
+    "spriteId": 163,
     "nameZh": "咕咕",
     "pinyinInitials": "gg",
     "nameEn": "Hoothoot",
@@ -3167,6 +3316,7 @@
   {
     "id": "164",
     "dexNum": 164,
+    "spriteId": 164,
     "nameZh": "猫头夜鹰",
     "pinyinInitials": "mtyy",
     "nameEn": "Noctowl",
@@ -3191,6 +3341,7 @@
   {
     "id": "167",
     "dexNum": 167,
+    "spriteId": 167,
     "nameZh": "圆丝蛛",
     "pinyinInitials": "ysz",
     "nameEn": "Spinarak",
@@ -3215,6 +3366,7 @@
   {
     "id": "168",
     "dexNum": 168,
+    "spriteId": 168,
     "nameZh": "阿利多斯",
     "pinyinInitials": "alds",
     "nameEn": "Ariados",
@@ -3239,6 +3391,7 @@
   {
     "id": "170",
     "dexNum": 170,
+    "spriteId": 170,
     "nameZh": "灯笼鱼",
     "pinyinInitials": "dly",
     "nameEn": "Chinchou",
@@ -3267,6 +3420,7 @@
   {
     "id": "171",
     "dexNum": 171,
+    "spriteId": 171,
     "nameZh": "电灯怪",
     "pinyinInitials": "ddg",
     "nameEn": "Lanturn",
@@ -3295,6 +3449,7 @@
   {
     "id": "172",
     "dexNum": 172,
+    "spriteId": 172,
     "nameZh": "皮丘",
     "pinyinInitials": "pq",
     "nameEn": "Pichu",
@@ -3321,6 +3476,7 @@
   {
     "id": "173",
     "dexNum": 173,
+    "spriteId": 173,
     "nameZh": "皮宝宝",
     "pinyinInitials": "pbb",
     "nameEn": "Cleffa",
@@ -3344,6 +3500,7 @@
   {
     "id": "174",
     "dexNum": 174,
+    "spriteId": 174,
     "nameZh": "宝宝丁",
     "pinyinInitials": "bbd",
     "nameEn": "Igglybuff",
@@ -3371,6 +3528,7 @@
   {
     "id": "179",
     "dexNum": 179,
+    "spriteId": 179,
     "nameZh": "咩利羊",
     "pinyinInitials": "mly",
     "nameEn": "Mareep",
@@ -3396,6 +3554,7 @@
   {
     "id": "180",
     "dexNum": 180,
+    "spriteId": 180,
     "nameZh": "茸茸羊",
     "pinyinInitials": "rry",
     "nameEn": "Flaaffy",
@@ -3421,6 +3580,7 @@
   {
     "id": "181",
     "dexNum": 181,
+    "spriteId": 181,
     "nameZh": "电龙",
     "pinyinInitials": "dl",
     "nameEn": "Ampharos",
@@ -3446,6 +3606,7 @@
   {
     "id": "182",
     "dexNum": 182,
+    "spriteId": 182,
     "nameZh": "美丽花",
     "pinyinInitials": "mlh",
     "nameEn": "Bellossom",
@@ -3468,6 +3629,7 @@
   {
     "id": "183",
     "dexNum": 183,
+    "spriteId": 183,
     "nameZh": "玛力露",
     "pinyinInitials": "mll",
     "nameEn": "Marill",
@@ -3496,6 +3658,7 @@
   {
     "id": "184",
     "dexNum": 184,
+    "spriteId": 184,
     "nameZh": "玛力露丽",
     "pinyinInitials": "mlll",
     "nameEn": "Azumarill",
@@ -3524,6 +3687,7 @@
   {
     "id": "185",
     "dexNum": 185,
+    "spriteId": 185,
     "nameZh": "树才怪",
     "pinyinInitials": "scg",
     "nameEn": "Sudowoodo",
@@ -3547,6 +3711,7 @@
   {
     "id": "186",
     "dexNum": 186,
+    "spriteId": 186,
     "nameZh": "蚊香蛙皇",
     "pinyinInitials": "wxwh",
     "nameEn": "Politoed",
@@ -3567,12 +3732,14 @@
       "降雨"
     ],
     "raidHazardTags": [
-      "储水/引水/干皮"
+      "储水/引水/干皮",
+      "改天气常见"
     ]
   },
   {
     "id": "187",
     "dexNum": 187,
+    "spriteId": 187,
     "nameZh": "毽子草",
     "pinyinInitials": "jzc",
     "nameEn": "Hoppip",
@@ -3597,6 +3764,7 @@
   {
     "id": "188",
     "dexNum": 188,
+    "spriteId": 188,
     "nameZh": "毽子花",
     "pinyinInitials": "jzh",
     "nameEn": "Skiploom",
@@ -3621,6 +3789,7 @@
   {
     "id": "189",
     "dexNum": 189,
+    "spriteId": 189,
     "nameZh": "毽子棉",
     "pinyinInitials": "jzm",
     "nameEn": "Jumpluff",
@@ -3640,11 +3809,15 @@
       "叶绿素",
       "叶子防守",
       "穿透"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "190",
     "dexNum": 190,
+    "spriteId": 190,
     "nameZh": "长尾怪手",
     "pinyinInitials": "cwgs",
     "nameEn": "Aipom",
@@ -3668,6 +3841,7 @@
   {
     "id": "191",
     "dexNum": 191,
+    "spriteId": 191,
     "nameZh": "向日种子",
     "pinyinInitials": "xrzz",
     "nameEn": "Sunkern",
@@ -3691,6 +3865,7 @@
   {
     "id": "192",
     "dexNum": 192,
+    "spriteId": 192,
     "nameZh": "向日花怪",
     "pinyinInitials": "xrhg",
     "nameEn": "Sunflora",
@@ -3714,6 +3889,7 @@
   {
     "id": "193",
     "dexNum": 193,
+    "spriteId": 193,
     "nameZh": "蜻蜻蜓",
     "pinyinInitials": "qqt",
     "nameEn": "Yanma",
@@ -3738,6 +3914,7 @@
   {
     "id": "194",
     "dexNum": 194,
+    "spriteId": 194,
     "nameZh": "乌波",
     "pinyinInitials": "wb",
     "nameEn": "Wooper",
@@ -3761,12 +3938,13 @@
     "raidHazardTags": [
       "储水/引水/干皮",
       "纯朴",
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "wooper-paldea",
     "dexNum": 194,
+    "spriteId": 10253,
     "nameZh": "乌波(帕底亚的样子)",
     "pinyinInitials": "wbpdydyz",
     "nameEn": "Wooper-Paldea",
@@ -3791,12 +3969,13 @@
       "静电/毒刺/孢子",
       "储水/引水/干皮",
       "纯朴",
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "195",
     "dexNum": 195,
+    "spriteId": 195,
     "nameZh": "沼王",
     "pinyinInitials": "zw",
     "nameEn": "Quagsire",
@@ -3820,13 +3999,14 @@
     "raidHazardTags": [
       "储水/引水/干皮",
       "纯朴",
-      "催眠常见",
-      "黑雾/清烟常见"
+      "催眠高危",
+      "清强化高危"
     ]
   },
   {
     "id": "196",
     "dexNum": 196,
+    "spriteId": 196,
     "nameZh": "太阳伊布",
     "pinyinInitials": "tyyb",
     "nameEn": "Espeon",
@@ -3852,6 +4032,7 @@
   {
     "id": "197",
     "dexNum": 197,
+    "spriteId": 197,
     "nameZh": "月亮伊布",
     "pinyinInitials": "ylyb",
     "nameEn": "Umbreon",
@@ -3871,12 +4052,15 @@
       "精神力"
     ],
     "raidHazardTags": [
-      "欺诈常见"
-    ]
+      "降攻/威吓",
+      "欺诈高危"
+    ],
+    "raidNote": "6★坑自带「欺诈 + 挠痒 + 冥想」，严禁腹鼓/剑舞物攻手"
   },
   {
     "id": "198",
     "dexNum": 198,
+    "spriteId": 198,
     "nameZh": "黑暗鸦",
     "pinyinInitials": "hay",
     "nameEn": "Murkrow",
@@ -3898,12 +4082,13 @@
       "恶作剧之心"
     ],
     "raidHazardTags": [
-      "欺诈常见"
+      "欺诈高危"
     ]
   },
   {
     "id": "199",
     "dexNum": 199,
+    "spriteId": 199,
     "nameZh": "呆呆王",
     "pinyinInitials": "ddw",
     "nameEn": "Slowking",
@@ -3925,12 +4110,14 @@
       "再生力"
     ],
     "raidHazardTags": [
-      "催眠常见"
+      "催眠高危",
+      "降攻/威吓"
     ]
   },
   {
     "id": "slowking-galar",
     "dexNum": 199,
+    "spriteId": 10172,
     "nameZh": "呆呆王(伽勒尔的样子)",
     "pinyinInitials": "ddwjledyz,jleddw",
     "nameEn": "Slowking-Galar",
@@ -3952,12 +4139,14 @@
       "再生力"
     ],
     "raidHazardTags": [
-      "催眠常见"
+      "催眠高危",
+      "降攻/威吓"
     ]
   },
   {
     "id": "200",
     "dexNum": 200,
+    "spriteId": 200,
     "nameZh": "梦妖",
     "pinyinInitials": "my",
     "nameEn": "Misdreavus",
@@ -3982,6 +4171,7 @@
   {
     "id": "203",
     "dexNum": 203,
+    "spriteId": 203,
     "nameZh": "麒麟奇",
     "pinyinInitials": "qlq",
     "nameEn": "Girafarig",
@@ -4009,6 +4199,7 @@
   {
     "id": "204",
     "dexNum": 204,
+    "spriteId": 204,
     "nameZh": "榛果球",
     "pinyinInitials": "zgq",
     "nameEn": "Pineco",
@@ -4031,6 +4222,7 @@
   {
     "id": "205",
     "dexNum": 205,
+    "spriteId": 205,
     "nameZh": "佛烈托斯",
     "pinyinInitials": "flts",
     "nameEn": "Forretress",
@@ -4054,6 +4246,7 @@
   {
     "id": "206",
     "dexNum": 206,
+    "spriteId": 206,
     "nameZh": "土龙弟弟",
     "pinyinInitials": "tldd",
     "nameEn": "Dunsparce",
@@ -4077,6 +4270,7 @@
   {
     "id": "207",
     "dexNum": 207,
+    "spriteId": 207,
     "nameZh": "天蝎",
     "pinyinInitials": "tx",
     "nameEn": "Gligar",
@@ -4101,6 +4295,7 @@
   {
     "id": "209",
     "dexNum": 209,
+    "spriteId": 209,
     "nameZh": "布鲁",
     "pinyinInitials": "bl",
     "nameEn": "Snubbull",
@@ -4121,12 +4316,13 @@
       "胆怯"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "210",
     "dexNum": 210,
+    "spriteId": 210,
     "nameZh": "布鲁皇",
     "pinyinInitials": "blh",
     "nameEn": "Granbull",
@@ -4147,12 +4343,13 @@
       "胆怯"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "211",
     "dexNum": 211,
+    "spriteId": 211,
     "nameZh": "千针鱼",
     "pinyinInitials": "qzy",
     "nameEn": "Qwilfish",
@@ -4175,12 +4372,13 @@
     ],
     "raidHazardTags": [
       "静电/毒刺/孢子",
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "qwilfish-hisui",
     "dexNum": 211,
+    "spriteId": 10234,
     "nameZh": "千针鱼(洗翠的样子)",
     "pinyinInitials": "qzyxcdyz,xcqzy",
     "nameEn": "Qwilfish-Hisui",
@@ -4203,12 +4401,13 @@
     ],
     "raidHazardTags": [
       "静电/毒刺/孢子",
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "212",
     "dexNum": 212,
+    "spriteId": 212,
     "nameZh": "巨钳螳螂",
     "pinyinInitials": "jqtl",
     "nameEn": "Scizor",
@@ -4233,6 +4432,7 @@
   {
     "id": "214",
     "dexNum": 214,
+    "spriteId": 214,
     "nameZh": "赫拉克罗斯",
     "pinyinInitials": "hlkls",
     "nameEn": "Heracross",
@@ -4257,6 +4457,7 @@
   {
     "id": "215",
     "dexNum": 215,
+    "spriteId": 215,
     "nameZh": "狃拉",
     "pinyinInitials": "nl",
     "nameEn": "Sneasel",
@@ -4281,6 +4482,7 @@
   {
     "id": "sneasel-hisui",
     "dexNum": 215,
+    "spriteId": 10235,
     "nameZh": "狃拉(洗翠的样子)",
     "pinyinInitials": "nlxcdyz,xcnl",
     "nameEn": "Sneasel-Hisui",
@@ -4305,6 +4507,7 @@
   {
     "id": "216",
     "dexNum": 216,
+    "spriteId": 216,
     "nameZh": "熊宝宝",
     "pinyinInitials": "xbb",
     "nameEn": "Teddiursa",
@@ -4328,6 +4531,7 @@
   {
     "id": "217",
     "dexNum": 217,
+    "spriteId": 217,
     "nameZh": "圈圈熊",
     "pinyinInitials": "qqx",
     "nameEn": "Ursaring",
@@ -4351,6 +4555,7 @@
   {
     "id": "218",
     "dexNum": 218,
+    "spriteId": 218,
     "nameZh": "熔岩虫",
     "pinyinInitials": "ryc",
     "nameEn": "Slugma",
@@ -4377,6 +4582,7 @@
   {
     "id": "219",
     "dexNum": 219,
+    "spriteId": 219,
     "nameZh": "熔岩蜗牛",
     "pinyinInitials": "rywn",
     "nameEn": "Magcargo",
@@ -4404,6 +4610,7 @@
   {
     "id": "220",
     "dexNum": 220,
+    "spriteId": 220,
     "nameZh": "小山猪",
     "pinyinInitials": "xsz",
     "nameEn": "Swinub",
@@ -4431,6 +4638,7 @@
   {
     "id": "221",
     "dexNum": 221,
+    "spriteId": 221,
     "nameZh": "长毛猪",
     "pinyinInitials": "cmz",
     "nameEn": "Piloswine",
@@ -4458,6 +4666,7 @@
   {
     "id": "225",
     "dexNum": 225,
+    "spriteId": 225,
     "nameZh": "信使鸟",
     "pinyinInitials": "xsn",
     "nameEn": "Delibird",
@@ -4482,6 +4691,7 @@
   {
     "id": "227",
     "dexNum": 227,
+    "spriteId": 227,
     "nameZh": "盔甲鸟",
     "pinyinInitials": "kjn",
     "nameEn": "Skarmory",
@@ -4506,6 +4716,7 @@
   {
     "id": "228",
     "dexNum": 228,
+    "spriteId": 228,
     "nameZh": "戴鲁比",
     "pinyinInitials": "dlb",
     "nameEn": "Houndour",
@@ -4533,6 +4744,7 @@
   {
     "id": "229",
     "dexNum": 229,
+    "spriteId": 229,
     "nameZh": "黑鲁加",
     "pinyinInitials": "hlj",
     "nameEn": "Houndoom",
@@ -4555,13 +4767,15 @@
     ],
     "raidHazardTags": [
       "引火/焦香",
-      "鬼火常见",
-      "欺诈常见"
+      "鬼火高危",
+      "欺诈高危",
+      "改天气常见"
     ]
   },
   {
     "id": "230",
     "dexNum": 230,
+    "spriteId": 230,
     "nameZh": "刺龙王",
     "pinyinInitials": "clw",
     "nameEn": "Kingdra",
@@ -4581,11 +4795,15 @@
       "悠游自如",
       "狙击手",
       "湿气"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "231",
     "dexNum": 231,
+    "spriteId": 231,
     "nameZh": "小小象",
     "pinyinInitials": "xxx",
     "nameEn": "Phanpy",
@@ -4608,6 +4826,7 @@
   {
     "id": "232",
     "dexNum": 232,
+    "spriteId": 232,
     "nameZh": "顿甲",
     "pinyinInitials": "dj",
     "nameEn": "Donphan",
@@ -4625,11 +4844,15 @@
     "abilities": [
       "结实",
       "沙隐"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "233",
     "dexNum": 233,
+    "spriteId": 233,
     "nameZh": "多边兽２型",
     "pinyinInitials": "dbsx",
     "nameEn": "Porygon2",
@@ -4653,6 +4876,7 @@
   {
     "id": "234",
     "dexNum": 234,
+    "spriteId": 234,
     "nameZh": "惊角鹿",
     "pinyinInitials": "jjl",
     "nameEn": "Stantler",
@@ -4673,13 +4897,14 @@
       "食草"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓",
+      "降攻/威吓",
       "食草"
     ]
   },
   {
     "id": "235",
     "dexNum": 235,
+    "spriteId": 235,
     "nameZh": "图图犬",
     "pinyinInitials": "ttq",
     "nameEn": "Smeargle",
@@ -4703,6 +4928,7 @@
   {
     "id": "236",
     "dexNum": 236,
+    "spriteId": 236,
     "nameZh": "无畏小子",
     "pinyinInitials": "wwxz",
     "nameEn": "Tyrogue",
@@ -4726,6 +4952,7 @@
   {
     "id": "237",
     "dexNum": 237,
+    "spriteId": 237,
     "nameZh": "战舞郎",
     "pinyinInitials": "zwl",
     "nameEn": "Hitmontop",
@@ -4746,12 +4973,13 @@
       "不屈之心"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "239",
     "dexNum": 239,
+    "spriteId": 239,
     "nameZh": "电击怪",
     "pinyinInitials": "djg",
     "nameEn": "Elekid",
@@ -4777,6 +5005,7 @@
   {
     "id": "240",
     "dexNum": 240,
+    "spriteId": 240,
     "nameZh": "鸭嘴宝宝",
     "pinyinInitials": "yzbb",
     "nameEn": "Magby",
@@ -4802,6 +5031,7 @@
   {
     "id": "242",
     "dexNum": 242,
+    "spriteId": 242,
     "nameZh": "幸福蛋",
     "pinyinInitials": "xfd",
     "nameEn": "Blissey",
@@ -4825,6 +5055,7 @@
   {
     "id": "243",
     "dexNum": 243,
+    "spriteId": 243,
     "nameZh": "雷公",
     "pinyinInitials": "lg",
     "nameEn": "Raikou",
@@ -4847,6 +5078,7 @@
   {
     "id": "244",
     "dexNum": 244,
+    "spriteId": 244,
     "nameZh": "炎帝",
     "pinyinInitials": "yd",
     "nameEn": "Entei",
@@ -4864,11 +5096,15 @@
     "abilities": [
       "压迫感",
       "精神力"
+    ],
+    "raidHazardTags": [
+      "鬼火高危"
     ]
   },
   {
     "id": "245",
     "dexNum": 245,
+    "spriteId": 245,
     "nameZh": "水君",
     "pinyinInitials": "sj",
     "nameEn": "Suicune",
@@ -4891,6 +5127,7 @@
   {
     "id": "246",
     "dexNum": 246,
+    "spriteId": 246,
     "nameZh": "幼基拉斯",
     "pinyinInitials": "yjls",
     "nameEn": "Larvitar",
@@ -4914,6 +5151,7 @@
   {
     "id": "247",
     "dexNum": 247,
+    "spriteId": 247,
     "nameZh": "沙基拉斯",
     "pinyinInitials": "sjls",
     "nameEn": "Pupitar",
@@ -4936,6 +5174,7 @@
   {
     "id": "248",
     "dexNum": 248,
+    "spriteId": 248,
     "nameZh": "班基拉斯",
     "pinyinInitials": "bjls",
     "nameEn": "Tyranitar",
@@ -4954,11 +5193,15 @@
     "abilities": [
       "扬沙",
       "紧张感"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "249",
     "dexNum": 249,
+    "spriteId": 249,
     "nameZh": "洛奇亚",
     "pinyinInitials": "lqy",
     "nameEn": "Lugia",
@@ -4982,6 +5225,7 @@
   {
     "id": "250",
     "dexNum": 250,
+    "spriteId": 250,
     "nameZh": "凤王",
     "pinyinInitials": "fw",
     "nameEn": "Ho-Oh",
@@ -5005,6 +5249,7 @@
   {
     "id": "252",
     "dexNum": 252,
+    "spriteId": 252,
     "nameZh": "木守宫",
     "pinyinInitials": "msg",
     "nameEn": "Treecko",
@@ -5027,6 +5272,7 @@
   {
     "id": "253",
     "dexNum": 253,
+    "spriteId": 253,
     "nameZh": "森林蜥蜴",
     "pinyinInitials": "slxy",
     "nameEn": "Grovyle",
@@ -5049,6 +5295,7 @@
   {
     "id": "254",
     "dexNum": 254,
+    "spriteId": 254,
     "nameZh": "蜥蜴王",
     "pinyinInitials": "xyw",
     "nameEn": "Sceptile",
@@ -5071,6 +5318,7 @@
   {
     "id": "255",
     "dexNum": 255,
+    "spriteId": 255,
     "nameZh": "火稚鸡",
     "pinyinInitials": "hzj",
     "nameEn": "Torchic",
@@ -5093,6 +5341,7 @@
   {
     "id": "256",
     "dexNum": 256,
+    "spriteId": 256,
     "nameZh": "力壮鸡",
     "pinyinInitials": "lzj",
     "nameEn": "Combusken",
@@ -5116,6 +5365,7 @@
   {
     "id": "257",
     "dexNum": 257,
+    "spriteId": 257,
     "nameZh": "火焰鸡",
     "pinyinInitials": "hyj",
     "nameEn": "Blaziken",
@@ -5139,6 +5389,7 @@
   {
     "id": "258",
     "dexNum": 258,
+    "spriteId": 258,
     "nameZh": "水跃鱼",
     "pinyinInitials": "syy",
     "nameEn": "Mudkip",
@@ -5161,6 +5412,7 @@
   {
     "id": "259",
     "dexNum": 259,
+    "spriteId": 259,
     "nameZh": "沼跃鱼",
     "pinyinInitials": "zyy",
     "nameEn": "Marshtomp",
@@ -5184,6 +5436,7 @@
   {
     "id": "260",
     "dexNum": 260,
+    "spriteId": 260,
     "nameZh": "巨沼怪",
     "pinyinInitials": "jzg",
     "nameEn": "Swampert",
@@ -5207,6 +5460,7 @@
   {
     "id": "261",
     "dexNum": 261,
+    "spriteId": 261,
     "nameZh": "土狼犬",
     "pinyinInitials": "tlq",
     "nameEn": "Poochyena",
@@ -5230,6 +5484,7 @@
   {
     "id": "262",
     "dexNum": 262,
+    "spriteId": 262,
     "nameZh": "大狼犬",
     "pinyinInitials": "dlq",
     "nameEn": "Mightyena",
@@ -5250,12 +5505,13 @@
       "自信过度"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "270",
     "dexNum": 270,
+    "spriteId": 270,
     "nameZh": "莲叶童子",
     "pinyinInitials": "lytz",
     "nameEn": "Lotad",
@@ -5280,6 +5536,7 @@
   {
     "id": "271",
     "dexNum": 271,
+    "spriteId": 271,
     "nameZh": "莲帽小童",
     "pinyinInitials": "lmxt",
     "nameEn": "Lombre",
@@ -5304,6 +5561,7 @@
   {
     "id": "272",
     "dexNum": 272,
+    "spriteId": 272,
     "nameZh": "乐天河童",
     "pinyinInitials": "ltht",
     "nameEn": "Ludicolo",
@@ -5328,6 +5586,7 @@
   {
     "id": "273",
     "dexNum": 273,
+    "spriteId": 273,
     "nameZh": "橡实果",
     "pinyinInitials": "xsg",
     "nameEn": "Seedot",
@@ -5351,6 +5610,7 @@
   {
     "id": "274",
     "dexNum": 274,
+    "spriteId": 274,
     "nameZh": "长鼻叶",
     "pinyinInitials": "cby",
     "nameEn": "Nuzleaf",
@@ -5375,6 +5635,7 @@
   {
     "id": "275",
     "dexNum": 275,
+    "spriteId": 275,
     "nameZh": "狡猾天狗",
     "pinyinInitials": "jhtg",
     "nameEn": "Shiftry",
@@ -5399,6 +5660,7 @@
   {
     "id": "278",
     "dexNum": 278,
+    "spriteId": 278,
     "nameZh": "长翅鸥",
     "pinyinInitials": "cco",
     "nameEn": "Wingull",
@@ -5423,6 +5685,7 @@
   {
     "id": "279",
     "dexNum": 279,
+    "spriteId": 279,
     "nameZh": "大嘴鸥",
     "pinyinInitials": "dzo",
     "nameEn": "Pelipper",
@@ -5442,11 +5705,15 @@
       "锐利目光",
       "降雨",
       "雨盘"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "280",
     "dexNum": 280,
+    "spriteId": 280,
     "nameZh": "拉鲁拉丝",
     "pinyinInitials": "llls",
     "nameEn": "Ralts",
@@ -5471,6 +5738,7 @@
   {
     "id": "281",
     "dexNum": 281,
+    "spriteId": 281,
     "nameZh": "奇鲁莉安",
     "pinyinInitials": "qlla",
     "nameEn": "Kirlia",
@@ -5495,6 +5763,7 @@
   {
     "id": "282",
     "dexNum": 282,
+    "spriteId": 282,
     "nameZh": "沙奈朵",
     "pinyinInitials": "snd",
     "nameEn": "Gardevoir",
@@ -5514,11 +5783,16 @@
       "同步",
       "复制",
       "心灵感应"
+    ],
+    "raidHazardTags": [
+      "催眠高危",
+      "降攻/威吓"
     ]
   },
   {
     "id": "283",
     "dexNum": 283,
+    "spriteId": 283,
     "nameZh": "溜溜糖球",
     "pinyinInitials": "lltq",
     "nameEn": "Surskit",
@@ -5542,6 +5816,7 @@
   {
     "id": "284",
     "dexNum": 284,
+    "spriteId": 284,
     "nameZh": "雨翅蛾",
     "pinyinInitials": "yce",
     "nameEn": "Masquerain",
@@ -5562,12 +5837,13 @@
       "紧张感"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "285",
     "dexNum": 285,
+    "spriteId": 285,
     "nameZh": "蘑蘑菇",
     "pinyinInitials": "mmg",
     "nameEn": "Shroomish",
@@ -5594,6 +5870,7 @@
   {
     "id": "286",
     "dexNum": 286,
+    "spriteId": 286,
     "nameZh": "斗笠菇",
     "pinyinInitials": "dlg",
     "nameEn": "Breloom",
@@ -5616,12 +5893,14 @@
     ],
     "raidHazardTags": [
       "静电/毒刺/孢子",
-      "催眠常见"
-    ]
+      "催眠高危"
+    ],
+    "raidNote": "坑内高频释放「蘑菇孢子」100%催眠，需草系或防睡场地"
   },
   {
     "id": "287",
     "dexNum": 287,
+    "spriteId": 287,
     "nameZh": "懒人獭",
     "pinyinInitials": "lrt",
     "nameEn": "Slakoth",
@@ -5643,6 +5922,7 @@
   {
     "id": "288",
     "dexNum": 288,
+    "spriteId": 288,
     "nameZh": "过动猿",
     "pinyinInitials": "gdy",
     "nameEn": "Vigoroth",
@@ -5664,6 +5944,7 @@
   {
     "id": "289",
     "dexNum": 289,
+    "spriteId": 289,
     "nameZh": "请假王",
     "pinyinInitials": "qjw",
     "nameEn": "Slaking",
@@ -5680,11 +5961,15 @@
     },
     "abilities": [
       "懒惰"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "296",
     "dexNum": 296,
+    "spriteId": 296,
     "nameZh": "幕下力士",
     "pinyinInitials": "mxls",
     "nameEn": "Makuhita",
@@ -5711,6 +5996,7 @@
   {
     "id": "297",
     "dexNum": 297,
+    "spriteId": 297,
     "nameZh": "铁掌力士",
     "pinyinInitials": "tzls",
     "nameEn": "Hariyama",
@@ -5737,6 +6023,7 @@
   {
     "id": "298",
     "dexNum": 298,
+    "spriteId": 298,
     "nameZh": "露力丽",
     "pinyinInitials": "lll",
     "nameEn": "Azurill",
@@ -5765,6 +6052,7 @@
   {
     "id": "299",
     "dexNum": 299,
+    "spriteId": 299,
     "nameZh": "朝北鼻",
     "pinyinInitials": "cbb",
     "nameEn": "Nosepass",
@@ -5788,6 +6076,7 @@
   {
     "id": "302",
     "dexNum": 302,
+    "spriteId": 302,
     "nameZh": "勾魂眼",
     "pinyinInitials": "ghy",
     "nameEn": "Sableye",
@@ -5809,13 +6098,14 @@
       "恶作剧之心"
     ],
     "raidHazardTags": [
-      "鬼火常见",
-      "欺诈常见"
+      "鬼火高危",
+      "欺诈高危"
     ]
   },
   {
     "id": "307",
     "dexNum": 307,
+    "spriteId": 307,
     "nameZh": "玛沙那",
     "pinyinInitials": "msn",
     "nameEn": "Meditite",
@@ -5839,6 +6129,7 @@
   {
     "id": "308",
     "dexNum": 308,
+    "spriteId": 308,
     "nameZh": "恰雷姆",
     "pinyinInitials": "qlm",
     "nameEn": "Medicham",
@@ -5862,6 +6153,7 @@
   {
     "id": "311",
     "dexNum": 311,
+    "spriteId": 311,
     "nameZh": "正电拍拍",
     "pinyinInitials": "zdpp",
     "nameEn": "Plusle",
@@ -5887,6 +6179,7 @@
   {
     "id": "312",
     "dexNum": 312,
+    "spriteId": 312,
     "nameZh": "负电拍拍",
     "pinyinInitials": "fdpp",
     "nameEn": "Minun",
@@ -5912,6 +6205,7 @@
   {
     "id": "313",
     "dexNum": 313,
+    "spriteId": 313,
     "nameZh": "电萤虫",
     "pinyinInitials": "dyc",
     "nameEn": "Volbeat",
@@ -5935,6 +6229,7 @@
   {
     "id": "314",
     "dexNum": 314,
+    "spriteId": 314,
     "nameZh": "甜甜萤",
     "pinyinInitials": "tty",
     "nameEn": "Illumise",
@@ -5958,6 +6253,7 @@
   {
     "id": "316",
     "dexNum": 316,
+    "spriteId": 316,
     "nameZh": "溶食兽",
     "pinyinInitials": "rss",
     "nameEn": "Gulpin",
@@ -5981,6 +6277,7 @@
   {
     "id": "317",
     "dexNum": 317,
+    "spriteId": 317,
     "nameZh": "吞食兽",
     "pinyinInitials": "tss",
     "nameEn": "Swalot",
@@ -6004,6 +6301,7 @@
   {
     "id": "322",
     "dexNum": 322,
+    "spriteId": 322,
     "nameZh": "呆火驼",
     "pinyinInitials": "dht",
     "nameEn": "Numel",
@@ -6028,6 +6326,7 @@
   {
     "id": "323",
     "dexNum": 323,
+    "spriteId": 323,
     "nameZh": "喷火驼",
     "pinyinInitials": "pht",
     "nameEn": "Camerupt",
@@ -6052,6 +6351,7 @@
   {
     "id": "324",
     "dexNum": 324,
+    "spriteId": 324,
     "nameZh": "煤炭龟",
     "pinyinInitials": "mtg",
     "nameEn": "Torkoal",
@@ -6072,13 +6372,17 @@
       "硬壳盔甲"
     ],
     "raidHazardTags": [
-      "催眠常见",
-      "黑雾/清烟常见"
-    ]
+      "改天气常见",
+      "催眠高危",
+      "鬼火高危",
+      "清强化高危"
+    ],
+    "raidNote": "6★坑自带「哈欠 + 清除之烟 + 日照」，防睡且勿贪强化"
   },
   {
     "id": "325",
     "dexNum": 325,
+    "spriteId": 325,
     "nameZh": "跳跳猪",
     "pinyinInitials": "ttz",
     "nameEn": "Spoink",
@@ -6105,6 +6409,7 @@
   {
     "id": "326",
     "dexNum": 326,
+    "spriteId": 326,
     "nameZh": "噗噗猪",
     "pinyinInitials": "ppz",
     "nameEn": "Grumpig",
@@ -6131,6 +6436,7 @@
   {
     "id": "328",
     "dexNum": 328,
+    "spriteId": 328,
     "nameZh": "大颚蚁",
     "pinyinInitials": "dey",
     "nameEn": "Trapinch",
@@ -6154,6 +6460,7 @@
   {
     "id": "329",
     "dexNum": 329,
+    "spriteId": 329,
     "nameZh": "超音波幼虫",
     "pinyinInitials": "cybyc",
     "nameEn": "Vibrava",
@@ -6179,6 +6486,7 @@
   {
     "id": "330",
     "dexNum": 330,
+    "spriteId": 330,
     "nameZh": "沙漠蜻蜓",
     "pinyinInitials": "smqt",
     "nameEn": "Flygon",
@@ -6204,6 +6512,7 @@
   {
     "id": "331",
     "dexNum": 331,
+    "spriteId": 331,
     "nameZh": "刺球仙人掌",
     "pinyinInitials": "cqxrz",
     "nameEn": "Cacnea",
@@ -6229,6 +6538,7 @@
   {
     "id": "332",
     "dexNum": 332,
+    "spriteId": 332,
     "nameZh": "梦歌仙人掌",
     "pinyinInitials": "mgxrz",
     "nameEn": "Cacturne",
@@ -6255,6 +6565,7 @@
   {
     "id": "333",
     "dexNum": 333,
+    "spriteId": 333,
     "nameZh": "青绵鸟",
     "pinyinInitials": "qmn",
     "nameEn": "Swablu",
@@ -6278,6 +6589,7 @@
   {
     "id": "334",
     "dexNum": 334,
+    "spriteId": 334,
     "nameZh": "七夕青鸟",
     "pinyinInitials": "qxqn",
     "nameEn": "Altaria",
@@ -6296,11 +6608,16 @@
     "abilities": [
       "自然回复",
       "无关天气"
+    ],
+    "raidHazardTags": [
+      "催眠高危",
+      "清强化高危"
     ]
   },
   {
     "id": "335",
     "dexNum": 335,
+    "spriteId": 335,
     "nameZh": "猫鼬斩",
     "pinyinInitials": "myz",
     "nameEn": "Zangoose",
@@ -6323,6 +6640,7 @@
   {
     "id": "336",
     "dexNum": 336,
+    "spriteId": 336,
     "nameZh": "饭匙蛇",
     "pinyinInitials": "fcs",
     "nameEn": "Seviper",
@@ -6345,6 +6663,7 @@
   {
     "id": "339",
     "dexNum": 339,
+    "spriteId": 339,
     "nameZh": "泥泥鳅",
     "pinyinInitials": "nnq",
     "nameEn": "Barboach",
@@ -6369,6 +6688,7 @@
   {
     "id": "340",
     "dexNum": 340,
+    "spriteId": 340,
     "nameZh": "鲶鱼王",
     "pinyinInitials": "nyw",
     "nameEn": "Whiscash",
@@ -6393,6 +6713,7 @@
   {
     "id": "341",
     "dexNum": 341,
+    "spriteId": 341,
     "nameZh": "龙虾小兵",
     "pinyinInitials": "lxxb",
     "nameEn": "Corphish",
@@ -6416,6 +6737,7 @@
   {
     "id": "342",
     "dexNum": 342,
+    "spriteId": 342,
     "nameZh": "铁螯龙虾",
     "pinyinInitials": "talx",
     "nameEn": "Crawdaunt",
@@ -6440,6 +6762,7 @@
   {
     "id": "349",
     "dexNum": 349,
+    "spriteId": 349,
     "nameZh": "丑丑鱼",
     "pinyinInitials": "ccy",
     "nameEn": "Feebas",
@@ -6463,6 +6786,7 @@
   {
     "id": "350",
     "dexNum": 350,
+    "spriteId": 350,
     "nameZh": "美纳斯",
     "pinyinInitials": "mns",
     "nameEn": "Milotic",
@@ -6483,12 +6807,14 @@
       "迷人之躯"
     ],
     "raidHazardTags": [
-      "不服输/好胜/镜甲"
+      "不服输/好胜/镜甲",
+      "催眠高危"
     ]
   },
   {
     "id": "353",
     "dexNum": 353,
+    "spriteId": 353,
     "nameZh": "怨影娃娃",
     "pinyinInitials": "yyww",
     "nameEn": "Shuppet",
@@ -6512,6 +6838,7 @@
   {
     "id": "354",
     "dexNum": 354,
+    "spriteId": 354,
     "nameZh": "诅咒娃娃",
     "pinyinInitials": "zzww",
     "nameEn": "Banette",
@@ -6532,12 +6859,13 @@
       "咒术之躯"
     ],
     "raidHazardTags": [
-      "鬼火常见"
+      "鬼火高危"
     ]
   },
   {
     "id": "355",
     "dexNum": 355,
+    "spriteId": 355,
     "nameZh": "夜巡灵",
     "pinyinInitials": "yxl",
     "nameEn": "Duskull",
@@ -6563,6 +6891,7 @@
   {
     "id": "356",
     "dexNum": 356,
+    "spriteId": 356,
     "nameZh": "彷徨夜灵",
     "pinyinInitials": "phyl",
     "nameEn": "Dusclops",
@@ -6582,12 +6911,13 @@
       "察觉"
     ],
     "raidHazardTags": [
-      "鬼火常见"
+      "鬼火高危"
     ]
   },
   {
     "id": "357",
     "dexNum": 357,
+    "spriteId": 357,
     "nameZh": "热带龙",
     "pinyinInitials": "rdl",
     "nameEn": "Tropius",
@@ -6612,6 +6942,7 @@
   {
     "id": "358",
     "dexNum": 358,
+    "spriteId": 358,
     "nameZh": "风铃铃",
     "pinyinInitials": "fll",
     "nameEn": "Chimecho",
@@ -6636,6 +6967,7 @@
   {
     "id": "361",
     "dexNum": 361,
+    "spriteId": 361,
     "nameZh": "雪童子",
     "pinyinInitials": "xtz",
     "nameEn": "Snorunt",
@@ -6659,6 +6991,7 @@
   {
     "id": "362",
     "dexNum": 362,
+    "spriteId": 362,
     "nameZh": "冰鬼护",
     "pinyinInitials": "bgh",
     "nameEn": "Glalie",
@@ -6682,6 +7015,7 @@
   {
     "id": "370",
     "dexNum": 370,
+    "spriteId": 370,
     "nameZh": "爱心鱼",
     "pinyinInitials": "axy",
     "nameEn": "Luvdisc",
@@ -6704,6 +7038,7 @@
   {
     "id": "371",
     "dexNum": 371,
+    "spriteId": 371,
     "nameZh": "宝贝龙",
     "pinyinInitials": "bbl",
     "nameEn": "Bagon",
@@ -6726,6 +7061,7 @@
   {
     "id": "372",
     "dexNum": 372,
+    "spriteId": 372,
     "nameZh": "甲壳龙",
     "pinyinInitials": "jql",
     "nameEn": "Shelgon",
@@ -6748,6 +7084,7 @@
   {
     "id": "373",
     "dexNum": 373,
+    "spriteId": 373,
     "nameZh": "暴飞龙",
     "pinyinInitials": "bfl",
     "nameEn": "Salamence",
@@ -6768,12 +7105,13 @@
       "自信过度"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "374",
     "dexNum": 374,
+    "spriteId": 374,
     "nameZh": "铁哑铃",
     "pinyinInitials": "tyl",
     "nameEn": "Beldum",
@@ -6797,6 +7135,7 @@
   {
     "id": "375",
     "dexNum": 375,
+    "spriteId": 375,
     "nameZh": "金属怪",
     "pinyinInitials": "jsg",
     "nameEn": "Metang",
@@ -6820,6 +7159,7 @@
   {
     "id": "376",
     "dexNum": 376,
+    "spriteId": 376,
     "nameZh": "巨金怪",
     "pinyinInitials": "jjg",
     "nameEn": "Metagross",
@@ -6843,6 +7183,7 @@
   {
     "id": "377",
     "dexNum": 377,
+    "spriteId": 377,
     "nameZh": "雷吉洛克",
     "pinyinInitials": "ljlk",
     "nameEn": "Regirock",
@@ -6865,6 +7206,7 @@
   {
     "id": "378",
     "dexNum": 378,
+    "spriteId": 378,
     "nameZh": "雷吉艾斯",
     "pinyinInitials": "ljas",
     "nameEn": "Regice",
@@ -6887,6 +7229,7 @@
   {
     "id": "379",
     "dexNum": 379,
+    "spriteId": 379,
     "nameZh": "雷吉斯奇鲁",
     "pinyinInitials": "ljsql",
     "nameEn": "Registeel",
@@ -6909,6 +7252,7 @@
   {
     "id": "380",
     "dexNum": 380,
+    "spriteId": 380,
     "nameZh": "拉帝亚斯",
     "pinyinInitials": "ldys",
     "nameEn": "Latias",
@@ -6934,6 +7278,7 @@
   {
     "id": "381",
     "dexNum": 381,
+    "spriteId": 381,
     "nameZh": "拉帝欧斯",
     "pinyinInitials": "ldos",
     "nameEn": "Latios",
@@ -6959,6 +7304,7 @@
   {
     "id": "382",
     "dexNum": 382,
+    "spriteId": 382,
     "nameZh": "盖欧卡",
     "pinyinInitials": "gok",
     "nameEn": "Kyogre",
@@ -6975,11 +7321,15 @@
     },
     "abilities": [
       "降雨"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "383",
     "dexNum": 383,
+    "spriteId": 383,
     "nameZh": "固拉多",
     "pinyinInitials": "gld",
     "nameEn": "Groudon",
@@ -6996,11 +7346,15 @@
     },
     "abilities": [
       "日照"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "384",
     "dexNum": 384,
+    "spriteId": 384,
     "nameZh": "烈空坐",
     "pinyinInitials": "lkz",
     "nameEn": "Rayquaza",
@@ -7023,6 +7377,7 @@
   {
     "id": "385",
     "dexNum": 385,
+    "spriteId": 385,
     "nameZh": "基拉祈",
     "pinyinInitials": "jlq",
     "nameEn": "Jirachi",
@@ -7045,6 +7400,7 @@
   {
     "id": "387",
     "dexNum": 387,
+    "spriteId": 387,
     "nameZh": "草苗龟",
     "pinyinInitials": "cmg",
     "nameEn": "Turtwig",
@@ -7067,6 +7423,7 @@
   {
     "id": "388",
     "dexNum": 388,
+    "spriteId": 388,
     "nameZh": "树林龟",
     "pinyinInitials": "slg",
     "nameEn": "Grotle",
@@ -7089,6 +7446,7 @@
   {
     "id": "389",
     "dexNum": 389,
+    "spriteId": 389,
     "nameZh": "土台龟",
     "pinyinInitials": "ttg",
     "nameEn": "Torterra",
@@ -7112,6 +7470,7 @@
   {
     "id": "390",
     "dexNum": 390,
+    "spriteId": 390,
     "nameZh": "小火焰猴",
     "pinyinInitials": "xhyh",
     "nameEn": "Chimchar",
@@ -7134,6 +7493,7 @@
   {
     "id": "391",
     "dexNum": 391,
+    "spriteId": 391,
     "nameZh": "猛火猴",
     "pinyinInitials": "mhh",
     "nameEn": "Monferno",
@@ -7157,6 +7517,7 @@
   {
     "id": "392",
     "dexNum": 392,
+    "spriteId": 392,
     "nameZh": "烈焰猴",
     "pinyinInitials": "lyh",
     "nameEn": "Infernape",
@@ -7180,6 +7541,7 @@
   {
     "id": "393",
     "dexNum": 393,
+    "spriteId": 393,
     "nameZh": "波加曼",
     "pinyinInitials": "bjm",
     "nameEn": "Piplup",
@@ -7205,6 +7567,7 @@
   {
     "id": "394",
     "dexNum": 394,
+    "spriteId": 394,
     "nameZh": "波皇子",
     "pinyinInitials": "bhz",
     "nameEn": "Prinplup",
@@ -7230,6 +7593,7 @@
   {
     "id": "395",
     "dexNum": 395,
+    "spriteId": 395,
     "nameZh": "帝王拿波",
     "pinyinInitials": "dwnb",
     "nameEn": "Empoleon",
@@ -7256,6 +7620,7 @@
   {
     "id": "396",
     "dexNum": 396,
+    "spriteId": 396,
     "nameZh": "姆克儿",
     "pinyinInitials": "mke",
     "nameEn": "Starly",
@@ -7279,6 +7644,7 @@
   {
     "id": "397",
     "dexNum": 397,
+    "spriteId": 397,
     "nameZh": "姆克鸟",
     "pinyinInitials": "mkn",
     "nameEn": "Staravia",
@@ -7299,12 +7665,13 @@
       "舍身"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "398",
     "dexNum": 398,
+    "spriteId": 398,
     "nameZh": "姆克鹰",
     "pinyinInitials": "mky",
     "nameEn": "Staraptor",
@@ -7325,12 +7692,13 @@
       "舍身"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "401",
     "dexNum": 401,
+    "spriteId": 401,
     "nameZh": "圆法师",
     "pinyinInitials": "yfs",
     "nameEn": "Kricketot",
@@ -7353,6 +7721,7 @@
   {
     "id": "402",
     "dexNum": 402,
+    "spriteId": 402,
     "nameZh": "音箱蟀",
     "pinyinInitials": "yxs",
     "nameEn": "Kricketune",
@@ -7375,6 +7744,7 @@
   {
     "id": "403",
     "dexNum": 403,
+    "spriteId": 403,
     "nameZh": "小猫怪",
     "pinyinInitials": "xmg",
     "nameEn": "Shinx",
@@ -7395,12 +7765,13 @@
       "毅力"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "404",
     "dexNum": 404,
+    "spriteId": 404,
     "nameZh": "勒克猫",
     "pinyinInitials": "lkm",
     "nameEn": "Luxio",
@@ -7421,12 +7792,13 @@
       "毅力"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "405",
     "dexNum": 405,
+    "spriteId": 405,
     "nameZh": "伦琴猫",
     "pinyinInitials": "lqm",
     "nameEn": "Luxray",
@@ -7447,12 +7819,13 @@
       "毅力"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "408",
     "dexNum": 408,
+    "spriteId": 408,
     "nameZh": "头盖龙",
     "pinyinInitials": "tgl",
     "nameEn": "Cranidos",
@@ -7475,6 +7848,7 @@
   {
     "id": "409",
     "dexNum": 409,
+    "spriteId": 409,
     "nameZh": "战槌龙",
     "pinyinInitials": "zcl",
     "nameEn": "Rampardos",
@@ -7497,6 +7871,7 @@
   {
     "id": "410",
     "dexNum": 410,
+    "spriteId": 410,
     "nameZh": "盾甲龙",
     "pinyinInitials": "djl",
     "nameEn": "Shieldon",
@@ -7520,6 +7895,7 @@
   {
     "id": "411",
     "dexNum": 411,
+    "spriteId": 411,
     "nameZh": "护城龙",
     "pinyinInitials": "hcl",
     "nameEn": "Bastiodon",
@@ -7543,6 +7919,7 @@
   {
     "id": "415",
     "dexNum": 415,
+    "spriteId": 415,
     "nameZh": "三蜜蜂",
     "pinyinInitials": "smf",
     "nameEn": "Combee",
@@ -7566,6 +7943,7 @@
   {
     "id": "416",
     "dexNum": 416,
+    "spriteId": 416,
     "nameZh": "蜂女王",
     "pinyinInitials": "fnw",
     "nameEn": "Vespiquen",
@@ -7589,6 +7967,7 @@
   {
     "id": "417",
     "dexNum": 417,
+    "spriteId": 417,
     "nameZh": "帕奇利兹",
     "pinyinInitials": "pqlz",
     "nameEn": "Pachirisu",
@@ -7615,6 +7994,7 @@
   {
     "id": "418",
     "dexNum": 418,
+    "spriteId": 418,
     "nameZh": "泳圈鼬",
     "pinyinInitials": "yqy",
     "nameEn": "Buizel",
@@ -7637,6 +8017,7 @@
   {
     "id": "419",
     "dexNum": 419,
+    "spriteId": 419,
     "nameZh": "浮潜鼬",
     "pinyinInitials": "fqy",
     "nameEn": "Floatzel",
@@ -7659,6 +8040,7 @@
   {
     "id": "422",
     "dexNum": 422,
+    "spriteId": 422,
     "nameZh": "无壳海兔",
     "pinyinInitials": "wkht",
     "nameEn": "Shellos",
@@ -7685,6 +8067,7 @@
   {
     "id": "423",
     "dexNum": 423,
+    "spriteId": 423,
     "nameZh": "海兔兽",
     "pinyinInitials": "hts",
     "nameEn": "Gastrodon",
@@ -7707,12 +8090,13 @@
     ],
     "raidHazardTags": [
       "储水/引水/干皮",
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "424",
     "dexNum": 424,
+    "spriteId": 424,
     "nameZh": "双尾怪手",
     "pinyinInitials": "swgs",
     "nameEn": "Ambipom",
@@ -7736,6 +8120,7 @@
   {
     "id": "425",
     "dexNum": 425,
+    "spriteId": 425,
     "nameZh": "飘飘球",
     "pinyinInitials": "ppq",
     "nameEn": "Drifloon",
@@ -7760,6 +8145,7 @@
   {
     "id": "426",
     "dexNum": 426,
+    "spriteId": 426,
     "nameZh": "随风球",
     "pinyinInitials": "sfq",
     "nameEn": "Drifblim",
@@ -7781,13 +8167,14 @@
       "受热激升"
     ],
     "raidHazardTags": [
-      "催眠常见",
-      "鬼火常见"
+      "催眠高危",
+      "鬼火高危"
     ]
   },
   {
     "id": "429",
     "dexNum": 429,
+    "spriteId": 429,
     "nameZh": "梦妖魔",
     "pinyinInitials": "mym",
     "nameEn": "Mismagius",
@@ -7806,12 +8193,14 @@
       "飘浮"
     ],
     "raidHazardTags": [
-      "飘浮"
+      "飘浮",
+      "鬼火高危"
     ]
   },
   {
     "id": "430",
     "dexNum": 430,
+    "spriteId": 430,
     "nameZh": "乌鸦头头",
     "pinyinInitials": "wytt",
     "nameEn": "Honchkrow",
@@ -7833,12 +8222,15 @@
       "自信过度"
     ],
     "raidHazardTags": [
-      "欺诈常见"
-    ]
+      "欺诈高危",
+      "清强化高危"
+    ],
+    "raidNote": "坑内自带「欺诈 + 黑雾 + 挑衅」，避免物攻强化手"
   },
   {
     "id": "433",
     "dexNum": 433,
+    "spriteId": 433,
     "nameZh": "铃铛响",
     "pinyinInitials": "ldx",
     "nameEn": "Chingling",
@@ -7863,6 +8255,7 @@
   {
     "id": "434",
     "dexNum": 434,
+    "spriteId": 434,
     "nameZh": "臭鼬噗",
     "pinyinInitials": "cyp",
     "nameEn": "Stunky",
@@ -7887,6 +8280,7 @@
   {
     "id": "435",
     "dexNum": 435,
+    "spriteId": 435,
     "nameZh": "坦克臭鼬",
     "pinyinInitials": "tkcy",
     "nameEn": "Skuntank",
@@ -7911,6 +8305,7 @@
   {
     "id": "436",
     "dexNum": 436,
+    "spriteId": 436,
     "nameZh": "铜镜怪",
     "pinyinInitials": "tjg",
     "nameEn": "Bronzor",
@@ -7939,6 +8334,7 @@
   {
     "id": "437",
     "dexNum": 437,
+    "spriteId": 437,
     "nameZh": "青铜钟",
     "pinyinInitials": "qtz",
     "nameEn": "Bronzong",
@@ -7961,12 +8357,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "厚脂肪/耐热"
+      "厚脂肪/耐热",
+      "催眠高危"
     ]
   },
   {
     "id": "438",
     "dexNum": 438,
+    "spriteId": 438,
     "nameZh": "盆才怪",
     "pinyinInitials": "pcg",
     "nameEn": "Bonsly",
@@ -7990,6 +8388,7 @@
   {
     "id": "440",
     "dexNum": 440,
+    "spriteId": 440,
     "nameZh": "小福蛋",
     "pinyinInitials": "xfd",
     "nameEn": "Happiny",
@@ -8013,6 +8412,7 @@
   {
     "id": "442",
     "dexNum": 442,
+    "spriteId": 442,
     "nameZh": "花岩怪",
     "pinyinInitials": "hyg",
     "nameEn": "Spiritomb",
@@ -8033,13 +8433,14 @@
       "穿透"
     ],
     "raidHazardTags": [
-      "鬼火常见",
-      "欺诈常见"
+      "鬼火高危",
+      "欺诈高危"
     ]
   },
   {
     "id": "443",
     "dexNum": 443,
+    "spriteId": 443,
     "nameZh": "圆陆鲨",
     "pinyinInitials": "yls",
     "nameEn": "Gible",
@@ -8066,6 +8467,7 @@
   {
     "id": "444",
     "dexNum": 444,
+    "spriteId": 444,
     "nameZh": "尖牙陆鲨",
     "pinyinInitials": "jyls",
     "nameEn": "Gabite",
@@ -8092,6 +8494,7 @@
   {
     "id": "445",
     "dexNum": 445,
+    "spriteId": 445,
     "nameZh": "烈咬陆鲨",
     "pinyinInitials": "lyls",
     "nameEn": "Garchomp",
@@ -8113,12 +8516,13 @@
     ],
     "raidHazardTags": [
       "粗糙皮肤/铁刺",
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "446",
     "dexNum": 446,
+    "spriteId": 446,
     "nameZh": "小卡比兽",
     "pinyinInitials": "xkbs",
     "nameEn": "Munchlax",
@@ -8145,6 +8549,7 @@
   {
     "id": "447",
     "dexNum": 447,
+    "spriteId": 447,
     "nameZh": "利欧路",
     "pinyinInitials": "lol",
     "nameEn": "Riolu",
@@ -8168,6 +8573,7 @@
   {
     "id": "448",
     "dexNum": 448,
+    "spriteId": 448,
     "nameZh": "路卡利欧",
     "pinyinInitials": "lklo",
     "nameEn": "Lucario",
@@ -8192,6 +8598,7 @@
   {
     "id": "449",
     "dexNum": 449,
+    "spriteId": 449,
     "nameZh": "沙河马",
     "pinyinInitials": "shm",
     "nameEn": "Hippopotas",
@@ -8209,11 +8616,15 @@
     "abilities": [
       "扬沙",
       "沙之力"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "450",
     "dexNum": 450,
+    "spriteId": 450,
     "nameZh": "河马兽",
     "pinyinInitials": "hms",
     "nameEn": "Hippowdon",
@@ -8233,12 +8644,15 @@
       "沙之力"
     ],
     "raidHazardTags": [
-      "催眠常见"
-    ]
+      "改天气常见",
+      "催眠高危"
+    ],
+    "raidNote": "6★坑自带「哈欠 + 扬沙」，注意防睡与沙暴磨血"
   },
   {
     "id": "453",
     "dexNum": 453,
+    "spriteId": 453,
     "nameZh": "不良蛙",
     "pinyinInitials": "blw",
     "nameEn": "Croagunk",
@@ -8266,6 +8680,7 @@
   {
     "id": "454",
     "dexNum": 454,
+    "spriteId": 454,
     "nameZh": "毒骷蛙",
     "pinyinInitials": "dkw",
     "nameEn": "Toxicroak",
@@ -8293,6 +8708,7 @@
   {
     "id": "456",
     "dexNum": 456,
+    "spriteId": 456,
     "nameZh": "荧光鱼",
     "pinyinInitials": "ygy",
     "nameEn": "Finneon",
@@ -8319,6 +8735,7 @@
   {
     "id": "457",
     "dexNum": 457,
+    "spriteId": 457,
     "nameZh": "霓虹鱼",
     "pinyinInitials": "nhy",
     "nameEn": "Lumineon",
@@ -8345,6 +8762,7 @@
   {
     "id": "459",
     "dexNum": 459,
+    "spriteId": 459,
     "nameZh": "雪笠怪",
     "pinyinInitials": "xlg",
     "nameEn": "Snover",
@@ -8363,11 +8781,15 @@
     "abilities": [
       "降雪",
       "隔音"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "460",
     "dexNum": 460,
+    "spriteId": 460,
     "nameZh": "暴雪王",
     "pinyinInitials": "bxw",
     "nameEn": "Abomasnow",
@@ -8386,11 +8808,15 @@
     "abilities": [
       "降雪",
       "隔音"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "461",
     "dexNum": 461,
+    "spriteId": 461,
     "nameZh": "玛狃拉",
     "pinyinInitials": "mnl",
     "nameEn": "Weavile",
@@ -8414,6 +8840,7 @@
   {
     "id": "462",
     "dexNum": 462,
+    "spriteId": 462,
     "nameZh": "自爆磁怪",
     "pinyinInitials": "zbcg",
     "nameEn": "Magnezone",
@@ -8438,6 +8865,7 @@
   {
     "id": "464",
     "dexNum": 464,
+    "spriteId": 464,
     "nameZh": "超甲狂犀",
     "pinyinInitials": "cjkx",
     "nameEn": "Rhyperior",
@@ -8465,6 +8893,7 @@
   {
     "id": "466",
     "dexNum": 466,
+    "spriteId": 466,
     "nameZh": "电击魔兽",
     "pinyinInitials": "djms",
     "nameEn": "Electivire",
@@ -8490,6 +8919,7 @@
   {
     "id": "467",
     "dexNum": 467,
+    "spriteId": 467,
     "nameZh": "鸭嘴炎兽",
     "pinyinInitials": "yzys",
     "nameEn": "Magmortar",
@@ -8509,12 +8939,15 @@
       "干劲"
     ],
     "raidHazardTags": [
-      "火焰之躯"
+      "火焰之躯",
+      "鬼火高危",
+      "改天气常见"
     ]
   },
   {
     "id": "469",
     "dexNum": 469,
+    "spriteId": 469,
     "nameZh": "远古巨蜓",
     "pinyinInitials": "ygjt",
     "nameEn": "Yanmega",
@@ -8539,6 +8972,7 @@
   {
     "id": "470",
     "dexNum": 470,
+    "spriteId": 470,
     "nameZh": "叶伊布",
     "pinyinInitials": "yyb",
     "nameEn": "Leafeon",
@@ -8556,11 +8990,16 @@
     "abilities": [
       "叶子防守",
       "叶绿素"
+    ],
+    "raidHazardTags": [
+      "催眠高危",
+      "改天气常见"
     ]
   },
   {
     "id": "471",
     "dexNum": 471,
+    "spriteId": 471,
     "nameZh": "冰伊布",
     "pinyinInitials": "byb",
     "nameEn": "Glaceon",
@@ -8578,11 +9017,17 @@
     "abilities": [
       "雪隐",
       "冰冻之躯"
+    ],
+    "raidHazardTags": [
+      "催眠高危",
+      "清强化高危",
+      "改天气常见"
     ]
   },
   {
     "id": "472",
     "dexNum": 472,
+    "spriteId": 472,
     "nameZh": "天蝎王",
     "pinyinInitials": "txw",
     "nameEn": "Gliscor",
@@ -8607,6 +9052,7 @@
   {
     "id": "473",
     "dexNum": 473,
+    "spriteId": 473,
     "nameZh": "象牙猪",
     "pinyinInitials": "xyz",
     "nameEn": "Mamoswine",
@@ -8634,6 +9080,7 @@
   {
     "id": "474",
     "dexNum": 474,
+    "spriteId": 474,
     "nameZh": "多边兽乙型",
     "pinyinInitials": "dbsyx",
     "nameEn": "Porygon-Z",
@@ -8657,6 +9104,7 @@
   {
     "id": "475",
     "dexNum": 475,
+    "spriteId": 475,
     "nameZh": "艾路雷朵",
     "pinyinInitials": "alld",
     "nameEn": "Gallade",
@@ -8681,6 +9129,7 @@
   {
     "id": "476",
     "dexNum": 476,
+    "spriteId": 476,
     "nameZh": "大朝北鼻",
     "pinyinInitials": "dcbb",
     "nameEn": "Probopass",
@@ -8705,6 +9154,7 @@
   {
     "id": "477",
     "dexNum": 477,
+    "spriteId": 477,
     "nameZh": "黑夜魔灵",
     "pinyinInitials": "hyml",
     "nameEn": "Dusknoir",
@@ -8724,12 +9174,13 @@
       "察觉"
     ],
     "raidHazardTags": [
-      "鬼火常见"
+      "鬼火高危"
     ]
   },
   {
     "id": "478",
     "dexNum": 478,
+    "spriteId": 478,
     "nameZh": "雪妖女",
     "pinyinInitials": "xyn",
     "nameEn": "Froslass",
@@ -8748,11 +9199,15 @@
     "abilities": [
       "雪隐",
       "咒术之躯"
+    ],
+    "raidHazardTags": [
+      "鬼火高危"
     ]
   },
   {
     "id": "479",
     "dexNum": 479,
+    "spriteId": 479,
     "nameZh": "洛托姆",
     "pinyinInitials": "ltm",
     "nameEn": "Rotom",
@@ -8773,12 +9228,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "鬼火常见"
-    ]
+      "鬼火高危"
+    ],
+    "raidNote": "唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式"
   },
   {
     "id": "rotom-fan",
     "dexNum": 479,
+    "spriteId": 10011,
     "nameZh": "旋转洛托姆",
     "pinyinInitials": "xzltm",
     "nameEn": "Rotom-Fan",
@@ -8799,12 +9256,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "鬼火常见"
-    ]
+      "鬼火高危"
+    ],
+    "raidNote": "唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式"
   },
   {
     "id": "rotom-frost",
     "dexNum": 479,
+    "spriteId": 10010,
     "nameZh": "结冰洛托姆",
     "pinyinInitials": "jbltm",
     "nameEn": "Rotom-Frost",
@@ -8825,12 +9284,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "鬼火常见"
-    ]
+      "鬼火高危"
+    ],
+    "raidNote": "唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式"
   },
   {
     "id": "rotom-heat",
     "dexNum": 479,
+    "spriteId": 10008,
     "nameZh": "加热洛托姆",
     "pinyinInitials": "jrltm",
     "nameEn": "Rotom-Heat",
@@ -8851,12 +9312,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "鬼火常见"
-    ]
+      "鬼火高危"
+    ],
+    "raidNote": "唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式"
   },
   {
     "id": "rotom-mow",
     "dexNum": 479,
+    "spriteId": 10012,
     "nameZh": "切割洛托姆",
     "pinyinInitials": "qgltm",
     "nameEn": "Rotom-Mow",
@@ -8877,12 +9340,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "鬼火常见"
-    ]
+      "鬼火高危"
+    ],
+    "raidNote": "唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式"
   },
   {
     "id": "rotom-wash",
     "dexNum": 479,
+    "spriteId": 10009,
     "nameZh": "清洗洛托姆",
     "pinyinInitials": "qxltm",
     "nameEn": "Rotom-Wash",
@@ -8903,12 +9368,14 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "鬼火常见"
-    ]
+      "鬼火高危"
+    ],
+    "raidNote": "唯一特性「飘浮」，无论变何种太晶属性均免疫地面招式"
   },
   {
     "id": "480",
     "dexNum": 480,
+    "spriteId": 480,
     "nameZh": "由克希",
     "pinyinInitials": "ykx",
     "nameEn": "Uxie",
@@ -8933,6 +9400,7 @@
   {
     "id": "481",
     "dexNum": 481,
+    "spriteId": 481,
     "nameZh": "艾姆利多",
     "pinyinInitials": "amld",
     "nameEn": "Mesprit",
@@ -8957,6 +9425,7 @@
   {
     "id": "482",
     "dexNum": 482,
+    "spriteId": 482,
     "nameZh": "亚克诺姆",
     "pinyinInitials": "yknm",
     "nameEn": "Azelf",
@@ -8981,6 +9450,7 @@
   {
     "id": "483",
     "dexNum": 483,
+    "spriteId": 483,
     "nameZh": "帝牙卢卡",
     "pinyinInitials": "dylk",
     "nameEn": "Dialga",
@@ -9004,6 +9474,7 @@
   {
     "id": "484",
     "dexNum": 484,
+    "spriteId": 484,
     "nameZh": "帕路奇亚",
     "pinyinInitials": "plqy",
     "nameEn": "Palkia",
@@ -9027,6 +9498,7 @@
   {
     "id": "485",
     "dexNum": 485,
+    "spriteId": 485,
     "nameZh": "席多蓝恩",
     "pinyinInitials": "xdle",
     "nameEn": "Heatran",
@@ -9054,6 +9526,7 @@
   {
     "id": "486",
     "dexNum": 486,
+    "spriteId": 486,
     "nameZh": "雷吉奇卡斯",
     "pinyinInitials": "ljqks",
     "nameEn": "Regigigas",
@@ -9075,6 +9548,7 @@
   {
     "id": "487",
     "dexNum": 487,
+    "spriteId": 487,
     "nameZh": "骑拉帝纳",
     "pinyinInitials": "qldn",
     "nameEn": "Giratina",
@@ -9098,6 +9572,7 @@
   {
     "id": "488",
     "dexNum": 488,
+    "spriteId": 488,
     "nameZh": "克雷色利亚",
     "pinyinInitials": "klsly",
     "nameEn": "Cresselia",
@@ -9122,6 +9597,7 @@
   {
     "id": "491",
     "dexNum": 491,
+    "spriteId": 491,
     "nameZh": "达克莱伊",
     "pinyinInitials": "dkly",
     "nameEn": "Darkrai",
@@ -9143,6 +9619,7 @@
   {
     "id": "493",
     "dexNum": 493,
+    "spriteId": 493,
     "nameZh": "阿尔宙斯",
     "pinyinInitials": "aezs",
     "nameEn": "Arceus",
@@ -9164,6 +9641,7 @@
   {
     "id": "495",
     "dexNum": 495,
+    "spriteId": 495,
     "nameZh": "藤藤蛇",
     "pinyinInitials": "tts",
     "nameEn": "Snivy",
@@ -9189,6 +9667,7 @@
   {
     "id": "496",
     "dexNum": 496,
+    "spriteId": 496,
     "nameZh": "青藤蛇",
     "pinyinInitials": "qts",
     "nameEn": "Servine",
@@ -9214,6 +9693,7 @@
   {
     "id": "497",
     "dexNum": 497,
+    "spriteId": 497,
     "nameZh": "君主蛇",
     "pinyinInitials": "jzs",
     "nameEn": "Serperior",
@@ -9239,6 +9719,7 @@
   {
     "id": "498",
     "dexNum": 498,
+    "spriteId": 498,
     "nameZh": "暖暖猪",
     "pinyinInitials": "nnz",
     "nameEn": "Tepig",
@@ -9264,6 +9745,7 @@
   {
     "id": "499",
     "dexNum": 499,
+    "spriteId": 499,
     "nameZh": "炒炒猪",
     "pinyinInitials": "ccz",
     "nameEn": "Pignite",
@@ -9290,6 +9772,7 @@
   {
     "id": "500",
     "dexNum": 500,
+    "spriteId": 500,
     "nameZh": "炎武王",
     "pinyinInitials": "yww",
     "nameEn": "Emboar",
@@ -9313,6 +9796,7 @@
   {
     "id": "501",
     "dexNum": 501,
+    "spriteId": 501,
     "nameZh": "水水獭",
     "pinyinInitials": "sst",
     "nameEn": "Oshawott",
@@ -9335,6 +9819,7 @@
   {
     "id": "502",
     "dexNum": 502,
+    "spriteId": 502,
     "nameZh": "双刃丸",
     "pinyinInitials": "srw",
     "nameEn": "Dewott",
@@ -9357,6 +9842,7 @@
   {
     "id": "503",
     "dexNum": 503,
+    "spriteId": 503,
     "nameZh": "大剑鬼",
     "pinyinInitials": "djg",
     "nameEn": "Samurott",
@@ -9379,6 +9865,7 @@
   {
     "id": "samurott-hisui",
     "dexNum": 503,
+    "spriteId": 10236,
     "nameZh": "大剑鬼(洗翠的样子)",
     "pinyinInitials": "djgxcdyz,xcdjg",
     "nameEn": "Samurott-Hisui",
@@ -9402,6 +9889,7 @@
   {
     "id": "522",
     "dexNum": 522,
+    "spriteId": 522,
     "nameZh": "斑斑马",
     "pinyinInitials": "bbm",
     "nameEn": "Blitzle",
@@ -9429,6 +9917,7 @@
   {
     "id": "523",
     "dexNum": 523,
+    "spriteId": 523,
     "nameZh": "雷电斑马",
     "pinyinInitials": "ldbm",
     "nameEn": "Zebstrika",
@@ -9456,6 +9945,7 @@
   {
     "id": "529",
     "dexNum": 529,
+    "spriteId": 529,
     "nameZh": "螺钉地鼠",
     "pinyinInitials": "ldds",
     "nameEn": "Drilbur",
@@ -9479,6 +9969,7 @@
   {
     "id": "530",
     "dexNum": 530,
+    "spriteId": 530,
     "nameZh": "龙头地鼠",
     "pinyinInitials": "ltds",
     "nameEn": "Excadrill",
@@ -9503,6 +9994,7 @@
   {
     "id": "532",
     "dexNum": 532,
+    "spriteId": 532,
     "nameZh": "搬运小匠",
     "pinyinInitials": "byxj",
     "nameEn": "Timburr",
@@ -9526,6 +10018,7 @@
   {
     "id": "533",
     "dexNum": 533,
+    "spriteId": 533,
     "nameZh": "铁骨土人",
     "pinyinInitials": "tgtr",
     "nameEn": "Gurdurr",
@@ -9549,6 +10042,7 @@
   {
     "id": "534",
     "dexNum": 534,
+    "spriteId": 534,
     "nameZh": "修建老匠",
     "pinyinInitials": "xjlj",
     "nameEn": "Conkeldurr",
@@ -9572,6 +10066,7 @@
   {
     "id": "540",
     "dexNum": 540,
+    "spriteId": 540,
     "nameZh": "虫宝包",
     "pinyinInitials": "cbb",
     "nameEn": "Sewaddle",
@@ -9596,6 +10091,7 @@
   {
     "id": "541",
     "dexNum": 541,
+    "spriteId": 541,
     "nameZh": "宝包茧",
     "pinyinInitials": "bbj",
     "nameEn": "Swadloon",
@@ -9620,6 +10116,7 @@
   {
     "id": "542",
     "dexNum": 542,
+    "spriteId": 542,
     "nameZh": "保姆虫",
     "pinyinInitials": "bmc",
     "nameEn": "Leavanny",
@@ -9644,6 +10141,7 @@
   {
     "id": "546",
     "dexNum": 546,
+    "spriteId": 546,
     "nameZh": "木棉球",
     "pinyinInitials": "mmq",
     "nameEn": "Cottonee",
@@ -9668,6 +10166,7 @@
   {
     "id": "547",
     "dexNum": 547,
+    "spriteId": 547,
     "nameZh": "风妖精",
     "pinyinInitials": "fyj",
     "nameEn": "Whimsicott",
@@ -9692,6 +10191,7 @@
   {
     "id": "548",
     "dexNum": 548,
+    "spriteId": 548,
     "nameZh": "百合根娃娃",
     "pinyinInitials": "bhgww",
     "nameEn": "Petilil",
@@ -9715,6 +10215,7 @@
   {
     "id": "549",
     "dexNum": 549,
+    "spriteId": 549,
     "nameZh": "裙儿小姐",
     "pinyinInitials": "qexj",
     "nameEn": "Lilligant",
@@ -9733,11 +10234,15 @@
       "叶绿素",
       "我行我素",
       "叶子防守"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "lilligant-hisui",
     "dexNum": 549,
+    "spriteId": 10237,
     "nameZh": "裙儿小姐(洗翠的样子)",
     "pinyinInitials": "qexjxcdyz,xcqexj",
     "nameEn": "Lilligant-Hisui",
@@ -9757,11 +10262,15 @@
       "叶绿素",
       "活力",
       "叶子防守"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "550",
     "dexNum": 550,
+    "spriteId": 550,
     "nameZh": "野蛮鲈鱼",
     "pinyinInitials": "ymly",
     "nameEn": "Basculin",
@@ -9785,6 +10294,7 @@
   {
     "id": "551",
     "dexNum": 551,
+    "spriteId": 551,
     "nameZh": "黑眼鳄",
     "pinyinInitials": "hye",
     "nameEn": "Sandile",
@@ -9806,12 +10316,13 @@
       "愤怒穴位"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "552",
     "dexNum": 552,
+    "spriteId": 552,
     "nameZh": "混混鳄",
     "pinyinInitials": "hhe",
     "nameEn": "Krokorok",
@@ -9833,12 +10344,13 @@
       "愤怒穴位"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "553",
     "dexNum": 553,
+    "spriteId": 553,
     "nameZh": "流氓鳄",
     "pinyinInitials": "lme",
     "nameEn": "Krookodile",
@@ -9860,12 +10372,14 @@
       "愤怒穴位"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓",
+      "欺诈高危"
     ]
   },
   {
     "id": "559",
     "dexNum": 559,
+    "spriteId": 559,
     "nameZh": "滑滑小子",
     "pinyinInitials": "hhxz",
     "nameEn": "Scraggy",
@@ -9887,12 +10401,13 @@
       "威吓"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "560",
     "dexNum": 560,
+    "spriteId": 560,
     "nameZh": "头巾混混",
     "pinyinInitials": "tjhh",
     "nameEn": "Scrafty",
@@ -9914,12 +10429,14 @@
       "威吓"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓",
+      "欺诈高危"
     ]
   },
   {
     "id": "570",
     "dexNum": 570,
+    "spriteId": 570,
     "nameZh": "索罗亚",
     "pinyinInitials": "sly",
     "nameEn": "Zorua",
@@ -9941,6 +10458,7 @@
   {
     "id": "571",
     "dexNum": 571,
+    "spriteId": 571,
     "nameZh": "索罗亚克",
     "pinyinInitials": "slyk",
     "nameEn": "Zoroark",
@@ -9959,12 +10477,13 @@
       "幻觉"
     ],
     "raidHazardTags": [
-      "欺诈常见"
+      "欺诈高危"
     ]
   },
   {
     "id": "zoroark-hisui",
     "dexNum": 571,
+    "spriteId": 10239,
     "nameZh": "索罗亚克(洗翠的样子)",
     "pinyinInitials": "slykxcdyz,xcslyk",
     "nameEn": "Zoroark-Hisui",
@@ -9984,12 +10503,13 @@
       "幻觉"
     ],
     "raidHazardTags": [
-      "欺诈常见"
+      "欺诈高危"
     ]
   },
   {
     "id": "572",
     "dexNum": 572,
+    "spriteId": 572,
     "nameZh": "泡沫栗鼠",
     "pinyinInitials": "pmls",
     "nameEn": "Minccino",
@@ -10013,6 +10533,7 @@
   {
     "id": "573",
     "dexNum": 573,
+    "spriteId": 573,
     "nameZh": "奇诺栗鼠",
     "pinyinInitials": "qnls",
     "nameEn": "Cinccino",
@@ -10036,6 +10557,7 @@
   {
     "id": "574",
     "dexNum": 574,
+    "spriteId": 574,
     "nameZh": "哥德宝宝",
     "pinyinInitials": "gdbb",
     "nameEn": "Gothita",
@@ -10062,6 +10584,7 @@
   {
     "id": "575",
     "dexNum": 575,
+    "spriteId": 575,
     "nameZh": "哥德小童",
     "pinyinInitials": "gdxt",
     "nameEn": "Gothorita",
@@ -10088,6 +10611,7 @@
   {
     "id": "576",
     "dexNum": 576,
+    "spriteId": 576,
     "nameZh": "哥德小姐",
     "pinyinInitials": "gdxj",
     "nameEn": "Gothitelle",
@@ -10114,6 +10638,7 @@
   {
     "id": "577",
     "dexNum": 577,
+    "spriteId": 577,
     "nameZh": "单卵细胞球",
     "pinyinInitials": "dlxbq",
     "nameEn": "Solosis",
@@ -10137,6 +10662,7 @@
   {
     "id": "578",
     "dexNum": 578,
+    "spriteId": 578,
     "nameZh": "双卵细胞球",
     "pinyinInitials": "slxbq",
     "nameEn": "Duosion",
@@ -10160,6 +10686,7 @@
   {
     "id": "579",
     "dexNum": 579,
+    "spriteId": 579,
     "nameZh": "人造细胞卵",
     "pinyinInitials": "rzxbl",
     "nameEn": "Reuniclus",
@@ -10183,6 +10710,7 @@
   {
     "id": "580",
     "dexNum": 580,
+    "spriteId": 580,
     "nameZh": "鸭宝宝",
     "pinyinInitials": "ybb",
     "nameEn": "Ducklett",
@@ -10207,6 +10735,7 @@
   {
     "id": "581",
     "dexNum": 581,
+    "spriteId": 581,
     "nameZh": "舞天鹅",
     "pinyinInitials": "wte",
     "nameEn": "Swanna",
@@ -10231,6 +10760,7 @@
   {
     "id": "585",
     "dexNum": 585,
+    "spriteId": 585,
     "nameZh": "四季鹿",
     "pinyinInitials": "sjl",
     "nameEn": "Deerling",
@@ -10258,6 +10788,7 @@
   {
     "id": "586",
     "dexNum": 586,
+    "spriteId": 586,
     "nameZh": "萌芽鹿",
     "pinyinInitials": "myl",
     "nameEn": "Sawsbuck",
@@ -10285,6 +10816,7 @@
   {
     "id": "590",
     "dexNum": 590,
+    "spriteId": 590,
     "nameZh": "哎呀球菇",
     "pinyinInitials": "ayqg",
     "nameEn": "Foongus",
@@ -10311,6 +10843,7 @@
   {
     "id": "591",
     "dexNum": 591,
+    "spriteId": 591,
     "nameZh": "败露球菇",
     "pinyinInitials": "blqg",
     "nameEn": "Amoonguss",
@@ -10332,13 +10865,16 @@
     ],
     "raidHazardTags": [
       "静电/毒刺/孢子",
-      "催眠常见",
-      "黑雾/清烟常见"
-    ]
+      "催眠高危",
+      "欺诈高危",
+      "清强化高危"
+    ],
+    "raidNote": "6★头号毒瘤：同时带「蘑菇孢子 + 欺诈 + 清除之烟」"
   },
   {
     "id": "594",
     "dexNum": 594,
+    "spriteId": 594,
     "nameZh": "保姆曼波",
     "pinyinInitials": "bmmb",
     "nameEn": "Alomomola",
@@ -10362,6 +10898,7 @@
   {
     "id": "595",
     "dexNum": 595,
+    "spriteId": 595,
     "nameZh": "电电虫",
     "pinyinInitials": "ddc",
     "nameEn": "Joltik",
@@ -10386,6 +10923,7 @@
   {
     "id": "596",
     "dexNum": 596,
+    "spriteId": 596,
     "nameZh": "电蜘蛛",
     "pinyinInitials": "dzz",
     "nameEn": "Galvantula",
@@ -10410,6 +10948,7 @@
   {
     "id": "602",
     "dexNum": 602,
+    "spriteId": 602,
     "nameZh": "麻麻小鱼",
     "pinyinInitials": "mmxy",
     "nameEn": "Tynamo",
@@ -10434,6 +10973,7 @@
   {
     "id": "603",
     "dexNum": 603,
+    "spriteId": 603,
     "nameZh": "麻麻鳗",
     "pinyinInitials": "mmm",
     "nameEn": "Eelektrik",
@@ -10458,6 +10998,7 @@
   {
     "id": "604",
     "dexNum": 604,
+    "spriteId": 604,
     "nameZh": "麻麻鳗鱼王",
     "pinyinInitials": "mmmyw",
     "nameEn": "Eelektross",
@@ -10482,6 +11023,7 @@
   {
     "id": "607",
     "dexNum": 607,
+    "spriteId": 607,
     "nameZh": "烛光灵",
     "pinyinInitials": "zgl",
     "nameEn": "Litwick",
@@ -10510,6 +11052,7 @@
   {
     "id": "608",
     "dexNum": 608,
+    "spriteId": 608,
     "nameZh": "灯火幽灵",
     "pinyinInitials": "dhyl",
     "nameEn": "Lampent",
@@ -10538,6 +11081,7 @@
   {
     "id": "609",
     "dexNum": 609,
+    "spriteId": 609,
     "nameZh": "水晶灯火灵",
     "pinyinInitials": "sjdhl",
     "nameEn": "Chandelure",
@@ -10561,13 +11105,15 @@
     "raidHazardTags": [
       "引火/焦香",
       "火焰之躯",
-      "鬼火常见",
-      "黑雾/清烟常见"
-    ]
+      "鬼火高危",
+      "清强化高危"
+    ],
+    "raidNote": "6★坑自带「鬼火 + 清除之烟」，可能为引火特性"
   },
   {
     "id": "610",
     "dexNum": 610,
+    "spriteId": 610,
     "nameZh": "牙牙",
     "pinyinInitials": "yy",
     "nameEn": "Axew",
@@ -10591,6 +11137,7 @@
   {
     "id": "611",
     "dexNum": 611,
+    "spriteId": 611,
     "nameZh": "斧牙龙",
     "pinyinInitials": "fyl",
     "nameEn": "Fraxure",
@@ -10614,6 +11161,7 @@
   {
     "id": "612",
     "dexNum": 612,
+    "spriteId": 612,
     "nameZh": "双斧战龙",
     "pinyinInitials": "sfzl",
     "nameEn": "Haxorus",
@@ -10634,12 +11182,13 @@
       "紧张感"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "613",
     "dexNum": 613,
+    "spriteId": 613,
     "nameZh": "喷嚏熊",
     "pinyinInitials": "ptx",
     "nameEn": "Cubchoo",
@@ -10663,6 +11212,7 @@
   {
     "id": "614",
     "dexNum": 614,
+    "spriteId": 614,
     "nameZh": "冻原熊",
     "pinyinInitials": "dyx",
     "nameEn": "Beartic",
@@ -10686,6 +11236,7 @@
   {
     "id": "615",
     "dexNum": 615,
+    "spriteId": 615,
     "nameZh": "几何雪花",
     "pinyinInitials": "jhxh",
     "nameEn": "Cryogonal",
@@ -10704,12 +11255,14 @@
       "飘浮"
     ],
     "raidHazardTags": [
-      "飘浮"
+      "飘浮",
+      "清强化高危"
     ]
   },
   {
     "id": "619",
     "dexNum": 619,
+    "spriteId": 619,
     "nameZh": "功夫鼬",
     "pinyinInitials": "gfy",
     "nameEn": "Mienfoo",
@@ -10733,6 +11286,7 @@
   {
     "id": "620",
     "dexNum": 620,
+    "spriteId": 620,
     "nameZh": "师父鼬",
     "pinyinInitials": "sfy",
     "nameEn": "Mienshao",
@@ -10756,6 +11310,7 @@
   {
     "id": "622",
     "dexNum": 622,
+    "spriteId": 622,
     "nameZh": "泥偶小人",
     "pinyinInitials": "noxr",
     "nameEn": "Golett",
@@ -10780,6 +11335,7 @@
   {
     "id": "623",
     "dexNum": 623,
+    "spriteId": 623,
     "nameZh": "泥偶巨人",
     "pinyinInitials": "nojr",
     "nameEn": "Golurk",
@@ -10804,6 +11360,7 @@
   {
     "id": "624",
     "dexNum": 624,
+    "spriteId": 624,
     "nameZh": "驹刀小兵",
     "pinyinInitials": "jdxb",
     "nameEn": "Pawniard",
@@ -10831,6 +11388,7 @@
   {
     "id": "625",
     "dexNum": 625,
+    "spriteId": 625,
     "nameZh": "劈斩司令",
     "pinyinInitials": "pzsl",
     "nameEn": "Bisharp",
@@ -10853,12 +11411,13 @@
     ],
     "raidHazardTags": [
       "不服输/好胜/镜甲",
-      "欺诈常见"
+      "欺诈高危"
     ]
   },
   {
     "id": "627",
     "dexNum": 627,
+    "spriteId": 627,
     "nameZh": "毛头小鹰",
     "pinyinInitials": "mtxy",
     "nameEn": "Rufflet",
@@ -10883,6 +11442,7 @@
   {
     "id": "628",
     "dexNum": 628,
+    "spriteId": 628,
     "nameZh": "勇士雄鹰",
     "pinyinInitials": "ysxy",
     "nameEn": "Braviary",
@@ -10910,6 +11470,7 @@
   {
     "id": "braviary-hisui",
     "dexNum": 628,
+    "spriteId": 10240,
     "nameZh": "勇士雄鹰(洗翠的样子)",
     "pinyinInitials": "ysxyxcdyz,xcysxy",
     "nameEn": "Braviary-Hisui",
@@ -10934,6 +11495,7 @@
   {
     "id": "629",
     "dexNum": 629,
+    "spriteId": 629,
     "nameZh": "秃鹰丫头",
     "pinyinInitials": "tyyt",
     "nameEn": "Vullaby",
@@ -10958,6 +11520,7 @@
   {
     "id": "630",
     "dexNum": 630,
+    "spriteId": 630,
     "nameZh": "秃鹰娜",
     "pinyinInitials": "tyn",
     "nameEn": "Mandibuzz",
@@ -10979,12 +11542,14 @@
       "碎裂铠甲"
     ],
     "raidHazardTags": [
-      "欺诈常见"
-    ]
+      "欺诈高危"
+    ],
+    "raidNote": "6★坑自带「欺诈 + 铁壁 + 剧毒」，严禁物攻强化"
   },
   {
     "id": "633",
     "dexNum": 633,
+    "spriteId": 633,
     "nameZh": "单首龙",
     "pinyinInitials": "dsl",
     "nameEn": "Deino",
@@ -11007,6 +11572,7 @@
   {
     "id": "634",
     "dexNum": 634,
+    "spriteId": 634,
     "nameZh": "双首暴龙",
     "pinyinInitials": "ssbl",
     "nameEn": "Zweilous",
@@ -11029,6 +11595,7 @@
   {
     "id": "635",
     "dexNum": 635,
+    "spriteId": 635,
     "nameZh": "三首恶龙",
     "pinyinInitials": "ssel",
     "nameEn": "Hydreigon",
@@ -11049,12 +11616,13 @@
     ],
     "raidHazardTags": [
       "飘浮",
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "636",
     "dexNum": 636,
+    "spriteId": 636,
     "nameZh": "燃烧虫",
     "pinyinInitials": "rsc",
     "nameEn": "Larvesta",
@@ -11081,6 +11649,7 @@
   {
     "id": "637",
     "dexNum": 637,
+    "spriteId": 637,
     "nameZh": "火神蛾",
     "pinyinInitials": "hse",
     "nameEn": "Volcarona",
@@ -11102,12 +11671,13 @@
     ],
     "raidHazardTags": [
       "火焰之躯",
-      "鬼火常见"
+      "鬼火高危"
     ]
   },
   {
     "id": "638",
     "dexNum": 638,
+    "spriteId": 638,
     "nameZh": "勾帕路翁",
     "pinyinInitials": "gplw",
     "nameEn": "Cobalion",
@@ -11130,6 +11700,7 @@
   {
     "id": "639",
     "dexNum": 639,
+    "spriteId": 639,
     "nameZh": "代拉基翁",
     "pinyinInitials": "dljw",
     "nameEn": "Terrakion",
@@ -11152,6 +11723,7 @@
   {
     "id": "640",
     "dexNum": 640,
+    "spriteId": 640,
     "nameZh": "毕力吉翁",
     "pinyinInitials": "bljw",
     "nameEn": "Virizion",
@@ -11174,6 +11746,7 @@
   {
     "id": "641",
     "dexNum": 641,
+    "spriteId": 641,
     "nameZh": "龙卷云",
     "pinyinInitials": "ljy",
     "nameEn": "Tornadus",
@@ -11199,6 +11772,7 @@
   {
     "id": "642",
     "dexNum": 642,
+    "spriteId": 642,
     "nameZh": "雷电云",
     "pinyinInitials": "ldy",
     "nameEn": "Thundurus",
@@ -11225,6 +11799,7 @@
   {
     "id": "643",
     "dexNum": 643,
+    "spriteId": 643,
     "nameZh": "莱希拉姆",
     "pinyinInitials": "lxlm",
     "nameEn": "Reshiram",
@@ -11247,6 +11822,7 @@
   {
     "id": "644",
     "dexNum": 644,
+    "spriteId": 644,
     "nameZh": "捷克罗姆",
     "pinyinInitials": "jklm",
     "nameEn": "Zekrom",
@@ -11269,6 +11845,7 @@
   {
     "id": "645",
     "dexNum": 645,
+    "spriteId": 645,
     "nameZh": "土地云",
     "pinyinInitials": "tdy",
     "nameEn": "Landorus",
@@ -11292,6 +11869,7 @@
   {
     "id": "646",
     "dexNum": 646,
+    "spriteId": 646,
     "nameZh": "酋雷姆",
     "pinyinInitials": "qlm",
     "nameEn": "Kyurem",
@@ -11314,6 +11892,7 @@
   {
     "id": "647",
     "dexNum": 647,
+    "spriteId": 647,
     "nameZh": "凯路迪欧",
     "pinyinInitials": "kldo",
     "nameEn": "Keldeo",
@@ -11336,6 +11915,7 @@
   {
     "id": "648",
     "dexNum": 648,
+    "spriteId": 648,
     "nameZh": "美洛耶塔",
     "pinyinInitials": "mlyt",
     "nameEn": "Meloetta",
@@ -11358,6 +11938,7 @@
   {
     "id": "650",
     "dexNum": 650,
+    "spriteId": 650,
     "nameZh": "哈力栗",
     "pinyinInitials": "hll",
     "nameEn": "Chespin",
@@ -11380,6 +11961,7 @@
   {
     "id": "651",
     "dexNum": 651,
+    "spriteId": 651,
     "nameZh": "胖胖哈力",
     "pinyinInitials": "pphl",
     "nameEn": "Quilladin",
@@ -11402,6 +11984,7 @@
   {
     "id": "652",
     "dexNum": 652,
+    "spriteId": 652,
     "nameZh": "布里卡隆",
     "pinyinInitials": "blkl",
     "nameEn": "Chesnaught",
@@ -11425,6 +12008,7 @@
   {
     "id": "653",
     "dexNum": 653,
+    "spriteId": 653,
     "nameZh": "火狐狸",
     "pinyinInitials": "hhl",
     "nameEn": "Fennekin",
@@ -11447,6 +12031,7 @@
   {
     "id": "654",
     "dexNum": 654,
+    "spriteId": 654,
     "nameZh": "长尾火狐",
     "pinyinInitials": "cwhh",
     "nameEn": "Braixen",
@@ -11469,6 +12054,7 @@
   {
     "id": "655",
     "dexNum": 655,
+    "spriteId": 655,
     "nameZh": "妖火红狐",
     "pinyinInitials": "yhhh",
     "nameEn": "Delphox",
@@ -11492,6 +12078,7 @@
   {
     "id": "656",
     "dexNum": 656,
+    "spriteId": 656,
     "nameZh": "呱呱泡蛙",
     "pinyinInitials": "ggpw",
     "nameEn": "Froakie",
@@ -11514,6 +12101,7 @@
   {
     "id": "657",
     "dexNum": 657,
+    "spriteId": 657,
     "nameZh": "呱头蛙",
     "pinyinInitials": "gtw",
     "nameEn": "Frogadier",
@@ -11536,6 +12124,7 @@
   {
     "id": "658",
     "dexNum": 658,
+    "spriteId": 658,
     "nameZh": "甲贺忍蛙",
     "pinyinInitials": "jhrw",
     "nameEn": "Greninja",
@@ -11559,6 +12148,7 @@
   {
     "id": "661",
     "dexNum": 661,
+    "spriteId": 661,
     "nameZh": "小箭雀",
     "pinyinInitials": "xjq",
     "nameEn": "Fletchling",
@@ -11582,6 +12172,7 @@
   {
     "id": "662",
     "dexNum": 662,
+    "spriteId": 662,
     "nameZh": "火箭雀",
     "pinyinInitials": "hjq",
     "nameEn": "Fletchinder",
@@ -11608,6 +12199,7 @@
   {
     "id": "663",
     "dexNum": 663,
+    "spriteId": 663,
     "nameZh": "烈箭鹰",
     "pinyinInitials": "ljy",
     "nameEn": "Talonflame",
@@ -11634,6 +12226,7 @@
   {
     "id": "664",
     "dexNum": 664,
+    "spriteId": 664,
     "nameZh": "粉蝶虫",
     "pinyinInitials": "fdc",
     "nameEn": "Scatterbug",
@@ -11657,6 +12250,7 @@
   {
     "id": "665",
     "dexNum": 665,
+    "spriteId": 665,
     "nameZh": "粉蝶蛹",
     "pinyinInitials": "fdy",
     "nameEn": "Spewpa",
@@ -11679,6 +12273,7 @@
   {
     "id": "666",
     "dexNum": 666,
+    "spriteId": 666,
     "nameZh": "彩粉蝶",
     "pinyinInitials": "cfd",
     "nameEn": "Vivillon",
@@ -11703,6 +12298,7 @@
   {
     "id": "667",
     "dexNum": 667,
+    "spriteId": 667,
     "nameZh": "小狮狮",
     "pinyinInitials": "xss",
     "nameEn": "Litleo",
@@ -11727,6 +12323,7 @@
   {
     "id": "668",
     "dexNum": 668,
+    "spriteId": 668,
     "nameZh": "火炎狮",
     "pinyinInitials": "hys",
     "nameEn": "Pyroar",
@@ -11751,6 +12348,7 @@
   {
     "id": "669",
     "dexNum": 669,
+    "spriteId": 669,
     "nameZh": "花蓓蓓",
     "pinyinInitials": "hbb",
     "nameEn": "Flabébé",
@@ -11773,6 +12371,7 @@
   {
     "id": "670",
     "dexNum": 670,
+    "spriteId": 670,
     "nameZh": "花叶蒂",
     "pinyinInitials": "hyd",
     "nameEn": "Floette",
@@ -11795,6 +12394,7 @@
   {
     "id": "671",
     "dexNum": 671,
+    "spriteId": 671,
     "nameZh": "花洁夫人",
     "pinyinInitials": "hjfr",
     "nameEn": "Florges",
@@ -11817,6 +12417,7 @@
   {
     "id": "672",
     "dexNum": 672,
+    "spriteId": 672,
     "nameZh": "坐骑小羊",
     "pinyinInitials": "zqxy",
     "nameEn": "Skiddo",
@@ -11842,6 +12443,7 @@
   {
     "id": "673",
     "dexNum": 673,
+    "spriteId": 673,
     "nameZh": "坐骑山羊",
     "pinyinInitials": "zqsy",
     "nameEn": "Gogoat",
@@ -11867,6 +12469,7 @@
   {
     "id": "677",
     "dexNum": 677,
+    "spriteId": 677,
     "nameZh": "妙喵",
     "pinyinInitials": "mm",
     "nameEn": "Espurr",
@@ -11890,6 +12493,7 @@
   {
     "id": "678",
     "dexNum": 678,
+    "spriteId": 678,
     "nameZh": "超能妙喵",
     "pinyinInitials": "cnmm",
     "nameEn": "Meowstic",
@@ -11913,6 +12517,7 @@
   {
     "id": "686",
     "dexNum": 686,
+    "spriteId": 686,
     "nameZh": "好啦鱿",
     "pinyinInitials": "hly",
     "nameEn": "Inkay",
@@ -11940,6 +12545,7 @@
   {
     "id": "687",
     "dexNum": 687,
+    "spriteId": 687,
     "nameZh": "乌贼王",
     "pinyinInitials": "wzw",
     "nameEn": "Malamar",
@@ -11967,6 +12573,7 @@
   {
     "id": "690",
     "dexNum": 690,
+    "spriteId": 690,
     "nameZh": "垃垃藻",
     "pinyinInitials": "llz",
     "nameEn": "Skrelp",
@@ -11994,6 +12601,7 @@
   {
     "id": "691",
     "dexNum": 691,
+    "spriteId": 691,
     "nameZh": "毒藻龙",
     "pinyinInitials": "dzl",
     "nameEn": "Dragalge",
@@ -12021,6 +12629,7 @@
   {
     "id": "692",
     "dexNum": 692,
+    "spriteId": 692,
     "nameZh": "铁臂枪虾",
     "pinyinInitials": "tbqx",
     "nameEn": "Clauncher",
@@ -12042,6 +12651,7 @@
   {
     "id": "693",
     "dexNum": 693,
+    "spriteId": 693,
     "nameZh": "钢炮臂虾",
     "pinyinInitials": "gpbx",
     "nameEn": "Clawitzer",
@@ -12063,6 +12673,7 @@
   {
     "id": "700",
     "dexNum": 700,
+    "spriteId": 700,
     "nameZh": "仙子伊布",
     "pinyinInitials": "xzyb",
     "nameEn": "Sylveon",
@@ -12082,12 +12693,15 @@
       "妖精皮肤"
     ],
     "raidHazardTags": [
-      "催眠常见"
-    ]
+      "催眠高危",
+      "降攻/威吓"
+    ],
+    "raidNote": "6★坑自带「哈欠 + 撒娇 + 冥想」，妖精皮肤巨声高伤"
   },
   {
     "id": "701",
     "dexNum": 701,
+    "spriteId": 701,
     "nameZh": "摔角鹰人",
     "pinyinInitials": "sjyr",
     "nameEn": "Hawlucha",
@@ -12112,6 +12726,7 @@
   {
     "id": "702",
     "dexNum": 702,
+    "spriteId": 702,
     "nameZh": "咚咚鼠",
     "pinyinInitials": "dds",
     "nameEn": "Dedenne",
@@ -12136,6 +12751,7 @@
   {
     "id": "703",
     "dexNum": 703,
+    "spriteId": 703,
     "nameZh": "小碎钻",
     "pinyinInitials": "xsz",
     "nameEn": "Carbink",
@@ -12159,6 +12775,7 @@
   {
     "id": "704",
     "dexNum": 704,
+    "spriteId": 704,
     "nameZh": "黏黏宝",
     "pinyinInitials": "nnb",
     "nameEn": "Goomy",
@@ -12185,6 +12802,7 @@
   {
     "id": "705",
     "dexNum": 705,
+    "spriteId": 705,
     "nameZh": "黏美儿",
     "pinyinInitials": "nme",
     "nameEn": "Sliggoo",
@@ -12211,6 +12829,7 @@
   {
     "id": "sliggoo-hisui",
     "dexNum": 705,
+    "spriteId": 10241,
     "nameZh": "黏美儿(洗翠的样子)",
     "pinyinInitials": "nmexcdyz,xcnme",
     "nameEn": "Sliggoo-Hisui",
@@ -12238,6 +12857,7 @@
   {
     "id": "706",
     "dexNum": 706,
+    "spriteId": 706,
     "nameZh": "黏美龙",
     "pinyinInitials": "nml",
     "nameEn": "Goodra",
@@ -12258,12 +12878,15 @@
       "黏滑"
     ],
     "raidHazardTags": [
-      "食草"
+      "食草",
+      "降攻/威吓",
+      "改天气常见"
     ]
   },
   {
     "id": "goodra-hisui",
     "dexNum": 706,
+    "spriteId": 10242,
     "nameZh": "黏美龙(洗翠的样子)",
     "pinyinInitials": "nmlxcdyz,xcnml",
     "nameEn": "Goodra-Hisui",
@@ -12285,12 +12908,15 @@
       "黏滑"
     ],
     "raidHazardTags": [
-      "食草"
+      "食草",
+      "降攻/威吓",
+      "改天气常见"
     ]
   },
   {
     "id": "707",
     "dexNum": 707,
+    "spriteId": 707,
     "nameZh": "钥圈儿",
     "pinyinInitials": "yqe",
     "nameEn": "Klefki",
@@ -12311,12 +12937,14 @@
       "魔术师"
     ],
     "raidHazardTags": [
-      "欺诈常见"
-    ]
+      "欺诈高危"
+    ],
+    "raidNote": "6★坑自带「欺诈 + 电磁波」，严禁高物攻手"
   },
   {
     "id": "708",
     "dexNum": 708,
+    "spriteId": 708,
     "nameZh": "小木灵",
     "pinyinInitials": "xml",
     "nameEn": "Phantump",
@@ -12341,6 +12969,7 @@
   {
     "id": "709",
     "dexNum": 709,
+    "spriteId": 709,
     "nameZh": "朽木妖",
     "pinyinInitials": "xmy",
     "nameEn": "Trevenant",
@@ -12365,6 +12994,7 @@
   {
     "id": "712",
     "dexNum": 712,
+    "spriteId": 712,
     "nameZh": "冰宝",
     "pinyinInitials": "bb",
     "nameEn": "Bergmite",
@@ -12388,6 +13018,7 @@
   {
     "id": "713",
     "dexNum": 713,
+    "spriteId": 713,
     "nameZh": "冰岩怪",
     "pinyinInitials": "byg",
     "nameEn": "Avalugg",
@@ -12411,6 +13042,7 @@
   {
     "id": "avalugg-hisui",
     "dexNum": 713,
+    "spriteId": 10243,
     "nameZh": "冰岩怪(洗翠的样子)",
     "pinyinInitials": "bygxcdyz,xcbyg",
     "nameEn": "Avalugg-Hisui",
@@ -12435,6 +13067,7 @@
   {
     "id": "714",
     "dexNum": 714,
+    "spriteId": 714,
     "nameZh": "嗡蝠",
     "pinyinInitials": "wf",
     "nameEn": "Noibat",
@@ -12459,6 +13092,7 @@
   {
     "id": "715",
     "dexNum": 715,
+    "spriteId": 715,
     "nameZh": "音波龙",
     "pinyinInitials": "ybl",
     "nameEn": "Noivern",
@@ -12483,6 +13117,7 @@
   {
     "id": "719",
     "dexNum": 719,
+    "spriteId": 719,
     "nameZh": "蒂安希",
     "pinyinInitials": "dax",
     "nameEn": "Diancie",
@@ -12505,6 +13140,7 @@
   {
     "id": "720",
     "dexNum": 720,
+    "spriteId": 720,
     "nameZh": "胡帕",
     "pinyinInitials": "hp",
     "nameEn": "Hoopa",
@@ -12527,6 +13163,7 @@
   {
     "id": "721",
     "dexNum": 721,
+    "spriteId": 721,
     "nameZh": "波尔凯尼恩",
     "pinyinInitials": "bekne",
     "nameEn": "Volcanion",
@@ -12552,6 +13189,7 @@
   {
     "id": "722",
     "dexNum": 722,
+    "spriteId": 722,
     "nameZh": "木木枭",
     "pinyinInitials": "mmx",
     "nameEn": "Rowlet",
@@ -12575,6 +13213,7 @@
   {
     "id": "723",
     "dexNum": 723,
+    "spriteId": 723,
     "nameZh": "投羽枭",
     "pinyinInitials": "tyx",
     "nameEn": "Dartrix",
@@ -12598,6 +13237,7 @@
   {
     "id": "724",
     "dexNum": 724,
+    "spriteId": 724,
     "nameZh": "狙射树枭",
     "pinyinInitials": "jssx",
     "nameEn": "Decidueye",
@@ -12621,6 +13261,7 @@
   {
     "id": "decidueye-hisui",
     "dexNum": 724,
+    "spriteId": 10244,
     "nameZh": "狙射树枭(洗翠的样子)",
     "pinyinInitials": "jssxxcdyz,xcjssx",
     "nameEn": "Decidueye-Hisui",
@@ -12644,6 +13285,7 @@
   {
     "id": "725",
     "dexNum": 725,
+    "spriteId": 725,
     "nameZh": "火斑喵",
     "pinyinInitials": "hbm",
     "nameEn": "Litten",
@@ -12663,12 +13305,13 @@
       "威吓"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "726",
     "dexNum": 726,
+    "spriteId": 726,
     "nameZh": "炎热喵",
     "pinyinInitials": "yrm",
     "nameEn": "Torracat",
@@ -12688,12 +13331,13 @@
       "威吓"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "727",
     "dexNum": 727,
+    "spriteId": 727,
     "nameZh": "炽焰咆哮虎",
     "pinyinInitials": "cypxh",
     "nameEn": "Incineroar",
@@ -12714,12 +13358,13 @@
       "威吓"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "728",
     "dexNum": 728,
+    "spriteId": 728,
     "nameZh": "球球海狮",
     "pinyinInitials": "qqhs",
     "nameEn": "Popplio",
@@ -12742,6 +13387,7 @@
   {
     "id": "729",
     "dexNum": 729,
+    "spriteId": 729,
     "nameZh": "花漾海狮",
     "pinyinInitials": "hyhs",
     "nameEn": "Brionne",
@@ -12764,6 +13410,7 @@
   {
     "id": "730",
     "dexNum": 730,
+    "spriteId": 730,
     "nameZh": "西狮海壬",
     "pinyinInitials": "xshr",
     "nameEn": "Primarina",
@@ -12782,11 +13429,15 @@
     "abilities": [
       "激流",
       "湿润之声"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "731",
     "dexNum": 731,
+    "spriteId": 731,
     "nameZh": "小笃儿",
     "pinyinInitials": "xde",
     "nameEn": "Pikipek",
@@ -12811,6 +13462,7 @@
   {
     "id": "732",
     "dexNum": 732,
+    "spriteId": 732,
     "nameZh": "喇叭啄鸟",
     "pinyinInitials": "lbzn",
     "nameEn": "Trumbeak",
@@ -12835,6 +13487,7 @@
   {
     "id": "733",
     "dexNum": 733,
+    "spriteId": 733,
     "nameZh": "铳嘴大鸟",
     "pinyinInitials": "czdn",
     "nameEn": "Toucannon",
@@ -12859,6 +13512,7 @@
   {
     "id": "734",
     "dexNum": 734,
+    "spriteId": 734,
     "nameZh": "猫鼬少",
     "pinyinInitials": "mys",
     "nameEn": "Yungoos",
@@ -12882,6 +13536,7 @@
   {
     "id": "735",
     "dexNum": 735,
+    "spriteId": 735,
     "nameZh": "猫鼬探长",
     "pinyinInitials": "mytc",
     "nameEn": "Gumshoos",
@@ -12905,6 +13560,7 @@
   {
     "id": "736",
     "dexNum": 736,
+    "spriteId": 736,
     "nameZh": "强颚鸡母虫",
     "pinyinInitials": "qejmc",
     "nameEn": "Grubbin",
@@ -12926,6 +13582,7 @@
   {
     "id": "737",
     "dexNum": 737,
+    "spriteId": 737,
     "nameZh": "虫电宝",
     "pinyinInitials": "cdb",
     "nameEn": "Charjabug",
@@ -12948,6 +13605,7 @@
   {
     "id": "738",
     "dexNum": 738,
+    "spriteId": 738,
     "nameZh": "锹农炮虫",
     "pinyinInitials": "qnpc",
     "nameEn": "Vikavolt",
@@ -12973,6 +13631,7 @@
   {
     "id": "739",
     "dexNum": 739,
+    "spriteId": 739,
     "nameZh": "好胜蟹",
     "pinyinInitials": "hsx",
     "nameEn": "Crabrawler",
@@ -12996,6 +13655,7 @@
   {
     "id": "740",
     "dexNum": 740,
+    "spriteId": 740,
     "nameZh": "好胜毛蟹",
     "pinyinInitials": "hsmx",
     "nameEn": "Crabominable",
@@ -13020,6 +13680,7 @@
   {
     "id": "741",
     "dexNum": 741,
+    "spriteId": 741,
     "nameZh": "花舞鸟",
     "pinyinInitials": "hwn",
     "nameEn": "Oricorio",
@@ -13042,6 +13703,7 @@
   {
     "id": "oricorio-pau",
     "dexNum": 741,
+    "spriteId": 10124,
     "nameZh": "花舞鸟(呼啦呼啦)",
     "pinyinInitials": "hwnhlhl",
     "nameEn": "Oricorio-Pa-u",
@@ -13064,6 +13726,7 @@
   {
     "id": "oricorio-pom-pom",
     "dexNum": 741,
+    "spriteId": 10123,
     "nameZh": "花舞鸟(啪滋啪滋)",
     "pinyinInitials": "hwnpzpz",
     "nameEn": "Oricorio-Pom-Pom",
@@ -13086,6 +13749,7 @@
   {
     "id": "oricorio-sensu",
     "dexNum": 741,
+    "spriteId": 10125,
     "nameZh": "花舞鸟(轻盈轻盈)",
     "pinyinInitials": "hwnqyqy",
     "nameEn": "Oricorio-Sensu",
@@ -13108,6 +13772,7 @@
   {
     "id": "742",
     "dexNum": 742,
+    "spriteId": 742,
     "nameZh": "萌虻",
     "pinyinInitials": "mm",
     "nameEn": "Cutiefly",
@@ -13132,6 +13797,7 @@
   {
     "id": "743",
     "dexNum": 743,
+    "spriteId": 743,
     "nameZh": "蝶结萌虻",
     "pinyinInitials": "djmm",
     "nameEn": "Ribombee",
@@ -13156,6 +13822,7 @@
   {
     "id": "744",
     "dexNum": 744,
+    "spriteId": 744,
     "nameZh": "岩狗狗",
     "pinyinInitials": "ygg",
     "nameEn": "Rockruff",
@@ -13179,6 +13846,7 @@
   {
     "id": "745",
     "dexNum": 745,
+    "spriteId": 745,
     "nameZh": "鬃岩狼人",
     "pinyinInitials": "zylr",
     "nameEn": "Lycanroc",
@@ -13202,6 +13870,7 @@
   {
     "id": "lycanroc-dusk",
     "dexNum": 745,
+    "spriteId": 10152,
     "nameZh": "鬃岩狼人(黄昏)",
     "pinyinInitials": "zylrhh",
     "nameEn": "Lycanroc-Dusk",
@@ -13223,6 +13892,7 @@
   {
     "id": "lycanroc-midnight",
     "dexNum": 745,
+    "spriteId": 10126,
     "nameZh": "鬃岩狼人(黑夜)",
     "pinyinInitials": "zylrhy",
     "nameEn": "Lycanroc-Midnight",
@@ -13246,6 +13916,7 @@
   {
     "id": "747",
     "dexNum": 747,
+    "spriteId": 747,
     "nameZh": "好坏星",
     "pinyinInitials": "hhx",
     "nameEn": "Mareanie",
@@ -13270,6 +13941,7 @@
   {
     "id": "748",
     "dexNum": 748,
+    "spriteId": 748,
     "nameZh": "超坏星",
     "pinyinInitials": "chx",
     "nameEn": "Toxapex",
@@ -13291,13 +13963,15 @@
       "再生力"
     ],
     "raidHazardTags": [
-      "欺诈常见",
-      "黑雾/清烟常见"
-    ]
+      "降攻/威吓",
+      "清强化高危"
+    ],
+    "raidNote": "6★坑自带「冷水 + 黑雾 + 碉堡」，物理接触易中毒"
   },
   {
     "id": "749",
     "dexNum": 749,
+    "spriteId": 749,
     "nameZh": "泥驴仔",
     "pinyinInitials": "nlz",
     "nameEn": "Mudbray",
@@ -13324,6 +13998,7 @@
   {
     "id": "750",
     "dexNum": 750,
+    "spriteId": 750,
     "nameZh": "重泥挽马",
     "pinyinInitials": "znwm",
     "nameEn": "Mudsdale",
@@ -13350,6 +14025,7 @@
   {
     "id": "751",
     "dexNum": 751,
+    "spriteId": 751,
     "nameZh": "滴蛛",
     "pinyinInitials": "dz",
     "nameEn": "Dewpider",
@@ -13376,6 +14052,7 @@
   {
     "id": "752",
     "dexNum": 752,
+    "spriteId": 752,
     "nameZh": "滴蛛霸",
     "pinyinInitials": "dzb",
     "nameEn": "Araquanid",
@@ -13402,6 +14079,7 @@
   {
     "id": "753",
     "dexNum": 753,
+    "spriteId": 753,
     "nameZh": "伪螳草",
     "pinyinInitials": "wtc",
     "nameEn": "Fomantis",
@@ -13427,6 +14105,7 @@
   {
     "id": "754",
     "dexNum": 754,
+    "spriteId": 754,
     "nameZh": "兰螳花",
     "pinyinInitials": "lth",
     "nameEn": "Lurantis",
@@ -13452,6 +14131,7 @@
   {
     "id": "757",
     "dexNum": 757,
+    "spriteId": 757,
     "nameZh": "夜盗火蜥",
     "pinyinInitials": "ydhx",
     "nameEn": "Salandit",
@@ -13475,6 +14155,7 @@
   {
     "id": "758",
     "dexNum": 758,
+    "spriteId": 758,
     "nameZh": "焰后蜥",
     "pinyinInitials": "yhx",
     "nameEn": "Salazzle",
@@ -13498,6 +14179,7 @@
   {
     "id": "761",
     "dexNum": 761,
+    "spriteId": 761,
     "nameZh": "甜竹竹",
     "pinyinInitials": "tzz",
     "nameEn": "Bounsweet",
@@ -13521,6 +14203,7 @@
   {
     "id": "762",
     "dexNum": 762,
+    "spriteId": 762,
     "nameZh": "甜舞妮",
     "pinyinInitials": "twn",
     "nameEn": "Steenee",
@@ -13544,6 +14227,7 @@
   {
     "id": "763",
     "dexNum": 763,
+    "spriteId": 763,
     "nameZh": "甜冷美后",
     "pinyinInitials": "tlmh",
     "nameEn": "Tsareena",
@@ -13567,6 +14251,7 @@
   {
     "id": "764",
     "dexNum": 764,
+    "spriteId": 764,
     "nameZh": "花疗环环",
     "pinyinInitials": "hlhh",
     "nameEn": "Comfey",
@@ -13590,6 +14275,7 @@
   {
     "id": "765",
     "dexNum": 765,
+    "spriteId": 765,
     "nameZh": "智挥猩",
     "pinyinInitials": "zhx",
     "nameEn": "Oranguru",
@@ -13609,11 +14295,15 @@
       "精神力",
       "心灵感应",
       "共生"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "766",
     "dexNum": 766,
+    "spriteId": 766,
     "nameZh": "投掷猴",
     "pinyinInitials": "tzh",
     "nameEn": "Passimian",
@@ -13639,6 +14329,7 @@
   {
     "id": "769",
     "dexNum": 769,
+    "spriteId": 769,
     "nameZh": "沙丘娃",
     "pinyinInitials": "sqw",
     "nameEn": "Sandygast",
@@ -13662,6 +14353,7 @@
   {
     "id": "770",
     "dexNum": 770,
+    "spriteId": 770,
     "nameZh": "噬沙堡爷",
     "pinyinInitials": "ssby",
     "nameEn": "Palossand",
@@ -13685,6 +14377,7 @@
   {
     "id": "774",
     "dexNum": 774,
+    "spriteId": 774,
     "nameZh": "小陨星",
     "pinyinInitials": "xyx",
     "nameEn": "Minior",
@@ -13707,6 +14400,7 @@
   {
     "id": "775",
     "dexNum": 775,
+    "spriteId": 775,
     "nameZh": "树枕尾熊",
     "pinyinInitials": "szwx",
     "nameEn": "Komala",
@@ -13725,12 +14419,13 @@
       "绝对睡眠"
     ],
     "raidHazardTags": [
-      "催眠常见"
+      "催眠高危"
     ]
   },
   {
     "id": "778",
     "dexNum": 778,
+    "spriteId": 778,
     "nameZh": "谜拟丘",
     "pinyinInitials": "mnq",
     "nameEn": "Mimikyu",
@@ -13753,6 +14448,7 @@
   {
     "id": "779",
     "dexNum": 779,
+    "spriteId": 779,
     "nameZh": "磨牙彩皮鱼",
     "pinyinInitials": "mycpy",
     "nameEn": "Bruxish",
@@ -13777,6 +14473,7 @@
   {
     "id": "782",
     "dexNum": 782,
+    "spriteId": 782,
     "nameZh": "心鳞宝",
     "pinyinInitials": "xlb",
     "nameEn": "Jangmo-o",
@@ -13800,6 +14497,7 @@
   {
     "id": "783",
     "dexNum": 783,
+    "spriteId": 783,
     "nameZh": "鳞甲龙",
     "pinyinInitials": "ljl",
     "nameEn": "Hakamo-o",
@@ -13824,6 +14522,7 @@
   {
     "id": "784",
     "dexNum": 784,
+    "spriteId": 784,
     "nameZh": "杖尾鳞甲龙",
     "pinyinInitials": "zwljl",
     "nameEn": "Kommo-o",
@@ -13845,12 +14544,13 @@
       "防尘"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "789",
     "dexNum": 789,
+    "spriteId": 789,
     "nameZh": "科斯莫古",
     "pinyinInitials": "ksmg",
     "nameEn": "Cosmog",
@@ -13875,6 +14575,7 @@
   {
     "id": "790",
     "dexNum": 790,
+    "spriteId": 790,
     "nameZh": "科斯莫姆",
     "pinyinInitials": "ksmm",
     "nameEn": "Cosmoem",
@@ -13896,6 +14597,7 @@
   {
     "id": "791",
     "dexNum": 791,
+    "spriteId": 791,
     "nameZh": "索尔迦雷欧",
     "pinyinInitials": "sejlo",
     "nameEn": "Solgaleo",
@@ -13918,6 +14620,7 @@
   {
     "id": "792",
     "dexNum": 792,
+    "spriteId": 792,
     "nameZh": "露奈雅拉",
     "pinyinInitials": "lnyl",
     "nameEn": "Lunala",
@@ -13940,6 +14643,7 @@
   {
     "id": "800",
     "dexNum": 800,
+    "spriteId": 800,
     "nameZh": "奈克洛兹玛",
     "pinyinInitials": "nklzm",
     "nameEn": "Necrozma",
@@ -13961,6 +14665,7 @@
   {
     "id": "801",
     "dexNum": 801,
+    "spriteId": 801,
     "nameZh": "玛机雅娜",
     "pinyinInitials": "mjyn",
     "nameEn": "Magearna",
@@ -13983,6 +14688,7 @@
   {
     "id": "810",
     "dexNum": 810,
+    "spriteId": 810,
     "nameZh": "敲音猴",
     "pinyinInitials": "qyh",
     "nameEn": "Grookey",
@@ -14005,6 +14711,7 @@
   {
     "id": "811",
     "dexNum": 811,
+    "spriteId": 811,
     "nameZh": "啪咚猴",
     "pinyinInitials": "pdh",
     "nameEn": "Thwackey",
@@ -14027,6 +14734,7 @@
   {
     "id": "812",
     "dexNum": 812,
+    "spriteId": 812,
     "nameZh": "轰擂金刚猩",
     "pinyinInitials": "hljgx",
     "nameEn": "Rillaboom",
@@ -14049,6 +14757,7 @@
   {
     "id": "813",
     "dexNum": 813,
+    "spriteId": 813,
     "nameZh": "炎兔儿",
     "pinyinInitials": "yte",
     "nameEn": "Scorbunny",
@@ -14071,6 +14780,7 @@
   {
     "id": "814",
     "dexNum": 814,
+    "spriteId": 814,
     "nameZh": "腾蹴小将",
     "pinyinInitials": "tcxj",
     "nameEn": "Raboot",
@@ -14093,6 +14803,7 @@
   {
     "id": "815",
     "dexNum": 815,
+    "spriteId": 815,
     "nameZh": "闪焰王牌",
     "pinyinInitials": "sywp",
     "nameEn": "Cinderace",
@@ -14110,11 +14821,15 @@
     "abilities": [
       "猛火",
       "自由者"
+    ],
+    "raidHazardTags": [
+      "鬼火高危"
     ]
   },
   {
     "id": "816",
     "dexNum": 816,
+    "spriteId": 816,
     "nameZh": "泪眼蜥",
     "pinyinInitials": "lyx",
     "nameEn": "Sobble",
@@ -14137,6 +14852,7 @@
   {
     "id": "817",
     "dexNum": 817,
+    "spriteId": 817,
     "nameZh": "变涩蜥",
     "pinyinInitials": "bsx",
     "nameEn": "Drizzile",
@@ -14159,6 +14875,7 @@
   {
     "id": "818",
     "dexNum": 818,
+    "spriteId": 818,
     "nameZh": "千面避役",
     "pinyinInitials": "qmby",
     "nameEn": "Inteleon",
@@ -14176,14 +14893,12 @@
     "abilities": [
       "激流",
       "狙击手"
-    ],
-    "raidHazardTags": [
-      "催眠常见"
     ]
   },
   {
     "id": "819",
     "dexNum": 819,
+    "spriteId": 819,
     "nameZh": "贪心栗鼠",
     "pinyinInitials": "txls",
     "nameEn": "Skwovet",
@@ -14206,6 +14921,7 @@
   {
     "id": "820",
     "dexNum": 820,
+    "spriteId": 820,
     "nameZh": "藏饱栗鼠",
     "pinyinInitials": "cbls",
     "nameEn": "Greedent",
@@ -14228,6 +14944,7 @@
   {
     "id": "821",
     "dexNum": 821,
+    "spriteId": 821,
     "nameZh": "稚山雀",
     "pinyinInitials": "zsq",
     "nameEn": "Rookidee",
@@ -14251,6 +14968,7 @@
   {
     "id": "822",
     "dexNum": 822,
+    "spriteId": 822,
     "nameZh": "蓝鸦",
     "pinyinInitials": "ly",
     "nameEn": "Corvisquire",
@@ -14274,6 +14992,7 @@
   {
     "id": "823",
     "dexNum": 823,
+    "spriteId": 823,
     "nameZh": "钢铠鸦",
     "pinyinInitials": "gky",
     "nameEn": "Corviknight",
@@ -14295,12 +15014,15 @@
       "镜甲"
     ],
     "raidHazardTags": [
-      "不服输/好胜/镜甲"
-    ]
+      "不服输/好胜/镜甲",
+      "清强化高危"
+    ],
+    "raidNote": "自带「镜甲 + 铁壁 + 挑衅 + 扑击」，严禁对其使用降能力招"
   },
   {
     "id": "833",
     "dexNum": 833,
+    "spriteId": 833,
     "nameZh": "咬咬龟",
     "pinyinInitials": "yyg",
     "nameEn": "Chewtle",
@@ -14324,6 +15046,7 @@
   {
     "id": "834",
     "dexNum": 834,
+    "spriteId": 834,
     "nameZh": "暴噬龟",
     "pinyinInitials": "bsg",
     "nameEn": "Drednaw",
@@ -14348,6 +15071,7 @@
   {
     "id": "837",
     "dexNum": 837,
+    "spriteId": 837,
     "nameZh": "小炭仔",
     "pinyinInitials": "xtz",
     "nameEn": "Rolycoly",
@@ -14375,6 +15099,7 @@
   {
     "id": "838",
     "dexNum": 838,
+    "spriteId": 838,
     "nameZh": "大炭车",
     "pinyinInitials": "dtc",
     "nameEn": "Carkol",
@@ -14403,6 +15128,7 @@
   {
     "id": "839",
     "dexNum": 839,
+    "spriteId": 839,
     "nameZh": "巨炭山",
     "pinyinInitials": "jts",
     "nameEn": "Coalossal",
@@ -14431,6 +15157,7 @@
   {
     "id": "840",
     "dexNum": 840,
+    "spriteId": 840,
     "nameZh": "啃果虫",
     "pinyinInitials": "kgc",
     "nameEn": "Applin",
@@ -14455,6 +15182,7 @@
   {
     "id": "841",
     "dexNum": 841,
+    "spriteId": 841,
     "nameZh": "苹裹龙",
     "pinyinInitials": "pgl",
     "nameEn": "Flapple",
@@ -14479,6 +15207,7 @@
   {
     "id": "842",
     "dexNum": 842,
+    "spriteId": 842,
     "nameZh": "丰蜜龙",
     "pinyinInitials": "fml",
     "nameEn": "Appletun",
@@ -14506,6 +15235,7 @@
   {
     "id": "843",
     "dexNum": 843,
+    "spriteId": 843,
     "nameZh": "沙包蛇",
     "pinyinInitials": "sbs",
     "nameEn": "Silicobra",
@@ -14529,6 +15259,7 @@
   {
     "id": "844",
     "dexNum": 844,
+    "spriteId": 844,
     "nameZh": "沙螺蟒",
     "pinyinInitials": "slm",
     "nameEn": "Sandaconda",
@@ -14547,11 +15278,15 @@
       "吐沙",
       "蜕皮",
       "沙隐"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "845",
     "dexNum": 845,
+    "spriteId": 845,
     "nameZh": "古月鸟",
     "pinyinInitials": "gyn",
     "nameEn": "Cramorant",
@@ -14574,6 +15309,7 @@
   {
     "id": "846",
     "dexNum": 846,
+    "spriteId": 846,
     "nameZh": "刺梭鱼",
     "pinyinInitials": "csy",
     "nameEn": "Arrokuda",
@@ -14596,6 +15332,7 @@
   {
     "id": "847",
     "dexNum": 847,
+    "spriteId": 847,
     "nameZh": "戽斗尖梭",
     "pinyinInitials": "hdjs",
     "nameEn": "Barraskewda",
@@ -14618,6 +15355,7 @@
   {
     "id": "848",
     "dexNum": 848,
+    "spriteId": 848,
     "nameZh": "电音婴",
     "pinyinInitials": "dyy",
     "nameEn": "Toxel",
@@ -14645,6 +15383,7 @@
   {
     "id": "849",
     "dexNum": 849,
+    "spriteId": 849,
     "nameZh": "颤弦蝾螈",
     "pinyinInitials": "cxry",
     "nameEn": "Toxtricity",
@@ -14669,6 +15408,7 @@
   {
     "id": "toxtricity-low-key",
     "dexNum": 849,
+    "spriteId": 10184,
     "nameZh": "颤弦蝾螈(低调)",
     "pinyinInitials": "cxrydd",
     "nameEn": "Toxtricity-Low-Key",
@@ -14693,6 +15433,7 @@
   {
     "id": "854",
     "dexNum": 854,
+    "spriteId": 854,
     "nameZh": "来悲茶",
     "pinyinInitials": "lbc",
     "nameEn": "Sinistea",
@@ -14715,6 +15456,7 @@
   {
     "id": "855",
     "dexNum": 855,
+    "spriteId": 855,
     "nameZh": "怖思壶",
     "pinyinInitials": "bsh",
     "nameEn": "Polteageist",
@@ -14737,6 +15479,7 @@
   {
     "id": "856",
     "dexNum": 856,
+    "spriteId": 856,
     "nameZh": "迷布莉姆",
     "pinyinInitials": "mblm",
     "nameEn": "Hatenna",
@@ -14763,6 +15506,7 @@
   {
     "id": "857",
     "dexNum": 857,
+    "spriteId": 857,
     "nameZh": "提布莉姆",
     "pinyinInitials": "tblm",
     "nameEn": "Hattrem",
@@ -14789,6 +15533,7 @@
   {
     "id": "858",
     "dexNum": 858,
+    "spriteId": 858,
     "nameZh": "布莉姆温",
     "pinyinInitials": "blmw",
     "nameEn": "Hatterene",
@@ -14810,12 +15555,15 @@
       "魔法镜"
     ],
     "raidHazardTags": [
-      "魔法镜"
-    ]
+      "魔法镜",
+      "催眠高危"
+    ],
+    "raidNote": "隐藏特性「魔法镜」反弹一切变化招式，仅可用酸液炸弹破防"
   },
   {
     "id": "859",
     "dexNum": 859,
+    "spriteId": 859,
     "nameZh": "捣蛋小妖",
     "pinyinInitials": "ddxy",
     "nameEn": "Impidimp",
@@ -14840,6 +15588,7 @@
   {
     "id": "860",
     "dexNum": 860,
+    "spriteId": 860,
     "nameZh": "诈唬魔",
     "pinyinInitials": "zhm",
     "nameEn": "Morgrem",
@@ -14864,6 +15613,7 @@
   {
     "id": "861",
     "dexNum": 861,
+    "spriteId": 861,
     "nameZh": "长毛巨魔",
     "pinyinInitials": "cmjm",
     "nameEn": "Grimmsnarl",
@@ -14885,12 +15635,13 @@
       "顺手牵羊"
     ],
     "raidHazardTags": [
-      "欺诈常见"
+      "欺诈高危"
     ]
   },
   {
     "id": "868",
     "dexNum": 868,
+    "spriteId": 868,
     "nameZh": "小仙奶",
     "pinyinInitials": "xxn",
     "nameEn": "Milcery",
@@ -14913,6 +15664,7 @@
   {
     "id": "869",
     "dexNum": 869,
+    "spriteId": 869,
     "nameZh": "霜奶仙",
     "pinyinInitials": "snx",
     "nameEn": "Alcremie",
@@ -14935,6 +15687,7 @@
   {
     "id": "870",
     "dexNum": 870,
+    "spriteId": 870,
     "nameZh": "列阵兵",
     "pinyinInitials": "lzb",
     "nameEn": "Falinks",
@@ -14960,6 +15713,7 @@
   {
     "id": "871",
     "dexNum": 871,
+    "spriteId": 871,
     "nameZh": "啪嚓海胆",
     "pinyinInitials": "pchd",
     "nameEn": "Pincurchin",
@@ -14985,6 +15739,7 @@
   {
     "id": "872",
     "dexNum": 872,
+    "spriteId": 872,
     "nameZh": "雪吞虫",
     "pinyinInitials": "xtc",
     "nameEn": "Snom",
@@ -15008,6 +15763,7 @@
   {
     "id": "873",
     "dexNum": 873,
+    "spriteId": 873,
     "nameZh": "雪绒蛾",
     "pinyinInitials": "xre",
     "nameEn": "Frosmoth",
@@ -15031,6 +15787,7 @@
   {
     "id": "874",
     "dexNum": 874,
+    "spriteId": 874,
     "nameZh": "巨石丁",
     "pinyinInitials": "jsd",
     "nameEn": "Stonjourner",
@@ -15052,6 +15809,7 @@
   {
     "id": "875",
     "dexNum": 875,
+    "spriteId": 875,
     "nameZh": "冰砌鹅",
     "pinyinInitials": "bqe",
     "nameEn": "Eiscue",
@@ -15073,6 +15831,7 @@
   {
     "id": "876",
     "dexNum": 876,
+    "spriteId": 876,
     "nameZh": "爱管侍",
     "pinyinInitials": "ags",
     "nameEn": "Indeedee",
@@ -15097,6 +15856,7 @@
   {
     "id": "877",
     "dexNum": 877,
+    "spriteId": 877,
     "nameZh": "莫鲁贝可",
     "pinyinInitials": "mlbk",
     "nameEn": "Morpeko",
@@ -15119,6 +15879,7 @@
   {
     "id": "878",
     "dexNum": 878,
+    "spriteId": 878,
     "nameZh": "铜象",
     "pinyinInitials": "tx",
     "nameEn": "Cufant",
@@ -15141,6 +15902,7 @@
   {
     "id": "879",
     "dexNum": 879,
+    "spriteId": 879,
     "nameZh": "大王铜象",
     "pinyinInitials": "dwtx",
     "nameEn": "Copperajah",
@@ -15158,11 +15920,15 @@
     "abilities": [
       "强行",
       "重金属"
+    ],
+    "raidHazardTags": [
+      "催眠高危"
     ]
   },
   {
     "id": "884",
     "dexNum": 884,
+    "spriteId": 884,
     "nameZh": "铝钢龙",
     "pinyinInitials": "lgl",
     "nameEn": "Duraludon",
@@ -15187,6 +15953,7 @@
   {
     "id": "885",
     "dexNum": 885,
+    "spriteId": 885,
     "nameZh": "多龙梅西亚",
     "pinyinInitials": "dlmxy",
     "nameEn": "Dreepy",
@@ -15211,6 +15978,7 @@
   {
     "id": "886",
     "dexNum": 886,
+    "spriteId": 886,
     "nameZh": "多龙奇",
     "pinyinInitials": "dlq",
     "nameEn": "Drakloak",
@@ -15235,6 +16003,7 @@
   {
     "id": "887",
     "dexNum": 887,
+    "spriteId": 887,
     "nameZh": "多龙巴鲁托",
     "pinyinInitials": "dlblt",
     "nameEn": "Dragapult",
@@ -15256,13 +16025,14 @@
       "咒术之躯"
     ],
     "raidHazardTags": [
-      "鬼火常见",
-      "广域破坏/威吓"
+      "鬼火高危",
+      "降攻/威吓"
     ]
   },
   {
     "id": "888",
     "dexNum": 888,
+    "spriteId": 888,
     "nameZh": "苍响",
     "pinyinInitials": "cx",
     "nameEn": "Zacian",
@@ -15284,6 +16054,7 @@
   {
     "id": "889",
     "dexNum": 889,
+    "spriteId": 889,
     "nameZh": "藏玛然特",
     "pinyinInitials": "cmrt",
     "nameEn": "Zamazenta",
@@ -15305,6 +16076,7 @@
   {
     "id": "890",
     "dexNum": 890,
+    "spriteId": 890,
     "nameZh": "无极汰那",
     "pinyinInitials": "wjtn",
     "nameEn": "Eternatus",
@@ -15327,6 +16099,7 @@
   {
     "id": "891",
     "dexNum": 891,
+    "spriteId": 891,
     "nameZh": "熊徒弟",
     "pinyinInitials": "xtd",
     "nameEn": "Kubfu",
@@ -15348,6 +16121,7 @@
   {
     "id": "892",
     "dexNum": 892,
+    "spriteId": 892,
     "nameZh": "武道熊师",
     "pinyinInitials": "wdxs",
     "nameEn": "Urshifu",
@@ -15370,6 +16144,7 @@
   {
     "id": "urshifu-rapid-strike",
     "dexNum": 892,
+    "spriteId": 10191,
     "nameZh": "连击流武道熊师",
     "pinyinInitials": "ljlwdxs",
     "nameEn": "Urshifu-Rapid-Strike",
@@ -15392,6 +16167,7 @@
   {
     "id": "893",
     "dexNum": 893,
+    "spriteId": 893,
     "nameZh": "萨戮德",
     "pinyinInitials": "sld",
     "nameEn": "Zarude",
@@ -15414,6 +16190,7 @@
   {
     "id": "894",
     "dexNum": 894,
+    "spriteId": 894,
     "nameZh": "雷吉艾勒奇",
     "pinyinInitials": "ljalq",
     "nameEn": "Regieleki",
@@ -15435,6 +16212,7 @@
   {
     "id": "895",
     "dexNum": 895,
+    "spriteId": 895,
     "nameZh": "雷吉铎拉戈",
     "pinyinInitials": "ljdlg",
     "nameEn": "Regidrago",
@@ -15456,6 +16234,7 @@
   {
     "id": "896",
     "dexNum": 896,
+    "spriteId": 896,
     "nameZh": "雪暴马",
     "pinyinInitials": "xbm",
     "nameEn": "Glastrier",
@@ -15477,6 +16256,7 @@
   {
     "id": "897",
     "dexNum": 897,
+    "spriteId": 897,
     "nameZh": "灵幽马",
     "pinyinInitials": "lym",
     "nameEn": "Spectrier",
@@ -15498,6 +16278,7 @@
   {
     "id": "898",
     "dexNum": 898,
+    "spriteId": 898,
     "nameZh": "蕾冠王",
     "pinyinInitials": "lgw",
     "nameEn": "Calyrex",
@@ -15520,6 +16301,7 @@
   {
     "id": "calyrex-ice",
     "dexNum": 898,
+    "spriteId": 10193,
     "nameZh": "骑白马蕾冠王",
     "pinyinInitials": "qbmlgw",
     "nameEn": "Calyrex-Ice-Rider",
@@ -15542,6 +16324,7 @@
   {
     "id": "calyrex-shadow",
     "dexNum": 898,
+    "spriteId": 10194,
     "nameZh": "骑黑马蕾冠王",
     "pinyinInitials": "qhmlgw",
     "nameEn": "Calyrex-Shadow-Rider",
@@ -15564,6 +16347,7 @@
   {
     "id": "899",
     "dexNum": 899,
+    "spriteId": 899,
     "nameZh": "诡角鹿",
     "pinyinInitials": "gjl",
     "nameEn": "Wyrdeer",
@@ -15585,13 +16369,14 @@
       "食草"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓",
+      "降攻/威吓",
       "食草"
     ]
   },
   {
     "id": "900",
     "dexNum": 900,
+    "spriteId": 900,
     "nameZh": "劈斧螳螂",
     "pinyinInitials": "pftl",
     "nameEn": "Kleavor",
@@ -15616,6 +16401,7 @@
   {
     "id": "901",
     "dexNum": 901,
+    "spriteId": 901,
     "nameZh": "月月熊",
     "pinyinInitials": "yyx",
     "nameEn": "Ursaluna",
@@ -15640,6 +16426,7 @@
   {
     "id": "ursaluna-bloodmoon",
     "dexNum": 901,
+    "spriteId": 10272,
     "nameZh": "赫月月月熊",
     "pinyinInitials": "hyyyx",
     "nameEn": "Ursaluna-Bloodmoon",
@@ -15662,6 +16449,7 @@
   {
     "id": "902",
     "dexNum": 902,
+    "spriteId": 902,
     "nameZh": "幽尾玄鱼",
     "pinyinInitials": "ywxy",
     "nameEn": "Basculegion",
@@ -15686,6 +16474,7 @@
   {
     "id": "903",
     "dexNum": 903,
+    "spriteId": 903,
     "nameZh": "大狃拉",
     "pinyinInitials": "dnl",
     "nameEn": "Sneasler",
@@ -15710,6 +16499,7 @@
   {
     "id": "904",
     "dexNum": 904,
+    "spriteId": 904,
     "nameZh": "万针鱼",
     "pinyinInitials": "wzy",
     "nameEn": "Overqwil",
@@ -15732,13 +16522,14 @@
     ],
     "raidHazardTags": [
       "静电/毒刺/孢子",
-      "广域破坏/威吓",
-      "欺诈常见"
+      "降攻/威吓",
+      "欺诈高危"
     ]
   },
   {
     "id": "905",
     "dexNum": 905,
+    "spriteId": 905,
     "nameZh": "眷恋云",
     "pinyinInitials": "jly",
     "nameEn": "Enamorus",
@@ -15765,6 +16556,7 @@
   {
     "id": "906",
     "dexNum": 906,
+    "spriteId": 906,
     "nameZh": "新叶喵",
     "pinyinInitials": "xym",
     "nameEn": "Sprigatito",
@@ -15787,6 +16579,7 @@
   {
     "id": "907",
     "dexNum": 907,
+    "spriteId": 907,
     "nameZh": "蒂蕾喵",
     "pinyinInitials": "dlm",
     "nameEn": "Floragato",
@@ -15809,6 +16602,7 @@
   {
     "id": "908",
     "dexNum": 908,
+    "spriteId": 908,
     "nameZh": "魔幻假面喵",
     "pinyinInitials": "mhjmm",
     "nameEn": "Meowscarada",
@@ -15832,6 +16626,7 @@
   {
     "id": "909",
     "dexNum": 909,
+    "spriteId": 909,
     "nameZh": "呆火鳄",
     "pinyinInitials": "dhe",
     "nameEn": "Fuecoco",
@@ -15857,6 +16652,7 @@
   {
     "id": "910",
     "dexNum": 910,
+    "spriteId": 910,
     "nameZh": "炙烫鳄",
     "pinyinInitials": "zte",
     "nameEn": "Crocalor",
@@ -15882,6 +16678,7 @@
   {
     "id": "911",
     "dexNum": 911,
+    "spriteId": 911,
     "nameZh": "骨纹巨声鳄",
     "pinyinInitials": "gwjse",
     "nameEn": "Skeledirge",
@@ -15903,13 +16700,15 @@
     ],
     "raidHazardTags": [
       "纯朴",
-      "催眠常见",
-      "鬼火常见"
-    ]
+      "催眠高危",
+      "鬼火高危"
+    ],
+    "raidNote": "6★坑可能为「纯朴」无视我方强化，且带哈欠/唱歌与闪焰高歌越打越痛"
   },
   {
     "id": "912",
     "dexNum": 912,
+    "spriteId": 912,
     "nameZh": "润水鸭",
     "pinyinInitials": "rsy",
     "nameEn": "Quaxly",
@@ -15932,6 +16731,7 @@
   {
     "id": "913",
     "dexNum": 913,
+    "spriteId": 913,
     "nameZh": "涌跃鸭",
     "pinyinInitials": "yyy",
     "nameEn": "Quaxwell",
@@ -15954,6 +16754,7 @@
   {
     "id": "914",
     "dexNum": 914,
+    "spriteId": 914,
     "nameZh": "狂欢浪舞鸭",
     "pinyinInitials": "khlwy",
     "nameEn": "Quaquaval",
@@ -15977,6 +16778,7 @@
   {
     "id": "915",
     "dexNum": 915,
+    "spriteId": 915,
     "nameZh": "爱吃豚",
     "pinyinInitials": "act",
     "nameEn": "Lechonk",
@@ -16003,6 +16805,7 @@
   {
     "id": "916",
     "dexNum": 916,
+    "spriteId": 916,
     "nameZh": "飘香豚",
     "pinyinInitials": "pxt",
     "nameEn": "Oinkologne",
@@ -16029,6 +16832,7 @@
   {
     "id": "917",
     "dexNum": 917,
+    "spriteId": 917,
     "nameZh": "团珠蛛",
     "pinyinInitials": "tzz",
     "nameEn": "Tarountula",
@@ -16051,6 +16855,7 @@
   {
     "id": "918",
     "dexNum": 918,
+    "spriteId": 918,
     "nameZh": "操陷蛛",
     "pinyinInitials": "cxz",
     "nameEn": "Spidops",
@@ -16073,6 +16878,7 @@
   {
     "id": "919",
     "dexNum": 919,
+    "spriteId": 919,
     "nameZh": "豆蟋蟀",
     "pinyinInitials": "dxs",
     "nameEn": "Nymble",
@@ -16095,6 +16901,7 @@
   {
     "id": "920",
     "dexNum": 920,
+    "spriteId": 920,
     "nameZh": "烈腿蝗",
     "pinyinInitials": "lth",
     "nameEn": "Lokix",
@@ -16118,6 +16925,7 @@
   {
     "id": "921",
     "dexNum": 921,
+    "spriteId": 921,
     "nameZh": "布拨",
     "pinyinInitials": "bb",
     "nameEn": "Pawmi",
@@ -16144,6 +16952,7 @@
   {
     "id": "922",
     "dexNum": 922,
+    "spriteId": 922,
     "nameZh": "布土拨",
     "pinyinInitials": "btb",
     "nameEn": "Pawmo",
@@ -16171,6 +16980,7 @@
   {
     "id": "923",
     "dexNum": 923,
+    "spriteId": 923,
     "nameZh": "巴布土拨",
     "pinyinInitials": "bbtb",
     "nameEn": "Pawmot",
@@ -16198,6 +17008,7 @@
   {
     "id": "924",
     "dexNum": 924,
+    "spriteId": 924,
     "nameZh": "一对鼠",
     "pinyinInitials": "yds",
     "nameEn": "Tandemaus",
@@ -16221,6 +17032,7 @@
   {
     "id": "925",
     "dexNum": 925,
+    "spriteId": 925,
     "nameZh": "一家鼠",
     "pinyinInitials": "yjs",
     "nameEn": "Maushold",
@@ -16244,6 +17056,7 @@
   {
     "id": "926",
     "dexNum": 926,
+    "spriteId": 926,
     "nameZh": "狗仔包",
     "pinyinInitials": "gzb",
     "nameEn": "Fidough",
@@ -16266,6 +17079,7 @@
   {
     "id": "927",
     "dexNum": 927,
+    "spriteId": 927,
     "nameZh": "麻花犬",
     "pinyinInitials": "mhq",
     "nameEn": "Dachsbun",
@@ -16291,6 +17105,7 @@
   {
     "id": "928",
     "dexNum": 928,
+    "spriteId": 928,
     "nameZh": "迷你芙",
     "pinyinInitials": "mnf",
     "nameEn": "Smoliv",
@@ -16314,6 +17129,7 @@
   {
     "id": "929",
     "dexNum": 929,
+    "spriteId": 929,
     "nameZh": "奥利纽",
     "pinyinInitials": "aln",
     "nameEn": "Dolliv",
@@ -16337,6 +17153,7 @@
   {
     "id": "930",
     "dexNum": 930,
+    "spriteId": 930,
     "nameZh": "奥利瓦",
     "pinyinInitials": "alw",
     "nameEn": "Arboliva",
@@ -16357,12 +17174,13 @@
       "收获"
     ],
     "raidHazardTags": [
-      "催眠常见"
+      "催眠高危"
     ]
   },
   {
     "id": "931",
     "dexNum": 931,
+    "spriteId": 931,
     "nameZh": "怒鹦哥",
     "pinyinInitials": "nyg",
     "nameEn": "Squawkabilly",
@@ -16384,12 +17202,13 @@
       "毅力"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "932",
     "dexNum": 932,
+    "spriteId": 932,
     "nameZh": "盐石宝",
     "pinyinInitials": "ysb",
     "nameEn": "Nacli",
@@ -16413,6 +17232,7 @@
   {
     "id": "933",
     "dexNum": 933,
+    "spriteId": 933,
     "nameZh": "盐石垒",
     "pinyinInitials": "ysl",
     "nameEn": "Naclstack",
@@ -16436,6 +17256,7 @@
   {
     "id": "934",
     "dexNum": 934,
+    "spriteId": 934,
     "nameZh": "盐石巨灵",
     "pinyinInitials": "ysjl",
     "nameEn": "Garganacl",
@@ -16459,6 +17280,7 @@
   {
     "id": "935",
     "dexNum": 935,
+    "spriteId": 935,
     "nameZh": "炭小侍",
     "pinyinInitials": "txs",
     "nameEn": "Charcadet",
@@ -16485,6 +17307,7 @@
   {
     "id": "936",
     "dexNum": 936,
+    "spriteId": 936,
     "nameZh": "红莲铠骑",
     "pinyinInitials": "hlkq",
     "nameEn": "Armarouge",
@@ -16506,12 +17329,15 @@
     ],
     "raidHazardTags": [
       "引火/焦香",
-      "黑雾/清烟常见"
-    ]
+      "鬼火高危",
+      "清强化高危"
+    ],
+    "raidNote": "自带「鬼火 + 清除之烟」，引火特性免疫火招"
   },
   {
     "id": "937",
     "dexNum": 937,
+    "spriteId": 937,
     "nameZh": "苍炎刃鬼",
     "pinyinInitials": "cyrg",
     "nameEn": "Ceruledge",
@@ -16533,13 +17359,15 @@
     ],
     "raidHazardTags": [
       "引火/焦香",
-      "鬼火常见",
-      "黑雾/清烟常见"
-    ]
+      "鬼火高危",
+      "清强化高危"
+    ],
+    "raidNote": "自带「鬼火 + 清除之烟 + 悔念剑」，引火特性免疫火招"
   },
   {
     "id": "938",
     "dexNum": 938,
+    "spriteId": 938,
     "nameZh": "光蚪仔",
     "pinyinInitials": "gdz",
     "nameEn": "Tadbulb",
@@ -16566,6 +17394,7 @@
   {
     "id": "939",
     "dexNum": 939,
+    "spriteId": 939,
     "nameZh": "电肚蛙",
     "pinyinInitials": "ddw",
     "nameEn": "Bellibolt",
@@ -16592,6 +17421,7 @@
   {
     "id": "940",
     "dexNum": 940,
+    "spriteId": 940,
     "nameZh": "电海燕",
     "pinyinInitials": "dhy",
     "nameEn": "Wattrel",
@@ -16620,6 +17450,7 @@
   {
     "id": "941",
     "dexNum": 941,
+    "spriteId": 941,
     "nameZh": "大电海燕",
     "pinyinInitials": "ddhy",
     "nameEn": "Kilowattrel",
@@ -16648,6 +17479,7 @@
   {
     "id": "942",
     "dexNum": 942,
+    "spriteId": 942,
     "nameZh": "偶叫獒",
     "pinyinInitials": "oja",
     "nameEn": "Maschiff",
@@ -16668,12 +17500,13 @@
       "蹲守"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "943",
     "dexNum": 943,
+    "spriteId": 943,
     "nameZh": "獒教父",
     "pinyinInitials": "ajf",
     "nameEn": "Mabosstiff",
@@ -16694,12 +17527,13 @@
       "蹲守"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "944",
     "dexNum": 944,
+    "spriteId": 944,
     "nameZh": "滋汁鼹",
     "pinyinInitials": "zzy",
     "nameEn": "Shroodle",
@@ -16724,6 +17558,7 @@
   {
     "id": "945",
     "dexNum": 945,
+    "spriteId": 945,
     "nameZh": "涂标客",
     "pinyinInitials": "tbk",
     "nameEn": "Grafaiai",
@@ -16748,6 +17583,7 @@
   {
     "id": "946",
     "dexNum": 946,
+    "spriteId": 946,
     "nameZh": "纳噬草",
     "pinyinInitials": "nsc",
     "nameEn": "Bramblin",
@@ -16771,6 +17607,7 @@
   {
     "id": "947",
     "dexNum": 947,
+    "spriteId": 947,
     "nameZh": "怖纳噬草",
     "pinyinInitials": "bnsc",
     "nameEn": "Brambleghast",
@@ -16794,6 +17631,7 @@
   {
     "id": "948",
     "dexNum": 948,
+    "spriteId": 948,
     "nameZh": "原野水母",
     "pinyinInitials": "yysm",
     "nameEn": "Toedscool",
@@ -16816,6 +17654,7 @@
   {
     "id": "949",
     "dexNum": 949,
+    "spriteId": 949,
     "nameZh": "陆地水母",
     "pinyinInitials": "ldsm",
     "nameEn": "Toedscruel",
@@ -16833,11 +17672,16 @@
     },
     "abilities": [
       "菌丝之力"
-    ]
+    ],
+    "raidHazardTags": [
+      "催眠高危"
+    ],
+    "raidNote": "菌丝之力「蘑菇孢子」可无视黄金之躯强行催眠！优先上草系或电场地"
   },
   {
     "id": "950",
     "dexNum": 950,
+    "spriteId": 950,
     "nameZh": "毛崖蟹",
     "pinyinInitials": "myx",
     "nameEn": "Klawf",
@@ -16861,6 +17705,7 @@
   {
     "id": "951",
     "dexNum": 951,
+    "spriteId": 951,
     "nameZh": "热辣娃",
     "pinyinInitials": "rlw",
     "nameEn": "Capsakid",
@@ -16884,6 +17729,7 @@
   {
     "id": "952",
     "dexNum": 952,
+    "spriteId": 952,
     "nameZh": "狠辣椒",
     "pinyinInitials": "hlj",
     "nameEn": "Scovillain",
@@ -16903,11 +17749,15 @@
       "叶绿素",
       "不眠",
       "心情不定"
+    ],
+    "raidHazardTags": [
+      "改天气常见"
     ]
   },
   {
     "id": "953",
     "dexNum": 953,
+    "spriteId": 953,
     "nameZh": "虫滚泥",
     "pinyinInitials": "cgn",
     "nameEn": "Rellor",
@@ -16930,6 +17780,7 @@
   {
     "id": "954",
     "dexNum": 954,
+    "spriteId": 954,
     "nameZh": "虫甲圣",
     "pinyinInitials": "cjs",
     "nameEn": "Rabsca",
@@ -16953,6 +17804,7 @@
   {
     "id": "955",
     "dexNum": 955,
+    "spriteId": 955,
     "nameZh": "飘飘雏",
     "pinyinInitials": "ppc",
     "nameEn": "Flittle",
@@ -16976,6 +17828,7 @@
   {
     "id": "956",
     "dexNum": 956,
+    "spriteId": 956,
     "nameZh": "超能艳鸵",
     "pinyinInitials": "cnyt",
     "nameEn": "Espathra",
@@ -16999,6 +17852,7 @@
   {
     "id": "957",
     "dexNum": 957,
+    "spriteId": 957,
     "nameZh": "小锻匠",
     "pinyinInitials": "xdj",
     "nameEn": "Tinkatink",
@@ -17023,6 +17877,7 @@
   {
     "id": "958",
     "dexNum": 958,
+    "spriteId": 958,
     "nameZh": "巧锻匠",
     "pinyinInitials": "qdj",
     "nameEn": "Tinkatuff",
@@ -17047,6 +17902,7 @@
   {
     "id": "959",
     "dexNum": 959,
+    "spriteId": 959,
     "nameZh": "巨锻匠",
     "pinyinInitials": "jdj",
     "nameEn": "Tinkaton",
@@ -17071,6 +17927,7 @@
   {
     "id": "960",
     "dexNum": 960,
+    "spriteId": 960,
     "nameZh": "海地鼠",
     "pinyinInitials": "hds",
     "nameEn": "Wiglett",
@@ -17094,6 +17951,7 @@
   {
     "id": "961",
     "dexNum": 961,
+    "spriteId": 961,
     "nameZh": "三海地鼠",
     "pinyinInitials": "shds",
     "nameEn": "Wugtrio",
@@ -17117,6 +17975,7 @@
   {
     "id": "962",
     "dexNum": 962,
+    "spriteId": 962,
     "nameZh": "下石鸟",
     "pinyinInitials": "xsn",
     "nameEn": "Bombirdier",
@@ -17141,6 +18000,7 @@
   {
     "id": "963",
     "dexNum": 963,
+    "spriteId": 963,
     "nameZh": "波普海豚",
     "pinyinInitials": "bpht",
     "nameEn": "Finizen",
@@ -17162,6 +18022,7 @@
   {
     "id": "964",
     "dexNum": 964,
+    "spriteId": 964,
     "nameZh": "海豚侠",
     "pinyinInitials": "htx",
     "nameEn": "Palafin",
@@ -17183,6 +18044,7 @@
   {
     "id": "palafin-hero",
     "dexNum": 964,
+    "spriteId": 10256,
     "nameZh": "海豚侠(全能形态)",
     "pinyinInitials": "htxqnxt",
     "nameEn": "Palafin-Hero",
@@ -17204,6 +18066,7 @@
   {
     "id": "965",
     "dexNum": 965,
+    "spriteId": 965,
     "nameZh": "噗隆隆",
     "pinyinInitials": "pll",
     "nameEn": "Varoom",
@@ -17227,6 +18090,7 @@
   {
     "id": "966",
     "dexNum": 966,
+    "spriteId": 966,
     "nameZh": "普隆隆姆",
     "pinyinInitials": "pllm",
     "nameEn": "Revavroom",
@@ -17247,12 +18111,13 @@
       "过滤"
     ],
     "raidHazardTags": [
-      "黑雾/清烟常见"
+      "清强化高危"
     ]
   },
   {
     "id": "967",
     "dexNum": 967,
+    "spriteId": 967,
     "nameZh": "摩托蜥",
     "pinyinInitials": "mtx",
     "nameEn": "Cyclizar",
@@ -17276,6 +18141,7 @@
   {
     "id": "968",
     "dexNum": 968,
+    "spriteId": 968,
     "nameZh": "拖拖蚓",
     "pinyinInitials": "tty",
     "nameEn": "Orthworm",
@@ -17301,6 +18167,7 @@
   {
     "id": "969",
     "dexNum": 969,
+    "spriteId": 969,
     "nameZh": "晶光芽",
     "pinyinInitials": "jgy",
     "nameEn": "Glimmet",
@@ -17324,6 +18191,7 @@
   {
     "id": "970",
     "dexNum": 970,
+    "spriteId": 970,
     "nameZh": "晶光花",
     "pinyinInitials": "jgh",
     "nameEn": "Glimmora",
@@ -17347,6 +18215,7 @@
   {
     "id": "971",
     "dexNum": 971,
+    "spriteId": 971,
     "nameZh": "墓仔狗",
     "pinyinInitials": "mzg",
     "nameEn": "Greavard",
@@ -17369,6 +18238,7 @@
   {
     "id": "972",
     "dexNum": 972,
+    "spriteId": 972,
     "nameZh": "墓扬犬",
     "pinyinInitials": "myq",
     "nameEn": "Houndstone",
@@ -17386,11 +18256,15 @@
     "abilities": [
       "拨沙",
       "毛茸茸"
+    ],
+    "raidHazardTags": [
+      "鬼火高危"
     ]
   },
   {
     "id": "973",
     "dexNum": 973,
+    "spriteId": 973,
     "nameZh": "缠红鹤",
     "pinyinInitials": "chh",
     "nameEn": "Flamigo",
@@ -17415,6 +18289,7 @@
   {
     "id": "974",
     "dexNum": 974,
+    "spriteId": 974,
     "nameZh": "走鲸",
     "pinyinInitials": "zj",
     "nameEn": "Cetoddle",
@@ -17441,6 +18316,7 @@
   {
     "id": "975",
     "dexNum": 975,
+    "spriteId": 975,
     "nameZh": "浩大鲸",
     "pinyinInitials": "hdj",
     "nameEn": "Cetitan",
@@ -17461,12 +18337,14 @@
       "强行"
     ],
     "raidHazardTags": [
-      "厚脂肪/耐热"
+      "厚脂肪/耐热",
+      "改天气常见"
     ]
   },
   {
     "id": "976",
     "dexNum": 976,
+    "spriteId": 976,
     "nameZh": "轻身鳕",
     "pinyinInitials": "qsx",
     "nameEn": "Veluza",
@@ -17490,6 +18368,7 @@
   {
     "id": "977",
     "dexNum": 977,
+    "spriteId": 977,
     "nameZh": "吃吼霸",
     "pinyinInitials": "chb",
     "nameEn": "Dondozo",
@@ -17511,12 +18390,14 @@
     ],
     "raidHazardTags": [
       "纯朴",
-      "催眠常见"
-    ]
+      "催眠高危"
+    ],
+    "raidNote": "6★坑自带「哈欠 + 诅咒」，纯朴特性无视我方一切强化"
   },
   {
     "id": "978",
     "dexNum": 978,
+    "spriteId": 978,
     "nameZh": "米立龙",
     "pinyinInitials": "mll",
     "nameEn": "Tatsugiri",
@@ -17543,6 +18424,7 @@
   {
     "id": "979",
     "dexNum": 979,
+    "spriteId": 979,
     "nameZh": "弃世猴",
     "pinyinInitials": "qsh",
     "nameEn": "Annihilape",
@@ -17565,11 +18447,13 @@
     ],
     "raidHazardTags": [
       "不服输/好胜/镜甲"
-    ]
+    ],
+    "raidNote": "6★坑隐藏特性「不服输」+ 愤怒之拳，严禁降其能力且勿用多段刮痧"
   },
   {
     "id": "980",
     "dexNum": 980,
+    "spriteId": 980,
     "nameZh": "土王",
     "pinyinInitials": "tw",
     "nameEn": "Clodsire",
@@ -17594,13 +18478,14 @@
       "静电/毒刺/孢子",
       "储水/引水/干皮",
       "纯朴",
-      "催眠常见",
-      "黑雾/清烟常见"
-    ]
+      "催眠高危"
+    ],
+    "raidNote": "6★坑自带「哈欠」，且可能为「储水」免水或「纯朴」无视强化"
   },
   {
     "id": "981",
     "dexNum": 981,
+    "spriteId": 981,
     "nameZh": "奇麒麟",
     "pinyinInitials": "qql",
     "nameEn": "Farigiraf",
@@ -17622,12 +18507,15 @@
       "食草"
     ],
     "raidHazardTags": [
-      "食草"
-    ]
+      "食草",
+      "欺诈高危"
+    ],
+    "raidNote": "6★坑自带「欺诈 + 诡计」，反刍特性双果续航"
   },
   {
     "id": "982",
     "dexNum": 982,
+    "spriteId": 982,
     "nameZh": "土龙节节",
     "pinyinInitials": "tljj",
     "nameEn": "Dudunsparce",
@@ -17651,6 +18539,7 @@
   {
     "id": "983",
     "dexNum": 983,
+    "spriteId": 983,
     "nameZh": "仆刀将军",
     "pinyinInitials": "pdjj",
     "nameEn": "Kingambit",
@@ -17673,12 +18562,14 @@
     ],
     "raidHazardTags": [
       "不服输/好胜/镜甲",
-      "欺诈常见"
-    ]
+      "欺诈高危"
+    ],
+    "raidNote": "隐藏特性「不服输」且可能带欺诈，严禁对其使用降防招式"
   },
   {
     "id": "984",
     "dexNum": 984,
+    "spriteId": 984,
     "nameZh": "雄伟牙",
     "pinyinInitials": "xwy",
     "nameEn": "Great Tusk",
@@ -17698,12 +18589,13 @@
       "古代活性"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "985",
     "dexNum": 985,
+    "spriteId": 985,
     "nameZh": "吼叫尾",
     "pinyinInitials": "hjw",
     "nameEn": "Scream Tail",
@@ -17726,6 +18618,7 @@
   {
     "id": "986",
     "dexNum": 986,
+    "spriteId": 986,
     "nameZh": "猛恶菇",
     "pinyinInitials": "meg",
     "nameEn": "Brute Bonnet",
@@ -17745,12 +18638,13 @@
       "古代活性"
     ],
     "raidHazardTags": [
-      "催眠常见"
+      "催眠高危"
     ]
   },
   {
     "id": "987",
     "dexNum": 987,
+    "spriteId": 987,
     "nameZh": "振翼发",
     "pinyinInitials": "zyf",
     "nameEn": "Flutter Mane",
@@ -17773,6 +18667,7 @@
   {
     "id": "988",
     "dexNum": 988,
+    "spriteId": 988,
     "nameZh": "爬地翅",
     "pinyinInitials": "pdc",
     "nameEn": "Slither Wing",
@@ -17795,6 +18690,7 @@
   {
     "id": "989",
     "dexNum": 989,
+    "spriteId": 989,
     "nameZh": "沙铁皮",
     "pinyinInitials": "stp",
     "nameEn": "Sandy Shocks",
@@ -17817,6 +18713,7 @@
   {
     "id": "990",
     "dexNum": 990,
+    "spriteId": 990,
     "nameZh": "铁辙迹",
     "pinyinInitials": "tzj",
     "nameEn": "Iron Treads",
@@ -17839,6 +18736,7 @@
   {
     "id": "991",
     "dexNum": 991,
+    "spriteId": 991,
     "nameZh": "铁包袱",
     "pinyinInitials": "tbf",
     "nameEn": "Iron Bundle",
@@ -17861,6 +18759,7 @@
   {
     "id": "992",
     "dexNum": 992,
+    "spriteId": 992,
     "nameZh": "铁臂膀",
     "pinyinInitials": "tbb",
     "nameEn": "Iron Hands",
@@ -17883,6 +18782,7 @@
   {
     "id": "993",
     "dexNum": 993,
+    "spriteId": 993,
     "nameZh": "铁脖颈",
     "pinyinInitials": "tbg",
     "nameEn": "Iron Jugulis",
@@ -17905,6 +18805,7 @@
   {
     "id": "994",
     "dexNum": 994,
+    "spriteId": 994,
     "nameZh": "铁毒蛾",
     "pinyinInitials": "tde",
     "nameEn": "Iron Moth",
@@ -17927,6 +18828,7 @@
   {
     "id": "995",
     "dexNum": 995,
+    "spriteId": 995,
     "nameZh": "铁荆棘",
     "pinyinInitials": "tjj",
     "nameEn": "Iron Thorns",
@@ -17949,6 +18851,7 @@
   {
     "id": "996",
     "dexNum": 996,
+    "spriteId": 996,
     "nameZh": "凉脊龙",
     "pinyinInitials": "ljl",
     "nameEn": "Frigibax",
@@ -17972,6 +18875,7 @@
   {
     "id": "997",
     "dexNum": 997,
+    "spriteId": 997,
     "nameZh": "冻脊龙",
     "pinyinInitials": "djl",
     "nameEn": "Arctibax",
@@ -17995,6 +18899,7 @@
   {
     "id": "998",
     "dexNum": 998,
+    "spriteId": 998,
     "nameZh": "戟脊龙",
     "pinyinInitials": "jjl",
     "nameEn": "Baxcalibur",
@@ -18015,12 +18920,13 @@
       "冰冻之躯"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "999",
     "dexNum": 999,
+    "spriteId": 999,
     "nameZh": "索财灵",
     "pinyinInitials": "scl",
     "nameEn": "Gimmighoul",
@@ -18042,6 +18948,7 @@
   {
     "id": "1000",
     "dexNum": 1000,
+    "spriteId": 1000,
     "nameZh": "赛富豪",
     "pinyinInitials": "sfh",
     "nameEn": "Gholdengo",
@@ -18067,6 +18974,7 @@
   {
     "id": "1001",
     "dexNum": 1001,
+    "spriteId": 1001,
     "nameZh": "古简蜗",
     "pinyinInitials": "gjw",
     "nameEn": "Wo-Chien",
@@ -18084,14 +18992,12 @@
     },
     "abilities": [
       "灾祸之简"
-    ],
-    "raidHazardTags": [
-      "欺诈常见"
     ]
   },
   {
     "id": "1002",
     "dexNum": 1002,
+    "spriteId": 1002,
     "nameZh": "古剑豹",
     "pinyinInitials": "gjb",
     "nameEn": "Chien-Pao",
@@ -18114,6 +19020,7 @@
   {
     "id": "1003",
     "dexNum": 1003,
+    "spriteId": 1003,
     "nameZh": "古鼎鹿",
     "pinyinInitials": "gdl",
     "nameEn": "Ting-Lu",
@@ -18136,6 +19043,7 @@
   {
     "id": "1004",
     "dexNum": 1004,
+    "spriteId": 1004,
     "nameZh": "古玉鱼",
     "pinyinInitials": "gyy",
     "nameEn": "Chi-Yu",
@@ -18158,6 +19066,7 @@
   {
     "id": "1005",
     "dexNum": 1005,
+    "spriteId": 1005,
     "nameZh": "轰鸣月",
     "pinyinInitials": "hmy",
     "nameEn": "Roaring Moon",
@@ -18177,12 +19086,13 @@
       "古代活性"
     ],
     "raidHazardTags": [
-      "广域破坏/威吓"
+      "降攻/威吓"
     ]
   },
   {
     "id": "1006",
     "dexNum": 1006,
+    "spriteId": 1006,
     "nameZh": "铁武者",
     "pinyinInitials": "twz",
     "nameEn": "Iron Valiant",
@@ -18205,6 +19115,7 @@
   {
     "id": "1007",
     "dexNum": 1007,
+    "spriteId": 1007,
     "nameZh": "故勒顿",
     "pinyinInitials": "gld",
     "nameEn": "Koraidon",
@@ -18227,6 +19138,7 @@
   {
     "id": "1008",
     "dexNum": 1008,
+    "spriteId": 1008,
     "nameZh": "密勒顿",
     "pinyinInitials": "mld",
     "nameEn": "Miraidon",
@@ -18249,6 +19161,7 @@
   {
     "id": "1009",
     "dexNum": 1009,
+    "spriteId": 1009,
     "nameZh": "波荡水",
     "pinyinInitials": "bds",
     "nameEn": "Walking Wake",
@@ -18271,6 +19184,7 @@
   {
     "id": "1010",
     "dexNum": 1010,
+    "spriteId": 1010,
     "nameZh": "铁斑叶",
     "pinyinInitials": "tby",
     "nameEn": "Iron Leaves",
@@ -18293,6 +19207,7 @@
   {
     "id": "1011",
     "dexNum": 1011,
+    "spriteId": 1011,
     "nameZh": "裹蜜虫",
     "pinyinInitials": "gmc",
     "nameEn": "Dipplin",
@@ -18312,11 +19227,15 @@
       "甘露之蜜",
       "贪吃鬼",
       "黏着"
+    ],
+    "raidHazardTags": [
+      "降攻/威吓"
     ]
   },
   {
     "id": "1012",
     "dexNum": 1012,
+    "spriteId": 1012,
     "nameZh": "斯魔茶",
     "pinyinInitials": "smc",
     "nameEn": "Poltchageist",
@@ -18343,6 +19262,7 @@
   {
     "id": "1013",
     "dexNum": 1013,
+    "spriteId": 1013,
     "nameZh": "来悲粗茶",
     "pinyinInitials": "lbcc",
     "nameEn": "Sinistcha",
@@ -18363,12 +19283,14 @@
       "耐热"
     ],
     "raidHazardTags": [
-      "厚脂肪/耐热"
+      "厚脂肪/耐热",
+      "鬼火高危"
     ]
   },
   {
     "id": "1014",
     "dexNum": 1014,
+    "spriteId": 1014,
     "nameZh": "够赞狗",
     "pinyinInitials": "gzg",
     "nameEn": "Okidogi",
@@ -18392,6 +19314,7 @@
   {
     "id": "1015",
     "dexNum": 1015,
+    "spriteId": 1015,
     "nameZh": "愿增猿",
     "pinyinInitials": "yzy",
     "nameEn": "Munkidori",
@@ -18415,6 +19338,7 @@
   {
     "id": "1016",
     "dexNum": 1016,
+    "spriteId": 1016,
     "nameZh": "吉雉鸡",
     "pinyinInitials": "jzj",
     "nameEn": "Fezandipiti",
@@ -18438,6 +19362,7 @@
   {
     "id": "1017",
     "dexNum": 1017,
+    "spriteId": 1017,
     "nameZh": "厄诡椪",
     "pinyinInitials": "egp",
     "nameEn": "Ogerpon",
@@ -18462,6 +19387,7 @@
   {
     "id": "ogerpon-cornerstone-mask",
     "dexNum": 1017,
+    "spriteId": 10275,
     "nameZh": "础石厄诡椪",
     "pinyinInitials": "csegp",
     "nameEn": "Ogerpon-Cornerstone",
@@ -18484,6 +19410,7 @@
   {
     "id": "ogerpon-hearthflame-mask",
     "dexNum": 1017,
+    "spriteId": 10274,
     "nameZh": "火灶厄诡椪",
     "pinyinInitials": "hzegp",
     "nameEn": "Ogerpon-Hearthflame",
@@ -18506,6 +19433,7 @@
   {
     "id": "ogerpon-wellspring-mask",
     "dexNum": 1017,
+    "spriteId": 10273,
     "nameZh": "水井厄诡椪",
     "pinyinInitials": "sjegp",
     "nameEn": "Ogerpon-Wellspring",
@@ -18531,6 +19459,7 @@
   {
     "id": "1018",
     "dexNum": 1018,
+    "spriteId": 1018,
     "nameZh": "铝钢桥龙",
     "pinyinInitials": "lgql",
     "nameEn": "Archaludon",
@@ -18553,12 +19482,14 @@
     ],
     "raidHazardTags": [
       "持久力",
-      "广域破坏/威吓"
-    ]
+      "降攻/威吓"
+    ],
+    "raidNote": "特性「持久力」每受击物防+1且带扑击，严禁多段物理攻击"
   },
   {
     "id": "1019",
     "dexNum": 1019,
+    "spriteId": 1019,
     "nameZh": "蜜集大蛇",
     "pinyinInitials": "mjds",
     "nameEn": "Hydrapple",
@@ -18583,6 +19514,7 @@
   {
     "id": "1020",
     "dexNum": 1020,
+    "spriteId": 1020,
     "nameZh": "破空焰",
     "pinyinInitials": "pky",
     "nameEn": "Gouging Fire",
@@ -18605,6 +19537,7 @@
   {
     "id": "1021",
     "dexNum": 1021,
+    "spriteId": 1021,
     "nameZh": "猛雷鼓",
     "pinyinInitials": "mlg",
     "nameEn": "Raging Bolt",
@@ -18627,6 +19560,7 @@
   {
     "id": "1022",
     "dexNum": 1022,
+    "spriteId": 1022,
     "nameZh": "铁磐岩",
     "pinyinInitials": "tpy",
     "nameEn": "Iron Boulder",
@@ -18649,6 +19583,7 @@
   {
     "id": "1023",
     "dexNum": 1023,
+    "spriteId": 1023,
     "nameZh": "铁头壳",
     "pinyinInitials": "ttk",
     "nameEn": "Iron Crown",
@@ -18671,6 +19606,7 @@
   {
     "id": "1024",
     "dexNum": 1024,
+    "spriteId": 1024,
     "nameZh": "太乐巴戈斯",
     "pinyinInitials": "tlbgs",
     "nameEn": "Terapagos",
@@ -18692,6 +19628,7 @@
   {
     "id": "terapagos-terastal",
     "dexNum": 1024,
+    "spriteId": 10276,
     "nameZh": "太乐巴戈斯(太晶形态)",
     "pinyinInitials": "tlbgstjxt",
     "nameEn": "Terapagos-Terastal",
@@ -18713,6 +19650,7 @@
   {
     "id": "1025",
     "dexNum": 1025,
+    "spriteId": 1025,
     "nameZh": "桃歹郎",
     "pinyinInitials": "tdl",
     "nameEn": "Pecharunt",
