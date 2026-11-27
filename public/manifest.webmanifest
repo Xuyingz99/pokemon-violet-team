@@ -1,0 +1,19 @@
+{
+  "name": "宝可梦 紫 · 国家队智能选人助手",
+  "short_name": "紫·选人助手",
+  "description": "太晶团体战 3 秒锁打手 & NPC 剧情/嘉宾战一键配队离线助手",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#4c1d95",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
