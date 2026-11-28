@@ -31,6 +31,7 @@ import {
   HELD_ITEM_GROUPS,
   HELD_ITEM_MAP,
   SV_HELD_ITEMS,
+  searchHeldItems,
 } from '../data/items_sv';
 import { OGERPON_MASKS, materializeOgerponMask } from '../data/ogerpon_masks';
 import { TypeBadge } from './TypeBadge';
@@ -116,6 +117,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   const [backupText, setBackupText] = useState('');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [dexLookupQuery, setDexLookupQuery] = useState('');
+  const [itemSearchQuery, setItemSearchQuery] = useState('');
   const [focusedMoveIdx, setFocusedMoveIdx] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -167,6 +169,11 @@ export const RosterTab: React.FC<RosterTabProps> = ({
     [pokedex, dexLookupQuery]
   );
 
+  const itemMatches = useMemo(
+    () => searchHeldItems(itemSearchQuery, 6),
+    [itemSearchQuery]
+  );
+
   // 当前激活配招输入框的模糊联想结果
   const moveSuggestions = useMemo(() => {
     if (focusedMoveIdx === null || !editingPoke) return [];
@@ -182,6 +189,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   const openAddModal = () => {
     setIsAddingNew(true);
     setDexLookupQuery('');
+    setItemSearchQuery('');
     setCustomNoteInput('');
     setFocusedMoveIdx(null);
     setEditingPoke({
@@ -323,11 +331,12 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       )}
 
       {/* 顶部操作栏 */}
-      <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-[#ebe3d8] dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
+      <section className="rotom-card p-3.5 space-y-2.5">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-              我的队伍（启用 {enabledCount} / 共 {roster.length} 只）
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span className="rotom-bar" />
+              <span>我的队伍（启用 {enabledCount} / 共 {roster.length} 只）</span>
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               支持普通与闪光双立绘切换，自动识别角色与道具加成
@@ -425,10 +434,10 @@ export const RosterTab: React.FC<RosterTabProps> = ({
           return (
             <div
               key={rawPoke.id}
-              className={`rounded-xl border p-3 transition ${
+              className={`p-3 transition ${
                 rawPoke.enabled
-                  ? 'bg-white dark:bg-[#191d26] border-slate-200/80 dark:border-slate-800'
-                  : 'bg-slate-100/60 dark:bg-[#151820] border-dashed border-slate-300 dark:border-slate-800 opacity-65'
+                  ? 'rotom-card'
+                  : 'rounded-2xl bg-slate-100/60 dark:bg-[#141724] border border-dashed border-slate-300 dark:border-slate-800 opacity-65'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -474,6 +483,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                         onClick={() => {
                           setIsAddingNew(false);
                           setFocusedMoveIdx(null);
+                          setItemSearchQuery('');
                           setCustomNoteInput(rawPoke.shortWarning ?? '');
                           setEditingPoke({
                             ...rawPoke,
@@ -934,18 +944,20 @@ export const RosterTab: React.FC<RosterTabProps> = ({
 
                 <div>
                   <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                    携带道具
+                    携带道具（共 {SV_HELD_ITEMS.length} 项）
                   </label>
                   <select
                     value={editingPoke.item}
-                    onChange={(e) =>
-                      setEditingPoke({ ...editingPoke, item: e.target.value })
-                    }
+                    onChange={(e) => {
+                      setEditingPoke({ ...editingPoke, item: e.target.value });
+                      setItemSearchQuery('');
+                    }}
                     className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
                   >
-                    {!HELD_ITEM_MAP.has(editingPoke.item) && editingPoke.item && (
-                      <option value={editingPoke.item}>{editingPoke.item}</option>
-                    )}
+                    {!SV_HELD_ITEMS.some((x) => x.name === editingPoke.item) &&
+                      editingPoke.item && (
+                        <option value={editingPoke.item}>{editingPoke.item}</option>
+                      )}
                     {HELD_ITEM_GROUPS.map((grp) => (
                       <optgroup key={grp} label={grp}>
                         {SV_HELD_ITEMS.filter((it) => it.group === grp).map(
@@ -961,12 +973,40 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                 </div>
               </div>
 
+              {/* 携带道具快速检索栏（支持输入“拳套”、“qjst”、“骰子”、“辉石”等秒定位） */}
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  value={itemSearchQuery}
+                  onChange={(e) => setItemSearchQuery(e.target.value)}
+                  placeholder="快速检索道具（输入中文/简拼/俗称，如 拳击手套 / qjst / 骰子 / 辉石）..."
+                  className="w-full px-2.5 py-1.5 rounded-lg text-[11px] bg-slate-50 dark:bg-[#141724] border border-slate-200/80 dark:border-slate-700/80 focus:border-sky-500 focus:outline-none"
+                />
+                {itemMatches.length > 0 && (
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {itemMatches.map((it) => (
+                      <button
+                        key={it.name}
+                        type="button"
+                        onClick={() => {
+                          setEditingPoke({ ...editingPoke, item: it.name });
+                          setItemSearchQuery('');
+                        }}
+                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)] hover:opacity-90"
+                      >
+                        {it.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {/* 实时展示当前所选携带道具效果与加成 */}
               {(() => {
                 const primaryName = editingPoke.item.split(/[/（(]/)[0].trim();
                 const itemSpec = HELD_ITEM_MAP.get(primaryName);
                 return itemSpec ? (
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 px-0.5 leading-relaxed">
                     道具加成：{itemSpec.effectSummary}
                   </p>
                 ) : null;

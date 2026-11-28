@@ -14,7 +14,12 @@ import {
   autoInferRosterBuild,
   searchMoves,
 } from '../engine/moveIntelligence';
-import { SV_HELD_ITEMS, evaluateRaidItemImpact } from '../data/items_sv';
+import {
+  HELD_ITEM_MAP,
+  SV_HELD_ITEMS,
+  evaluateRaidItemImpact,
+  searchHeldItems,
+} from '../data/items_sv';
 import pokedexData from '../data/pokedex_sv.json';
 import npcsData from '../data/npcs_sv.json';
 import {
@@ -582,7 +587,47 @@ describe('5. V2 NPC 双打极端战术预警与图鉴检索回归测试', () => 
       ).toBe(true);
     }
 
-    expect(SV_HELD_ITEMS.length).toBeGreaterThanOrEqual(40);
+    expect(SV_HELD_ITEMS.length).toBeGreaterThanOrEqual(115);
+
+    // 验证「拳击手套 / 机变骰子 / 特性护具 / 进化奇石 / 火焰宝珠」全部收录且支持简拼与俗称检索
+    expect(HELD_ITEM_MAP.get('拳击手套')).toBeDefined();
+    expect(HELD_ITEM_MAP.get('机变骰子')).toBeDefined();
+    expect(HELD_ITEM_MAP.get('特性护具')).toBeDefined();
+    expect(HELD_ITEM_MAP.get('进化奇石')).toBeDefined();
+    expect(searchHeldItems('qjst')[0]?.name).toBe('拳击手套');
+    expect(searchHeldItems('拳套')[0]?.name).toBe('拳击手套');
+    expect(searchHeldItems('骰子')[0]?.name).toBe('机变骰子');
+
+    // 验证弃世猴携带「拳击手套」打火焰之躯/接触反伤 Boss 时自动免疫接触惩罚并加分
+    const gloveAnnihilape = {
+      ...DEFAULT_ROSTER[0],
+      item: '拳击手套',
+    };
+    const flameBodyBoss = pokedex.find((p) => p.abilities.includes('火焰之躯'))!;
+    const gloveRaid = evaluateRaidMatchup([gloveAnnihilape], {
+      teraType: '一般',
+      bossEntry: flameBodyBoss,
+      manualBaseTypes: [],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    const topRec = gloveRaid.topRecommendations[0];
+    expect(topRec.reasons.some((r) => r.includes('拳击手套'))).toBe(true);
+    expect(topRec.trapAlerts.some((a) => a.includes('接触惩罚'))).toBe(false);
+
+    // 验证玛力露丽携带「特性护具」后不再弹出清强化回合特性失效警告
+    const shieldAzu = {
+      ...DEFAULT_ROSTER[3],
+      item: '特性护具',
+    };
+    const shieldRaid = evaluateRaidMatchup([shieldAzu], {
+      teraType: '恶',
+      bossEntry: null,
+      manualBaseTypes: [],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    expect(shieldRaid.topRecommendations[0].abilityNullifyWarning).toBeUndefined();
 
     // 验证突击背心与变化招冲突警告、生命宝珠 6★ 反伤惩罚、防尘护目镜防睡加权
     const samplePoke = {

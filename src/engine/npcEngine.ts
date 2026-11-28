@@ -9,6 +9,10 @@ import {
 import { getTypeEffectiveness } from './typeChart';
 import { extractMemberTraits } from './raidEngine';
 import {
+  hasPunchingMoveInSet,
+  hasPunchingMoveProtectedByGlove,
+} from '../data/items_sv';
+import {
   expandRosterForEvaluation,
   isOgerponVariantId,
 } from '../data/ogerpon_masks';
@@ -420,9 +424,23 @@ export function recommendNpcSquad(
     } else if (
       member.item.includes('达人带') ||
       member.item.includes('气势披带') ||
-      member.item.includes('突击背心')
+      member.item.includes('突击背心') ||
+      member.item.includes('进化奇石') ||
+      member.item.includes('机变骰子')
     ) {
       totalScore += 8;
+    } else if (
+      (member.item.includes('拳击手套') || member.item.includes('拳套')) &&
+      hasPunchingMoveInSet(member)
+    ) {
+      totalScore += contactPunishers.length > 0 ? 18 : 9;
+    }
+
+    if (
+      hasPunchingMoveProtectedByGlove(member) &&
+      contactPunishers.length > 0
+    ) {
+      totalScore += 6;
     }
 
     if (format === 'doubles') {

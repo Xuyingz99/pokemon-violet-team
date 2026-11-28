@@ -12,7 +12,10 @@ import {
   expandRosterForEvaluation,
   isOgerponVariantId,
 } from '../data/ogerpon_masks';
-import { evaluateRaidItemImpact } from '../data/items_sv';
+import {
+  evaluateRaidItemImpact,
+  hasPunchingMoveProtectedByGlove,
+} from '../data/items_sv';
 
 const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '黄金之躯',
@@ -100,10 +103,14 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     caps.has('pierce_def_down') ||
     Boolean(
       pokemon.piercingMoves?.some(
-        (m) => m.includes('酸液炸弹') || m.includes('流光冲激')
+        (m) =>
+          m.includes('酸液炸弹') ||
+          m.includes('琉光冲激') ||
+          m.includes('流光冲激')
       )
     ) ||
     movesStr.includes('酸液炸弹') ||
+    movesStr.includes('琉光冲激') ||
     movesStr.includes('流光冲激');
 
   const hasPierceAtkDrop =
@@ -715,6 +722,8 @@ export function evaluateRaidMatchup(
       hasBreakingSwipe,
       hasHighSpa,
       hasClearSmog,
+      hasContactPunish,
+      isNullifySensitiveAbility: NULLIFY_SENSITIVE_ABILITIES.has(traits.cleanAbility),
     });
     score += itemEval.scoreDelta;
     for (const r of itemEval.reasons) {
@@ -908,10 +917,12 @@ export function evaluateRaidMatchup(
       if (traits.role === 'special_attacker') {
         score += 16;
         reasons.push('远程特攻不触发接触惩罚');
+      } else if (hasPunchingMoveProtectedByGlove(pokemon)) {
+        // 携带「拳击手套」的拳类招式变为非接触，无视接触惩罚（加分已在 evaluateRaidItemImpact 中计入）
       } else {
         score -= 18;
         trapAlerts.push(
-          `接触惩罚：Boss具「${bossContactPunishMatches.join('/') || '反伤/持久力'}」，近身物理接触易吃反伤或帮 Boss 叠物防。`
+          `接触惩罚：Boss具「${bossContactPunishMatches.join('/') || '反伤/持久力'}」，近身物理接触易吃反伤或帮 Boss 叠物防（拳类打手可换戴「拳击手套」规避反伤）。`
         );
       }
     }
@@ -954,8 +965,11 @@ export function evaluateRaidMatchup(
     }
 
     let abilityNullifyWarning: string | undefined;
-    if (NULLIFY_SENSITIVE_ABILITIES.has(traits.cleanAbility)) {
-      abilityNullifyWarning = `Boss 清我方强化后的下一回合「${traits.cleanAbility}」会短暂失效 1 次，建议该回合用啦啦应援或守住过渡。`;
+    if (
+      NULLIFY_SENSITIVE_ABILITIES.has(traits.cleanAbility) &&
+      !pokemon.item.includes('特性护具')
+    ) {
+      abilityNullifyWarning = `Boss 清我方强化后的下一回合「${traits.cleanAbility}」会短暂失效 1 次，建议该回合用啦啦应援或守住过渡（或携带「特性护具」永久免疫清特性）。`;
     }
 
     const baseItem: Omit<RaidRecommendationItem, 'tier' | 'stars'> = {

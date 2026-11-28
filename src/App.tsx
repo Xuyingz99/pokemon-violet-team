@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Layers, Shield, Swords } from 'lucide-react';
+import { Compass, Layers, Swords } from 'lucide-react';
 import pokedexData from './data/pokedex_sv.json';
 import npcsData from './data/npcs_sv.json';
 import { NpcTrainer, PokedexEntry } from './types/pokemon';
@@ -12,6 +12,40 @@ type ActiveTab = 'raid' | 'npc' | 'roster';
 
 const pokedex = pokedexData as PokedexEntry[];
 const npcs = npcsData as NpcTrainer[];
+
+/** 洛托姆手机微型标志图标（还原朱紫洛托姆电浆双眼与闪电天线） */
+const RotomPhoneEmblem: React.FC = () => (
+  <div className="relative w-7 h-7 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#ea6239] to-[#c44520] dark:from-[#7262ee] dark:to-[#4739a6] shadow-sm ring-1 ring-black/5 dark:ring-sky-400/30 shrink-0">
+    <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none">
+      {/* 顶部闪电电浆角 */}
+      <polygon points="16,1.5 19.2,6.8 16.8,6.8 18,9.8 13.8,5.8 15.8,5.8" fill="#7dd3fc" />
+      {/* 洛托姆屏幕框 */}
+      <rect
+        x="5"
+        y="7.5"
+        width="22"
+        height="19"
+        rx="5"
+        fill="#161d2f"
+        stroke="#7dd3fc"
+        strokeOpacity="0.65"
+        strokeWidth="1.4"
+      />
+      {/* 洛托姆标志性天蓝电浆双眼 */}
+      <ellipse cx="11.8" cy="15.8" rx="2.7" ry="3.6" fill="#38bdf8" />
+      <ellipse cx="20.2" cy="15.8" rx="2.7" ry="3.6" fill="#38bdf8" />
+      <rect x="9.1" y="15.2" width="5.4" height="1.1" rx="0.55" fill="#e0f2fe" />
+      <rect x="17.5" y="15.2" width="5.4" height="1.1" rx="0.55" fill="#e0f2fe" />
+      {/* 微笑电弧 */}
+      <path
+        d="M12.5 22 Q16 24.2 19.5 22"
+        stroke="#7dd3fc"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  </div>
+);
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('raid');
@@ -35,17 +69,20 @@ export const App: React.FC = () => {
   const activeCount = roster.filter((p) => p.enabled).length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf7f2] dark:bg-[#13121d] text-slate-800 dark:text-slate-100 transition-colors duration-200">
-      {/* 橙子学院(日间) / 葡萄学院(夜间) 双学院主题顶栏 */}
-      <header className="sticky top-0 z-20 backdrop-blur-md bg-gradient-to-r from-[#fff4eb]/95 via-[#fffbf7]/95 to-[#fff2e6]/95 dark:from-[#221c3a]/95 dark:via-[#181628]/95 dark:to-[#171d2f]/95 border-b border-[#eed4be]/80 dark:border-indigo-900/50 overflow-hidden transition-colors duration-200">
+    <div className="min-h-screen flex flex-col rotom-screen bg-[#f7f5f0] dark:bg-[#111320] text-slate-800 dark:text-slate-100 transition-colors duration-200">
+      {/* 洛托姆手机状态顶栏（融合橙子学院 / 葡萄学院双主题） */}
+      <header className="sticky top-0 z-20 backdrop-blur-md rotom-header-stripes bg-gradient-to-r from-[#fff3e8]/95 via-[#fffaf5]/95 to-[#eef9ff]/90 dark:from-[#201c38]/95 dark:via-[#161829]/95 dark:to-[#132033]/95 border-b border-[#ead6c5]/85 dark:border-sky-500/20 overflow-hidden transition-colors duration-200">
+        {/* 底部电浆细光边 */}
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[var(--academy-primary)]/50 via-sky-400/50 to-[var(--academy-primary)]/30 pointer-events-none" />
+
         <div className="max-w-lg mx-auto px-4 h-12 flex items-center justify-between relative">
-          {/* 学院精灵球底纹 */}
+          {/* 右侧半透明洛托姆图鉴球环底纹 */}
           <svg
             viewBox="0 0 100 100"
-            className="absolute right-24 -top-5 w-20 h-20 text-[#c85a32]/[0.06] dark:text-indigo-400/[0.08] pointer-events-none"
+            className="absolute right-24 -top-5 w-20 h-20 text-[#d65630]/[0.06] dark:text-sky-400/[0.07] pointer-events-none"
             fill="none"
             stroke="currentColor"
-            strokeWidth="8"
+            strokeWidth="7"
           >
             <circle cx="50" cy="50" r="40" />
             <line x1="10" y1="50" x2="90" y2="50" />
@@ -53,25 +90,31 @@ export const App: React.FC = () => {
           </svg>
 
           <div className="flex items-center gap-2.5 min-w-0">
-            {/* 动态双学院校徽色块图标 */}
-            <div className="w-6 h-6 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#de6b3d] to-[#b84721] dark:from-[#7666f0] dark:to-[#4c3ea8] text-white shadow-sm shrink-0">
-              <Shield className="w-3.5 h-3.5 fill-white/25" />
+            <RotomPhoneEmblem />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight truncate">
+                  宝可梦朱紫对战助手
+                </h1>
+                <span className="hidden xs:inline-block px-1.5 py-[1px] rounded text-[9px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300 border border-sky-500/20">
+                  ROTOM OS
+                </span>
+              </div>
             </div>
-            <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight truncate">
-              宝可梦朱紫配队助手
-            </h1>
           </div>
 
           {/* 橙子学院(日) ↔ 葡萄学院(夜) 风格切换胶囊 */}
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            title="点击切换橙子学院(日间)与葡萄学院(夜间)主题风格"
-            className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition active:scale-95 bg-[#fff0e3] text-[#a84420] border-[#ecc5a8] hover:bg-[#ffe6d1] dark:bg-[#282147] dark:text-[#d2cbff] dark:border-[#4b3f82] dark:hover:bg-[#322959]"
+            title="切换橙子学院(日间)与葡萄学院(夜间)风格"
+            className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition active:scale-95 bg-[#fff0e4] text-[#a3401d] border-[#ebc4a8] hover:bg-[#ffe6d2] dark:bg-[#242042] dark:text-[#d5ceff] dark:border-[#493f80] dark:hover:bg-[#2e2854]"
           >
             <span
-              className={`w-2 h-2 rounded-full ${
-                darkMode ? 'bg-[#9488ff]' : 'bg-[#e06d3b]'
+              className={`w-2 h-2 rounded-full shadow-sm ${
+                darkMode
+                  ? 'bg-sky-400 shadow-sky-400/50'
+                  : 'bg-[#e26437] shadow-[#e26437]/40'
               }`}
             />
             <span>{darkMode ? '葡萄学院' : '橙子学院'}</span>
@@ -102,15 +145,15 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* 底部三栏导航（跟随橙子/葡萄双学院主题变色） */}
+      {/* 底部洛托姆应用坞三栏导航 */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-30 bg-[#fffcf9]/95 dark:bg-[#181726]/95 backdrop-blur-md border-t border-[#eae0d5] dark:border-[#2a2740]"
+        className="fixed bottom-0 left-0 right-0 z-30 bg-[#fffdfa]/95 dark:bg-[#151728]/95 backdrop-blur-md border-t border-[#e6ddd2] dark:border-[#282b44]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="max-w-lg mx-auto grid grid-cols-3 h-14">
+        <div className="max-w-lg mx-auto grid grid-cols-3 h-14 px-2">
           {[
             { id: 'raid' as const, label: '太晶团体战', Icon: Compass },
-            { id: 'npc' as const, label: 'NPC 配队', Icon: Swords },
+            { id: 'npc' as const, label: 'NPC对战', Icon: Swords },
             {
               id: 'roster' as const,
               label: `我的队伍(${activeCount})`,
@@ -125,12 +168,12 @@ export const App: React.FC = () => {
                 onClick={() => setActiveTab(id)}
                 className={`relative flex flex-col items-center justify-center gap-0.5 text-xs transition ${
                   active
-                    ? 'text-[var(--academy-primary)] dark:text-indigo-300 font-semibold'
-                    : 'text-slate-400 dark:text-slate-500 font-medium'
+                    ? 'text-[var(--academy-primary)] dark:text-sky-300 font-semibold'
+                    : 'text-slate-400 dark:text-slate-500 font-medium hover:text-slate-600 dark:hover:text-slate-300'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 w-8 h-[2.5px] rounded-b-full bg-[var(--academy-primary)] dark:bg-indigo-400" />
+                  <span className="absolute top-0 w-10 h-[2.5px] rounded-b-full bg-gradient-to-r from-[var(--academy-primary)] to-sky-400" />
                 )}
                 <Icon className="w-[18px] h-[18px]" />
                 <span>{label}</span>

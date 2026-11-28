@@ -4,21 +4,27 @@
 
 @layer base {
   :root {
-    /* 日间默认：橙子学院 (Naranja Academy · 朱版暖阳学园风) */
-    --academy-primary: #c85a32;
-    --academy-primary-hover: #b24c27;
+    /* 日间默认：橙子学院 × 洛托姆暖橙图鉴风 */
+    --academy-primary: #d65630;
+    --academy-primary-hover: #be4824;
     --academy-soft-bg: #fff4ec;
-    --academy-soft-border: #f0d2be;
-    --academy-text: #9e3f1d;
+    --academy-soft-border: #f1d0bc;
+    --academy-text: #9e3d1c;
+    --rotom-cyan: #0284c7;
+    --rotom-cyan-glow: rgba(14, 165, 233, 0.22);
+    --rotom-card-border: #e6dfd5;
   }
 
   .dark {
-    /* 夜间模式：葡萄学院 (Uva Academy · 紫版星夜学园风) */
-    --academy-primary: #6c5ce7;
-    --academy-primary-hover: #5b4bc4;
-    --academy-soft-bg: #241f3d;
-    --academy-soft-border: #433a73;
-    --academy-text: #cbc3ff;
+    /* 夜间模式：葡萄学院 × 洛托姆星夜电浆风 */
+    --academy-primary: #7464f0;
+    --academy-primary-hover: #6150df;
+    --academy-soft-bg: #221f3a;
+    --academy-soft-border: #433b75;
+    --academy-text: #d2cbff;
+    --rotom-cyan: #38bdf8;
+    --rotom-cyan-glow: rgba(56, 189, 248, 0.24);
+    --rotom-card-border: #262a40;
   }
 
   html {
@@ -28,6 +34,74 @@
   body {
     overscroll-behavior-y: none;
   }
+}
+
+/* 洛托姆手机微网格屏幕背景纹理（克制柔和不晃眼） */
+.rotom-screen {
+  background-image: radial-gradient(
+    rgba(148, 163, 184, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+.dark .rotom-screen {
+  background-image: radial-gradient(
+    rgba(99, 102, 241, 0.09) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
+/* 洛托姆手机顶栏斜纹扫描装饰 */
+.rotom-header-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.14) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+.dark .rotom-header-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.04) 0px,
+    rgba(56, 189, 248, 0.04) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+
+/* 洛托姆图鉴卡片面板 */
+.rotom-card {
+  position: relative;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--rotom-card-border);
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.dark .rotom-card {
+  background-color: rgba(24, 27, 42, 0.96);
+  border: 1px solid var(--rotom-card-border);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* 洛托姆菜单栏左侧斜切指示条 */
+.rotom-bar {
+  display: inline-block;
+  width: 4px;
+  height: 13px;
+  border-radius: 9999px;
+  transform: skewX(-12deg);
+  background: linear-gradient(
+    180deg,
+    var(--academy-primary) 0%,
+    var(--rotom-cyan) 100%
+  );
 }
 
 .no-scrollbar::-webkit-scrollbar {

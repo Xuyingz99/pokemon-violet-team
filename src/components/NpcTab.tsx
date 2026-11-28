@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ChevronDown,
   ChevronUp,
+  Crosshair,
   Search,
   Users,
   X,
@@ -15,6 +16,7 @@ import {
 } from '../types/pokemon';
 import { filterNpcs } from '../engine/search';
 import { recommendNpcSquad } from '../engine/npcEngine';
+import { HELD_ITEM_MAP } from '../data/items_sv';
 import { TypeBadge } from './TypeBadge';
 import { PokemonAvatar } from './PokemonAvatar';
 
@@ -61,19 +63,20 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
   const renderSquadCard = (rec: NpcSquadMemberRec, isLead: boolean) => {
     const { pokemon } = rec;
     const expanded = expandedMemberId === pokemon.id;
+    const primaryItemName = pokemon.item.split(/[/（(]/)[0].trim();
+    const itemSpec = HELD_ITEM_MAP.get(primaryItemName);
 
     return (
       <div
         key={pokemon.id}
-        className={`rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#191d26] overflow-hidden transition ${
-          isLead ? 'border-l-[3px] border-l-emerald-600/80 dark:border-l-emerald-500/80' : ''
+        className={`rotom-card overflow-hidden transition ${
+          isLead
+            ? 'border-l-[3.5px] border-l-emerald-600/85 dark:border-l-emerald-400/85'
+            : 'border-l-[3.5px] border-l-sky-500/60 dark:border-l-sky-400/50'
         }`}
       >
-        <button
-          type="button"
-          onClick={() => setExpandedMemberId(expanded ? null : pokemon.id)}
-          className="w-full p-3 text-left focus:outline-none"
-        >
+        {/* 卡片主体：完整展示压制目标、推荐原因与注意事项（绝不截断隐藏） */}
+        <div className="p-3 space-y-2">
           <div className="flex items-start gap-2.5">
             <PokemonAvatar
               rosterId={pokemon.id}
@@ -83,60 +86,115 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
               accentType={pokemon.teraType}
               size="sm"
             />
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 space-y-1.5">
               <div className="flex items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5 flex-wrap min-w-0">
                   <span
                     className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                       isLead
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50'
+                        : 'bg-sky-50/80 text-sky-700 border border-sky-200/60 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/50'
                     }`}
                   >
                     {rec.roleLabel}
                   </span>
-                  <span className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
+                  <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
                     {pokemon.nameZh}
                   </span>
                   <TypeBadge type={pokemon.teraType} isTera size="xs" />
                 </div>
-                {expanded ? (
-                  <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
-                ) : (
-                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
-                )}
               </div>
 
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
-                {rec.actionPlan}
+              {/* 1. 克制/压制目标胶囊组（清晰分行，一目了然） */}
+              {rec.targetNames.length > 0 && (
+                <div className="flex items-center flex-wrap gap-1 pt-0.5">
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500 mr-0.5">
+                    <Crosshair className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                    压制
+                  </span>
+                  {rec.targetNames.map((tName, idx) => (
+                    <span
+                      key={idx}
+                      className={`px-1.5 py-[1px] rounded text-[11px] font-medium ${
+                        tName.includes('王牌')
+                          ? 'bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)]'
+                          : 'bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200'
+                      }`}
+                    >
+                      {tName}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* 2. 完整推荐依据与打法说明（不折叠、不截断） */}
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                {pokemon.npcStrategy}
               </p>
 
+              {/* 3. 完整专属注意事项（不折叠、不截断） */}
               {rec.warning && (
-                <div className="mt-1.5 px-2 py-1 rounded bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-[11px] text-amber-900 dark:text-amber-200">
-                  {rec.warning}
+                <div className="px-2.5 py-1.5 rounded-lg bg-amber-50/85 dark:bg-amber-950/35 border border-amber-200/75 dark:border-amber-800/60 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed flex items-start gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <span>{rec.warning}</span>
                 </div>
               )}
             </div>
           </div>
-        </button>
 
+          {/* 洛托姆风格配招展开/收起底栏 */}
+          <button
+            type="button"
+            onClick={() => setExpandedMemberId(expanded ? null : pokemon.id)}
+            className="w-full pt-1.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-[var(--academy-primary)] dark:hover:text-sky-300 transition focus:outline-none"
+          >
+            <span className="truncate">
+              特性：{pokemon.ability} · 道具：{pokemon.item}
+            </span>
+            <span className="inline-flex items-center gap-0.5 shrink-0 ml-2 text-[var(--academy-text)] dark:text-sky-300">
+              <span>{expanded ? '收起配招' : '查看配招'}</span>
+              {expanded ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </span>
+          </button>
+        </div>
+
+        {/* 展开：4 招式网格 + 努力值 + 道具实战说明 */}
         {expanded && (
-          <div className="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-[#151820] text-xs space-y-1.5">
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">
-              <span>特性：{pokemon.ability}</span>
-              <span>道具：{pokemon.item}</span>
+          <div className="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800 bg-[#faf8f4] dark:bg-[#131624] text-xs space-y-2">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>原属性：{pokemon.types.join(' / ')}</span>
               <span>努力值：{pokemon.evs}</span>
             </div>
+
+            {itemSpec && (
+              <div className="px-2 py-1 rounded-md bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-800/50 text-[11px] text-sky-900 dark:text-sky-200">
+                {itemSpec.name}：{itemSpec.effectSummary}
+              </div>
+            )}
+
             <div className="grid grid-cols-2 gap-1.5">
               {pokemon.moves.map((m, idx) => (
                 <div
                   key={idx}
-                  className="px-2 py-1 rounded bg-white dark:bg-[#1d222d] border border-slate-200/80 dark:border-slate-700/70 font-medium text-slate-800 dark:text-slate-200 truncate"
+                  className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1c2033] border border-slate-200/80 dark:border-slate-700/70 font-medium text-slate-800 dark:text-slate-200"
                 >
-                  {idx + 1}. {m}
+                  <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 mr-1">
+                    0{idx + 1}
+                  </span>
+                  {m}
                 </div>
               ))}
             </div>
+
+            {pokemon.shortWarning && (
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                要点：{pokemon.shortWarning}
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -145,8 +203,8 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
 
   return (
     <div className="space-y-3 pb-6">
-      {/* 顶部筛选与搜索 */}
-      <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
+      {/* 顶部洛托姆检索面板 */}
+      <section className="rotom-card p-3.5 space-y-2.5">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {CATEGORY_TABS.map((tab) => {
             const active = category === tab.id;
@@ -161,7 +219,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition shrink-0 ${
                   active
                     ? 'bg-[var(--academy-primary)] text-white shadow-sm'
-                    : 'bg-[#f3efe9] dark:bg-[#141321] text-slate-600 dark:text-slate-400'
+                    : 'bg-[#f2eee8] dark:bg-[#121524] text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 {tab.label}
@@ -177,7 +235,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索训练家姓名、简拼或敌方宝可梦 (如 纳莉 / 紫竽 / dr)..."
-            className="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-slate-100/90 dark:bg-[#12151c] border border-transparent focus:border-slate-400 dark:focus:border-slate-600 focus:bg-white dark:focus:bg-[#191d26] focus:outline-none"
+            className="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-[#f3f0ea] dark:bg-[#111422] border border-transparent focus:border-sky-500/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
           />
           {query && (
             <button
@@ -203,13 +261,19 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 }}
                 className={`px-3 py-1.5 rounded-xl border text-left shrink-0 transition ${
                   active
-                    ? 'bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border-[var(--academy-soft-border)] font-semibold'
-                    : 'bg-[#faf8f5] dark:bg-[#151422] border-[#ebe5dc] dark:border-[#2a2740] text-slate-700 dark:text-slate-300'
+                    ? 'bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border-[var(--academy-soft-border)] font-semibold shadow-sm'
+                    : 'bg-[#faf8f4] dark:bg-[#141728] border-[#eae3d9] dark:border-[#272b42] text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
                   <span className="font-semibold text-xs">{npc.nameZh}</span>
-                  <span className="text-[10px] opacity-75">
+                  <span
+                    className={`text-[10px] px-1 py-[0.5px] rounded ${
+                      npc.battleFormat === 'doubles'
+                        ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300'
+                        : 'bg-slate-500/10 text-slate-600 dark:text-slate-400'
+                    }`}
+                  >
                     {npc.battleFormat === 'doubles' ? '双打' : '单打'}
                   </span>
                 </div>
@@ -221,11 +285,11 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
 
       {activeTrainer && squad && (
         <>
-          {/* 训练家信息卡（自适应橙子学院 / 葡萄学院主题横幅） */}
-          <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#fff5eb] via-white to-[#fff0e3] dark:from-[#221d3a] dark:via-[#191829] dark:to-[#182236] border border-[#eed4be] dark:border-indigo-900/50 p-3.5 space-y-1.5">
+          {/* 训练家档案卡（洛托姆图鉴 HUD 横幅） */}
+          <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#fff5eb] via-white to-[#eef8ff] dark:from-[#211d3a] dark:via-[#181a2c] dark:to-[#132236] border border-[#ebd3bf] dark:border-sky-500/25 p-3.5 space-y-1.5 shadow-sm">
             <svg
               viewBox="0 0 100 100"
-              className="absolute -right-4 -bottom-6 w-24 h-24 text-[#c85a32]/[0.06] dark:text-indigo-300/[0.06] pointer-events-none"
+              className="absolute -right-4 -bottom-6 w-24 h-24 text-[#d65630]/[0.06] dark:text-sky-400/[0.07] pointer-events-none"
               fill="none"
               stroke="currentColor"
               strokeWidth="7"
@@ -235,11 +299,12 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
               <circle cx="50" cy="50" r="13" />
             </svg>
             <div className="relative z-10 flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="rotom-bar" />
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   {activeTrainer.nameZh}
                 </h2>
-                <span className="text-xs text-[var(--academy-text)] font-medium">
+                <span className="text-xs text-[var(--academy-text)] dark:text-sky-300 font-medium">
                   {activeTrainer.title}
                 </span>
               </div>
@@ -254,23 +319,23 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                       effectiveFormat === 'doubles' ? 'singles' : 'doubles'
                     )
                   }
-                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-white/85 dark:bg-slate-800/80 text-[var(--academy-text)] border border-[var(--academy-soft-border)]"
+                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-white/90 dark:bg-slate-800/90 text-[var(--academy-text)] dark:text-sky-300 border border-[var(--academy-soft-border)] dark:border-sky-500/30"
                 >
                   {effectiveFormat === 'doubles' ? '双打规则' : '单打规则'}
                 </button>
               </div>
             </div>
-            <p className="relative z-10 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-[#f2dfd0]/80 dark:border-slate-800">
+            <p className="relative z-10 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1.5 border-t border-[#f0dfd1]/80 dark:border-slate-800">
               {activeTrainer.summary}
             </p>
           </section>
 
-          {/* 专属对战注意清单 */}
+          {/* 全局对战注意事项清单 */}
           {squad.pitfalls.length > 0 && (
-            <section className="rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 p-3 space-y-1.5">
+            <section className="rounded-xl border border-amber-200/85 dark:border-amber-800/55 bg-amber-50/60 dark:bg-amber-950/25 p-3 space-y-1.5">
               <h3 className="text-xs font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                <span>对战注意事项</span>
+                <span>敌方关键机制与避坑提示</span>
               </h3>
               <ul className="space-y-1 text-xs text-amber-900/90 dark:text-amber-200/90">
                 {squad.pitfalls.map((p, idx) => (
@@ -282,19 +347,20 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             </section>
           )}
 
-          {/* 推荐 2 首发 + 4 后排 */}
+          {/* 推荐 2 首发 + 4 后排（全部原因与注意事项完整展示） */}
           <section className="space-y-2">
             <div className="flex items-center justify-between px-1">
-              <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                推荐配队（2 首发 + 4 后排）
+              <h3 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <span className="rotom-bar" />
+                <span>推荐出战编队（2 首发 + 4 后排）</span>
               </h3>
-              <span className="text-[11px] text-slate-400">点击展开配招</span>
+              <span className="text-[11px] text-slate-400">点底部可展开 4 招式</span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 px-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 px-1 leading-relaxed">
               {squad.tacticalSummary}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2">
               {squad.leads.map((rec) => renderSquadCard(rec, true))}
             </div>
 
@@ -303,20 +369,21 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             </div>
           </section>
 
-          {/* 对方 6 只阵容 */}
+          {/* 对方 6 只阵容明细 */}
           <section className="space-y-2">
-            <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
-              <Users className="w-3.5 h-3.5" />
-              <span>对方 6 只阵容明细</span>
+            <h3 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 px-1">
+              <span className="rotom-bar" />
+              <Users className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+              <span>敌方 6 只阵容档案</span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {activeTrainer.team.map((enemy, idx) => (
                 <div
                   key={idx}
-                  className={`rounded-xl p-3 border text-xs flex items-start gap-2.5 ${
+                  className={`rotom-card p-3 text-xs flex items-start gap-2.5 ${
                     enemy.isTeraAce
-                      ? 'border-slate-400 dark:border-slate-600 bg-white dark:bg-[#191d26]'
-                      : 'border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-[#191d26]/90'
+                      ? 'ring-1 ring-[var(--academy-primary)]/45 dark:ring-sky-400/45'
+                      : ''
                   }`}
                 >
                   <PokemonAvatar
@@ -331,7 +398,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                         <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
                           {enemy.nameZh}
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400">
+                        <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400">
                           Lv.{enemy.level}
                         </span>
                       </div>
@@ -364,7 +431,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                     )}
 
                     {enemy.note && (
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                         {enemy.note}
                       </p>
                     )}

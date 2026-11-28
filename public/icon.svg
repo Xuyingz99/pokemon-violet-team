@@ -1,20 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="svSplit" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#d9643a" />
-      <stop offset="48%" stop-color="#c2522b" />
-      <stop offset="52%" stop-color="#5d4fc4" />
-      <stop offset="100%" stop-color="#433894" />
+    <linearGradient id="rotomShell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec643b" />
+      <stop offset="52%" stop-color="#d44d27" />
+      <stop offset="100%" stop-color="#5b4bc4" />
     </linearGradient>
-    <linearGradient id="gemGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fed7aa" />
-      <stop offset="50%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#ddd6fe" />
+    <linearGradient id="rotomScreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e263b" />
+      <stop offset="100%" stop-color="#131829" />
+    </linearGradient>
+    <linearGradient id="plasmaEye" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#0ea5e9" />
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="58" fill="url(#svSplit)" />
-  <circle cx="128" cy="128" r="84" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="10" />
-  <polygon points="128,36 154,84 206,88 168,128 206,168 154,172 128,220 102,172 50,168 88,128 50,88 102,84" fill="url(#gemGlow)" opacity="0.94" />
-  <circle cx="128" cy="128" r="26" fill="#2c254a" stroke="#ffffff" stroke-width="6" />
-  <circle cx="128" cy="128" r="10" fill="#fef3c7" />
+  <!-- 外圆角底板 -->
+  <rect width="256" height="256" rx="58" fill="url(#rotomShell)" />
+  <!-- 洛托姆头顶闪电尖角 -->
+  <polygon points="128,18 148,54 134,54 142,74 114,48 126,48" fill="#7dd3fc" />
+  <!-- 洛托姆手机内屏 -->
+  <rect x="38" y="52" width="180" height="162" rx="34" fill="url(#rotomScreen)" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="5" />
+  <!-- 洛托姆标志性电浆双眼 -->
+  <ellipse cx="94" cy="118" rx="22" ry="28" fill="url(#plasmaEye)" />
+  <ellipse cx="162" cy="118" rx="22" ry="28" fill="url(#plasmaEye)" />
+  <rect x="72" y="114" width="44" height="7" rx="3.5" fill="#e0f2fe" />
+  <rect x="140" y="114" width="44" height="7" rx="3.5" fill="#e0f2fe" />
+  <!-- 微笑电弧线 -->
+  <path d="M98 168 Q128 186 158 168" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
 </svg>

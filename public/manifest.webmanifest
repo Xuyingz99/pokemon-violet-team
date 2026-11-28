@@ -1,13 +1,13 @@
 {
-  "name": "宝可梦朱紫配队助手",
-  "short_name": "朱紫配队",
-  "description": "《宝可梦 朱／紫》太晶团体战与 NPC 对战配队工具",
+  "name": "宝可梦朱紫对战助手",
+  "short_name": "朱紫对战助手",
+  "description": "《宝可梦 朱／紫》太晶团体战与 NPC 对战助手",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#faf7f2",
-  "theme_color": "#fff4eb",
+  "background_color": "#f7f5f0",
+  "theme_color": "#fff3eb",
   "icons": [
     {
       "src": "./icon.svg",

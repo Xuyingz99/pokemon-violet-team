@@ -68,6 +68,15 @@ const MOVE_SYNONYM_MAP: Record<string, string> = {
   龙波: '龙之波动',
   加农: '加农光炮',
   水滴: '生命水滴',
+  流光冲激: '琉光冲激',
+  流光: '琉光冲激',
+  琉光: '琉光冲激',
+  刷茶炮: '刷刷茶炮',
+  抹茶炮: '刷刷茶炮',
+  豁命电击: '闪电强袭',
+  疾风迅雷: '迅雷',
+  反复无常光束: '随性光束',
+  电击双冲: '电光双击',
 };
 
 /**
@@ -198,7 +207,7 @@ const PURE_SUPPORT_MOVES = new Set([
   '黑雾',
 ]);
 
-const PIERCE_DEF_MOVES = new Set(['酸液炸弹', '流光冲激', '苹果酸', '火焰鞭']);
+const PIERCE_DEF_MOVES = new Set(['酸液炸弹', '琉光冲激', '流光冲激', '苹果酸', '火焰鞭']);
 const PIERCE_ATK_MOVES = new Set([
   '泼冷水',
   '广域破坏',
