@@ -25,19 +25,28 @@ interface NpcTabProps {
   npcs: NpcTrainer[];
 }
 
-const CATEGORY_TABS: { id: 'all' | NpcCategory; label: string }[] = [
+type CategoryTabId = 'all' | 'blueberry' | NpcCategory;
+
+const CATEGORY_TABS: { id: CategoryTabId; label: string }[] = [
   { id: 'all', label: '全部' },
   { id: 'paldea_story', label: '一周目主线' },
   { id: 'paldea_postgame', label: '二周目再战' },
   { id: 'academy_ace', label: '校园大赛' },
   { id: 'kitakami', label: '北上乡剧情' },
-  { id: 'bb_elite4', label: '蓝莓四天王' },
-  { id: 'bb_core', label: '蓝莓角色' },
+  { id: 'blueberry', label: '蓝莓学院' },
   { id: 'special_coach', label: '特别讲师' },
 ];
 
+/** 章节细分标签：蓝莓学院下自动拆分「蓝莓四天王 / 蓝莓角色」 */
+function getSubGroup(t: NpcTrainer): string | undefined {
+  if (t.subGroup) return t.subGroup;
+  if (t.category === 'bb_elite4') return '蓝莓四天王';
+  if (t.category === 'bb_core') return '蓝莓角色';
+  return undefined;
+}
+
 export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
-  const [category, setCategory] = useState<'all' | NpcCategory>('paldea_story');
+  const [category, setCategory] = useState<CategoryTabId>('paldea_story');
   const [subGroupFilter, setSubGroupFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>('story-katy');
@@ -56,7 +65,8 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
     if (category === 'all') return [];
     const set = new Set<string>();
     for (const item of categoryFiltered) {
-      if (item.subGroup) set.add(item.subGroup);
+      const sg = getSubGroup(item);
+      if (sg) set.add(sg);
     }
     return Array.from(set);
   }, [category, categoryFiltered]);
@@ -65,7 +75,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
     if (subGroupFilter === 'all' || availableSubGroups.length <= 1) {
       return categoryFiltered;
     }
-    return categoryFiltered.filter((n) => n.subGroup === subGroupFilter);
+    return categoryFiltered.filter((n) => getSubGroup(n) === subGroupFilter);
   }, [categoryFiltered, subGroupFilter, availableSubGroups]);
 
   const activeTrainer = useMemo(() => {

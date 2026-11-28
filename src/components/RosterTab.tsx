@@ -913,9 +913,28 @@ export const RosterTab: React.FC<RosterTabProps> = ({
             {/* 等级选择（Lv.1 ~ Lv.100，严格接入伤害/承伤与速度公式） */}
             <div className="text-xs space-y-1">
               <label className="font-medium text-slate-600 dark:text-slate-400 block">
-                宝可梦等级（实时参与太晶坑门槛与 NPC 跨级伤害公式计算）
+                宝可梦等级（优先自行填写，右侧阶段仅供参考）
               </label>
               <div className="flex items-center gap-2">
+                <div className="flex-[3] flex items-center gap-1 bg-slate-100 dark:bg-[#12151c] px-3 py-2 rounded-xl border border-transparent focus-within:border-[#5c50b6]">
+                  <span className="text-[11px] font-mono text-slate-400">Lv.</span>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    max={100}
+                    value={editingPoke.level ?? 100}
+                    onChange={(e) => {
+                      const raw = parseInt(e.target.value, 10);
+                      const clamped = Number.isNaN(raw)
+                        ? 1
+                        : Math.max(1, Math.min(100, raw));
+                      setEditingPoke({ ...editingPoke, level: clamped });
+                    }}
+                    placeholder="1–100"
+                    className="flex-1 min-w-0 bg-transparent font-mono font-semibold text-sm text-slate-800 dark:text-slate-100 focus:outline-none"
+                  />
+                </div>
                 <select
                   value={
                     LEVEL_MILESTONES.some((m) => m.lv === (editingPoke.level ?? 100))
@@ -930,37 +949,17 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                       });
                     }
                   }}
-                  className="flex-1 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
+                  className="flex-[2] min-w-0 px-2 py-2 rounded-xl text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#141724] border border-slate-200/80 dark:border-slate-700/70 focus:outline-none"
                 >
-                  {!LEVEL_MILESTONES.some((m) => m.lv === (editingPoke.level ?? 100)) && (
-                    <option value="custom">
-                      自定义等级 Lv.{editingPoke.level ?? 100}
-                    </option>
-                  )}
+                  <option value="custom" disabled>
+                    参考阶段
+                  </option>
                   {LEVEL_MILESTONES.map((m) => (
                     <option key={m.lv} value={m.lv}>
                       {m.label}
                     </option>
                   ))}
                 </select>
-
-                <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#12151c] px-2.5 py-1.5 rounded-xl shrink-0">
-                  <span className="text-[11px] font-mono text-slate-400">Lv.</span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={100}
-                    value={editingPoke.level ?? 100}
-                    onChange={(e) => {
-                      const raw = parseInt(e.target.value, 10);
-                      const clamped = Number.isNaN(raw)
-                        ? 1
-                        : Math.max(1, Math.min(100, raw));
-                      setEditingPoke({ ...editingPoke, level: clamped });
-                    }}
-                    className="w-11 bg-transparent font-mono font-semibold text-center text-slate-800 dark:text-slate-100 focus:outline-none"
-                  />
-                </div>
               </div>
             </div>
 

@@ -61,7 +61,9 @@ export function filterNpcs(
   const q = rawQuery.trim().toLowerCase();
   const normalizedQ = q.replace(/紫芋/g, '紫竽');
   return trainers.filter((t) => {
-    if (category !== 'all' && t.category !== category) return false;
+    if (category === 'blueberry') {
+      if (t.category !== 'bb_elite4' && t.category !== 'bb_core') return false;
+    } else if (category !== 'all' && t.category !== category) return false;
     if (!q) return true;
     if (t.nameZh.toLowerCase().includes(q) || t.nameZh.toLowerCase().includes(normalizedQ)) {
       return true;

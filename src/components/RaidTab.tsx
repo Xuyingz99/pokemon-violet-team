@@ -326,7 +326,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              6★(Lv.90)
+              6★
             </button>
             <button
               type="button"
@@ -337,7 +337,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              5★(Lv.75)
+              5★
             </button>
             <button
               type="button"
@@ -348,7 +348,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              3–4★(Lv.45)
+              3–4★
             </button>
           </div>
 
