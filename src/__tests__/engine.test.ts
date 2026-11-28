@@ -14,6 +14,7 @@ import {
   autoInferRosterBuild,
   searchMoves,
 } from '../engine/moveIntelligence';
+import { SV_HELD_ITEMS, evaluateRaidItemImpact } from '../data/items_sv';
 import pokedexData from '../data/pokedex_sv.json';
 import npcsData from '../data/npcs_sv.json';
 import {
@@ -562,5 +563,51 @@ describe('5. V2 NPC 双打极端战术预警与图鉴检索回归测试', () => 
       expect(fs.existsSync(normalPath), `缺少普通立绘: ${entry.nameZh} (${entry.spriteId})`).toBe(true);
       expect(fs.existsSync(shinyPath), `缺少闪光立绘: ${entry.nameZh} (${entry.spriteId})`).toBe(true);
     }
+  });
+
+  it('朱紫 19 枚原版六角太晶宝石图标与携带道具加成/冲突计算逻辑验证', () => {
+    const teraSlugs = [
+      'normal', 'fire', 'water', 'electric', 'grass', 'ice',
+      'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
+      'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy', 'stellar',
+    ];
+    for (const s of teraSlugs) {
+      expect(
+        fs.existsSync(path.resolve(process.cwd(), `public/types/tera/${s}.png`)),
+        `缺少太晶图标 ${s}.png`
+      ).toBe(true);
+    }
+
+    expect(SV_HELD_ITEMS.length).toBeGreaterThanOrEqual(40);
+
+    // 验证突击背心与变化招冲突警告、生命宝珠 6★ 反伤惩罚、防尘护目镜防睡加权
+    const samplePoke = {
+      ...DEFAULT_ROSTER[0],
+      moves: ['冥想', '精神强念', '暗影球', '月亮之力'],
+      item: '突击背心',
+    };
+    const vestEval = evaluateRaidItemImpact(samplePoke, {
+      teraType: '格斗',
+      starLevel: '6star',
+      hasSleep: false,
+      hasBreakingSwipe: false,
+      hasHighSpa: true,
+      hasClearSmog: false,
+    });
+    expect(vestEval.warnings.some((w) => w.includes('突击背心'))).toBe(true);
+
+    const gogglesEval = evaluateRaidItemImpact(
+      { ...samplePoke, item: '防尘护目镜' },
+      {
+        teraType: '格斗',
+        starLevel: '6star',
+        hasSleep: true,
+        hasBreakingSwipe: false,
+        hasHighSpa: false,
+        hasClearSmog: false,
+      }
+    );
+    expect(gogglesEval.scoreDelta).toBeGreaterThan(0);
+    expect(gogglesEval.reasons.some((r) => r.includes('防尘护目镜'))).toBe(true);
   });
 });

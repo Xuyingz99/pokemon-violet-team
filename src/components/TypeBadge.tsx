@@ -3,11 +3,8 @@ import { PokemonType, TeraType } from '../types/pokemon';
 
 export interface TypeVisualTheme {
   slug: string;
-  /** 圆章与选中态主色（温和莫兰迪宝可梦属性色） */
   dotColor: string;
-  /** 浅色模式果冻水彩底色、文字色、边框色 + 深色模式适配 */
   pillCls: string;
-  /** 立绘底座微光背景 */
   pedestalBg: string;
 }
 
@@ -169,14 +166,10 @@ export const TYPE_META_MAP: Record<TeraType, TypeVisualTheme> = {
 interface TypeIconProps {
   type: PokemonType | TeraType;
   size?: 'xs' | 'sm' | 'md';
-  invertedOnSolid?: boolean;
 }
 
-export const TypeIcon: React.FC<TypeIconProps> = ({
-  type,
-  size = 'sm',
-  invertedOnSolid = false,
-}) => {
+/** 第九世代朱紫标准圆形原属性图标 */
+export const TypeIcon: React.FC<TypeIconProps> = ({ type, size = 'sm' }) => {
   const meta = TYPE_META_MAP[type] ?? TYPE_META_MAP['一般'];
   const boxCls =
     size === 'xs'
@@ -187,11 +180,7 @@ export const TypeIcon: React.FC<TypeIconProps> = ({
 
   return (
     <span
-      style={
-        invertedOnSolid
-          ? { backgroundColor: 'rgba(255,255,255,0.22)' }
-          : { backgroundColor: meta.dotColor }
-      }
+      style={{ backgroundColor: meta.dotColor }}
       className={`inline-flex items-center justify-center rounded-full shrink-0 ${boxCls}`}
     >
       <img
@@ -200,6 +189,35 @@ export const TypeIcon: React.FC<TypeIconProps> = ({
         className="w-full h-full object-contain brightness-0 invert select-none"
       />
     </span>
+  );
+};
+
+interface TeraGemIconProps {
+  type: PokemonType | TeraType;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+}
+
+/** 《宝可梦 朱／紫》游戏内原版六角晶面太晶坑宝石图标 */
+export const TeraGemIcon: React.FC<TeraGemIconProps> = ({
+  type,
+  size = 'sm',
+}) => {
+  const meta = TYPE_META_MAP[type] ?? TYPE_META_MAP['一般'];
+  const sizeCls =
+    size === 'xs'
+      ? 'w-4 h-4'
+      : size === 'sm'
+        ? 'w-5 h-5'
+        : size === 'md'
+          ? 'w-6 h-6'
+          : 'w-7 h-7';
+
+  return (
+    <img
+      src={`./types/tera/${meta.slug}.png`}
+      alt={`太晶${type}`}
+      className={`${sizeCls} object-contain shrink-0 drop-shadow-[0_1px_1.5px_rgba(0,0,0,0.18)] select-none`}
+    />
   );
 };
 
@@ -226,9 +244,13 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
     <span
       className={`inline-flex items-center rounded-md leading-tight whitespace-nowrap border ${sizeCls} ${
         meta.pillCls
-      } ${isTera ? 'font-semibold shadow-[0_1px_2px_rgba(108,92,231,0.08)]' : 'font-medium'}`}
+      } ${isTera ? 'font-semibold' : 'font-medium'}`}
     >
-      <TypeIcon type={type} size="xs" />
+      {isTera ? (
+        <TeraGemIcon type={type} size="xs" />
+      ) : (
+        <TypeIcon type={type} size="xs" />
+      )}
       <span>{isTera ? `太晶${type}` : type}</span>
     </span>
   );

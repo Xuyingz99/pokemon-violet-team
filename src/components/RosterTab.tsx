@@ -27,6 +27,11 @@ import {
   autoInferRosterBuild,
   searchMoves,
 } from '../engine/moveIntelligence';
+import {
+  HELD_ITEM_GROUPS,
+  HELD_ITEM_MAP,
+  SV_HELD_ITEMS,
+} from '../data/items_sv';
 import { OGERPON_MASKS, materializeOgerponMask } from '../data/ogerpon_masks';
 import { TypeBadge } from './TypeBadge';
 import { PokemonAvatar } from './PokemonAvatar';
@@ -66,25 +71,17 @@ const CAP_LABEL_MAP: Record<CapabilityTag, string> = {
   contrary_boost: '唱反调自强化',
 };
 
-const QUICK_EV_PRESETS = [
-  'HP 252 / 物攻 252',
-  'HP 252 / 特攻 252',
-  'HP 252 / 物防 252',
-  'HP 252 / 特防 252',
-  '物攻 252 / 速度 252',
-  '特攻 252 / 速度 252',
-];
-
-const COMMON_ITEMS = [
-  '贝壳之铃',
-  '节拍器',
-  '广角镜',
-  '吃剩的东西',
-  '驱劲能量',
-  '防尘护目镜',
-  '生命宝珠',
-  '光粉',
-  '清净坠饰',
+const EV_SPREAD_OPTIONS = [
+  { value: 'HP 252 / 物攻 252', label: 'HP 252 / 物攻 252（太晶坑物攻标准）' },
+  { value: 'HP 252 / 特攻 252', label: 'HP 252 / 特攻 252（太晶坑特攻标准）' },
+  { value: 'HP 252 / 物防 252', label: 'HP 252 / 物防 252（物理盾 / 扑击手）' },
+  { value: 'HP 252 / 特防 252', label: 'HP 252 / 特防 252（特防盾 / 辅助）' },
+  { value: '物攻 252 / 速度 252', label: '物攻 252 / 速度 252（极速物攻）' },
+  { value: '特攻 252 / 速度 252', label: '特攻 252 / 速度 252（极速特攻）' },
+  { value: '物防 252 / 特防 252', label: '物防 252 / 特防 252（极限双防）' },
+  { value: 'HP 252 / 速度 252', label: 'HP 252 / 速度 252（高速控场辅助）' },
+  { value: '物攻 252 / 物防 252', label: '物攻 252 / 物防 252（重装物攻）' },
+  { value: '特攻 252 / 物防 252', label: '特攻 252 / 物防 252（抗物理特攻）' },
 ];
 
 const OGERPON_MASK_BUTTONS: { mode: OgerponMaskMode; label: string; dot: string }[] = [
@@ -320,27 +317,27 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   return (
     <div className="space-y-3 pb-6">
       {toastMsg && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#4c429c] text-white text-xs font-medium shadow-md">
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--academy-primary)] text-white text-xs font-medium shadow-md">
           {toastMsg}
         </div>
       )}
 
       {/* 顶部操作栏 */}
-      <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
+      <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-[#ebe3d8] dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               我的队伍（启用 {enabledCount} / 共 {roster.length} 只）
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              支持普通与闪光双立绘切换，自动识别角色与技能特性
+              支持普通与闪光双立绘切换，自动识别角色与道具加成
             </p>
           </div>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#5c50b6] text-white hover:bg-[#4e43a3] active:scale-95 transition shadow-sm"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--academy-primary)] text-white hover:opacity-90 active:scale-95 transition shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               新增
@@ -351,7 +348,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                 setBackupText(onExportJson());
                 setShowBackupModal(true);
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#f3efe9] dark:bg-slate-800 text-slate-700 dark:text-slate-200"
             >
               <Download className="w-3.5 h-3.5" />
               备份
@@ -359,7 +356,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
             <button
               type="button"
               onClick={() => setShowCleanupModal(true)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#f3efe9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400"
               title="数据清理与重置"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -381,8 +378,8 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               onClick={() => setFilter(tab.id as typeof filter)}
               className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition ${
                 filter === tab.id
-                  ? 'bg-[#5c50b6] text-white dark:bg-indigo-500'
-                  : 'bg-slate-100 dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
+                  ? 'bg-[var(--academy-primary)] text-white'
+                  : 'bg-[#f3efe9] dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
               }`}
             >
               {tab.label}
@@ -514,7 +511,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                         onClick={() => onToggleEnabled(rawPoke.id)}
                         className={`relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ${
                           rawPoke.enabled
-                            ? 'bg-[#5c50b6] dark:bg-indigo-500'
+                            ? 'bg-[var(--academy-primary)]'
                             : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                       >
@@ -909,60 +906,71 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               </select>
             </div>
 
-            {/* 努力值（带一键点选胶囊）与携带道具（下拉/输入合一） */}
+            {/* 努力值分配下拉选择 + 携带道具全资料库下拉选择 */}
             <div className="space-y-1.5 text-xs">
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
                     努力值分配
                   </label>
-                  <input
-                    type="text"
+                  <select
                     value={editingPoke.evs}
                     onChange={(e) =>
                       setEditingPoke({ ...editingPoke, evs: e.target.value })
                     }
                     className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
-                  />
+                  >
+                    {!EV_SPREAD_OPTIONS.some((o) => o.value === editingPoke.evs) &&
+                      editingPoke.evs && (
+                        <option value={editingPoke.evs}>{editingPoke.evs}</option>
+                      )}
+                    {EV_SPREAD_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.value}
+                      </option>
+                    ))}
+                  </select>
                 </div>
+
                 <div>
                   <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
                     携带道具
                   </label>
-                  <input
-                    type="text"
-                    list="sv-common-items"
+                  <select
                     value={editingPoke.item}
                     onChange={(e) =>
                       setEditingPoke({ ...editingPoke, item: e.target.value })
                     }
                     className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
-                  />
-                  <datalist id="sv-common-items">
-                    {COMMON_ITEMS.map((it) => (
-                      <option key={it} value={it} />
+                  >
+                    {!HELD_ITEM_MAP.has(editingPoke.item) && editingPoke.item && (
+                      <option value={editingPoke.item}>{editingPoke.item}</option>
+                    )}
+                    {HELD_ITEM_GROUPS.map((grp) => (
+                      <optgroup key={grp} label={grp}>
+                        {SV_HELD_ITEMS.filter((it) => it.group === grp).map(
+                          (it) => (
+                            <option key={it.name} value={it.name}>
+                              {it.name}
+                            </option>
+                          )
+                        )}
+                      </optgroup>
                     ))}
-                  </datalist>
+                  </select>
                 </div>
               </div>
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-0.5">
-                {QUICK_EV_PRESETS.map((evPreset) => (
-                  <button
-                    key={evPreset}
-                    type="button"
-                    onClick={() =>
-                      setEditingPoke({ ...editingPoke, evs: evPreset })
-                    }
-                    className={`px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap border transition ${
-                      editingPoke.evs === evPreset
-                        ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-900'
-                        : 'bg-slate-50 dark:bg-[#12151c] text-slate-500 border-slate-200/80 dark:border-slate-800'
-                    }`}
-                  >
-                    {evPreset}
-                  </button>
-                ))}
-              </div>
+
+              {/* 实时展示当前所选携带道具效果与加成 */}
+              {(() => {
+                const primaryName = editingPoke.item.split(/[/（(]/)[0].trim();
+                const itemSpec = HELD_ITEM_MAP.get(primaryName);
+                return itemSpec ? (
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
+                    道具加成：{itemSpec.effectSummary}
+                  </p>
+                ) : null;
+              })()}
             </div>
 
             {/* 4 个配招（支持中文模糊 + 拼音首字母联想 + 俗称容错识别） */}
@@ -1041,11 +1049,11 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               />
             </div>
 
-            {/* 底部实时自动推算结果回显（代替原本手动选角色与勾选标签） */}
-            <div className="p-2.5 rounded-xl bg-[#f5f4ff] dark:bg-[#201e36] border border-indigo-200/70 dark:border-indigo-900/50 text-[11px] space-y-1">
+            {/* 底部实时自动推算结果回显 */}
+            <div className="p-2.5 rounded-xl bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-[11px] space-y-1">
               <div className="flex items-center flex-wrap gap-1.5">
                 <span className="text-slate-500 dark:text-slate-400">自动识别定位：</span>
-                <span className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 font-semibold text-[#4c41a3] dark:text-indigo-300">
+                <span className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 font-semibold text-[var(--academy-text)]">
                   {ROLE_LABEL_MAP[inferredPreview.role]}
                 </span>
                 {inferredPreview.capabilityTags.map((ct) => (
@@ -1073,7 +1081,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className="flex-1 py-2.5 rounded-xl text-xs font-medium bg-[#5c50b6] text-white inline-flex items-center justify-center gap-1"
+                className="flex-1 py-2.5 rounded-xl text-xs font-medium bg-[var(--academy-primary)] text-white inline-flex items-center justify-center gap-1"
               >
                 <Check className="w-4 h-4" />
                 保存

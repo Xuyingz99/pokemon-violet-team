@@ -12,6 +12,7 @@ import {
   expandRosterForEvaluation,
   isOgerponVariantId,
 } from '../data/ogerpon_masks';
+import { evaluateRaidItemImpact } from '../data/items_sv';
 
 const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '黄金之躯',
@@ -690,6 +691,23 @@ export function evaluateRaidMatchup(
       if (mSpec) {
         reasons.unshift(`佩戴${mSpec.shortLabel}`);
       }
+    }
+
+    // 携带道具实战加成、续航与冲突校验
+    const itemEval = evaluateRaidItemImpact(pokemon, {
+      teraType,
+      starLevel,
+      hasSleep,
+      hasBreakingSwipe,
+      hasHighSpa,
+      hasClearSmog,
+    });
+    score += itemEval.scoreDelta;
+    for (const r of itemEval.reasons) {
+      if (!reasons.includes(r)) reasons.push(r);
+    }
+    for (const w of itemEval.warnings) {
+      cautionNotes.push(w);
     }
 
     if (bossHasMagicBounce || bossHasGoodAsGold) {

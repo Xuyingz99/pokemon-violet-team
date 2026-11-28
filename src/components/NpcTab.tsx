@@ -160,8 +160,8 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition shrink-0 ${
                   active
-                    ? 'bg-[#5c50b6] text-white dark:bg-indigo-500 dark:text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
+                    ? 'bg-[var(--academy-primary)] text-white shadow-sm'
+                    : 'bg-[#f3efe9] dark:bg-[#141321] text-slate-600 dark:text-slate-400'
                 }`}
               >
                 {tab.label}
@@ -203,8 +203,8 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 }}
                 className={`px-3 py-1.5 rounded-xl border text-left shrink-0 transition ${
                   active
-                    ? 'bg-[#f3f1ff] text-[#4b3fa6] border-[#aba1f0] dark:bg-[#252042] dark:text-indigo-200 dark:border-indigo-500/70'
-                    : 'bg-slate-50 dark:bg-[#14171f] border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                    ? 'bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border-[var(--academy-soft-border)] font-semibold'
+                    : 'bg-[#faf8f5] dark:bg-[#151422] border-[#ebe5dc] dark:border-[#2a2740] text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
@@ -221,11 +221,11 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
 
       {activeTrainer && squad && (
         <>
-          {/* 训练家信息卡（葡萄学院柔和紫灰横幅 + 精灵球底纹） */}
-          <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#f4f1ff] via-white to-[#edf4ff] dark:from-[#221d3a] dark:via-[#191d28] dark:to-[#182236] border border-indigo-200/70 dark:border-indigo-900/50 p-3.5 space-y-1.5">
+          {/* 训练家信息卡（自适应橙子学院 / 葡萄学院主题横幅） */}
+          <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#fff5eb] via-white to-[#fff0e3] dark:from-[#221d3a] dark:via-[#191829] dark:to-[#182236] border border-[#eed4be] dark:border-indigo-900/50 p-3.5 space-y-1.5">
             <svg
               viewBox="0 0 100 100"
-              className="absolute -right-4 -bottom-6 w-24 h-24 text-indigo-500/[0.06] dark:text-indigo-300/[0.06] pointer-events-none"
+              className="absolute -right-4 -bottom-6 w-24 h-24 text-[#c85a32]/[0.06] dark:text-indigo-300/[0.06] pointer-events-none"
               fill="none"
               stroke="currentColor"
               strokeWidth="7"
@@ -239,7 +239,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   {activeTrainer.nameZh}
                 </h2>
-                <span className="text-xs text-[#594eb3] dark:text-indigo-300 font-medium">
+                <span className="text-xs text-[var(--academy-text)] font-medium">
                   {activeTrainer.title}
                 </span>
               </div>
@@ -254,13 +254,13 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                       effectiveFormat === 'doubles' ? 'singles' : 'doubles'
                     )
                   }
-                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-white/80 dark:bg-slate-800/80 text-[#4f44a6] dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60"
+                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-white/85 dark:bg-slate-800/80 text-[var(--academy-text)] border border-[var(--academy-soft-border)]"
                 >
                   {effectiveFormat === 'doubles' ? '双打规则' : '单打规则'}
                 </button>
               </div>
             </div>
-            <p className="relative z-10 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-indigo-100/80 dark:border-slate-800">
+            <p className="relative z-10 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-[#f2dfd0]/80 dark:border-slate-800">
               {activeTrainer.summary}
             </p>
           </section>

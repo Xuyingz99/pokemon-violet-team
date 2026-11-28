@@ -3,6 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* 日间默认：橙子学院 (Naranja Academy · 朱版暖阳学园风) */
+    --academy-primary: #c85a32;
+    --academy-primary-hover: #b24c27;
+    --academy-soft-bg: #fff4ec;
+    --academy-soft-border: #f0d2be;
+    --academy-text: #9e3f1d;
+  }
+
+  .dark {
+    /* 夜间模式：葡萄学院 (Uva Academy · 紫版星夜学园风) */
+    --academy-primary: #6c5ce7;
+    --academy-primary-hover: #5b4bc4;
+    --academy-soft-bg: #241f3d;
+    --academy-soft-border: #433a73;
+    --academy-text: #cbc3ff;
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
@@ -12,7 +30,6 @@
   }
 }
 
-/* Custom thin scrollbar for horizontal tag strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

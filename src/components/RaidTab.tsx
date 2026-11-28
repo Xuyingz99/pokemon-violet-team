@@ -21,7 +21,7 @@ import {
 import { ALL_POKEMON_TYPES } from '../engine/typeChart';
 import { searchPokedex } from '../engine/search';
 import { evaluateRaidMatchup } from '../engine/raidEngine';
-import { TYPE_META_MAP, TypeBadge, TypeIcon } from './TypeBadge';
+import { TYPE_META_MAP, TeraGemIcon, TypeBadge } from './TypeBadge';
 import { PokemonAvatar } from './PokemonAvatar';
 
 interface RaidTabProps {
@@ -313,13 +313,13 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
       <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
         {/* 星级与单刷/联机切换 */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center bg-[#f1f2f7] dark:bg-[#12141c] p-0.5 rounded-lg flex-1">
+          <div className="flex items-center bg-[#f3efe9] dark:bg-[#13121f] p-0.5 rounded-lg flex-1">
             <button
               type="button"
               onClick={() => setStarLevel('6star')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 starLevel === '6star'
-                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
+                  ? 'bg-white dark:bg-[#26233b] text-[var(--academy-primary)] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -330,7 +330,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
               onClick={() => setStarLevel('45star')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 starLevel === '45star'
-                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
+                  ? 'bg-white dark:bg-[#26233b] text-[var(--academy-primary)] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -338,13 +338,13 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
             </button>
           </div>
 
-          <div className="flex items-center bg-[#f1f2f7] dark:bg-[#12141c] p-0.5 rounded-lg flex-1">
+          <div className="flex items-center bg-[#f3efe9] dark:bg-[#13121f] p-0.5 rounded-lg flex-1">
             <button
               type="button"
               onClick={() => setPlayMode('solo')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 playMode === 'solo'
-                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
+                  ? 'bg-white dark:bg-[#26233b] text-[var(--academy-primary)] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -355,7 +355,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
               onClick={() => setPlayMode('online')}
               className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
                 playMode === 'online'
-                  ? 'bg-white dark:bg-[#252838] text-[#5348ad] dark:text-indigo-300 shadow-sm'
+                  ? 'bg-white dark:bg-[#26233b] text-[var(--academy-primary)] dark:text-indigo-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -364,7 +364,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
           </div>
         </div>
 
-        {/* 18 属性太晶选择网格（平时柔和清爽，选中点亮对应宝可梦属性色彩） */}
+        {/* 18 属性太晶选择网格（展示《宝可梦 朱／紫》游戏内原版六角太晶宝石图标） */}
         <div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -382,15 +382,20 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
                   type="button"
                   onClick={() => setTeraType(t)}
                   style={
-                    active ? { backgroundColor: meta.dotColor, borderColor: meta.dotColor } : undefined
-                  }
-                  className={`min-h-[42px] rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium border transition active:scale-95 ${
                     active
-                      ? 'text-white shadow-sm scale-[1.02]'
-                      : 'bg-slate-50/80 dark:bg-[#141720] text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      ? {
+                          borderColor: meta.dotColor,
+                          boxShadow: `0 0 0 1px ${meta.dotColor}`,
+                        }
+                      : undefined
+                  }
+                  className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs border transition active:scale-95 ${
+                    active
+                      ? `${meta.pillCls} font-bold scale-[1.03]`
+                      : 'bg-[#faf8f5] dark:bg-[#151422] text-slate-700 dark:text-slate-300 border-[#ebe5dc] dark:border-[#2a2740] hover:bg-[#f4f0ea] dark:hover:bg-[#1e1c30]'
                   }`}
                 >
-                  <TypeIcon type={t} size="xs" invertedOnSolid={active} />
+                  <TeraGemIcon type={t} size="md" />
                   <span className="leading-none text-[11px]">{t}</span>
                 </button>
               );

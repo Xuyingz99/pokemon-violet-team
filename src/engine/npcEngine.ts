@@ -28,6 +28,9 @@ export function isAllyImmuneToSpread(
   ally: RosterPokemon,
   spreadType: PokemonType
 ): boolean {
+  if (spreadType === '地面' && ally.item.includes('气球')) {
+    return true;
+  }
   const cleanAb = ally.ability.split(/[（(→]/)[0].trim();
   const mult = getTypeEffectiveness(spreadType, ally.types, {
     defenderAbilities: [cleanAb],
@@ -273,6 +276,8 @@ export function recommendNpcSquad(
         traits.cleanAbility === '唱反调'
       ) {
         totalScore += 24;
+      } else if (member.item.includes('清净坠饰')) {
+        totalScore += 18;
       } else if (traits.cleanAbility === '镜甲' || traits.role === 'body_press_tank') {
         totalScore += 18;
       } else if (traits.hasAlwaysCrit) {
@@ -284,11 +289,33 @@ export function recommendNpcSquad(
       }
     }
 
+    // 携带道具在 NPC 单/双打中的加成逻辑
+    const effectiveSpe = member.item.includes('讲究围巾')
+      ? Math.round(member.effectiveSpeedScore * 1.5)
+      : member.effectiveSpeedScore;
+
+    if (
+      member.item.includes('生命宝珠') ||
+      member.item.includes('讲究头带') ||
+      member.item.includes('讲究眼镜') ||
+      member.item.includes('水井面具') ||
+      member.item.includes('火灶面具') ||
+      member.item.includes('础石面具')
+    ) {
+      totalScore += 10;
+    } else if (
+      member.item.includes('达人带') ||
+      member.item.includes('气势披带') ||
+      member.item.includes('突击背心')
+    ) {
+      totalScore += 8;
+    }
+
     if (format === 'doubles') {
       if (!hasTrickRoom) {
-        if (member.effectiveSpeedScore >= 130) totalScore += 24;
-        else if (member.effectiveSpeedScore >= 100) totalScore += 12;
-      } else if (member.effectiveSpeedScore <= 65) {
+        if (effectiveSpe >= 130) totalScore += 24;
+        else if (effectiveSpe >= 100) totalScore += 12;
+      } else if (effectiveSpe <= 65) {
         totalScore += 10;
       }
 

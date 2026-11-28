@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Layers, Moon, Sun, Swords } from 'lucide-react';
+import { Compass, Layers, Shield, Swords } from 'lucide-react';
 import pokedexData from './data/pokedex_sv.json';
 import npcsData from './data/npcs_sv.json';
 import { NpcTrainer, PokedexEntry } from './types/pokemon';
@@ -35,14 +35,14 @@ export const App: React.FC = () => {
   const activeCount = roster.filter((p) => p.enabled).length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f5f9] dark:bg-[#12131a] text-slate-800 dark:text-slate-100">
-      {/* 宝可梦紫·葡萄学院柔和氛围顶栏 */}
-      <header className="sticky top-0 z-20 backdrop-blur-md bg-gradient-to-r from-[#f5f3ff]/90 via-white/90 to-[#f0f5ff]/90 dark:from-[#1d1a2e]/90 dark:via-[#161822]/90 dark:to-[#171d2b]/90 border-b border-indigo-200/60 dark:border-indigo-900/40 overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-[#faf7f2] dark:bg-[#13121d] text-slate-800 dark:text-slate-100 transition-colors duration-200">
+      {/* 橙子学院(日间) / 葡萄学院(夜间) 双学院主题顶栏 */}
+      <header className="sticky top-0 z-20 backdrop-blur-md bg-gradient-to-r from-[#fff4eb]/95 via-[#fffbf7]/95 to-[#fff2e6]/95 dark:from-[#221c3a]/95 dark:via-[#181628]/95 dark:to-[#171d2f]/95 border-b border-[#eed4be]/80 dark:border-indigo-900/50 overflow-hidden transition-colors duration-200">
         <div className="max-w-lg mx-auto px-4 h-12 flex items-center justify-between relative">
-          {/* 顶栏右侧微透明精灵球装饰纹 */}
+          {/* 学院精灵球底纹 */}
           <svg
             viewBox="0 0 100 100"
-            className="absolute right-12 -top-5 w-20 h-20 text-indigo-600/[0.06] dark:text-indigo-400/[0.08] pointer-events-none"
+            className="absolute right-24 -top-5 w-20 h-20 text-[#c85a32]/[0.06] dark:text-indigo-400/[0.08] pointer-events-none"
             fill="none"
             stroke="currentColor"
             strokeWidth="8"
@@ -53,30 +53,28 @@ export const App: React.FC = () => {
           </svg>
 
           <div className="flex items-center gap-2.5 min-w-0">
-            <img
-              src="./icon.svg"
-              alt="Logo"
-              className="w-6 h-6 rounded-md shadow-sm shrink-0 select-none"
-            />
+            {/* 动态双学院校徽色块图标 */}
+            <div className="w-6 h-6 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#de6b3d] to-[#b84721] dark:from-[#7666f0] dark:to-[#4c3ea8] text-white shadow-sm shrink-0">
+              <Shield className="w-3.5 h-3.5 fill-white/25" />
+            </div>
             <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight truncate">
-              宝可梦 紫 · 配队助手
+              宝可梦朱紫配队助手
             </h1>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-100/80 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
-              紫版
-            </span>
           </div>
 
+          {/* 橙子学院(日) ↔ 葡萄学院(夜) 风格切换胶囊 */}
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            aria-label="切换深浅主题"
-            className="relative z-10 p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/70 dark:text-slate-400 dark:hover:text-indigo-300 dark:hover:bg-slate-800 transition"
+            title="点击切换橙子学院(日间)与葡萄学院(夜间)主题风格"
+            className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition active:scale-95 bg-[#fff0e3] text-[#a84420] border-[#ecc5a8] hover:bg-[#ffe6d1] dark:bg-[#282147] dark:text-[#d2cbff] dark:border-[#4b3f82] dark:hover:bg-[#322959]"
           >
-            {darkMode ? (
-              <Sun className="w-4 h-4" />
-            ) : (
-              <Moon className="w-4 h-4" />
-            )}
+            <span
+              className={`w-2 h-2 rounded-full ${
+                darkMode ? 'bg-[#9488ff]' : 'bg-[#e06d3b]'
+              }`}
+            />
+            <span>{darkMode ? '葡萄学院' : '橙子学院'}</span>
           </button>
         </div>
       </header>
@@ -104,9 +102,9 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* 底部导航栏（葡萄紫柔和选中指示条） */}
+      {/* 底部三栏导航（跟随橙子/葡萄双学院主题变色） */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#171923]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80"
+        className="fixed bottom-0 left-0 right-0 z-30 bg-[#fffcf9]/95 dark:bg-[#181726]/95 backdrop-blur-md border-t border-[#eae0d5] dark:border-[#2a2740]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="max-w-lg mx-auto grid grid-cols-3 h-14">
@@ -127,12 +125,12 @@ export const App: React.FC = () => {
                 onClick={() => setActiveTab(id)}
                 className={`relative flex flex-col items-center justify-center gap-0.5 text-xs transition ${
                   active
-                    ? 'text-[#5b50b5] dark:text-indigo-300 font-semibold'
+                    ? 'text-[var(--academy-primary)] dark:text-indigo-300 font-semibold'
                     : 'text-slate-400 dark:text-slate-500 font-medium'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 w-8 h-[2.5px] rounded-b-full bg-[#685bc7] dark:bg-indigo-400" />
+                  <span className="absolute top-0 w-8 h-[2.5px] rounded-b-full bg-[var(--academy-primary)] dark:bg-indigo-400" />
                 )}
                 <Icon className="w-[18px] h-[18px]" />
                 <span>{label}</span>
