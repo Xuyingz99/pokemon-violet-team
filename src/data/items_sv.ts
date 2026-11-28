@@ -745,11 +745,12 @@ const NFE_EVIOLITE_USERS = new Set([
   '皮皮',
   '彷徨夜灵',
   '劈斩司令',
-  '火爆猴',
+  '驹刀小兵',
+  '火暴猴',
   '铝钢龙',
   '飞天螳螂',
-  '巨钳螳螂', // 注：飞天螳螂可进化，巨钳螳螂已最终进化，下面剔除巨钳螳螂
   '天蝎',
+  '熊宝宝',
   '电击兽',
   '鸭嘴火兽',
   '钻角犀兽',
@@ -761,7 +762,6 @@ const NFE_EVIOLITE_USERS = new Set([
   '黑眼鳄',
   '索财灵',
 ]);
-NFE_EVIOLITE_USERS.delete('巨钳螳螂');
 
 export function hasPunchingMoveInSet(pokemon: RosterPokemon): boolean {
   return pokemon.moves.some((mv) =>
@@ -785,7 +785,7 @@ export function evaluateRaidItemImpact(
   pokemon: RosterPokemon,
   context: {
     teraType: PokemonType;
-    starLevel: '6star' | '45star';
+    starLevel: '6star' | '5star' | '34star' | '45star';
     hasSleep: boolean;
     hasBreakingSwipe: boolean;
     hasHighSpa: boolean;

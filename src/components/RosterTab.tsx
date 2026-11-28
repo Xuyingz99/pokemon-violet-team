@@ -35,7 +35,7 @@ import {
 } from '../data/items_sv';
 import { OGERPON_MASKS, materializeOgerponMask } from '../data/ogerpon_masks';
 import { TypeBadge } from './TypeBadge';
-import { PokemonAvatar } from './PokemonAvatar';
+import { BUILTIN_ROSTER_SPRITE_ID, PokemonAvatar } from './PokemonAvatar';
 
 interface RosterTabProps {
   roster: RosterPokemon[];
@@ -73,6 +73,7 @@ const CAP_LABEL_MAP: Record<CapabilityTag, string> = {
 };
 
 const EV_SPREAD_OPTIONS = [
+  { value: '暂未分配（自然成长）', label: '无 / 暂未分配（新手 · 剧情自然成长）' },
   { value: 'HP 252 / 物攻 252', label: 'HP 252 / 物攻 252（太晶坑物攻标准）' },
   { value: 'HP 252 / 特攻 252', label: 'HP 252 / 特攻 252（太晶坑特攻标准）' },
   { value: 'HP 252 / 物防 252', label: 'HP 252 / 物防 252（物理盾 / 扑击手）' },
@@ -84,6 +85,52 @@ const EV_SPREAD_OPTIONS = [
   { value: '物攻 252 / 物防 252', label: '物攻 252 / 物防 252（重装物攻）' },
   { value: '特攻 252 / 物防 252', label: '特攻 252 / 物防 252（抗物理特攻）' },
 ];
+
+const LEVEL_MILESTONES = [
+  { lv: 100, label: 'Lv.100（满级 · 6★太晶坑标准）' },
+  { lv: 90, label: 'Lv.90（六星坑门槛）' },
+  { lv: 85, label: 'Lv.85（蓝莓四天王线）' },
+  { lv: 75, label: 'Lv.75（5★太晶坑标准）' },
+  { lv: 65, label: 'Lv.65（一周目通关 / 二周目再战）' },
+  { lv: 55, label: 'Lv.55（四天王 / 后期天星队）' },
+  { lv: 50, label: 'Lv.50（对战标准线）' },
+  { lv: 45, label: 'Lv.45（3–4★坑 / 后期道馆）' },
+  { lv: 35, label: 'Lv.35（中期道馆）' },
+  { lv: 25, label: 'Lv.25（前期道馆 / 天星队）' },
+  { lv: 15, label: 'Lv.15（开荒初期）' },
+];
+
+const ROSTER_NAME_TO_DEX_ALIAS: Record<string, string> = {
+  水露露: '玛力露丽',
+  闪光玛力露丽: '玛力露丽',
+  最强烈咬陆鲨: '烈咬陆鲨',
+  一击流武道熊师: '武道熊师',
+  三只一家鼠: '一家鼠',
+  闪光钢铠鸦: '钢铠鸦',
+  伽勒尔呆呆王: '呆呆王(伽勒尔的样子)',
+  赫月月月熊: '月月熊(赫月)',
+  洗翠黏美龙: '黏美龙(洗翠的样子)',
+};
+
+/** 精确匹配队伍成员对应的图鉴条目（获取其专属本命特性与梦特标记） */
+export function findDexEntryForMember(
+  poke: Pick<RosterPokemon, 'id' | 'spriteId' | 'nameZh'>,
+  pokedex: PokedexEntry[]
+): PokedexEntry | null {
+  const sid = poke.spriteId ?? BUILTIN_ROSTER_SPRITE_ID[poke.id];
+  if (sid) {
+    const bySprite = pokedex.find((d) => d.spriteId === sid);
+    if (bySprite) return bySprite;
+  }
+  const rawName = poke.nameZh.trim();
+  const mappedName =
+    ROSTER_NAME_TO_DEX_ALIAS[rawName] ?? rawName.replace(/^闪光|^最强/, '').trim();
+  return (
+    pokedex.find((d) => d.nameZh === mappedName) ??
+    pokedex.find((d) => d.nameZh.startsWith(mappedName) && mappedName.length >= 2) ??
+    null
+  );
+}
 
 const OGERPON_MASK_BUTTONS: { mode: OgerponMaskMode; label: string; dot: string }[] = [
   { mode: 'auto', label: '自动择优', dot: '#6C5CE7' },
@@ -125,24 +172,10 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   const customCount = useMemo(() => roster.filter((p) => p.isCustom).length, [roster]);
   const disabledCount = useMemo(() => roster.filter((p) => !p.enabled).length, [roster]);
 
-  // 汇总图鉴内全部官方特性列表供自由下拉选择
-  const allOfficialAbilities = useMemo(() => {
-    const set = new Set<string>();
-    for (const entry of pokedex) {
-      for (const ab of entry.abilities) set.add(ab);
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh-CN'));
-  }, [pokedex]);
-
-  // 当前正在编辑宝可梦对应的图鉴条目（用于优先展示它的本命特性与种族值计算）
+  // 当前正在编辑宝可梦对应的图鉴条目（仅展示其自身合法本命特性与梦特标记）
   const matchedDexEntry = useMemo(() => {
     if (!editingPoke) return null;
-    if (editingPoke.spriteId) {
-      const bySprite = pokedex.find((d) => d.spriteId === editingPoke.spriteId);
-      if (bySprite) return bySprite;
-    }
-    const cleanName = editingPoke.nameZh.replace(/^闪光|^最强/, '').trim();
-    return pokedex.find((d) => d.nameZh === cleanName) ?? null;
+    return findDexEntryForMember(editingPoke, pokedex);
   }, [editingPoke, pokedex]);
 
   // 实时根据用户所填属性/特性/努力值/配招自动推算角色定位与能力标签！
@@ -195,6 +228,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
     setEditingPoke({
       id: `custom-${Date.now()}`,
       order: roster.length + 1,
+      level: 100,
       isShiny: false,
       nameZh: '',
       pinyinInitials: '',
@@ -206,8 +240,8 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       capabilityTags: [],
       types: ['一般'],
       teraType: '一般',
-      ability: '威吓',
-      evs: 'HP 252 / 物攻 252',
+      ability: '',
+      evs: '暂未分配（自然成长）',
       item: '贝壳之铃',
       moves: ['', '', '', ''],
       coverageTypes: ['一般'],
@@ -223,8 +257,9 @@ export const RosterTab: React.FC<RosterTabProps> = ({
     if (!editingPoke) return;
     const preferSpecial = entry.baseStats.spa > entry.baseStats.atk;
     const mainTera: TeraType = entry.types[0] ?? '一般';
-    const defaultAbility =
-      entry.abilities[entry.abilities.length - 1] ?? entry.abilities[0] ?? '';
+    const defaultAbility = entry.abilities[0] ?? '';
+    const keepUntrainedEv =
+      editingPoke.evs.includes('暂未分配') && (editingPoke.level ?? 100) < 100;
 
     setEditingPoke({
       ...editingPoke,
@@ -235,7 +270,13 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       types: entry.types,
       teraType: mainTera,
       ability: defaultAbility,
-      evs: preferSpecial ? 'HP 252 / 特攻 252' : 'HP 252 / 物攻 252',
+      evs: keepUntrainedEv
+        ? '暂未分配（自然成长）'
+        : editingPoke.evs.includes('暂未分配')
+          ? '暂未分配（自然成长）'
+          : preferSpecial
+            ? 'HP 252 / 特攻 252'
+            : 'HP 252 / 物攻 252',
       coverageTypes: entry.types,
       effectiveSpeedScore: entry.baseStats.spe,
     });
@@ -456,6 +497,9 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                       <span className="font-bold text-sm text-slate-900 dark:text-white">
                         {displayPoke.nameZh}
                       </span>
+                      <span className="px-1.5 py-[1px] rounded text-[10px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300">
+                        Lv.{displayPoke.level ?? 100}
+                      </span>
                       {isOgerpon && maskMode === 'auto' ? (
                         <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60">
                           四面具智能切换
@@ -574,11 +618,21 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                       </div>
                     )}
 
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2.5 gap-y-0.5">
-                    <span>特性：{displayPoke.ability}</span>
-                    <span>努力值：{displayPoke.evs}</span>
-                    <span>道具：{displayPoke.item}</span>
-                  </div>
+                  {(() => {
+                    const cardDex = findDexEntryForMember(displayPoke, pokedex);
+                    const cleanAb = displayPoke.ability.split(/[（(→]/)[0].trim();
+                    const isHa = Boolean(cardDex?.hiddenAbility && cardDex.hiddenAbility === cleanAb);
+                    return (
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2.5 gap-y-0.5">
+                        <span>
+                          特性：{displayPoke.ability}
+                          {isHa ? '（梦特）' : ''}
+                        </span>
+                        <span>努力值：{displayPoke.evs}</span>
+                        <span>道具：{displayPoke.item}</span>
+                      </div>
+                    );
+                  })()}
 
                   <div className="text-xs text-slate-600 dark:text-slate-300 truncate">
                     配招：{displayPoke.moves.join(' · ')}
@@ -856,63 +910,96 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               </div>
             </div>
 
-            {/* 特性自由下拉选择（优先展示本怪自带官方特性快捷按钮 + 全特性下拉框） */}
-            <div className="text-xs space-y-1.5">
+            {/* 等级选择（Lv.1 ~ Lv.100，严格接入伤害/承伤与速度公式） */}
+            <div className="text-xs space-y-1">
               <label className="font-medium text-slate-600 dark:text-slate-400 block">
-                特性选择
+                宝可梦等级（实时参与太晶坑门槛与 NPC 跨级伤害公式计算）
               </label>
-              {matchedDexEntry && matchedDexEntry.abilities.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {matchedDexEntry.abilities.map((ab) => {
-                    const active = editingPoke.ability === ab;
-                    return (
-                      <button
-                        key={ab}
-                        type="button"
-                        onClick={() =>
-                          setEditingPoke({ ...editingPoke, ability: ab })
-                        }
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
-                          active
-                            ? 'bg-[#5c50b6] text-white border-[#5c50b6]'
-                            : 'bg-indigo-50/60 dark:bg-indigo-950/30 text-indigo-800 dark:text-indigo-200 border-indigo-200/80 dark:border-indigo-800/60'
-                        }`}
-                      >
-                        {ab}
-                      </button>
-                    );
-                  })}
+              <div className="flex items-center gap-2">
+                <select
+                  value={
+                    LEVEL_MILESTONES.some((m) => m.lv === (editingPoke.level ?? 100))
+                      ? String(editingPoke.level ?? 100)
+                      : 'custom'
+                  }
+                  onChange={(e) => {
+                    if (e.target.value !== 'custom') {
+                      setEditingPoke({
+                        ...editingPoke,
+                        level: Number(e.target.value),
+                      });
+                    }
+                  }}
+                  className="flex-1 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
+                >
+                  {!LEVEL_MILESTONES.some((m) => m.lv === (editingPoke.level ?? 100)) && (
+                    <option value="custom">
+                      自定义等级 Lv.{editingPoke.level ?? 100}
+                    </option>
+                  )}
+                  {LEVEL_MILESTONES.map((m) => (
+                    <option key={m.lv} value={m.lv}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+
+                <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#12151c] px-2.5 py-1.5 rounded-xl shrink-0">
+                  <span className="text-[11px] font-mono text-slate-400">Lv.</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={100}
+                    value={editingPoke.level ?? 100}
+                    onChange={(e) => {
+                      const raw = parseInt(e.target.value, 10);
+                      const clamped = Number.isNaN(raw)
+                        ? 1
+                        : Math.max(1, Math.min(100, raw));
+                      setEditingPoke({ ...editingPoke, level: clamped });
+                    }}
+                    className="w-11 bg-transparent font-mono font-semibold text-center text-slate-800 dark:text-slate-100 focus:outline-none"
+                  />
                 </div>
-              )}
+              </div>
+            </div>
+
+            {/* 本命特性下拉选择（仅保留该宝可梦自身合法本命特性，自动标注梦特） */}
+            <div className="text-xs space-y-1">
+              <label className="font-medium text-slate-600 dark:text-slate-400 block">
+                本命特性
+                {matchedDexEntry
+                  ? `（${matchedDexEntry.nameZh} 专属）`
+                  : ''}
+              </label>
               <select
+                disabled={!matchedDexEntry}
                 value={editingPoke.ability}
                 onChange={(e) =>
                   setEditingPoke({ ...editingPoke, ability: e.target.value })
                 }
-                className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
+                className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none disabled:opacity-55"
               >
-                {matchedDexEntry && matchedDexEntry.abilities.length > 0 && (
-                  <optgroup label={`${matchedDexEntry.nameZh} 本命特性`}>
-                    {matchedDexEntry.abilities.map((ab) => (
-                      <option key={`own-${ab}`} value={ab}>
-                        {ab}
-                      </option>
-                    ))}
-                  </optgroup>
+                {!matchedDexEntry ? (
+                  <option value="">请先在上方搜索选择宝可梦</option>
+                ) : (
+                  <>
+                    {!matchedDexEntry.abilities.includes(editingPoke.ability) &&
+                      editingPoke.ability && (
+                        <option value={editingPoke.ability}>
+                          {editingPoke.ability}
+                        </option>
+                      )}
+                    {matchedDexEntry.abilities.map((ab) => {
+                      const isHa = matchedDexEntry.hiddenAbility === ab;
+                      return (
+                        <option key={ab} value={ab}>
+                          {isHa ? `${ab}（梦特）` : ab}
+                        </option>
+                      );
+                    })}
+                  </>
                 )}
-                <optgroup label="全部图鉴特性自由选择">
-                  {!allOfficialAbilities.includes(editingPoke.ability) &&
-                    editingPoke.ability && (
-                      <option value={editingPoke.ability}>
-                        {editingPoke.ability}
-                      </option>
-                    )}
-                  {allOfficialAbilities.map((ab) => (
-                    <option key={ab} value={ab}>
-                      {ab}
-                    </option>
-                  ))}
-                </optgroup>
               </select>
             </div>
 
@@ -936,7 +1023,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                       )}
                     {EV_SPREAD_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.value}
+                        {opt.label}
                       </option>
                     ))}
                   </select>

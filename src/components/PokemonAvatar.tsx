@@ -3,7 +3,7 @@ import pokedexData from '../data/pokedex_sv.json';
 import { PokedexEntry, PokemonType, TeraType } from '../types/pokemon';
 import { TYPE_META_MAP } from './TypeBadge';
 
-const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
+export const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
   annihilape: 979,
   scizor: 212,
   kleavor: 900,

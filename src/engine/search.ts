@@ -76,6 +76,7 @@ export function filterNpcs(
       return true;
     }
     if (t.title.toLowerCase().includes(q)) return true;
+    if (t.subGroup && t.subGroup.toLowerCase().includes(q)) return true;
     if (t.team.some((p) => p.nameZh.toLowerCase().includes(q))) return true;
     return false;
   });

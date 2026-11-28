@@ -20,6 +20,13 @@ import {
   evaluateRaidItemImpact,
   searchHeldItems,
 } from '../data/items_sv';
+import {
+  computeRealBattleSpeed,
+  evaluateNpcLevelDelta,
+  evaluateRaidLevelAndEv,
+  isEvUnallocated,
+} from '../engine/levelCalc';
+import { findDexEntryForMember } from '../components/RosterTab';
 import pokedexData from '../data/pokedex_sv.json';
 import npcsData from '../data/npcs_sv.json';
 import {
@@ -711,35 +718,97 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(kieran.team.map((p) => p.nameZh)).toContain('长毛巨魔');
   });
 
-  it('全部 40 套 NPC 阵容共 240 只宝可梦的属性、合法特性与本地高清立绘 100% 匹配官方图鉴', () => {
+  it('全部 90 套 NPC 阵容共 466 只宝可梦的属性、合法特性与本地高清立绘 100% 匹配官方图鉴', () => {
     const dexBySprite = new Map<number, PokedexEntry>();
     for (const d of pokedex) {
       dexBySprite.set(d.spriteId, d);
     }
     const normalDir = path.resolve(process.cwd(), 'public/sprites/dex');
 
-    expect(npcs.length).toBeGreaterThanOrEqual(40);
+    expect(npcs.length).toBeGreaterThanOrEqual(90);
+    // 校验一周目、二周目、北上乡剧情与鬼面组均完整收录
+    expect(npcs.some((n) => n.category === 'paldea_story' && n.id === 'story-iono')).toBe(true);
+    expect(npcs.some((n) => n.category === 'paldea_story' && n.id === 'story-eri')).toBe(true);
+    expect(npcs.some((n) => n.category === 'paldea_story' && n.id === 'story-ai-turo')).toBe(true);
+    expect(npcs.some((n) => n.category === 'paldea_postgame' && n.id === 'post-katy')).toBe(true);
+    expect(npcs.some((n) => n.category === 'paldea_postgame' && n.id === 'post-star-mela')).toBe(true);
+    expect(npcs.some((n) => n.category === 'kitakami' && n.id === 'kita-kieran-final')).toBe(true);
+    expect(npcs.some((n) => n.category === 'kitakami' && n.id === 'kita-ogre-muramasa')).toBe(true);
+
     for (const trainer of npcs) {
-      expect(trainer.team, `${trainer.nameZh} 应满编 6 只`).toHaveLength(6);
+      expect(trainer.team.length, `${trainer.nameZh} 队伍数量不合法`).toBeGreaterThanOrEqual(2);
       const aces = trainer.team.filter((p) => p.isTeraAce);
-      expect(aces, `${trainer.nameZh} 应有且仅有 1 只太晶王牌`).toHaveLength(1);
-      expect(aces[0].teraType).toBeDefined();
+      expect(aces, `${trainer.nameZh} 应有且仅有 1 只王牌`).toHaveLength(1);
 
       for (const mon of trainer.team) {
         expect(mon.spriteId, `${trainer.nameZh} -> ${mon.nameZh} 缺少 spriteId`).toBeDefined();
         const dexEntry = dexBySprite.get(mon.spriteId!);
         expect(dexEntry, `图鉴未找到 spriteId=${mon.spriteId}`).toBeDefined();
-        expect(mon.types, `${trainer.nameZh} -> ${mon.nameZh} 属性与图鉴不符`).toEqual(dexEntry!.types);
-        expect(
-          dexEntry!.abilities,
-          `${trainer.nameZh} -> ${mon.nameZh} 特性「${mon.ability}」不在图鉴合法特性内`
-        ).toContain(mon.ability);
+        if (!mon.isSpecialBossForm) {
+          expect(mon.types, `${trainer.nameZh} -> ${mon.nameZh} 属性与图鉴不符`).toEqual(dexEntry!.types);
+          expect(
+            dexEntry!.abilities,
+            `${trainer.nameZh} -> ${mon.nameZh} 特性「${mon.ability}」不在图鉴合法特性内`
+          ).toContain(mon.ability);
+        }
         expect(
           fs.existsSync(path.join(normalDir, `${mon.spriteId}.webp`)),
           `缺少 NPC 宝可梦立绘: ${mon.nameZh} (${mon.spriteId})`
         ).toBe(true);
       }
     }
+  });
+
+  it('新手等级(Lv.1~100)、无努力值(暂未分配)公式计算与本命特性(梦特)精确识别校验', () => {
+    expect(isEvUnallocated('暂未分配（自然成长）')).toBe(true);
+    expect(isEvUnallocated('HP 252 / 物攻 252')).toBe(false);
+
+    // 1. 全图鉴梦特标记校验：弃世猴(不服输=梦特)、巨钳螳螂(轻金属=梦特, 技术高手=普特)、赛富豪(单特性无梦特)
+    const anniDex = pokedex.find((d) => d.nameZh === '弃世猴')!;
+    const scizorDex = pokedex.find((d) => d.nameZh === '巨钳螳螂')!;
+    const gholdDex = pokedex.find((d) => d.nameZh === '赛富豪')!;
+    expect(anniDex.hiddenAbility).toBe('不服输');
+    expect(scizorDex.hiddenAbility).toBe('轻金属');
+    expect(gholdDex.hiddenAbility).toBeUndefined();
+
+    // 默认队伍 23 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
+    for (const member of DEFAULT_ROSTER) {
+      const matched = findDexEntryForMember(member, pokedex);
+      expect(matched, `${member.nameZh} 未能解析本命图鉴条目`).not.toBeNull();
+      expect(matched!.abilities.length).toBeGreaterThanOrEqual(1);
+    }
+
+    // 2. 太晶坑等级拦截：Lv.50 新手宝可梦不可进 6★(Lv.90) 坑，但可正常参与 3–4★(Lv.45) 坑推荐
+    const lv50IronHands: RosterPokemon = {
+      ...DEFAULT_ROSTER.find((p) => p.id === 'iron-hands')!,
+      level: 50,
+      evs: '暂未分配（自然成长）',
+    };
+    const sixStarEval = evaluateRaidLevelAndEv(lv50IronHands, '6star');
+    expect(sixStarEval.hardBlocked).toBe(true);
+    const lowStarEval = evaluateRaidLevelAndEv(lv50IronHands, '34star');
+    expect(lowStarEval.hardBlocked).toBe(false);
+
+    // 3. NPC 对战跨级计算：打 Lv.48 霜抹山古鲁夏时，Lv.48 苍炎刃鬼优先于严重跨级的 Lv.20 苍炎刃鬼
+    const grushaStory = npcs.find((n) => n.id === 'story-grusha')!;
+    const lv48Ceru: RosterPokemon = {
+      ...DEFAULT_ROSTER.find((p) => p.id === 'ceruledge')!,
+      id: 'ceru-lv48',
+      nameZh: '苍炎刃鬼(Lv48)',
+      level: 48,
+      evs: '暂未分配（自然成长）',
+    };
+    const lv20Ceru: RosterPokemon = {
+      ...lv48Ceru,
+      id: 'ceru-lv20',
+      nameZh: '苍炎刃鬼(Lv20)',
+      level: 20,
+    };
+    expect(evaluateNpcLevelDelta(lv20Ceru, 48).isSeverelyUnderleveled).toBe(true);
+    const storySquad = recommendNpcSquad([lv20Ceru, lv48Ceru], grushaStory);
+    expect(storySquad.leads[0].pokemon.id).toBe('ceru-lv48');
+    expect(storySquad.leads[1].warning).toContain('Lv.20');
+    expect(computeRealBattleSpeed(lv48Ceru)).toBeGreaterThan(computeRealBattleSpeed(lv20Ceru));
   });
 
   it('特殊特性与道具规则校验：洁净之盐/水泡减半伤害，NPC 气球免地、踩影/毒满地/菌丝之力/唱反调自动预警', () => {

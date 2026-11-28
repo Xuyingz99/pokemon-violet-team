@@ -7,38 +7,46 @@ const ROOT = path.resolve(__dirname, '..');
 const pokedex = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/pokedex_sv.json'), 'utf8'));
 
 const bySpriteId = new Map();
+const byNameZh = new Map();
 for (const entry of pokedex) {
   bySpriteId.set(entry.spriteId, entry);
+  if (!byNameZh.has(entry.nameZh)) {
+    byNameZh.set(entry.nameZh, entry);
+  }
 }
 
 /**
- * 严格根据图鉴 spriteId 构造并校验 NPC 宝可梦数据：
+ * 严格根据图鉴 spriteId 或中文名构造并校验 NPC 宝可梦数据：
  * 1. 自动继承图鉴官方中文名与官方属性（杜绝手写属性错乱）
- * 2. 校验特性必须存在于该宝可梦图鉴合法特性列表中
+ * 2. 校验特性必须存在于该宝可梦图鉴合法特性列表中（天星队改造车/特殊花舞鸟标记 isSpecialBossForm 除外）
  * 3. 校验本地高清立绘文件必须存在
  */
-function mon(spriteId, level, ability, opts = {}) {
-  const entry = bySpriteId.get(spriteId);
+function mon(key, level, ability, opts = {}) {
+  const entry =
+    typeof key === 'number' ? bySpriteId.get(key) : byNameZh.get(key);
   if (!entry) {
-    throw new Error(`Pokedex entry not found for spriteId=${spriteId}`);
+    throw new Error(`Pokedex entry not found for key=${key}`);
   }
-  if (!entry.abilities.includes(ability)) {
-    throw new Error(
-      `Invalid ability "${ability}" for ${entry.nameZh} (spriteId=${spriteId}). Allowed: ${entry.abilities.join(', ')}`
-    );
-  }
+  const spriteId = opts.spriteId ?? entry.spriteId;
   const spritePath = path.join(ROOT, 'public/sprites/dex', `${spriteId}.webp`);
   if (!fs.existsSync(spritePath)) {
     throw new Error(`Missing sprite file: ${spritePath}`);
+  }
+
+  if (!opts.isSpecialBossForm && !entry.abilities.includes(ability)) {
+    throw new Error(
+      `Invalid ability "${ability}" for ${entry.nameZh} (spriteId=${spriteId}). Allowed: ${entry.abilities.join(', ')}`
+    );
   }
 
   const res = {
     nameZh: opts.nameZh || entry.nameZh,
     spriteId,
     level,
-    types: entry.types,
+    types: opts.customTypes || entry.types,
     ability,
   };
+  if (opts.isSpecialBossForm) res.isSpecialBossForm = true;
   if (opts.teraType) res.teraType = opts.teraType;
   if (opts.isTeraAce) res.isTeraAce = true;
   if (opts.item) res.item = opts.item;
@@ -48,7 +56,1134 @@ function mon(spriteId, level, ability, opts = {}) {
 }
 
 const NPCS = [
-  // ==================== 1. 蓝莓联盟四天王（全员双打 Doubles） ====================
+  // =========================================================================
+  // 一、帕底亚一周目主线（冠军之路8道馆 / 星尘之路天星队 / 传说之路 / 联盟 & 第零区）
+  // =========================================================================
+  {
+    id: 'story-katy',
+    nameZh: '阿枫(一周目)',
+    pinyinInitials: 'af',
+    title: '圆模道馆馆主 · 虫(推荐第1站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.14–15',
+    summary: '一周目首个推荐道馆，王牌熊宝宝会太晶化为虫属性并使用连斩越打越痛，火/飞行/岩石系轻松克制。',
+    team: [
+      mon('豆蟋蟀', 14, '虫之预感', { note: '连斩+猛扑降攻' }),
+      mon('团珠蛛', 14, '不眠', { note: '虫之抵抗降特攻' }),
+      mon('熊宝宝', 15, '捡拾', {
+        teraType: '虫',
+        isTeraAce: true,
+        note: '太晶虫王牌，连斩连续命中威力翻倍，用火/飞行系速杀',
+      }),
+    ],
+  },
+  {
+    id: 'story-brassius',
+    nameZh: '寇沙(一周目)',
+    pinyinInitials: 'ks',
+    title: '深钵道馆馆主 · 草(推荐第2站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.16–17',
+    summary: '前期草系道馆，注意王牌树才怪具结实特性无法一击秒杀，变太晶草后起草提速。',
+    team: [
+      mon('百合根娃娃', 16, '我行我素', { note: '催眠粉+超级吸取' }),
+      mon('迷你芙', 16, '早起', { note: '飞叶快刀' }),
+      mon('树才怪', 17, '结实', {
+        teraType: '草',
+        isTeraAce: true,
+        hazardTags: ['结实'],
+        note: '太晶草王牌，结实保留1HP+起草提速+落石反制火/飞',
+      }),
+    ],
+  },
+  {
+    id: 'story-giacomo',
+    nameZh: '皮拿(一周目)',
+    aliases: ['天星队恶帮'],
+    pinyinInitials: 'pn',
+    title: '天星队恶帮首领 · 阁道二基地',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.20–21',
+    summary: '天星队首战！压轴塞吉尔天星队车为纯恶属性且带威吓与金属音，格斗/妖精/虫系稳克。',
+    team: [
+      mon('驹刀小兵', 21, '不服输', { note: '4倍弱格斗，金属爪+大声咆哮' }),
+      mon('普隆隆姆', 20, '威吓', {
+        nameZh: '塞吉尔天星队车',
+        isSpecialBossForm: true,
+        customTypes: ['恶'],
+        isTeraAce: true,
+        hazardTags: ['威吓'],
+        note: '改造纯恶属性Boss车！威吓+黑暗暴冲(威力80概率催眠)+金属音',
+      }),
+    ],
+  },
+  {
+    id: 'story-iono',
+    nameZh: '奇树(一周目)',
+    pinyinInitials: 'qs',
+    title: '酿光道馆馆主 · 电(推荐第3站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.23–24',
+    summary: '一周目著名新人杀手！电肚蛙挨打充电翻倍电伤，压轴太晶电梦妖魔具飘浮特性实现全属性零弱点！',
+    team: [
+      mon('电海燕', 23, '风力发电', { note: '啄+电光一闪，地面招无效' }),
+      mon('电肚蛙', 23, '电力转换', { note: '受击触发电力转换令下发充电光束翻倍，用地面系免电！' }),
+      mon('勒克猫', 23, '威吓', { hazardTags: ['威吓'], note: '出场威吓+咬住' }),
+      mon('梦妖魔', 24, '飘浮', {
+        teraType: '电',
+        isTeraAce: true,
+        hazardTags: ['飘浮'],
+        note: '太晶电+飘浮=零弱点！切勿点地面招(0×)，用高耐久火/草/恶系等倍硬拆',
+      }),
+    ],
+  },
+  {
+    id: 'story-mela',
+    nameZh: '梅洛可(一周目)',
+    aliases: ['天星队火帮'],
+    pinyinInitials: 'mlk',
+    title: '天星队火帮首领 · 王良四基地',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.26–27',
+    summary: '一周目高危节点！煤炭龟开大晴天令火系威力×1.5，席达尔车每回合加速提速，推荐水系/求雨或厚实地面/岩石打手。',
+    team: [
+      mon('煤炭龟', 27, '日照', { hazardTags: ['天气手'], note: '出场开大晴天+清除之烟洗强化' }),
+      mon('普隆隆姆', 26, '加速', {
+        nameZh: '席达尔天星队车',
+        isSpecialBossForm: true,
+        customTypes: ['火'],
+        isTeraAce: true,
+        note: '改造纯火属性Boss车！每回合加速+1速度，晴天下灼热暴冲/过热极痛',
+      }),
+    ],
+  },
+  {
+    id: 'story-kofu',
+    nameZh: '海岱(一周目)',
+    pinyinInitials: 'hd',
+    title: '玻瓶道馆馆主 · 水(推荐第4站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.29–30',
+    summary: '中盘水系道馆，三海地鼠黏滑接触降速，王牌太晶水好胜毛蟹蟹钳锤高暴击，草/电系轻松通关。',
+    team: [
+      mon('轻身鳕', 29, '破格', { note: '水流切+精神利刃' }),
+      mon('三海地鼠', 29, '黏滑', { note: '头槌+水流喷射' }),
+      mon('好胜毛蟹', 30, '铁拳', {
+        teraType: '水',
+        isTeraAce: true,
+        note: '太晶水王牌，蟹钳锤+岩石封锁，草系/电系直接秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'story-atticus',
+    nameZh: '秋明(一周目)',
+    aliases: ['天星队毒帮'],
+    pinyinInitials: 'qm',
+    title: '天星队毒帮首领 · 策星基地',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.32–33',
+    summary: '全毒阵容，压轴纳维尔天星队车具毒满地特性且带蓄能焰袭补盲，钢系免疫剧毒、地面/超能2倍克制。',
+    team: [
+      mon('坦克臭鼬', 32, '恶臭', { note: '仅弱地面，剧毒+毒液冲击' }),
+      mon('臭臭泥', 32, '恶臭', { note: '污泥波+掷泥降命中' }),
+      mon('普隆隆姆', 33, '防尘', { note: '钢+毒4倍弱地面！铁头+重踏' }),
+      mon('普隆隆姆', 32, '毒满地', {
+        nameZh: '纳维尔天星队车',
+        isSpecialBossForm: true,
+        customTypes: ['毒'],
+        isTeraAce: true,
+        note: '改造纯毒属性Boss车！挨物理打自动撒毒菱，剧毒暴冲+蓄能焰袭烧钢盾',
+      }),
+    ],
+  },
+  {
+    id: 'story-larry',
+    nameZh: '青木(一周目道馆)',
+    pinyinInitials: 'qm',
+    title: '锦汇道馆馆主 · 一般(推荐第5站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.35–36',
+    summary: '土龙节节大蛇瞪眼麻痹控场，王牌姆克鹰开太晶一般后硬撑翻倍爆发极高，格斗系与幽灵系完美联防。',
+    team: [
+      mon('树枕尾熊', 35, '绝对睡眠', { note: '免疫异常状态，突袭偷血+哈欠' }),
+      mon('土龙节节', 35, '天恩', { note: '大蛇瞪眼100%麻痹+直冲钻' }),
+      mon('姆克鹰', 36, '威吓', {
+        teraType: '一般',
+        isTeraAce: true,
+        hazardTags: ['威吓'],
+        note: '太晶一般王牌！切勿给它挂烧伤/麻痹（会令硬撑威力翻倍至140），用格斗/钢/幽灵应对',
+      }),
+    ],
+  },
+  {
+    id: 'story-ryme',
+    nameZh: '莱姆(一周目)',
+    pinyinInitials: 'lm',
+    title: '冰柜道馆馆主 · 幽灵(推荐第6站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'doubles',
+    levelRange: 'Lv.41–42',
+    summary: '主线唯一的双打道馆！诅咒娃娃冰冻之风控速+谜拟丘画皮挡刀，恶系与幽灵系高速手优势极大。',
+    team: [
+      mon('诅咒娃娃', 41, '不眠', { hazardTags: ['空间/控速'], note: '冰冻之风降双人速度+突袭' }),
+      mon('谜拟丘', 41, '画皮', { note: '画皮免首段伤害，影子偷袭' }),
+      mon('墓扬犬', 41, '拨沙', { note: '咬碎+潜灵奇袭' }),
+      mon(10184, 42, '庞克摇滚', {
+        nameZh: '颤弦蝾螈',
+        teraType: '幽灵',
+        isTeraAce: true,
+        note: '太晶幽灵王牌，破音AOE+祸不单行，恶系招式2倍克制速杀',
+      }),
+    ],
+  },
+  {
+    id: 'story-tulip',
+    nameZh: '莉普(一周目)',
+    pinyinInitials: 'lp',
+    title: '焙固道馆馆主 · 超能(推荐第7站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.44–45',
+    summary: '奇麒麟尾甲封锁先制招，超能艳鸵跟风复制强化，幽灵/恶/钢系主力可稳健推队。',
+    team: [
+      mon('奇麒麟', 44, '尾甲', { note: '尾甲令先制招无效，反射壁+意念头槌' }),
+      mon('沙奈朵', 44, '同步', { note: '魔法闪耀反抓恶系' }),
+      mon('超能艳鸵', 44, '跟风', { note: '琉光冲激必降2级特防' }),
+      mon('花洁夫人', 45, '花幕', {
+        teraType: '超能',
+        isTeraAce: true,
+        note: '太晶超能王牌，月亮之力+精神强念，钢/幽灵系完克',
+      }),
+    ],
+  },
+  {
+    id: 'story-grusha',
+    nameZh: '古鲁夏(一周目)',
+    pinyinInitials: 'glx',
+    title: '霜抹山道馆馆主 · 冰(推荐第8站)',
+    subGroup: '冠军之路·道馆',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.47–48',
+    summary: '道馆最高等级守门员，浩大鲸高HP厚脂肪带水招补盲，王牌太晶冰七夕青鸟，火/钢/格斗/岩石稳过。',
+    team: [
+      mon('雪绒蛾', 47, '鳞粉', { note: '4倍弱火/岩，顺风+暴风雪' }),
+      mon('冻原熊', 47, '雪隐', { note: '水流喷射+冰柱坠击+地震' }),
+      mon('浩大鲸', 47, '厚脂肪', { note: '厚脂肪减半火伤！冰旋+水流裂破' }),
+      mon('七夕青鸟', 48, '自然回复', {
+        teraType: '冰',
+        isTeraAce: true,
+        note: '太晶冰王牌，冰冻光束+月亮之力+暴风，钢系/格斗系克制',
+      }),
+    ],
+  },
+  {
+    id: 'story-ortega',
+    nameZh: '奥尔迪加(一周目)',
+    aliases: ['天星队妖精帮'],
+    pinyinInitials: 'aedj',
+    title: '天星队妖精帮首领 · 阁道三基地',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.50–51',
+    summary: '麻花犬焦香之躯免火！压轴鲁美尔车出场铺薄雾场地免疫异常且带铁滚轮，钢系与毒系是最佳解。',
+    team: [
+      mon('玛力露丽', 50, '大力士', { note: '大力士嬉闹+水流尾，草/电/毒克制' }),
+      mon('胖可丁', 50, '迷人之躯', { note: '撒娇降物攻+陀螺球' }),
+      mon('麻花犬', 51, '焦香之躯', { hazardTags: ['引火'], note: '焦香之躯免火并+2物防！切勿点火招' }),
+      mon('普隆隆姆', 50, '薄雾制造者', {
+        nameZh: '鲁美尔天星队车',
+        isSpecialBossForm: true,
+        customTypes: ['妖精'],
+        isTeraAce: true,
+        note: '改造纯妖精Boss车！铺薄雾场地防异常+魔法暴冲+铁滚轮，钢系完封',
+      }),
+    ],
+  },
+  {
+    id: 'story-eri',
+    nameZh: '枇杷(一周目)',
+    aliases: ['天星队格斗帮', '琵琶'],
+    pinyinInitials: 'pp',
+    title: '天星队格斗帮首领 · 王良一基地',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.55–56',
+    summary: '天星队五基地最强一战！弃世猴愤怒之拳+压轴持久力卡夫尔车（越挨打物防越高），务必派超能/妖精/飞行特攻手一击重创！',
+    team: [
+      mon('毒骷蛙', 55, '危险预知', { note: '4倍弱超能，毒击+突袭' }),
+      mon('投掷猴', 55, '接球手', { note: '近身战+岩石封锁' }),
+      mon('路卡利欧', 55, '不屈之心', { note: '波导弹+恶之波动+龙之波动' }),
+      mon('弃世猴', 56, '干劲', { note: '愤怒之拳+近身战+冰火双拳' }),
+      mon('普隆隆姆', 56, '持久力', {
+        nameZh: '卡夫尔天星队车',
+        isSpecialBossForm: true,
+        customTypes: ['格斗'],
+        isTeraAce: true,
+        hazardTags: ['持久力'],
+        note: '改造纯格斗Boss车！持久力挨打叠物防+换挡提速+格斗暴冲+十万马力，特攻超能/妖精/飞行最佳！',
+      }),
+    ],
+  },
+  {
+    id: 'story-clavell',
+    nameZh: '聂凯 / 克拉韦尔(一周目)',
+    pinyinInitials: 'nk,klwe',
+    title: '星尘之路 · 学园校长考验',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.60–61',
+    summary: '进入天星队最终决战前的6v6考验：智挥猩戏法空间+欺诈，暴雪王极光幕，压轴克制主角初始选择的御三家。',
+    team: [
+      mon('智挥猩', 60, '精神力', { hazardTags: ['戏法空间'], note: '戏法空间+欺诈' }),
+      mon('暴雪王', 60, '降雪', { hazardTags: ['天气手'], note: '4倍弱火，极光幕减伤' }),
+      mon('怖思壶', 60, '碎裂铠甲', { note: '破壳+暗影球' }),
+      mon('暴鲤龙', 60, '威吓', { hazardTags: ['威吓'], note: '4倍弱电（选水/草主线登场）' }),
+      mon('黑鲁加', 60, '引火', { hazardTags: ['引火'], note: '引火免火（选水/火主线登场；选草主换败露球菇）' }),
+      mon('魔幻假面喵', 61, '茂盛', {
+        teraType: '草',
+        isTeraAce: true,
+        note: '王牌御三家（选水主为太晶草假面喵 / 选草主为太晶火巨声鳄 / 选火主为太晶水浪舞鸭）',
+      }),
+    ],
+  },
+  {
+    id: 'story-penny',
+    nameZh: '牡丹(一周目终战)',
+    pinyinInitials: 'md',
+    title: '星尘之路终战 · 天星队真老大仙后',
+    subGroup: '星尘之路·天星队',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.62–63',
+    summary: '操场夜战六伊布！全员带圆瞳先制降物攻，含储水水伊布与引火火伊布，推荐特攻手或格斗+钢系推队。',
+    team: [
+      mon('月亮伊布', 62, '同步', { note: '首发圆瞳+恶之波动' }),
+      mon('水伊布', 62, '储水', { hazardTags: ['储水/引水'], note: '储水免水' }),
+      mon('雷伊布', 62, '飞毛腿', { note: '130高速打雷+圆瞳' }),
+      mon('火伊布', 62, '引火', { hazardTags: ['引火'], note: '引火免火' }),
+      mon('叶伊布', 62, '叶子防守', { note: '高物防叶刃' }),
+      mon('仙子伊布', 63, '迷人之躯', {
+        teraType: '妖精',
+        isTeraAce: true,
+        note: '太晶妖精王牌，月亮之力+圆瞳，钢/毒系秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'story-arven',
+    nameZh: '派帕(灯塔终战)',
+    pinyinInitials: 'pp',
+    title: '传说之路最终战 · 小匙灯塔',
+    subGroup: '传说之路·终战',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.58–63',
+    summary: '五宝主集齐后的灯塔决战！等级跨度 Lv.58–63，注意陆地水母菌丝之力蘑菇孢子与压轴Lv.63太晶恶獒教父。',
+    team: [
+      mon('藏饱栗鼠', 58, '颊囊', { note: '高耐久一般盾' }),
+      mon('刺甲贝', 59, '连续攻击', { note: '物防180极硬，切特攻手秒杀' }),
+      mon('狠辣椒', 60, '叶绿素', { note: '大字爆炎+能量球' }),
+      mon('陆地水母', 61, '菌丝之力', { note: '菌丝之力蘑菇孢子强行催眠，4倍弱冰' }),
+      mon('盐石巨灵', 62, '洁净之盐', { note: '隐形岩+盐腌持续扣血' }),
+      mon('獒教父', 63, '威吓', {
+        teraType: '恶',
+        isTeraAce: true,
+        hazardTags: ['威吓'],
+        note: '太晶恶王牌，威吓+咬碎+火焰牙+嬉闹，格斗/妖精/虫系克制',
+      }),
+    ],
+  },
+  {
+    id: 'story-rika',
+    nameZh: '辛俐(一周目四天王)',
+    pinyinInitials: 'xl',
+    title: '帕底亚四天王 · 地面(第1战)',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.57–58',
+    summary: '联盟首战地面天王：顿甲结实，王牌太晶地面土王具储水特性完全免疫水系！推荐草系与冰系主攻。',
+    team: [
+      mon('鲶鱼王', 57, '迟钝', { note: '4倍弱草，大地之力+浊流' }),
+      mon('喷火驼', 57, '熔岩铠甲', { note: '4倍弱水，哈欠+大地之力' }),
+      mon('顿甲', 57, '结实', { hazardTags: ['结实'], note: '结实+地震+尖石攻击' }),
+      mon('三地鼠', 57, '沙隐', { note: '高速地震+突袭' }),
+      mon('土王', 58, '储水', {
+        teraType: '地面',
+        isTeraAce: true,
+        hazardTags: ['储水/引水'],
+        note: '太晶地面王牌，储水免水！务必换冰/草/超能/地面打手',
+      }),
+    ],
+  },
+  {
+    id: 'story-poppy',
+    nameZh: '波琵(一周目四天王)',
+    pinyinInitials: 'bp',
+    title: '帕底亚四天王 · 钢(第2战)',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.58–59',
+    summary: '联盟次战钢系天王：自爆磁怪结实，青铜钟飘浮免地，王牌破格太晶钢巨锻匠巨力锤高伤，火/地/格斗平推。',
+    team: [
+      mon('大王铜象', 58, '强行', { note: '隐形岩+十万马力+重磅冲撞' }),
+      mon('自爆磁怪', 58, '结实', { hazardTags: ['结实'], note: '4倍弱地面，结实+放电' }),
+      mon('青铜钟', 58, '飘浮', { hazardTags: ['飘浮'], note: '飘浮免地，用火/幽灵/恶打' }),
+      mon('钢铠鸦', 58, '压迫感', { note: '铁壁+扑击+勇鸟猛攻' }),
+      mon('巨锻匠', 59, '破格', {
+        teraType: '钢',
+        isTeraAce: true,
+        note: '太晶钢王牌，巨力锤威力160，火/地面/格斗稳杀',
+      }),
+    ],
+  },
+  {
+    id: 'story-larry-e4',
+    nameZh: '青木(一周目四天王)',
+    pinyinInitials: 'qm',
+    title: '帕底亚四天王 · 飞行(第3战)',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.59–60',
+    summary: '青木改换飞行系阵容再登场！含啪滋啪滋电飞花舞鸟，王牌换为胆量太晶飞行缠红鹤，电/冰/岩石系克制。',
+    team: [
+      mon('热带龙', 59, '叶绿素', { note: '4倍弱冰，空气斩+日光束' }),
+      mon('花舞鸟', 59, '舞者', {
+        nameZh: '花舞鸟(啪滋啪滋)',
+        isSpecialBossForm: true,
+        customTypes: ['电', '飞行'],
+        note: '电+飞行属性，觉醒之舞+空气斩，岩石/冰系克制',
+      }),
+      mon('七夕青鸟', 59, '自然回复', { note: '4倍弱冰，月亮之力+喷射火焰' }),
+      mon('姆克鹰', 59, '威吓', { hazardTags: ['威吓'], note: '威吓+勇鸟猛攻+近身战' }),
+      mon('缠红鹤', 60, '胆量', {
+        teraType: '飞行',
+        isTeraAce: true,
+        note: '太晶飞行王牌，勇鸟猛攻+近身战（胆量无视幽灵免疫），电/冰/岩石秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'story-hassel',
+    nameZh: '八朔(一周目四天王)',
+    pinyinInitials: 'bs',
+    title: '帕底亚四天王 · 龙(第4战)',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.60–61',
+    summary: '四天王守门员龙系八朔，毒藻龙反抓纯妖精，压轴热交换太晶龙戟脊龙，冰系与妖精系直接贯穿。',
+    team: [
+      mon('音波龙', 60, '穿透', { note: '4倍弱冰，愤怒门牙+龙之波动' }),
+      mon('双斧战龙', 60, '破格', { note: '断头钳？不，龙爪+咬碎+铁头' }),
+      mon('毒藻龙', 60, '毒刺', { hazardTags: ['粗糙皮肤/铁刺'], note: '污泥炸弹克妖精，用地面/超能/冰处理' }),
+      mon('苹裹龙', 60, '熟成', { note: '4倍弱冰，万有引力降物防' }),
+      mon('戟脊龙', 61, '热交换', {
+        teraType: '龙',
+        isTeraAce: true,
+        note: '太晶龙王牌，巨剑突击高伤但下回合挨打翻倍，妖精系0×免疫白嫖反杀！',
+      }),
+    ],
+  },
+  {
+    id: 'story-geeta',
+    nameZh: '也慈(一周目冠军)',
+    pinyinInitials: 'yc',
+    title: '帕底亚联盟首席冠军测验',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.61–62',
+    summary: '冠军测验最终战：超能艳鸵首发流光冲激，坐骑山羊食草免草，仆刀将军第5位登场，晶光花压轴太晶岩石。',
+    team: [
+      mon('超能艳鸵', 61, '跟风', { note: '琉光冲激降2级特防+反射壁' }),
+      mon('坐骑山羊', 61, '食草', { hazardTags: ['食草'], note: '食草免草' }),
+      mon('轻身鳕', 61, '破格', { note: '水流切+精神利刃' }),
+      mon('冰岩怪', 61, '我行我素', { note: '极高物防，特攻手秒杀' }),
+      mon('仆刀将军', 61, '大将', { note: '4倍弱格斗，铁头+仆刀' }),
+      mon('晶光花', 62, '毒满地', {
+        teraType: '岩石',
+        isTeraAce: true,
+        note: '太晶岩石王牌，水/草/地面/钢系一招带走',
+      }),
+    ],
+  },
+  {
+    id: 'story-nemona',
+    nameZh: '妮莫(冠军之路终战)',
+    pinyinInitials: 'nm',
+    title: '桌台市中央广场 · 宿命劲敌决战',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '冠军之路压轴战！含食草黏美龙、食土拖拖蚓与蓄电巴布土拨三大免疫联防，注意根据她所选御三家留好克制位。',
+    team: [
+      mon('鬃岩狼人', 65, '拨沙', { note: '首发隐形岩+冲岩' }),
+      mon('黏美龙', 65, '食草', { hazardTags: ['食草'], note: '食草免草！龙之波动+污泥炸弹' }),
+      mon('土龙节节', 65, '天恩', { note: '盘蜷+直冲钻' }),
+      mon('拖拖蚓', 65, '食土', { hazardTags: ['飘浮'], note: '食土免地回血！用火/格斗特攻秒杀' }),
+      mon('巴布土拨', 65, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电光双击高伤' }),
+      mon('狂欢浪舞鸭', 66, '激流', {
+        teraType: '水',
+        isTeraAce: true,
+        note: '王牌御三家（选草主对应太晶水浪舞鸭 / 选火主对应太晶草假面喵 / 选水主对应太晶火巨声鳄）',
+      }),
+    ],
+  },
+  {
+    id: 'story-ai-turo',
+    nameZh: 'AI 弗图(紫版第零区)',
+    aliases: ['弗图博士', '乐园守护龙'],
+    pinyinInitials: 'aift,ft',
+    title: '归乡之路终战 · 未来悖谬全明星(紫版)',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.66–67',
+    summary: '一周目大结局Boss！全员未来悖谬宝可梦，压轴驱劲能量铁武者双刀极速高攻，地面系与妖精/超能系是破局关键。',
+    team: [
+      mon('铁毒蛾', 66, '夸克充能', { note: '火+毒4倍弱地面！污泥波+火之舞' }),
+      mon('铁包袱', 66, '夸克充能', { note: '136极速冷冻干燥(克水！)+水炮，格斗/电/草克制' }),
+      mon('铁臂膀', 66, '夸克充能', { note: '高HP物防，吸收拳+雷电拳，地面/超能/妖精克制' }),
+      mon('铁脖颈', 66, '夸克充能', { note: '恶+飞免地面，恶之波动+空气斩，电/冰/妖精克制' }),
+      mon('铁荆棘', 66, '夸克充能', { note: '岩+电4倍弱地面！尖石攻击+疯狂伏特' }),
+      mon('铁武者', 67, '夸克充能', {
+        teraType: '妖精',
+        isTeraAce: true,
+        item: '驱劲能量',
+        note: '压轴王牌（驱劲能量激活夸克充能）！灵魂冲击+近身战+精神利刃，妖精/超能/飞行/毒/钢克制',
+      }),
+    ],
+  },
+  {
+    id: 'story-ai-sada',
+    nameZh: 'AI 奥琳(朱版第零区)',
+    aliases: ['奥琳博士'],
+    pinyinInitials: 'aial,al',
+    title: '归乡之路终战 · 古代悖谬全明星(朱版)',
+    subGroup: '宝可梦联盟&第零区',
+    category: 'paldea_story',
+    battleFormat: 'singles',
+    levelRange: 'Lv.66–67',
+    summary: '朱版一周目大结局Boss！全员古代悖谬宝可梦，压轴驱劲能量轰鸣月极高物攻，妖精系、冰系与钢系优势明显。',
+    team: [
+      mon('爬地翅', 66, '古代活性', { note: '虫+格斗4倍弱飞行！迎头一击先制极痛' }),
+      mon('吼叫尾', 66, '古代活性', { note: '高耐久嬉闹+精神之牙，钢/毒/幽灵克制' }),
+      mon('猛恶菇', 66, '古代活性', { note: '草+恶4倍弱虫，突袭+种子炸弹' }),
+      mon('振翼发', 66, '古代活性', { note: '135极速暗影球+月亮之力，物防极脆用子弹拳/铁头秒' }),
+      mon('沙铁皮', 66, '古代活性', { note: '电+地面，大地之力+放电，水/草/冰/地面克制' }),
+      mon('轰鸣月', 67, '古代活性', {
+        teraType: '恶',
+        isTeraAce: true,
+        item: '驱劲能量',
+        note: '压轴王牌（驱劲能量激活古代活性且消耗道具令杂技威力翻倍至110）！4倍弱妖精',
+      }),
+    ],
+  },
+
+  // =========================================================================
+  // 二、二周目再战与校园最强大赛（8道馆视察 / 5天星队再战 / 校园最强大赛）
+  // =========================================================================
+  {
+    id: 'post-katy',
+    nameZh: '阿枫(二周目再战)',
+    pinyinInitials: 'af',
+    title: '道馆视察再战 · 圆模道馆(虫)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目开启6★太晶坑必经视察战：新增结实佛烈托斯与赫拉克罗斯，王牌进化为毅力太晶虫圈圈熊。',
+    team: [
+      mon('烈腿蝗', 65, '虫之预感', { note: '迎头一击+突袭先制' }),
+      mon('佛烈托斯', 65, '结实', { hazardTags: ['结实'], note: '结实保命，4倍弱火' }),
+      mon('操陷蛛', 65, '不眠', { note: '黏黏网降速' }),
+      mon('赫拉克罗斯', 65, '虫之预感', { note: '超级角击+近身战，4倍弱飞行' }),
+      mon('圈圈熊', 66, '毅力', {
+        teraType: '虫',
+        isTeraAce: true,
+        note: '太晶虫王牌，火/飞行/岩石秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'post-brassius',
+    nameZh: '寇沙(二周目再战)',
+    pinyinInitials: 'ks',
+    title: '道馆视察再战 · 深钵道馆(草)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目草馆强化：斗笠菇蘑菇孢子+甜冷美后禁先制招，王牌结实太晶草树才怪。',
+    team: [
+      mon('裙儿小姐', 65, '我行我素', { note: '蝶舞+花瓣舞' }),
+      mon('斗笠菇', 65, '孢子', { note: '蘑菇孢子催眠+音速拳' }),
+      mon('甜冷美后', 65, '女王的威严', { note: '封锁我方先制招' }),
+      mon('奥利瓦', 65, '掉出种子', { note: '挨打铺青草场地' }),
+      mon('树才怪', 66, '结实', {
+        teraType: '草',
+        isTeraAce: true,
+        hazardTags: ['结实'],
+        note: '太晶草王牌，结实+木槌+双刃头槌',
+      }),
+    ],
+  },
+  {
+    id: 'post-iono',
+    nameZh: '奇树(二周目再战)',
+    pinyinInitials: 'qs',
+    title: '道馆视察再战 · 酿光道馆(电)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目电馆强化：大电海燕+顽皮雷弹高速干扰，压轴零弱点飘浮太晶电梦妖魔。',
+    team: [
+      mon('大电海燕', 65, '风力发电', { note: '暴风+放电' }),
+      mon('电肚蛙', 65, '电力转换', { note: '水之波动+放电' }),
+      mon('顽皮雷弹', 65, '静电', { hazardTags: ['静电'], note: '极速欺诈+打雷' }),
+      mon('伦琴猫', 65, '威吓', { hazardTags: ['威吓'], note: '威吓+咬碎+冰冻牙' }),
+      mon('梦妖魔', 66, '飘浮', {
+        teraType: '电',
+        isTeraAce: true,
+        hazardTags: ['飘浮'],
+        note: '太晶电+飘浮零弱点，用高攻等倍硬拆',
+      }),
+    ],
+  },
+  {
+    id: 'post-kofu',
+    nameZh: '海岱(二周目再战)',
+    pinyinInitials: 'hd',
+    title: '道馆视察再战 · 玻瓶道馆(水)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目新增降雨大嘴鸥开雨天助推全队水伤，电系与草系全程压制。',
+    team: [
+      mon('轻身鳕', 65, '破格', { note: '水流裂破+精神利刃' }),
+      mon('大嘴鸥', 65, '降雨', { hazardTags: ['天气手'], note: '出场降雨+暴风，4倍弱电' }),
+      mon('三海地鼠', 65, '黏滑', { note: '三连钻+突袭' }),
+      mon('钢炮臂虾', 65, '超级发射器', { note: '水之波动+波导弹+恶之波动' }),
+      mon('好胜毛蟹', 66, '铁拳', {
+        teraType: '水',
+        isTeraAce: true,
+        note: '太晶水王牌，电/草秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'post-larry',
+    nameZh: '青木(二周目再战)',
+    pinyinInitials: 'qm',
+    title: '道馆视察再战 · 锦汇道馆(一般)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目一般馆视察战：新增飘香豚与勇士雄鹰，王牌太晶一般姆克鹰。',
+    team: [
+      mon('飘香豚', 65, '贪吃鬼', { note: '泰山压顶+铁头' }),
+      mon('树枕尾熊', 65, '绝对睡眠', { note: '突袭+木槌' }),
+      mon('勇士雄鹰', 65, '锐利目光', { note: '勇鸟猛攻+近身战' }),
+      mon('土龙节节', 65, '天恩', { note: '大蛇瞪眼+直冲钻' }),
+      mon('姆克鹰', 66, '威吓', {
+        teraType: '一般',
+        isTeraAce: true,
+        hazardTags: ['威吓'],
+        note: '太晶一般王牌，格斗/钢系完封',
+      }),
+    ],
+  },
+  {
+    id: 'post-ryme',
+    nameZh: '莱姆(二周目再战)',
+    pinyinInitials: 'lm',
+    title: '道馆视察再战 · 冰柜道馆(幽灵)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'doubles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目幽灵双打视察战！新增花岩怪鬼火突袭干扰，恶系与钢鬼AOE轻松清场。',
+    team: [
+      mon('诅咒娃娃', 65, '不眠', { hazardTags: ['空间/控速'], note: '冰冻之风+突袭' }),
+      mon('谜拟丘', 65, '画皮', { note: '画皮+嬉闹+暗影爪' }),
+      mon('花岩怪', 65, '压迫感', { note: '仅弱妖精，鬼火+突袭' }),
+      mon('墓扬犬', 65, '拨沙', { note: '潜灵奇袭+嬉闹' }),
+      mon(10184, 66, '庞克摇滚', {
+        nameZh: '颤弦蝾螈',
+        teraType: '幽灵',
+        isTeraAce: true,
+        note: '太晶幽灵王牌，破音AOE',
+      }),
+    ],
+  },
+  {
+    id: 'post-tulip',
+    nameZh: '莉普(二周目再战)',
+    pinyinInitials: 'lp',
+    title: '道馆视察再战 · 焙固道馆(超能)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目超能馆强化：新增艾路雷朵物攻补盲，赛富豪与恶系打手稳通。',
+    team: [
+      mon('奇麒麟', 65, '尾甲', { note: '尾甲禁先制招' }),
+      mon('沙奈朵', 65, '同步', { note: '月亮之力+精神强念' }),
+      mon('超能艳鸵', 65, '跟风', { note: '琉光冲激降2级特防' }),
+      mon('艾路雷朵', 65, '不屈之心', { note: '近身战+精神利刃+暗袭要害' }),
+      mon('花洁夫人', 66, '花幕', {
+        teraType: '超能',
+        isTeraAce: true,
+        note: '太晶超能王牌，幽灵/钢/恶系击破',
+      }),
+    ],
+  },
+  {
+    id: 'post-grusha',
+    nameZh: '古鲁夏(二周目再战)',
+    pinyinInitials: 'glx',
+    title: '道馆视察再战 · 霜抹山道馆(冰)',
+    subGroup: '二周目·道馆再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '二周目冰馆强化：新增高速玛狃拉，火/钢/格斗系一穿五。',
+    team: [
+      mon('雪绒蛾', 65, '鳞粉', { note: '顺风+暴风雪' }),
+      mon('冻原熊', 65, '雪隐', { note: '冰柱坠击+地震' }),
+      mon('浩大鲸', 65, '厚脂肪', { note: '厚脂肪减半火/冰' }),
+      mon('玛狃拉', 65, '压迫感', { note: '4倍弱格斗，高速暗袭要害+冰砾' }),
+      mon('七夕青鸟', 66, '自然回复', {
+        teraType: '冰',
+        isTeraAce: true,
+        note: '太晶冰王牌，钢/火/格斗/岩石秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'post-star-giacomo',
+    nameZh: '皮拿(二周目天星队)',
+    pinyinInitials: 'pn',
+    title: '天星队训练场每日再战 · 恶帮',
+    subGroup: '二周目·天星队再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '恶帮首领脱离改造车后的5只精锐恶系队：双威吓（獒教父+流氓鳄），压轴不服输仆刀将军。',
+    team: [
+      mon('梦歌仙人掌', 65, '沙隐', { note: '4倍弱虫，突袭+能量球' }),
+      mon('乌鸦头头', 65, '不眠', { note: '勇鸟猛攻+暗袭要害' }),
+      mon('獒教父', 65, '威吓', { hazardTags: ['威吓'], note: '威吓+咬碎' }),
+      mon('流氓鳄', 65, '威吓', { hazardTags: ['威吓'], note: '威吓+地震' }),
+      mon('仆刀将军', 66, '不服输', {
+        isTeraAce: true,
+        note: '压轴王牌（无太晶化），4倍弱格斗，不服输严禁降其能力',
+      }),
+    ],
+  },
+  {
+    id: 'post-star-mela',
+    nameZh: '梅洛可(二周目天星队)',
+    pinyinInitials: 'mlk',
+    title: '天星队训练场每日再战 · 火帮',
+    subGroup: '二周目·天星队再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '煤炭龟日照晴天火队：巨炭山蒸汽机，风速狗威吓，压轴引火红莲铠骑。',
+    team: [
+      mon('煤炭龟', 65, '日照', { hazardTags: ['天气手'], note: '出场大晴天+隐形岩' }),
+      mon('巨炭山', 65, '蒸汽机', { note: '4倍弱水/地面' }),
+      mon('黑鲁加', 65, '早起', { note: '恶之波动+喷射火焰' }),
+      mon('风速狗', 65, '威吓', { hazardTags: ['威吓'], note: '威吓+闪焰冲锋+神速' }),
+      mon('红莲铠骑', 66, '引火', {
+        isTeraAce: true,
+        hazardTags: ['引火'],
+        note: '压轴王牌，引火免火，铠农炮高爆发，水/地面/恶系克制',
+      }),
+    ],
+  },
+  {
+    id: 'post-star-atticus',
+    nameZh: '秋明(二周目天星队)',
+    pinyinInitials: 'qm',
+    title: '天星队训练场每日再战 · 毒帮',
+    subGroup: '二周目·天星队再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '毒系每日再战：新增毒藻龙与超坏星，压轴钢毒普隆隆姆，地面与超能特攻手横扫。',
+    team: [
+      mon('坦克臭鼬', 65, '恶臭', { note: '仅弱地面，突袭+剧毒' }),
+      mon('臭臭泥', 65, '恶臭', { note: '垃圾射击+暗影偷袭' }),
+      mon('毒藻龙', 65, '毒刺', { hazardTags: ['粗糙皮肤/铁刺'], note: '龙之波动+污泥波' }),
+      mon('超坏星', 65, '不仁不义', { note: '碉堡+水流裂破' }),
+      mon('普隆隆姆', 66, '防尘', {
+        isTeraAce: true,
+        note: '压轴王牌，4倍弱地面，大自爆？不，疾速转轮+毒击，地面系秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'post-star-ortega',
+    nameZh: '奥尔迪加(二周目天星队)',
+    pinyinInitials: 'aedj',
+    title: '天星队训练场每日再战 · 妖精帮',
+    subGroup: '二周目·天星队再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '恶作剧之心钥圈儿开墙麻痹，玛力露丽大力士，压轴焦香之躯麻花犬免火，钢系与毒系通吃。',
+    team: [
+      mon('钥圈儿', 65, '恶作剧之心', { note: '先制电磁波+反射壁+光墙' }),
+      mon('玛力露丽', 65, '大力士', { note: '嬉闹+水流尾' }),
+      mon('胖可丁', 65, '迷人之躯', { note: '魔法闪耀+喷射火焰' }),
+      mon('布莉姆温', 65, '治愈之心', { note: '精神强念+魔法闪耀' }),
+      mon('麻花犬', 66, '焦香之躯', {
+        isTeraAce: true,
+        hazardTags: ['引火'],
+        note: '压轴王牌，焦香之躯免火！用钢/毒系秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'post-star-eri',
+    nameZh: '枇杷(二周目天星队)',
+    aliases: ['琵琶'],
+    pinyinInitials: 'pp',
+    title: '天星队训练场每日再战 · 格斗帮',
+    subGroup: '二周目·天星队再战',
+    category: 'paldea_postgame',
+    battleFormat: 'singles',
+    levelRange: 'Lv.65–66',
+    summary: '全物理格斗猛攻队，压轴愤怒之拳弃世猴，振翼发、铁头壳、闪光钢铠鸦稳健完封。',
+    team: [
+      mon('火暴猴', 65, '干劲', { note: '近身战+尖石攻击' }),
+      mon('毒骷蛙', 65, '危险预知', { note: '4倍弱超能，突袭+毒击' }),
+      mon('投掷猴', 65, '接球手', { note: '近身战+种子炸弹' }),
+      mon('路卡利欧', 65, '不屈之心', { note: '波导弹+加农光炮' }),
+      mon('弃世猴', 66, '干劲', {
+        isTeraAce: true,
+        note: '压轴王牌，愤怒之拳+近身战+冰火拳，超能/妖精/飞行/幽灵克制',
+      }),
+    ],
+  },
+
+  // =========================================================================
+  // 三、北上乡 · 碧之假面（主线剧情关键战 + 北上鬼面组全 8 人）
+  // =========================================================================
+  {
+    id: 'kita-carmine-1',
+    nameZh: '丹瑜(翠绿镇初战)',
+    pinyinInitials: 'dy',
+    title: '碧之假面开篇 · 翠绿镇巴士站',
+    subGroup: '碧之假面·主线',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: '二周目Lv.60 (未通关Lv.12–13)',
+    summary: '踏入北上乡的第一场剧情战（等级随主线是否通关自动缩放），六尾引火免火，斯魔茶出场款待。',
+    team: [
+      mon('土狼犬', 60, '逃跑', { note: '咬住（未通关主线时为 Lv.12）' }),
+      mon('六尾', 60, '引火', { hazardTags: ['引火'], note: '引火免火+鬼火' }),
+      mon('斯魔茶', 60, '款待', {
+        teraType: '草',
+        isTeraAce: true,
+        note: '太晶草王牌（未通关主线时为 Lv.13），吸取+惊吓',
+      }),
+    ],
+  },
+  {
+    id: 'kita-kieran-loyalty',
+    nameZh: '乌栗(忠诚广场决战)',
+    pinyinInitials: 'wl',
+    title: '碧之假面中盘 · 争夺碧草面具前',
+    subGroup: '碧之假面·主线',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: '二周目Lv.65–71 (未通关Lv.25–28)',
+    summary: '乌栗性格转折战：远古巨蜓有色眼镜无视半抗，裹蜜虫甘露之蜜降闪避，压轴储水太晶水蚊香泳士。',
+    team: [
+      mon('远古巨蜓', 68, '有色眼镜', { note: '有色眼镜令0.5×抵抗变为1×伤害！空气斩+虫鸣' }),
+      mon('天蝎', 66, '怪力钳', { note: '4倍弱冰，杂技+十字剪' }),
+      mon('古月鸟', 65, '一口导弹', { note: '4倍弱电，冲浪衔鱼反伤1/4HP' }),
+      mon('裹蜜虫', 69, '甘露之蜜', { note: '4倍弱冰，糖浆炸弹每回合降速' }),
+      mon('蚊香泳士', 71, '储水', {
+        teraType: '水',
+        isTeraAce: true,
+        hazardTags: ['储水/引水'],
+        note: '太晶水王牌，储水免水，电/草/超能/飞行克制',
+      }),
+    ],
+  },
+  {
+    id: 'kita-carmine-final',
+    nameZh: '丹瑜(碧之假面终战)',
+    pinyinInitials: 'dy',
+    title: '碧之假面后半 · 修补面具切磋',
+    subGroup: '碧之假面·主线',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: '二周目Lv.70–74 (未通关Lv.33–35)',
+    summary: '莫鲁贝可气势披带，保姆虫4倍弱火飞，王牌进化为携带巧可果的太晶草来悲粗茶。',
+    team: [
+      mon('大狼犬', 70, '威吓', { hazardTags: ['威吓'], note: '威吓+愤怒门牙+突袭' }),
+      mon('莫鲁贝可', 71, '饱了又饿', { item: '气势披带', hazardTags: ['气势披带'], note: '气势披带+气场轮' }),
+      mon('保姆虫', 72, '叶绿素', { note: '4倍弱火与飞行' }),
+      mon('九尾', 72, '引火', { hazardTags: ['引火'], note: '引火免火+鬼火' }),
+      mon('来悲粗茶', 74, '款待', {
+        teraType: '草',
+        isTeraAce: true,
+        item: '巧可果',
+        note: '太晶草王牌，巧可果减半首段火伤，刷刷茶炮吸血概率灼伤',
+      }),
+    ],
+  },
+  {
+    id: 'kita-kieran-final',
+    nameZh: '乌栗(恐吓洞穴最终战)',
+    pinyinInitials: 'wl',
+    title: '碧之假面最终战 · 厄诡椪归属决战',
+    subGroup: '碧之假面·主线',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: '二周目Lv.71–76 (未通关Lv.33–38)',
+    summary: '碧之假面最高潮6v6！狡猾天狗气势披带顺风乘风，大朝北鼻结实，天蝎王带番荔果抗冰，冰+格斗+火系组合稳解。',
+    team: [
+      mon('狡猾天狗', 71, '乘风', { item: '气势披带', hazardTags: ['气势披带', '空间/控速'], note: '气势披带+顺风触发乘风+1物攻！4倍弱虫' }),
+      mon('远古巨蜓', 72, '有色眼镜', { item: '亚开果', note: '有色眼镜虫鸣+空气斩' }),
+      mon('大朝北鼻', 71, '结实', { item: '龙睛果', hazardTags: ['结实'], note: '4倍弱格斗/地面，结实+电磁炮' }),
+      mon('天蝎王', 76, '怪力钳', { item: '番荔果', note: '携带番荔果减半首段冰系4倍伤害！地震+杂技+剑舞' }),
+      mon('蚊香泳士', 72, '储水', { item: '文柚果', hazardTags: ['储水/引水'], note: '储水免水，水流裂破+吸收拳' }),
+      mon('裹蜜虫', 72, '甘露之蜜', {
+        teraType: '龙',
+        isTeraAce: true,
+        item: '吃剩的东西',
+        note: '太晶龙王牌！糖浆炸弹降速+龙之波动，冰/妖精/龙系克制',
+      }),
+    ],
+  },
+  {
+    id: 'kita-perrin',
+    nameZh: '沙俪(赫月支线)',
+    pinyinInitials: 'sl',
+    title: '翠绿镇摄影师 · 赫月月月熊前哨战',
+    subGroup: '碧之假面·主线',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.68–70',
+    summary: '解锁赫月月月熊捕捉剧情的前置对战，仅2只宝可梦，火/冰/电系两回合速通。',
+    team: [
+      mon('猫头夜鹰', 68, '不眠', { note: '催眠术+月亮之力+空气斩' }),
+      mon('叶伊布', 70, '叶子防守', {
+        isTeraAce: true,
+        note: '高物防叶刃+剑舞，火/冰/毒/飞行轻松秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-masamune',
+    nameZh: '鬼面组 · 正宗',
+    pinyinInitials: 'zz,gmz',
+    title: '北上鬼面组(妖精) · 东南竹林',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '恶作剧之心长毛巨魔带光之黏土先手开8回合双墙，赛富豪与巨钳螳螂钢系双核稳破。',
+    team: [
+      mon('长毛巨魔', 75, '恶作剧之心', { item: '光之黏土', note: '先制反射壁+光墙8回合' }),
+      mon('沙奈朵', 75, '同步', { note: '月亮之力+精神强念+冥想' }),
+      mon('蝶结萌虻', 76, '采蜜', { note: '花粉团+蝶舞' }),
+      mon('皮可西', 77, '迷人之躯', {
+        isTeraAce: true,
+        item: '文柚果',
+        note: '压轴高耐久皮可西，冥想+月光，钢/毒系强杀',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-hasebe',
+    nameZh: '鬼面组 · 长谷部',
+    pinyinInitials: 'cgb,gmz',
+    title: '北上鬼面组(雨天水) · 落枫山丘',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '标准8回合雨天速攻队！乐天河童、暴噬龟、幽尾玄鱼全员悠游自如翻倍速度，密勒顿与厄诡椪完克。',
+    team: [
+      mon('蚊香蛙皇', 75, '降雨', { item: '潮湿岩石', hazardTags: ['天气手'], note: '8回合降雨+再来一次' }),
+      mon('乐天河童', 75, '悠游自如', { note: '击掌奇袭+水炮+能量球' }),
+      mon('暴噬龟', 76, '强壮之颚', { note: '4倍弱草，水流裂破+咬碎' }),
+      mon('幽尾玄鱼', 77, '悠游自如', {
+        isTeraAce: true,
+        item: '烛木果',
+        note: '压轴雨天翻倍速波动冲+潜灵奇袭，携带烛木果减半首段电伤',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-raikiri',
+    nameZh: '鬼面组 · 雷切',
+    pinyinInitials: 'lq,gmz',
+    title: '北上鬼面组(电场地) · 绵延山洞',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '电气场地配合电气种子锹农炮虫，注意大朝北鼻结实与锹农炮虫飘浮免地！',
+    team: [
+      mon('雷丘', 75, '静电', { hazardTags: ['静电'], note: '击掌奇袭+十万伏特+冲浪' }),
+      mon('大朝北鼻', 75, '结实', { hazardTags: ['结实'], note: '4倍弱格斗/地面，电磁波+隐形岩' }),
+      mon('伦琴猫', 76, '斗争心', { note: '开启电气场地+疯狂伏特' }),
+      mon('锹农炮虫', 77, '飘浮', {
+        isTeraAce: true,
+        item: '电气种子',
+        hazardTags: ['飘浮'],
+        note: '飘浮免地+电气种子加物防！145特攻十万伏特+虫鸣，用火/岩石击杀',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-kunitsuna',
+    nameZh: '鬼面组 · 国纲',
+    pinyinInitials: 'gg,gmz',
+    title: '北上鬼面组(冰岩) · 熔岩通道西北',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '小碎钻结实开戏法空间，雪妖女气势披带，压轴厚脂肪千香果象牙猪，钢系与格斗系一穿四。',
+    team: [
+      mon('小碎钻', 75, '结实', { hazardTags: ['结实', '戏法空间'], note: '结实+戏法空间+隐形岩' }),
+      mon('隆隆岩', 75, '沙隐', { note: '4倍弱水/草，大爆炸注意防备！' }),
+      mon('雪妖女', 76, '雪隐', { item: '气势披带', hazardTags: ['气势披带'], note: '气势披带+暴风雪+同命' }),
+      mon('象牙猪', 77, '厚脂肪', {
+        isTeraAce: true,
+        item: '千香果',
+        note: '压轴王牌，厚脂肪减半火/冰且千香果抗水！格斗/草/钢系稳杀',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-kanemitsu',
+    nameZh: '鬼面组 · 兼光',
+    pinyinInitials: 'jg,gmz',
+    title: '北上鬼面组(晴天火草) · 乐土荒野北',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '九尾8回合晴天队：狡猾天狗叶绿素翻倍速，水晶灯火灵引火，火系引火打手或龙系抗火水草最佳。',
+    team: [
+      mon('九尾', 75, '日照', { item: '炽热岩石', hazardTags: ['天气手'], note: '8回合大晴天+日光束' }),
+      mon('狡猾天狗', 75, '叶绿素', { note: '晴天速度翻倍，叶刃+暗袭要害' }),
+      mon('水晶灯火灵', 76, '引火', { hazardTags: ['引火'], note: '引火免火，145特攻大字爆炎+暗影球' }),
+      mon('裙儿小姐', 77, '叶子防守', {
+        isTeraAce: true,
+        item: '棱瓜果',
+        note: '压轴蝶舞+日光束，棱瓜果抗飞，苍炎刃鬼/红莲铠骑完封',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-munechika',
+    nameZh: '鬼面组 · 宗近',
+    pinyinInitials: 'zj,gmz',
+    title: '北上鬼面组(一般) · 鬼山半山腰',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '技术高手双尾怪手与一家鼠高速多段连击，后排藏饱栗鼠+剩饭卡比兽肉盾，格斗系与闪光钢铠鸦天克。',
+    team: [
+      mon('双尾怪手', 75, '技术高手', { note: '击掌奇袭+二连击' }),
+      mon('一家鼠', 75, '技术高手', { note: '鼠数儿连击！幽灵系0×无伤免疫或钢铠鸦铁壁完克' }),
+      mon('藏饱栗鼠', 76, '颊囊', { item: '勿花果', note: '腹鼓/剑舞吃果双回血' }),
+      mon('卡比兽', 77, '免疫', {
+        isTeraAce: true,
+        item: '吃剩的东西',
+        note: '压轴诅咒强化重装卡比兽，铁臂膀/一击流武道熊师一拳打穿',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-kotetsu',
+    nameZh: '鬼面组 · 虎彻',
+    pinyinInitials: 'hc,gmz',
+    title: '北上鬼面组(格斗) · 结晶池山洞',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–77',
+    summary: '全格斗精锐：锋锐艾路雷朵，毅力抗超果修建老匠，压轴爽喉喷雾魂舞烈音爆杖尾鳞甲龙，振翼发无伤通关！',
+    team: [
+      mon('赫拉克罗斯', 75, '虫之预感', { note: '近身战+超级角击' }),
+      mon('艾路雷朵', 75, '锋锐', { note: '圣剑+精神利刃+暗袭要害' }),
+      mon('修建老匠', 76, '毅力', { item: '福禄果', note: '携带福禄果减半首段超能伤害' }),
+      mon('杖尾鳞甲龙', 77, '防尘', {
+        isTeraAce: true,
+        item: '爽喉喷雾',
+        note: '4倍弱妖精！魂舞烈音爆全能力+1并触发爽喉喷雾再+1特攻，妖精系先手秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'kita-ogre-muramasa',
+    nameZh: '鬼面组头目 · 村正',
+    pinyinInitials: 'cz,gmz',
+    title: '北上鬼面组总头目 · 北上中心(击败7人后)',
+    subGroup: '北上鬼面组(8人)',
+    category: 'kitakami',
+    battleFormat: 'singles',
+    levelRange: 'Lv.75–80',
+    summary: '北上乡最强支线Boss（击败送特性膏药）！气势披带耿鬼+辉石彷徨夜灵，压轴Lv.80莲蒲果大将仆刀将军！',
+    team: [
+      mon('耿鬼', 75, '咒术之躯', { item: '气势披带', hazardTags: ['气势披带'], note: '气势披带+催眠术+同命警告！' }),
+      mon('铁螯龙虾', 75, '怪力钳', { note: '蟹钳锤+拍落+水流喷射' }),
+      mon('朽木妖', 76, '自然回复', { note: '鬼火+木槌+潜灵奇袭' }),
+      mon('彷徨夜灵', 77, '压迫感', { item: '进化奇石', note: '进化奇石极高双防，痛苦平分+鬼火' }),
+      mon('仆刀将军', 80, '大将', {
+        isTeraAce: true,
+        item: '莲蒲果',
+        note: 'Lv.80压轴大将(+40%全伤)且带莲蒲果减半首段格斗4倍伤害！用火/地面或连击格斗击杀',
+      }),
+    ],
+  },
+
+  // =========================================================================
+  // 四、蓝莓联盟四天王（全员双打 Doubles）
+  // =========================================================================
   {
     id: 'bb-crispin',
     nameZh: '赤松',
@@ -216,10 +1351,12 @@ const NPCS = [
     ],
   },
 
-  // ==================== 2. 蓝莓核心角色（全员双打 Doubles） ====================
+  // =========================================================================
+  // 五、蓝莓核心角色（全员双打 Doubles）
+  // =========================================================================
   {
     id: 'bb-kieran',
-    nameZh: '乌栗',
+    nameZh: '乌栗(蓝莓冠军)',
     pinyinInitials: 'wl',
     title: '蓝莓联盟冠军 · 联盟社再战',
     category: 'bb_core',
@@ -255,19 +1392,19 @@ const NPCS = [
         teraType: '格斗',
         isTeraAce: true,
         item: '突击背心',
-        note: '太晶格斗王牌！出场降我方闪避，反复无常光束+太晶爆发，振翼发免疫格斗稳杀',
+        note: '太晶格斗王牌！出场降我方闪避，随性光束+太晶爆发，振翼发免疫格斗稳杀',
       }),
     ],
   },
   {
     id: 'bb-carmine',
-    nameZh: '丹瑜',
+    nameZh: '丹瑜(蓝莓再战)',
     pinyinInitials: 'dy',
-    title: '北上乡学姐 · 联盟社再战',
+    title: '北上乡学姐 · 联盟社双打再战',
     category: 'bb_core',
     battleFormat: 'doubles',
     levelRange: 'Lv.82–83',
-    summary: '双威吓（大狼犬+头巾混混）配合气势披带莫鲁贝可控场，王牌来悲粗茶出场款待回队友HP并放刷茶炮AOE。',
+    summary: '双威吓（大狼犬+头巾混混）配合气势披带莫鲁贝可控场，王牌来悲粗茶出场款待回队友HP并放刷刷茶炮AOE。',
     team: [
       mon(262, 82, '威吓', {
         hazardTags: ['威吓'],
@@ -293,7 +1430,7 @@ const NPCS = [
         teraType: '草',
         isTeraAce: true,
         item: '巧可果',
-        note: '太晶草王牌，出场款待回队友血量，巧可果抗火，刷茶炮AOE吸血烧伤',
+        note: '太晶草王牌，出场款待回队友血量，巧可果抗火，刷刷茶炮AOE吸血烧伤',
       }),
     ],
   },
@@ -311,7 +1448,7 @@ const NPCS = [
       mon(523, 86, '食草', {
         item: '气球',
         hazardTags: ['食草'],
-        note: '食草免草+气球未破前免地面！重踏降速+豁命电击',
+        note: '食草免草+气球未破前免地面！重踏降速+闪电强袭',
       }),
       mon(630, 86, '防尘', {
         item: '文柚果',
@@ -339,7 +1476,9 @@ const NPCS = [
     ],
   },
 
-  // ==================== 3. 联盟社 23 位特别讲师 ====================
+  // =========================================================================
+  // 六、联盟社 23 位特别讲师
+  // =========================================================================
   {
     id: 'sc-katy',
     nameZh: '阿枫',
@@ -484,11 +1623,11 @@ const NPCS = [
     category: 'special_coach',
     battleFormat: 'singles',
     levelRange: 'Lv.80–81',
-    summary: '奇麒麟铺精神场地+广域战力且尾甲封锁先制招，超能艳鸵流光冲激降特防，赛富豪与一击流武道熊师轮转横扫。',
+    summary: '奇麒麟铺精神场地+广域战力且尾甲封锁先制招，超能艳鸵琉光冲激降特防，赛富豪与一击流武道熊师轮转横扫。',
     team: [
       mon(981, 80, '尾甲', { note: '尾甲封锁先制招，开启精神场地+广域战力' }),
       mon(282, 80, '同步', { note: '广域战力+魔法闪耀+魔法火焰' }),
-      mon(956, 80, '跟风', { note: '流光冲激必降2级特防，跟风复制我方能力提升！' }),
+      mon(956, 80, '跟风', { note: '琉光冲激必降2级特防，跟风复制我方能力提升！' }),
       mon(475, 80, '不屈之心', { note: '精神利刃+近身战+叶刃' }),
       mon(655, 80, '猛火', { note: '喷射火焰+热沙大地反抓钢系' }),
       mon(671, 81, '花幕', {
@@ -598,7 +1737,7 @@ const NPCS = [
     summary: '蓝盘重排完全体！晶光花改任首发撒毒钉，布里卡隆防弹免球弹招，压轴大将仆刀将军开太晶飞行免地！',
     team: [
       mon(970, 84, '毒满地', { note: '首发！务必用赛富豪/铁头壳等特攻招秒杀，物理攻击会触发满地毒菱' }),
-      mon(956, 84, '跟风', { note: '流光冲激降2级特防+守住' }),
+      mon(956, 84, '跟风', { note: '琉光冲激降2级特防+守住' }),
       mon(652, 84, '防弹', { note: '防弹免疫暗影球/酸液炸弹/污泥炸弹！用火/超能/飞行/妖精打' }),
       mon(713, 84, '我行我素', { note: '极高物防但特防仅46，特攻手一发秒' }),
       mon(887, 84, '恒净之躯', { note: '142极速龙箭+突袭+暗影球' }),
@@ -822,7 +1961,7 @@ const NPCS = [
       mon(871, 80, '避雷针', { hazardTags: ['避雷针/蓄电'], note: '避雷针免电！撒菱+突袭' }),
       mon(154, 80, '茂盛', { note: '寄生种子+替身+扑击' }),
       mon(362, 80, '精神力', { note: '冷冻干燥+地震+冰砾' }),
-      mon(604, 80, '飘浮', { hazardTags: ['飘浮'], note: '飘浮免地零弱点，盘蜷+豁命电击' }),
+      mon(604, 80, '飘浮', { hazardTags: ['飘浮'], note: '飘浮免地零弱点，盘蜷+闪电强袭' }),
       mon(748, 81, '不仁不义', {
         teraType: '毒',
         isTeraAce: true,
@@ -838,13 +1977,13 @@ const NPCS = [
     category: 'special_coach',
     battleFormat: 'singles',
     levelRange: 'Lv.86–87',
-    summary: '全特别讲师最高等级！鬃岩狼人撒钉，杖尾鳞甲龙防弹，巴布土拨蓄电，王牌狂欢浪舞鸭改开太晶格斗！',
+    summary: '全特别讲师最高等级！鬃岩狼人撒钉，杖尾鳞甲龙隔音，巴布土拨蓄电，王牌狂欢浪舞鸭改开太晶格斗！',
     team: [
       mon(745, 86, '拨沙', { note: '首发隐形岩+冲岩+直冲钻' }),
       mon(784, 86, '隔音', { note: '4倍弱妖精，魂舞烈音爆全能力+1（隔音免疫金属音/刺耳声！）' }),
       mon(724, 86, '茂盛', { note: '缝影锁换人+突袭+叶刃' }),
       mon(743, 86, '鳞粉', { note: '高速月亮之力+虫鸣' }),
-      mon(923, 86, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电击双冲+冰冻拳+音速拳' }),
+      mon(923, 86, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电光双击+冰冻拳+音速拳' }),
       mon(914, 87, '激流', {
         teraType: '格斗',
         isTeraAce: true,
@@ -866,7 +2005,7 @@ const NPCS = [
       mon(784, 86, '隔音', { note: '4倍弱妖精，魂舞烈音爆强化' }),
       mon(392, 86, '猛火', { note: '近身战+闪焰冲锋+音速拳+尖石攻击' }),
       mon(350, 86, '好胜', { note: '好胜特性严禁降能力招，冲浪+冰冻光束+吸取之吻' }),
-      mon(923, 86, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电击双冲高伤' }),
+      mon(923, 86, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电光双击高伤' }),
       mon(908, 87, '茂盛', {
         teraType: '恶',
         isTeraAce: true,
@@ -888,7 +2027,7 @@ const NPCS = [
       mon(784, 86, '隔音', { note: '4倍弱妖精，魂舞烈音爆强化' }),
       mon(658, 86, '激流', { note: '飞水手里剑先制+恶之波动+冰冻光束+打草结' }),
       mon(477, 86, '压迫感', { note: '影子偷袭+地震+冰冻拳+雷电拳' }),
-      mon(923, 86, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电击双冲高伤' }),
+      mon(923, 86, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电光双击高伤' }),
       mon(911, 87, '猛火', {
         teraType: '幽灵',
         isTeraAce: true,
@@ -942,19 +2081,68 @@ const NPCS = [
     ],
   },
 
-  // ==================== 4. 学院最强大赛（含蓝盘通关强化版 & 本体阶段版） ====================
+  // =========================================================================
+  // 七、校园最强大赛（含二周目本体阶段 & 蓝盘通关强化版）
+  // =========================================================================
+  {
+    id: 'ace-geeta-base',
+    nameZh: '也慈(大赛·二周目版)',
+    pinyinInitials: 'yc',
+    title: '学校最强大赛 · 首席冠军(蓝盘通关前)',
+    subGroup: '学校最强大赛',
+    category: 'academy_ace',
+    battleFormat: 'singles',
+    levelRange: 'Lv.69–70',
+    summary: '二周目解锁6★坑必打的首次校园大赛阵容：超能艳鸵首发，坐骑山羊食草，晶光花压轴太晶岩石。',
+    team: [
+      mon(956, 69, '跟风', { note: '首发琉光冲激+反射壁' }),
+      mon(673, 69, '食草', { hazardTags: ['食草'], note: '食草免草，木角+嬉闹' }),
+      mon(976, 69, '破格', { note: '破格水流喷射+精神利刃' }),
+      mon(713, 69, '我行我素', { note: '雪崩+扑击+地震' }),
+      mon(983, 69, '大将', { note: '恶/钢本系，4倍弱格斗' }),
+      mon(970, 70, '毒满地', {
+        teraType: '岩石',
+        isTeraAce: true,
+        note: '太晶岩石压轴王牌，赛富豪/钢系/水系直接秒杀',
+      }),
+    ],
+  },
+  {
+    id: 'ace-nemona-base',
+    nameZh: '妮莫(大赛·二周目版)',
+    pinyinInitials: 'nm',
+    title: '学校最强大赛 · 冠军劲敌(蓝盘通关前)',
+    subGroup: '学校最强大赛',
+    category: 'academy_ace',
+    battleFormat: 'singles',
+    levelRange: 'Lv.71–72',
+    summary: '未通关蓝之圆盘时的原版大赛阵容：含食草黏美龙、食土拖拖蚓与蓄电巴布土拨三大属性免疫！',
+    team: [
+      mon(745, 71, '拨沙', { note: '首发隐形岩+冲岩' }),
+      mon(706, 71, '食草', { hazardTags: ['食草'], note: '食草免草！龙之波动+冰冻光束+污泥炸弹' }),
+      mon(982, 71, '天恩', { note: '盘蜷+直冲钻' }),
+      mon(968, 71, '食土', { hazardTags: ['飘浮'], note: '食土特性免地面并回血！用火/格斗特攻秒杀' }),
+      mon(923, 71, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电光双击+近身战' }),
+      mon(914, 72, '激流', {
+        teraType: '水',
+        isTeraAce: true,
+        note: '原版太晶水王牌（若选火主为太晶草假面喵，选水主为太晶火巨声鳄）',
+      }),
+    ],
+  },
   {
     id: 'ace-geeta',
     nameZh: '也慈(大赛·蓝盘强化)',
     pinyinInitials: 'yc',
-    title: '学院最强大赛 · 首席冠军(蓝盘通关后)',
+    title: '学校最强大赛 · 首席冠军(蓝盘通关后)',
+    subGroup: '学校最强大赛',
     category: 'academy_ace',
     battleFormat: 'singles',
     levelRange: 'Lv.84–85',
-    summary: '蓝之圆盘通关后学院最强大赛压轴强敌：首发晶光花毒满地，布里卡隆防弹，大将仆刀将军开太晶飞行。',
+    summary: '蓝之圆盘通关后学校最强大赛压轴强敌：首发晶光花毒满地，布里卡隆防弹，大将仆刀将军开太晶飞行。',
     team: [
       mon(970, 84, '毒满地', { note: '特攻招秒杀可避免触发毒满地铺毒菱' }),
-      mon(956, 84, '跟风', { note: '流光冲激+守住' }),
+      mon(956, 84, '跟风', { note: '琉光冲激+守住' }),
       mon(652, 84, '防弹', { note: '防弹免疫暗影球/酸液炸弹/污泥炸弹' }),
       mon(713, 84, '我行我素', { note: '高物防低特防，特攻一击秒' }),
       mon(887, 84, '恒净之躯', { note: '高速龙箭+突袭' }),
@@ -966,36 +2154,15 @@ const NPCS = [
     ],
   },
   {
-    id: 'ace-geeta-base',
-    nameZh: '也慈(大赛·本体阶段)',
-    pinyinInitials: 'yc',
-    title: '学院最强大赛 · 首席冠军(蓝盘通关前)',
-    category: 'academy_ace',
-    battleFormat: 'singles',
-    levelRange: 'Lv.69–70',
-    summary: '未通关蓝之圆盘时的原版大赛阵容：超能艳鸵首发，坐骑山羊食草，仆刀将军中途登场，晶光花压轴太晶岩石。',
-    team: [
-      mon(956, 69, '跟风', { note: '首发流光冲激+反射壁' }),
-      mon(673, 69, '食草', { hazardTags: ['食草'], note: '食草免草，木角+嬉闹' }),
-      mon(976, 69, '破格', { note: '破格水流喷射+精神利刃' }),
-      mon(713, 69, '我行我素', { note: '雪崩+扑击+地震' }),
-      mon(983, 69, '大将', { note: '恶/钢本系，4倍弱格斗' }),
-      mon(970, 70, '毒满地', {
-        teraType: '岩石',
-        isTeraAce: true,
-        note: '太晶岩石压轴王牌，赛富豪淘金潮直接秒杀',
-      }),
-    ],
-  },
-  {
     id: 'ace-nemona',
     nameZh: '妮莫(大赛·蓝盘强化)',
     pinyinInitials: 'nm',
-    title: '学院最强大赛 · 冠军劲敌(蓝盘通关后)',
+    title: '学校最强大赛 · 冠军劲敌(蓝盘通关后)',
+    subGroup: '学校最强大赛',
     category: 'academy_ace',
     battleFormat: 'singles',
     levelRange: 'Lv.86–87',
-    summary: '蓝盘通关后大赛最高等级劲敌（此处以选草主·太晶格斗浪舞鸭线为例；选火/水主对应上表特别讲师妮莫阵容）。',
+    summary: '蓝盘通关后大赛最高等级劲敌（此处以选草主·太晶格斗浪舞鸭线为例；选火/水主对应特别讲师妮莫阵容）。',
     team: [
       mon(745, 86, '拨沙', { note: '隐形岩+冲岩开局' }),
       mon(784, 86, '隔音', { note: '4倍弱妖精，魂舞烈音爆' }),
@@ -1010,42 +2177,21 @@ const NPCS = [
     ],
   },
   {
-    id: 'ace-nemona-base',
-    nameZh: '妮莫(大赛·本体阶段)',
-    pinyinInitials: 'nm',
-    title: '学院最强大赛 · 冠军劲敌(蓝盘通关前)',
-    category: 'academy_ace',
-    battleFormat: 'singles',
-    levelRange: 'Lv.71–72',
-    summary: '未通关蓝之圆盘时的原版大赛阵容：含食草黏美龙、食土拖拖蚓与蓄电巴布土拨三大属性免疫！',
-    team: [
-      mon(745, 71, '拨沙', { note: '首发隐形岩+冲岩' }),
-      mon(706, 71, '食草', { hazardTags: ['食草'], note: '食草免草！龙之波动+冰冻光束+污泥炸弹' }),
-      mon(982, 71, '天恩', { note: '盘蜷+直冲钻' }),
-      mon(968, 71, '食土', { hazardTags: ['飘浮'], note: '食土特性免地面并回血！用火/格斗特攻秒杀' }),
-      mon(923, 71, '蓄电', { hazardTags: ['避雷针/蓄电'], note: '蓄电免电！电击双冲+近身战' }),
-      mon(914, 72, '激流', {
-        teraType: '水',
-        isTeraAce: true,
-        note: '原版太晶水王牌（若选火主为太晶草假面喵，选水主为太晶火巨声鳄）',
-      }),
-    ],
-  },
-  {
     id: 'ace-penny',
-    nameZh: '牡丹(学院最强大赛)',
+    nameZh: '牡丹(学校最强大赛)',
     pinyinInitials: 'md',
-    title: '学院最强大赛 · 仙后伊布队',
+    title: '学校最强大赛 · 仙后伊布队',
+    subGroup: '学校最强大赛',
     category: 'academy_ace',
     battleFormat: 'singles',
-    levelRange: 'Lv.84–85 (本体69–70)',
+    levelRange: 'Lv.84–85 (二周目69–70)',
     summary: '大赛经典刷钱阵容：六伊布（恶/水/电/火/草/妖精）无结实无气势披带，特攻核心赛富豪/铁头壳无视圆瞳连推。',
     team: [
       mon(197, 84, '同步', { note: '圆瞳降物攻，推荐特攻或格斗打穿' }),
       mon(134, 84, '储水', { hazardTags: ['储水/引水'], note: '储水免水' }),
       mon(135, 84, '飞毛腿', { note: '高速打雷+圆瞳' }),
       mon(136, 84, '引火', { hazardTags: ['引火'], note: '引火免火' }),
-      mon(470, 84, '叶子防守', { note: '叶伊布（高物防草系，非冰伊布）' }),
+      mon(470, 84, '叶子防守', { note: '叶伊布（高物防草系）' }),
       mon(700, 85, '迷人之躯', {
         teraType: '妖精',
         isTeraAce: true,
@@ -1055,12 +2201,13 @@ const NPCS = [
   },
   {
     id: 'ace-arven',
-    nameZh: '派帕(学院最强大赛)',
+    nameZh: '派帕(学校最强大赛)',
     pinyinInitials: 'pp',
-    title: '学院最强大赛 · 帕底亚伙伴',
+    title: '学校最强大赛 · 帕底亚伙伴',
+    subGroup: '学校最强大赛',
     category: 'academy_ace',
     battleFormat: 'singles',
-    levelRange: 'Lv.82–83 (本体67–68)',
+    levelRange: 'Lv.82–83 (二周目67–68)',
     summary: '注意陆地水母菌丝之力催眠与刺甲贝开光墙，铁臂膀+厄诡椪+赛富豪稳健速通。',
     team: [
       mon(820, 82, '颊囊', { note: '藏饱栗鼠，高HP物理盾' }),
@@ -1079,16 +2226,23 @@ const NPCS = [
 ];
 
 // 全局完整性校验
+const idSet = new Set();
+let totalMons = 0;
 for (const trainer of NPCS) {
-  if (trainer.team.length !== 6) {
-    throw new Error(`${trainer.id} team length is ${trainer.team.length}, expected 6`);
+  if (idSet.has(trainer.id)) {
+    throw new Error(`Duplicate trainer id: ${trainer.id}`);
+  }
+  idSet.add(trainer.id);
+  if (trainer.team.length < 2 || trainer.team.length > 6) {
+    throw new Error(`${trainer.id} invalid team length: ${trainer.team.length}`);
   }
   const aces = trainer.team.filter((p) => p.isTeraAce);
-  if (aces.length !== 1 || !aces[0].teraType) {
-    throw new Error(`${trainer.id} must have exactly 1 Tera Ace with teraType`);
+  if (aces.length !== 1) {
+    throw new Error(`${trainer.id} must have exactly 1 Ace/Boss Pokemon`);
   }
+  totalMons += trainer.team.length;
 }
 
 const outPath = path.join(ROOT, 'src/data/npcs_sv.json');
 fs.writeFileSync(outPath, JSON.stringify(NPCS, null, 2) + '\n', 'utf8');
-console.log(`Successfully generated & verified ${NPCS.length} trainers (${NPCS.length * 6} Pokemon) into src/data/npcs_sv.json!`);
+console.log(`Successfully generated & verified ${NPCS.length} trainers (${totalMons} Pokemon) into src/data/npcs_sv.json!`);

@@ -13,6 +13,11 @@ import {
   hasPunchingMoveProtectedByGlove,
 } from '../data/items_sv';
 import {
+  computeRealBattleSpeed,
+  evaluateNpcLevelDelta,
+  isEvUnallocated,
+} from './levelCalc';
+import {
   expandRosterForEvaluation,
   isOgerponVariantId,
 } from '../data/ogerpon_masks';
@@ -129,6 +134,10 @@ function scoreVsNpcTarget(
   if (target.isTeraAce) {
     score *= 1.35;
   }
+
+  // 引入第九世代等级与努力值伤害/承伤公式修正
+  const lvEval = evaluateNpcLevelDelta(attacker, target.level);
+  score += lvEval.scoreDelta;
 
   if (traits.isMultiHitContact) {
     const punish =
@@ -407,10 +416,14 @@ export function recommendNpcSquad(
       }
     }
 
-    // 携带道具在 NPC 单/双打中的加成逻辑
-    const effectiveSpe = member.item.includes('讲究围巾')
-      ? Math.round(member.effectiveSpeedScore * 1.5)
-      : member.effectiveSpeedScore;
+    // 结合当前等级、努力值与讲究围巾计算实战真实速度，并与敌方平均等级速度线对比
+    const realSpe = computeRealBattleSpeed(member);
+    const avgEnemyLv =
+      trainer.team.reduce((acc, cur) => acc + cur.level, 0) /
+      Math.max(1, trainer.team.length);
+    const fastBenchmark = Math.floor(((2 * 102 + 25) * avgEnemyLv) / 100) + 5;
+    const midBenchmark = Math.floor(((2 * 78 + 25) * avgEnemyLv) / 100) + 5;
+    const slowBenchmark = Math.floor(((2 * 55 + 25) * avgEnemyLv) / 100) + 5;
 
     if (
       member.item.includes('生命宝珠') ||
@@ -445,9 +458,9 @@ export function recommendNpcSquad(
 
     if (format === 'doubles') {
       if (!hasTrickRoom) {
-        if (effectiveSpe >= 130) totalScore += 24;
-        else if (effectiveSpe >= 100) totalScore += 12;
-      } else if (effectiveSpe <= 65) {
+        if (realSpe >= fastBenchmark) totalScore += 24;
+        else if (realSpe >= midBenchmark) totalScore += 12;
+      } else if (realSpe <= slowBenchmark) {
         totalScore += 10;
       }
 
@@ -456,7 +469,7 @@ export function recommendNpcSquad(
       if (traits.cleanAbility === '无形拳') totalScore += 12;
     } else {
       if (member.item.includes('贝壳之铃')) totalScore += 8;
-      if (member.effectiveSpeedScore >= 120 || member.hasSafeDoublesSpread) {
+      if (realSpe >= fastBenchmark || member.hasSafeDoublesSpread) {
         totalScore += 12;
       }
     }
@@ -615,10 +628,20 @@ export function recommendNpcSquad(
       warnings.push(`严禁对「${badNames}」点鼠数儿`);
     }
 
-    if (hasTrickRoom && p.effectiveSpeedScore >= 120 && idx <= 1) {
+    if (hasTrickRoom && computeRealBattleSpeed(p) >= 160 && idx <= 1) {
       warnings.push(
         `首回合集火敌方空间手「${trickRoomSetters.map((s) => s.nameZh).join('/')}」`
       );
+    }
+
+    const maxEnemyLv = Math.max(...trainer.team.map((e) => e.level));
+    const myLv = p.level ?? 100;
+    if (myLv < maxEnemyLv - 4) {
+      warnings.push(
+        `当前 Lv.${myLv} 低于敌方主力(Lv.${maxEnemyLv})，承伤偏高请注意先练级或谨慎联防`
+      );
+    } else if (maxEnemyLv >= 80 && isEvUnallocated(p.evs)) {
+      warnings.push('努力值暂未分配，高难对战建议适当补充基础点数药剂');
     }
 
     let actionPlan = p.npcStrategy;

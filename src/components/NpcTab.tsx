@@ -27,25 +27,46 @@ interface NpcTabProps {
 
 const CATEGORY_TABS: { id: 'all' | NpcCategory; label: string }[] = [
   { id: 'all', label: '全部' },
+  { id: 'paldea_story', label: '一周目主线' },
+  { id: 'paldea_postgame', label: '二周目再战' },
+  { id: 'academy_ace', label: '校园大赛' },
+  { id: 'kitakami', label: '北上乡剧情' },
   { id: 'bb_elite4', label: '蓝莓四天王' },
-  { id: 'special_coach', label: '特别讲师' },
   { id: 'bb_core', label: '蓝莓角色' },
-  { id: 'academy_ace', label: '学院大赛' },
+  { id: 'special_coach', label: '特别讲师' },
 ];
 
 export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
-  const [category, setCategory] = useState<'all' | NpcCategory>('bb_elite4');
+  const [category, setCategory] = useState<'all' | NpcCategory>('paldea_story');
+  const [subGroupFilter, setSubGroupFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState<string>('bb-drayton');
+  const [selectedId, setSelectedId] = useState<string>('story-katy');
   const [formatOverride, setFormatOverride] = useState<'doubles' | 'singles' | null>(
     null
   );
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
 
-  const filteredNpcs = useMemo(
+  const categoryFiltered = useMemo(
     () => filterNpcs(npcs, category, query),
     [npcs, category, query]
   );
+
+  // 提取当前大类下的章节细分标签（如 冠军之路·道馆 / 星尘之路·天星队 / 北上鬼面组 等）
+  const availableSubGroups = useMemo(() => {
+    if (category === 'all') return [];
+    const set = new Set<string>();
+    for (const item of categoryFiltered) {
+      if (item.subGroup) set.add(item.subGroup);
+    }
+    return Array.from(set);
+  }, [category, categoryFiltered]);
+
+  const filteredNpcs = useMemo(() => {
+    if (subGroupFilter === 'all' || availableSubGroups.length <= 1) {
+      return categoryFiltered;
+    }
+    return categoryFiltered.filter((n) => n.subGroup === subGroupFilter);
+  }, [categoryFiltered, subGroupFilter, availableSubGroups]);
 
   const activeTrainer = useMemo(() => {
     const exact = filteredNpcs.find((n) => n.id === selectedId);
@@ -100,6 +121,9 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                   </span>
                   <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
                     {pokemon.nameZh}
+                  </span>
+                  <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400">
+                    Lv.{pokemon.level ?? 100}
                   </span>
                   <TypeBadge type={pokemon.teraType} isTera size="xs" />
                 </div>
@@ -214,6 +238,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 type="button"
                 onClick={() => {
                   setCategory(tab.id);
+                  setSubGroupFilter('all');
                   setFormatOverride(null);
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition shrink-0 ${
@@ -228,13 +253,44 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
           })}
         </div>
 
+        {/* 细分章节快捷筛选（如 道馆 / 天星队 / 联盟 / 鬼面组） */}
+        {availableSubGroups.length > 1 && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button
+              type="button"
+              onClick={() => setSubGroupFilter('all')}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
+                subGroupFilter === 'all'
+                  ? 'bg-sky-600 text-white dark:bg-sky-500'
+                  : 'bg-slate-100 dark:bg-[#15192b] text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              全部章节
+            </button>
+            {availableSubGroups.map((sg) => (
+              <button
+                key={sg}
+                type="button"
+                onClick={() => setSubGroupFilter(sg)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
+                  subGroupFilter === sg
+                    ? 'bg-sky-600 text-white dark:bg-sky-500'
+                    : 'bg-slate-100 dark:bg-[#15192b] text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                {sg}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索训练家姓名、简拼或敌方宝可梦 (如 纳莉 / 紫竽 / dr)..."
+            placeholder="搜索道馆/天星队/鬼面组/四天王或宝可梦 (如 奇树 / 枇杷 / 村正 / 纳莉)..."
             className="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-[#f3f0ea] dark:bg-[#111422] border border-transparent focus:border-sky-500/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
           />
           {query && (
@@ -369,12 +425,12 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             </div>
           </section>
 
-          {/* 对方 6 只阵容明细 */}
+          {/* 对方阵容明细 */}
           <section className="space-y-2">
             <h3 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 px-1">
               <span className="rotom-bar" />
               <Users className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-              <span>敌方 6 只阵容档案</span>
+              <span>敌方阵容档案（共 {activeTrainer.team.length} 只）</span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {activeTrainer.team.map((enemy, idx) => (

@@ -16,6 +16,10 @@ import {
   evaluateRaidItemImpact,
   hasPunchingMoveProtectedByGlove,
 } from '../data/items_sv';
+import {
+  evaluateRaidLevelAndEv,
+  isEvUnallocated,
+} from './levelCalc';
 
 const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '黄金之躯',
@@ -487,6 +491,12 @@ export function evaluateRaidMatchup(
       usingOffTeraMove = true;
     }
 
+    // 等级与努力值公式校验（严格对应 6★Lv.90 / 5★Lv.75 / 3–4★Lv.45 内部等级）
+    const levelEval = evaluateRaidLevelAndEv(pokemon, starLevel);
+    if (levelEval.hardBlocked && levelEval.blockReason) {
+      redReasons.push(levelEval.blockReason);
+    }
+
     // 硬性拦截与特性陷阱判定
     if (traits.isMultiHitContact) {
       if (starLevel === '6star') {
@@ -509,7 +519,7 @@ export function evaluateRaidMatchup(
       (traits.role === 'physical_attacker' ||
         traits.hasBellyDrum ||
         traits.hasPhysSetup ||
-        pokemon.evs.includes('物攻'))
+        (!isEvUnallocated(pokemon.evs) && pokemon.evs.includes('物攻')))
     ) {
       redReasons.push('Boss含欺诈(反物攻自爆)');
       trapAlerts.push(
@@ -599,7 +609,13 @@ export function evaluateRaidMatchup(
     }
 
     // 综合评分计算
-    let score = 50 - halfDamagePenalty;
+    let score = 50 - halfDamagePenalty + levelEval.scoreDelta;
+    for (const lr of levelEval.reasons) {
+      if (!reasons.includes(lr)) reasons.push(lr);
+    }
+    for (const lc of levelEval.cautionNotes) {
+      cautionNotes.push(lc);
+    }
     if (hasPossibleImmunityTrap) score -= 42;
     if (pranksterBlocked) score -= 35;
 
@@ -948,9 +964,9 @@ export function evaluateRaidMatchup(
       score += 10;
     }
 
-    if (starLevel === '45star' && traits.isMultiHitContact && redReasons.length === 0) {
+    if (starLevel !== '6star' && traits.isMultiHitContact && redReasons.length === 0) {
       score += 38;
-      reasons.push('4–5★脆皮速刷');
+      reasons.push(starLevel === '34star' ? '3–4★速刷清场' : '5★脆皮速刷');
     }
 
     if (pokemon.teraType === '星晶' && traits.clearsWeatherTerrainOnTera) {

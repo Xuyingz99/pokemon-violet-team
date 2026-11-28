@@ -137,6 +137,9 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
                   <span className="font-bold text-[15px] text-slate-900 dark:text-slate-100 truncate">
                     {pokemon.nameZh}
                   </span>
+                  <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400">
+                    Lv.{pokemon.level ?? 100}
+                  </span>
                   <TypeBadge type={pokemon.teraType} isTera size="xs" />
                   <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     {roleLabel}
@@ -311,55 +314,66 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
     <div className="space-y-3 pb-6">
       {/* 顶部洛托姆筛选区 */}
       <section className="rotom-card p-3.5 space-y-3">
-        {/* 星级与单刷/联机切换 */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center bg-[#f2eee8] dark:bg-[#111423] p-0.5 rounded-lg flex-1">
+        {/* 星级与单刷/联机切换（严格对应 6★Lv.90 / 5★Lv.75 / 3–4★Lv.45 内部等级） */}
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center bg-[#f2eee8] dark:bg-[#111423] p-0.5 rounded-lg flex-[1.35] min-w-[205px]">
             <button
               type="button"
               onClick={() => setStarLevel('6star')}
-              className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
+              className={`flex-1 py-1.5 px-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap ${
                 starLevel === '6star'
                   ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              6★ 太晶坑
+              6★(Lv.90)
             </button>
             <button
               type="button"
-              onClick={() => setStarLevel('45star')}
-              className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
-                starLevel === '45star'
+              onClick={() => setStarLevel('5star')}
+              className={`flex-1 py-1.5 px-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap ${
+                starLevel === '5star' || starLevel === '45star'
                   ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              4–5★ 坑
+              5★(Lv.75)
+            </button>
+            <button
+              type="button"
+              onClick={() => setStarLevel('34star')}
+              className={`flex-1 py-1.5 px-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap ${
+                starLevel === '34star'
+                  ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              3–4★(Lv.45)
             </button>
           </div>
 
-          <div className="flex items-center bg-[#f2eee8] dark:bg-[#111423] p-0.5 rounded-lg flex-1">
+          <div className="flex items-center bg-[#f2eee8] dark:bg-[#111423] p-0.5 rounded-lg flex-1 min-w-[130px]">
             <button
               type="button"
               onClick={() => setPlayMode('solo')}
-              className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
+              className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition whitespace-nowrap ${
                 playMode === 'solo'
                   ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              单人挑战
+              单人
             </button>
             <button
               type="button"
               onClick={() => setPlayMode('online')}
-              className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition ${
+              className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold transition whitespace-nowrap ${
                 playMode === 'online'
                   ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              多人联机
+              联机
             </button>
           </div>
         </div>

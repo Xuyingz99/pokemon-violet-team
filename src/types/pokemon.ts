@@ -64,6 +64,8 @@ export interface PokedexEntry {
   types: PokemonType[];
   baseStats: BaseStats;
   abilities: string[];
+  /** 官方隐藏特性（梦特），无梦特的宝可梦为空 */
+  hiddenAbility?: string;
   raidHazardTags?: RaidHazardTag[];
   raidNote?: string;
 }
@@ -95,6 +97,8 @@ export type OgerponMaskMode =
 export interface RosterPokemon {
   id: string;
   order: number;
+  /** 宝可梦当前等级（Lv.1 ~ Lv.100，默认 100，实时参与太晶坑与 NPC 战伤害/承伤/速度计算） */
+  level?: number;
   spriteId?: number;
   /** 是否为闪光（异色）宝可梦，自动切换对应闪光高清立绘 */
   isShiny?: boolean;
@@ -142,7 +146,7 @@ export interface RosterPokemon {
   notes: string[];
 }
 
-export type RaidStarLevel = '6star' | '45star';
+export type RaidStarLevel = '6star' | '5star' | '34star' | '45star';
 export type RaidPlayMode = 'solo' | 'online';
 
 /** V2 扩展太晶坑常见干扰与高危机制标签 */
@@ -204,7 +208,14 @@ export interface RaidRecommendationResult {
   environmentTips: string[];
 }
 
-export type NpcCategory = 'bb_elite4' | 'special_coach' | 'bb_core' | 'academy_ace';
+export type NpcCategory =
+  | 'paldea_story'
+  | 'paldea_postgame'
+  | 'kitakami'
+  | 'bb_elite4'
+  | 'bb_core'
+  | 'special_coach'
+  | 'academy_ace';
 
 export type NpcHazardTag =
   | '气势披带'
@@ -227,6 +238,8 @@ export type NpcHazardTag =
 export interface NpcPokemon {
   nameZh: string;
   spriteId?: number;
+  /** 是否为天星队改造车等剧情特殊 Boss 单位（使用对应基础立绘但拥有专属改造属性与特性） */
+  isSpecialBossForm?: boolean;
   level: number;
   types: PokemonType[];
   teraType?: PokemonType;
@@ -243,6 +256,8 @@ export interface NpcTrainer {
   aliases?: string[];
   pinyinInitials: string;
   title: string;
+  /** 细分章节标签（如 冠军之路道馆 / 星尘之路天星队 / 帕底亚四天王 / 道馆再战 / 鬼面组 等） */
+  subGroup?: string;
   category: NpcCategory;
   battleFormat: 'doubles' | 'singles';
   levelRange: string;
