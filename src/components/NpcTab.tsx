@@ -78,6 +78,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             <PokemonAvatar
               rosterId={pokemon.id}
               spriteId={pokemon.spriteId}
+              isShiny={pokemon.isShiny}
               nameZh={pokemon.nameZh}
               accentType={pokemon.teraType}
               size="sm"

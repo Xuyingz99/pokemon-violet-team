@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   ALL_POKEMON_TYPES,
   TYPE_CHART,
@@ -8,6 +10,10 @@ import { DEFAULT_ROSTER } from '../data/roster_default';
 import { evaluateRaidMatchup } from '../engine/raidEngine';
 import { recommendNpcSquad } from '../engine/npcEngine';
 import { searchPokedex } from '../engine/search';
+import {
+  autoInferRosterBuild,
+  searchMoves,
+} from '../engine/moveIntelligence';
 import pokedexData from '../data/pokedex_sv.json';
 import npcsData from '../data/npcs_sv.json';
 import {
@@ -487,5 +493,74 @@ describe('5. V2 NPC 双打极端战术预警与图鉴检索回归测试', () => 
   it('图鉴中文模糊 + 简拼搜索 (txw -> 天蝎王, lyls -> 烈咬陆鲨) 正常命中', () => {
     expect(searchPokedex(pokedex, 'txw')[0]?.nameZh).toBe('天蝎王');
     expect(searchPokedex(pokedex, 'lyls')[0]?.nameZh).toBe('烈咬陆鲨');
+  });
+
+  it('招式模糊联想、俗称自动纠错、角色定位与能力标签全自动推算验证', () => {
+    expect(searchMoves('syzd')[0]?.name).toBe('酸液炸弹');
+    expect(searchMoves('fg')[0]?.name).toBe('腹鼓');
+
+    // 1. 输入俗称「酸弹 / 冰光 / 电场」自动纠正为官方译名，自动识别特攻手 + 穿盾降防 + 防睡场地 + 冰系副打点
+    const inferredSpec = autoInferRosterBuild({
+      id: 'test-auto-spec',
+      order: 50,
+      nameZh: '测试特攻手',
+      pinyinInitials: 'cs',
+      nameEn: 'TestSpec',
+      enabled: true,
+      isCustom: true,
+      role: 'physical_attacker',
+      damageClass: 'physical',
+      capabilityTags: [],
+      types: ['火'],
+      teraType: '火',
+      ability: '引火',
+      evs: 'HP 252 / 特攻 252',
+      item: '贝壳之铃',
+      moves: ['酸弹', '冰光', '电场', '诡计'],
+      coverageTypes: ['火'],
+      effectiveSpeedScore: 90,
+      raidRotation: '',
+      npcStrategy: '',
+      shortWarning: '注意规避克制属性',
+      notes: [],
+    });
+
+    expect(inferredSpec.role).toBe('special_attacker');
+    expect(inferredSpec.moves).toEqual(['酸液炸弹', '冰冻光束', '电气场地', '诡计']);
+    expect(inferredSpec.capabilityTags).toContain('pierce_def_down');
+    expect(inferredSpec.capabilityTags).toContain('burn_immune');
+    expect(inferredSpec.capabilityTags).toContain('sleep_terrain');
+    expect(inferredSpec.subCoverageTypes).toContain('冰');
+    expect(inferredSpec.shortWarning).not.toContain('注意规避克制属性');
+    expect(inferredSpec.shortWarning).toContain('免疫火');
+
+    // 2. 自动识别物防扑击手与纯辅助手
+    const inferredBodyPress = autoInferRosterBuild({
+      ...inferredSpec,
+      types: ['钢'],
+      evs: 'HP 252 / 物防 252',
+      moves: ['铁壁', '扑击', '挑衅', '羽栖'],
+    });
+    expect(inferredBodyPress.role).toBe('body_press_tank');
+
+    const inferredSupport = autoInferRosterBuild({
+      ...inferredSpec,
+      types: ['恶'],
+      evs: 'HP 252 / 特防 252',
+      moves: ['反射壁', '光墙', '假哭', '帮助'],
+    });
+    expect(inferredSupport.role).toBe('dedicated_support');
+  });
+
+  it('全图鉴 779 条记录的普通立绘与闪光立绘 100% 存在于本地仓库 public/sprites/ 中', () => {
+    const normalDir = path.resolve(process.cwd(), 'public/sprites/dex');
+    const shinyDir = path.resolve(process.cwd(), 'public/sprites/dex-shiny');
+
+    for (const entry of pokedex) {
+      const normalPath = path.join(normalDir, `${entry.spriteId}.webp`);
+      const shinyPath = path.join(shinyDir, `${entry.spriteId}.webp`);
+      expect(fs.existsSync(normalPath), `缺少普通立绘: ${entry.nameZh} (${entry.spriteId})`).toBe(true);
+      expect(fs.existsSync(shinyPath), `缺少闪光立绘: ${entry.nameZh} (${entry.spriteId})`).toBe(true);
+    }
   });
 });

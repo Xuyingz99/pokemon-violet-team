@@ -7,6 +7,7 @@ import {
   Plus,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
   Trash2,
   Upload,
   X,
@@ -22,6 +23,10 @@ import {
 } from '../types/pokemon';
 import { ALL_POKEMON_TYPES } from '../engine/typeChart';
 import { searchPokedex } from '../engine/search';
+import {
+  autoInferRosterBuild,
+  searchMoves,
+} from '../engine/moveIntelligence';
 import { OGERPON_MASKS, materializeOgerponMask } from '../data/ogerpon_masks';
 import { TypeBadge } from './TypeBadge';
 import { PokemonAvatar } from './PokemonAvatar';
@@ -44,22 +49,12 @@ interface RosterTabProps {
 
 const ALL_TERA_TYPES: TeraType[] = [...ALL_POKEMON_TYPES, '星晶'];
 
-const ROLE_OPTIONS: { value: RosterRole; label: string }[] = [
-  { value: 'physical_attacker', label: '物攻输出' },
-  { value: 'special_attacker', label: '特攻输出' },
-  { value: 'body_press_tank', label: '物防扑击' },
-  { value: 'dedicated_support', label: '专职辅助' },
-];
-
-const CAPABILITY_TAG_OPTIONS: { id: CapabilityTag; label: string; desc: string }[] = [
-  { id: 'pierce_def_down', label: '穿盾降防', desc: '如酸液炸弹/流光冲激' },
-  { id: 'pierce_atk_down', label: '穿盾降攻', desc: '如泼冷水/广域破坏/大声咆哮' },
-  { id: 'burn_immune', label: '免疫烧伤', desc: '如火系/热交换/水幕' },
-  { id: 'status_immune', label: '免疫异常', desc: '如黄金之躯/清净之盐' },
-  { id: 'sleep_terrain', label: '防睡场地', desc: '如电气场地/薄雾场地/草系免粉' },
-  { id: 'multi_hit_breaker', label: '必中/多段破盾', desc: '如鼠数儿/迅子利刃/暗冥强击' },
-  { id: 'contrary_boost', label: '唱反调自强化', desc: '如唱反调飞叶风暴/星晶爆发' },
-];
+const ROLE_LABEL_MAP: Record<RosterRole, string> = {
+  physical_attacker: '物攻输出',
+  special_attacker: '特攻输出',
+  body_press_tank: '物防扑击',
+  dedicated_support: '专职辅助',
+};
 
 const CAP_LABEL_MAP: Record<CapabilityTag, string> = {
   pierce_def_down: '穿盾降防',
@@ -70,6 +65,27 @@ const CAP_LABEL_MAP: Record<CapabilityTag, string> = {
   multi_hit_breaker: '必中/多段破盾',
   contrary_boost: '唱反调自强化',
 };
+
+const QUICK_EV_PRESETS = [
+  'HP 252 / 物攻 252',
+  'HP 252 / 特攻 252',
+  'HP 252 / 物防 252',
+  'HP 252 / 特防 252',
+  '物攻 252 / 速度 252',
+  '特攻 252 / 速度 252',
+];
+
+const COMMON_ITEMS = [
+  '贝壳之铃',
+  '节拍器',
+  '广角镜',
+  '吃剩的东西',
+  '驱劲能量',
+  '防尘护目镜',
+  '生命宝珠',
+  '光粉',
+  '清净坠饰',
+];
 
 const OGERPON_MASK_BUTTONS: { mode: OgerponMaskMode; label: string; dot: string }[] = [
   { mode: 'auto', label: '自动择优', dot: '#6C5CE7' },
@@ -96,17 +112,48 @@ export const RosterTab: React.FC<RosterTabProps> = ({
 }) => {
   const [filter, setFilter] = useState<'all' | 'physical' | 'special' | 'support'>('all');
   const [editingPoke, setEditingPoke] = useState<RosterPokemon | null>(null);
+  const [customNoteInput, setCustomNoteInput] = useState('');
   const [isAddingNew, setIsAddingNew] = useState(false);
   const [showBackupModal, setShowBackupModal] = useState(false);
   const [showCleanupModal, setShowCleanupModal] = useState(false);
   const [backupText, setBackupText] = useState('');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [dexLookupQuery, setDexLookupQuery] = useState('');
+  const [focusedMoveIdx, setFocusedMoveIdx] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const enabledCount = useMemo(() => roster.filter((p) => p.enabled).length, [roster]);
   const customCount = useMemo(() => roster.filter((p) => p.isCustom).length, [roster]);
   const disabledCount = useMemo(() => roster.filter((p) => !p.enabled).length, [roster]);
+
+  // 汇总图鉴内全部官方特性列表供自由下拉选择
+  const allOfficialAbilities = useMemo(() => {
+    const set = new Set<string>();
+    for (const entry of pokedex) {
+      for (const ab of entry.abilities) set.add(ab);
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+  }, [pokedex]);
+
+  // 当前正在编辑宝可梦对应的图鉴条目（用于优先展示它的本命特性与种族值计算）
+  const matchedDexEntry = useMemo(() => {
+    if (!editingPoke) return null;
+    if (editingPoke.spriteId) {
+      const bySprite = pokedex.find((d) => d.spriteId === editingPoke.spriteId);
+      if (bySprite) return bySprite;
+    }
+    const cleanName = editingPoke.nameZh.replace(/^闪光|^最强/, '').trim();
+    return pokedex.find((d) => d.nameZh === cleanName) ?? null;
+  }, [editingPoke, pokedex]);
+
+  // 实时根据用户所填属性/特性/努力值/配招自动推算角色定位与能力标签！
+  const inferredPreview = useMemo(() => {
+    if (!editingPoke) return null;
+    return autoInferRosterBuild(
+      { ...editingPoke, shortWarning: customNoteInput },
+      matchedDexEntry
+    );
+  }, [editingPoke, customNoteInput, matchedDexEntry]);
 
   const filteredList = useMemo(() => {
     return roster.filter((p) => {
@@ -123,6 +170,13 @@ export const RosterTab: React.FC<RosterTabProps> = ({
     [pokedex, dexLookupQuery]
   );
 
+  // 当前激活配招输入框的模糊联想结果
+  const moveSuggestions = useMemo(() => {
+    if (focusedMoveIdx === null || !editingPoke) return [];
+    const raw = editingPoke.moves[focusedMoveIdx] ?? '';
+    return searchMoves(raw, 6);
+  }, [focusedMoveIdx, editingPoke]);
+
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 2800);
@@ -131,9 +185,12 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   const openAddModal = () => {
     setIsAddingNew(true);
     setDexLookupQuery('');
+    setCustomNoteInput('');
+    setFocusedMoveIdx(null);
     setEditingPoke({
       id: `custom-${Date.now()}`,
       order: roster.length + 1,
+      isShiny: false,
       nameZh: '',
       pinyinInitials: '',
       nameEn: 'Custom',
@@ -144,7 +201,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       capabilityTags: [],
       types: ['一般'],
       teraType: '一般',
-      ability: '',
+      ability: '威吓',
       evs: 'HP 252 / 物攻 252',
       item: '贝壳之铃',
       moves: ['', '', '', ''],
@@ -152,8 +209,8 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       effectiveSpeedScore: 80,
       raidRotation: '强化或削弱 → 攒满太晶珠 → 开启太晶输出',
       npcStrategy: '根据属性克制联防上场',
-      shortWarning: '注意规避克制属性',
-      notes: ['本地新增队员'],
+      shortWarning: '',
+      notes: [],
     });
   };
 
@@ -161,37 +218,8 @@ export const RosterTab: React.FC<RosterTabProps> = ({
     if (!editingPoke) return;
     const preferSpecial = entry.baseStats.spa > entry.baseStats.atk;
     const mainTera: TeraType = entry.types[0] ?? '一般';
-    const defaultAbility = entry.abilities[0] ?? '';
-
-    const autoTags: CapabilityTag[] = [];
-    if (
-      entry.types.includes('火') ||
-      entry.abilities.includes('热交换') ||
-      entry.abilities.includes('水幕')
-    ) {
-      autoTags.push('burn_immune');
-    }
-    if (
-      entry.abilities.includes('黄金之躯') ||
-      entry.abilities.includes('清净之盐')
-    ) {
-      autoTags.push('status_immune');
-    }
-    if (
-      entry.types.includes('草') ||
-      entry.abilities.includes('强子引擎') ||
-      entry.abilities.includes('电气制造者') ||
-      entry.abilities.includes('薄雾制造者')
-    ) {
-      autoTags.push('sleep_terrain');
-    }
-    if (entry.abilities.includes('唱反调')) {
-      autoTags.push('contrary_boost');
-    }
-
-    const nextRole: RosterRole = preferSpecial
-      ? 'special_attacker'
-      : 'physical_attacker';
+    const defaultAbility =
+      entry.abilities[entry.abilities.length - 1] ?? entry.abilities[0] ?? '';
 
     setEditingPoke({
       ...editingPoke,
@@ -201,49 +229,12 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       nameEn: entry.nameEn,
       types: entry.types,
       teraType: mainTera,
-      role: nextRole,
-      damageClass: preferSpecial ? 'special' : 'physical',
-      usesBodyPress: false,
-      capabilityTags: autoTags,
       ability: defaultAbility,
       evs: preferSpecial ? 'HP 252 / 特攻 252' : 'HP 252 / 物攻 252',
       coverageTypes: entry.types,
       effectiveSpeedScore: entry.baseStats.spe,
     });
     setDexLookupQuery('');
-  };
-
-  const handleRoleChange = (newRole: RosterRole) => {
-    if (!editingPoke) return;
-    const damageClass: 'physical' | 'special' =
-      newRole === 'special_attacker' || newRole === 'dedicated_support'
-        ? 'special'
-        : 'physical';
-    const defaultEvs =
-      newRole === 'body_press_tank'
-        ? 'HP 252 / 物防 252'
-        : newRole === 'special_attacker'
-          ? 'HP 252 / 特攻 252'
-          : newRole === 'dedicated_support'
-            ? 'HP 252 / 物防或特防 252'
-            : 'HP 252 / 物攻 252';
-
-    setEditingPoke({
-      ...editingPoke,
-      role: newRole,
-      damageClass,
-      usesBodyPress: newRole === 'body_press_tank',
-      evs: editingPoke.isCustom ? defaultEvs : editingPoke.evs,
-    });
-  };
-
-  const toggleCapTag = (tag: CapabilityTag) => {
-    if (!editingPoke) return;
-    const cur = editingPoke.capabilityTags ?? [];
-    const next = cur.includes(tag)
-      ? cur.filter((t) => t !== tag)
-      : [...cur, tag];
-    setEditingPoke({ ...editingPoke, capabilityTags: next });
   };
 
   const toggleEditBaseType = (t: PokemonType) => {
@@ -261,31 +252,30 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   };
 
   const handleSaveEdit = () => {
-    if (!editingPoke) return;
+    if (!editingPoke || !inferredPreview) return;
     if (!editingPoke.nameZh.trim()) {
-      showToast('请输入宝可梦名称');
+      showToast('请先选择或输入宝可梦名称');
       return;
     }
-    const cleanedMoves = editingPoke.moves.map((m) => m.trim() || '待配招');
-    const updated: RosterPokemon = {
-      ...editingPoke,
-      moves: cleanedMoves,
-      usesBodyPress: editingPoke.role === 'body_press_tank',
-      damageClass:
-        editingPoke.role === 'special_attacker' ? 'special' : 'physical',
-      coverageTypes: Array.from(
-        new Set<TeraType>([editingPoke.teraType, ...editingPoke.types])
-      ),
+
+    const finalPoke: RosterPokemon = {
+      ...inferredPreview,
+      notes:
+        editingPoke.notes && editingPoke.notes.length > 0
+          ? editingPoke.notes
+          : [`自动定位：${ROLE_LABEL_MAP[inferredPreview.role]}`],
     };
+
     if (isAddingNew) {
-      onAddCustom(updated);
-      showToast(`已添加 ${updated.nameZh}`);
+      onAddCustom(finalPoke);
+      showToast(`已添加 ${finalPoke.nameZh}`);
     } else {
-      onUpdatePokemon(updated);
-      showToast(`已保存 ${updated.nameZh}`);
+      onUpdatePokemon(finalPoke);
+      showToast(`已保存 ${finalPoke.nameZh}`);
     }
     setEditingPoke(null);
     setIsAddingNew(false);
+    setFocusedMoveIdx(null);
   };
 
   const handleCopyJson = async () => {
@@ -335,7 +325,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         </div>
       )}
 
-      {/* 顶部栏 */}
+      {/* 顶部操作栏 */}
       <section className="rounded-2xl bg-white dark:bg-[#191d26] border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
@@ -343,7 +333,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               我的队伍（启用 {enabledCount} / 共 {roster.length} 只）
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              所有增删改自动保存在本机，可随时单只删除或一键清理
+              支持普通与闪光双立绘切换，自动识别角色与技能特性
             </p>
           </div>
           <div className="flex items-center gap-1.5">
@@ -401,11 +391,10 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         </div>
       </section>
 
-      {/* 空状态提示 */}
       {roster.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#191d26]/60 p-8 text-center space-y-3">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            当前队伍列表已清空，您可以点击上方「新增」从零录入自己的宝可梦，或一键恢复初始 23 只队伍。
+            当前队伍列表已清空，可点击上方「新增」录入您的宝可梦，或一键恢复初始 23 只队伍。
           </p>
           <button
             type="button"
@@ -426,7 +415,6 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         {filteredList.map((rawPoke) => {
           const isOgerpon = rawPoke.id === 'ogerpon-teal';
           const maskMode: OgerponMaskMode = rawPoke.ogerponMaskMode ?? 'auto';
-          // 卡片预览展示形态（若为 auto 默认展示碧草立绘并标出“四面具自动择优”；若指定具体面具则实时切换对应立绘与属性！）
           const displayPoke =
             isOgerpon && maskMode !== 'auto'
               ? materializeOgerponMask(rawPoke, maskMode)
@@ -436,10 +424,6 @@ export const RosterTab: React.FC<RosterTabProps> = ({
             isOgerpon && maskMode !== 'auto'
               ? OGERPON_MASKS[maskMode].spriteKey
               : rawPoke.id;
-
-          const roleMeta =
-            ROLE_OPTIONS.find((r) => r.value === displayPoke.role) ??
-            ROLE_OPTIONS[0];
 
           return (
             <div
@@ -454,6 +438,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                 <PokemonAvatar
                   rosterId={avatarRosterId}
                   spriteId={displayPoke.spriteId}
+                  isShiny={rawPoke.isShiny}
                   nameZh={displayPoke.nameZh}
                   accentType={displayPoke.teraType}
                   size="md"
@@ -482,7 +467,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                         </>
                       )}
                       <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                        {roleMeta.label}
+                        {ROLE_LABEL_MAP[displayPoke.role] ?? '输出'}
                       </span>
                     </div>
 
@@ -491,10 +476,11 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                         type="button"
                         onClick={() => {
                           setIsAddingNew(false);
+                          setFocusedMoveIdx(null);
+                          setCustomNoteInput(rawPoke.shortWarning ?? '');
                           setEditingPoke({
                             ...rawPoke,
                             moves: [...rawPoke.moves],
-                            capabilityTags: [...(rawPoke.capabilityTags ?? [])],
                           });
                         }}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300"
@@ -508,7 +494,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                         onClick={() => {
                           if (
                             window.confirm(
-                              `确定从我的队伍中移除「${rawPoke.nameZh}」吗？（日后可通过清理菜单恢复初始队伍）`
+                              `确定从我的队伍中移除「${rawPoke.nameZh}」吗？`
                             )
                           ) {
                             onDeletePokemon(rawPoke.id);
@@ -541,7 +527,6 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                     </div>
                   </div>
 
-                  {/* 厄诡椪专属四面具一键切换栏 */}
                   {isOgerpon && (
                     <div className="flex items-center gap-1 flex-wrap pt-0.5">
                       {OGERPON_MASK_BUTTONS.map((btn) => {
@@ -598,12 +583,12 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         })}
       </section>
 
-      {/* 数据清理与重置管理弹窗 */}
+      {/* 数据清理与重置弹窗 */}
       {showCleanupModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div className="w-full max-w-md rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#191d26] p-4 space-y-3 shadow-xl border border-slate-200/80 dark:border-slate-800">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-              <h3 className="font-bold text-sm">本机数据清理与重置</h3>
+              <h3 className="font-bold text-sm">数据清理与重置</h3>
               <button
                 type="button"
                 onClick={() => setShowCleanupModal(false)}
@@ -613,10 +598,6 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              若想单独删掉某几只宝可梦，直接点击卡片右上角的垃圾桶图标即可；批量清理可选择以下操作：
-            </p>
-
             <div className="space-y-2 text-xs">
               <button
                 type="button"
@@ -624,7 +605,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                 onClick={() => {
                   onClearCustom();
                   setShowCleanupModal(false);
-                  showToast('已清除全部自建新增队员');
+                  showToast('已清除全部新增队员');
                 }}
                 className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800/60"
               >
@@ -645,7 +626,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                 onClick={() => {
                   onClearDisabled();
                   setShowCleanupModal(false);
-                  showToast('已移除全部停用状态的队员');
+                  showToast('已移除停用状态的队员');
                 }}
                 className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800/60"
               >
@@ -654,7 +635,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                     清除已关闭停用的队员
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    仅保留当前开关打开的主力，精简列表
+                    仅保留当前开关打开的主力
                   </div>
                 </div>
                 <span className="font-mono text-slate-400">{disabledCount} 只</span>
@@ -663,11 +644,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  if (
-                    window.confirm(
-                      '确定清空当前全部队伍列表吗？（清空后您仍可随时点“恢复初始23只”找回）'
-                    )
-                  ) {
+                  if (window.confirm('确定清空当前全部队伍列表吗？')) {
                     onClearAll();
                     setShowCleanupModal(false);
                     showToast('已清空全部列表');
@@ -680,7 +657,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                     清空全部列表（从零自建）
                   </div>
                   <div className="text-[11px] text-rose-600/80 dark:text-rose-400/80">
-                    清空所有宝可梦，完全按您自己的存档重新添加
+                    清空所有宝可梦，按您的存档重新添加
                   </div>
                 </div>
               </button>
@@ -688,7 +665,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  if (window.confirm('确认清除本机所有增删改缓存，恢复初始 23 只队伍吗？')) {
+                  if (window.confirm('确认恢复初始 23 只默认队伍吗？')) {
                     onReset();
                     setShowCleanupModal(false);
                     showToast('已恢复初始 23 只默认队伍');
@@ -701,7 +678,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                     恢复初始 23 只默认队伍
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                    清除本机缓存修改，回到出厂预设的 23 只配置
+                    清除本机改动，还原初始预设配置
                   </div>
                 </div>
                 <RotateCcw className="w-4 h-4 text-[#5c50b6] dark:text-indigo-400" />
@@ -711,60 +688,83 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         </div>
       )}
 
-      {/* 编辑 / 新增弹窗（内置实时高清官方立绘预览！） */}
-      {editingPoke && (
+      {/* 极简化新增 / 编辑队员弹窗（含闪光立绘切换、特性下拉、配招模糊联想、后台自动推算角色与能力标签） */}
+      {editingPoke && inferredPreview && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#191d26] p-4 space-y-3 shadow-xl border border-slate-200/80 dark:border-slate-800">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-              <div className="flex items-center gap-2.5">
+          <div className="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#191d26] p-4 space-y-3.5 shadow-xl border border-slate-200/80 dark:border-slate-800">
+            {/* 头部：实时普通/闪光立绘预览 + 闪光开关 */}
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <div className="flex items-center gap-3 min-w-0">
                 <PokemonAvatar
-                  rosterId={editingPoke.id}
+                  rosterId={isAddingNew ? undefined : editingPoke.id}
                   spriteId={editingPoke.spriteId}
+                  isShiny={Boolean(editingPoke.isShiny)}
                   nameZh={editingPoke.nameZh || '新队员'}
                   accentType={editingPoke.teraType}
-                  size="sm"
+                  size="md"
                 />
-                <div>
-                  <h3 className="font-bold text-sm">
-                    {isAddingNew ? '新增队员（自动匹配官方立绘）' : `编辑 · ${editingPoke.nameZh}`}
+                <div className="min-w-0">
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                    {isAddingNew
+                      ? editingPoke.nameZh || '新增队员'
+                      : `编辑 · ${editingPoke.nameZh}`}
                   </h3>
-                  <p className="text-[10px] text-slate-400">
-                    全图鉴 779 种形态均支持立绘展示
-                  </p>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    {/* 闪光(异色)切换按钮 */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditingPoke({
+                          ...editingPoke,
+                          isShiny: !editingPoke.isShiny,
+                        })
+                      }
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border transition ${
+                        editingPoke.isShiny
+                          ? 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700'
+                          : 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
+                      }`}
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      <span>{editingPoke.isShiny ? '闪光立绘已开启' : '普通配色（点此切闪光）'}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingPoke(null)}
-                className="p-1 text-slate-400"
+                className="p-1 text-slate-400 hover:text-slate-600"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
+            {/* 1. 搜索图鉴选怪 */}
             {isAddingNew && (
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  搜索朱紫图鉴一键带入立绘、属性与特性：
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-slate-600 dark:text-slate-300 block">
+                  1. 搜索选择宝可梦（支持中文或拼音首字母）：
                 </label>
                 <input
                   type="text"
                   value={dexLookupQuery}
                   onChange={(e) => setDexLookupQuery(e.target.value)}
-                  placeholder="输入中文或简拼查找 (如 波荡水 / 铁武者 / bds)..."
-                  className="w-full px-3 py-2 rounded-lg text-xs bg-slate-100 dark:bg-[#12151c] border border-slate-200 dark:border-slate-700 focus:outline-none"
+                  placeholder="如 波荡水 / 铁武者 / 月亮伊布 / twz..."
+                  className="w-full px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-[#12151c] border border-slate-200/80 dark:border-slate-700 focus:border-[#5c50b6] focus:outline-none"
                 />
                 {dexMatches.length > 0 && (
-                  <div className="grid grid-cols-2 gap-1.5 pt-1">
+                  <div className="grid grid-cols-2 gap-1.5 pt-0.5">
                     {dexMatches.map((d) => (
                       <button
                         key={d.id}
                         type="button"
                         onClick={() => applyDexTemplate(d)}
-                        className="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center gap-2 text-left hover:border-indigo-400 transition"
+                        className="p-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center gap-2 text-left hover:border-[#5c50b6] transition"
                       >
                         <PokemonAvatar
                           spriteId={d.spriteId}
+                          isShiny={Boolean(editingPoke.isShiny)}
                           nameZh={d.nameZh}
                           accentType={d.types[0]}
                           size="sm"
@@ -774,7 +774,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                             {d.nameZh}
                           </div>
                           <div className="text-[10px] text-slate-400">
-                            {d.types.join('/')}
+                            {d.types.join(' / ')}
                           </div>
                         </div>
                       </button>
@@ -784,10 +784,11 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            {/* 名称与太晶属性 */}
+            <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div>
                 <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                  名称
+                  显示昵称 / 名称
                 </label>
                 <input
                   type="text"
@@ -795,30 +796,37 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                   onChange={(e) =>
                     setEditingPoke({ ...editingPoke, nameZh: e.target.value })
                   }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
+                  placeholder="选择图鉴后自动带入"
+                  className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
                 />
               </div>
               <div>
                 <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                  角色定位
+                  太晶属性
                 </label>
                 <select
-                  value={editingPoke.role}
-                  onChange={(e) => handleRoleChange(e.target.value as RosterRole)}
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
+                  value={editingPoke.teraType}
+                  onChange={(e) =>
+                    setEditingPoke({
+                      ...editingPoke,
+                      teraType: e.target.value as TeraType,
+                    })
+                  }
+                  className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
                 >
-                  {ROLE_OPTIONS.map((r) => (
-                    <option key={r.value} value={r.value}>
-                      {r.label}
+                  {ALL_TERA_TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      太晶{t}
                     </option>
                   ))}
                 </select>
               </div>
             </div>
 
+            {/* 原属性微调（仅在未匹配图鉴或特殊形态时可手改） */}
             <div className="text-xs space-y-1">
               <label className="font-medium text-slate-600 dark:text-slate-400 block">
-                原属性（{editingPoke.types.join(' / ')}，最多 2 个）
+                原属性：{editingPoke.types.join(' / ')}
               </label>
               <div className="flex flex-wrap gap-1">
                 {ALL_POKEMON_TYPES.map((t) => {
@@ -841,138 +849,220 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                  太晶属性
-                </label>
-                <select
-                  value={editingPoke.teraType}
-                  onChange={(e) =>
-                    setEditingPoke({
-                      ...editingPoke,
-                      teraType: e.target.value as TeraType,
-                    })
-                  }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
-                >
-                  {ALL_TERA_TYPES.map((t) => (
-                    <option key={t} value={t}>
-                      太晶{t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                  特性
-                </label>
-                <input
-                  type="text"
-                  value={editingPoke.ability}
-                  onChange={(e) =>
-                    setEditingPoke({ ...editingPoke, ability: e.target.value })
-                  }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
-                />
-              </div>
-            </div>
-
+            {/* 特性自由下拉选择（优先展示本怪自带官方特性快捷按钮 + 全特性下拉框） */}
             <div className="text-xs space-y-1.5">
               <label className="font-medium text-slate-600 dark:text-slate-400 block">
-                特性与技能标签
+                特性选择
               </label>
-              <div className="grid grid-cols-2 gap-1.5">
-                {CAPABILITY_TAG_OPTIONS.map((opt) => {
-                  const checked = editingPoke.capabilityTags?.includes(opt.id) ?? false;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => toggleCapTag(opt.id)}
-                      className={`p-2 rounded-lg border text-left transition ${
-                        checked
-                          ? 'border-[#5c50b6] bg-[#f4f2ff] dark:border-indigo-400 dark:bg-[#242040] text-[#453a99] dark:text-indigo-200'
-                          : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
-                      }`}
-                    >
-                      <div className="font-semibold flex items-center justify-between">
-                        <span>{opt.label}</span>
-                        {checked && <Check className="w-3.5 h-3.5" />}
-                      </div>
-                      <div className="text-[10px] opacity-75 truncate">{opt.desc}</div>
-                    </button>
-                  );
-                })}
-              </div>
+              {matchedDexEntry && matchedDexEntry.abilities.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {matchedDexEntry.abilities.map((ab) => {
+                    const active = editingPoke.ability === ab;
+                    return (
+                      <button
+                        key={ab}
+                        type="button"
+                        onClick={() =>
+                          setEditingPoke({ ...editingPoke, ability: ab })
+                        }
+                        className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                          active
+                            ? 'bg-[#5c50b6] text-white border-[#5c50b6]'
+                            : 'bg-indigo-50/60 dark:bg-indigo-950/30 text-indigo-800 dark:text-indigo-200 border-indigo-200/80 dark:border-indigo-800/60'
+                        }`}
+                      >
+                        {ab}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <select
+                value={editingPoke.ability}
+                onChange={(e) =>
+                  setEditingPoke({ ...editingPoke, ability: e.target.value })
+                }
+                className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
+              >
+                {matchedDexEntry && matchedDexEntry.abilities.length > 0 && (
+                  <optgroup label={`${matchedDexEntry.nameZh} 本命特性`}>
+                    {matchedDexEntry.abilities.map((ab) => (
+                      <option key={`own-${ab}`} value={ab}>
+                        {ab}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                <optgroup label="全部图鉴特性自由选择">
+                  {!allOfficialAbilities.includes(editingPoke.ability) &&
+                    editingPoke.ability && (
+                      <option value={editingPoke.ability}>
+                        {editingPoke.ability}
+                      </option>
+                    )}
+                  {allOfficialAbilities.map((ab) => (
+                    <option key={ab} value={ab}>
+                      {ab}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                  努力值
-                </label>
-                <input
-                  type="text"
-                  value={editingPoke.evs}
-                  onChange={(e) =>
-                    setEditingPoke({ ...editingPoke, evs: e.target.value })
-                  }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
-                />
-              </div>
-              <div>
-                <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                  携带道具
-                </label>
-                <input
-                  type="text"
-                  value={editingPoke.item}
-                  onChange={(e) =>
-                    setEditingPoke({ ...editingPoke, item: e.target.value })
-                  }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
-                />
-              </div>
-            </div>
-
-            <div className="text-xs space-y-1">
-              <label className="font-medium text-slate-600 dark:text-slate-400 block">
-                4 个配招
-              </label>
-              <div className="grid grid-cols-2 gap-1.5">
-                {[0, 1, 2, 3].map((idx) => (
+            {/* 努力值（带一键点选胶囊）与携带道具（下拉/输入合一） */}
+            <div className="space-y-1.5 text-xs">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
+                    努力值分配
+                  </label>
                   <input
-                    key={idx}
                     type="text"
-                    value={editingPoke.moves[idx] ?? ''}
-                    placeholder={`招式 ${idx + 1}`}
-                    onChange={(e) => {
-                      const next = [...editingPoke.moves];
-                      next[idx] = e.target.value;
-                      setEditingPoke({ ...editingPoke, moves: next });
-                    }}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
+                    value={editingPoke.evs}
+                    onChange={(e) =>
+                      setEditingPoke({ ...editingPoke, evs: e.target.value })
+                    }
+                    className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
                   />
+                </div>
+                <div>
+                  <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
+                    携带道具
+                  </label>
+                  <input
+                    type="text"
+                    list="sv-common-items"
+                    value={editingPoke.item}
+                    onChange={(e) =>
+                      setEditingPoke({ ...editingPoke, item: e.target.value })
+                    }
+                    className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
+                  />
+                  <datalist id="sv-common-items">
+                    {COMMON_ITEMS.map((it) => (
+                      <option key={it} value={it} />
+                    ))}
+                  </datalist>
+                </div>
+              </div>
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-0.5">
+                {QUICK_EV_PRESETS.map((evPreset) => (
+                  <button
+                    key={evPreset}
+                    type="button"
+                    onClick={() =>
+                      setEditingPoke({ ...editingPoke, evs: evPreset })
+                    }
+                    className={`px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap border transition ${
+                      editingPoke.evs === evPreset
+                        ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-900'
+                        : 'bg-slate-50 dark:bg-[#12151c] text-slate-500 border-slate-200/80 dark:border-slate-800'
+                    }`}
+                  >
+                    {evPreset}
+                  </button>
                 ))}
               </div>
             </div>
 
+            {/* 4 个配招（支持中文模糊 + 拼音首字母联想 + 俗称容错识别） */}
+            <div className="text-xs space-y-1.5">
+              <label className="font-medium text-slate-600 dark:text-slate-400 block">
+                4 个配招（支持简拼/模糊联想，如输入 syzd、fg、冰光）
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {[0, 1, 2, 3].map((idx) => (
+                  <div key={idx} className="relative">
+                    <input
+                      type="text"
+                      value={editingPoke.moves[idx] ?? ''}
+                      placeholder={`招式 ${idx + 1}`}
+                      onFocus={() => setFocusedMoveIdx(idx)}
+                      onBlur={() => {
+                        setTimeout(() => {
+                          setFocusedMoveIdx((cur) => (cur === idx ? null : cur));
+                        }, 160);
+                      }}
+                      onChange={(e) => {
+                        const next = [...editingPoke.moves];
+                        next[idx] = e.target.value;
+                        setEditingPoke({ ...editingPoke, moves: next });
+                        setFocusedMoveIdx(idx);
+                      }}
+                      className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] border border-transparent focus:border-[#5c50b6] focus:bg-white dark:focus:bg-[#191d26] focus:outline-none"
+                    />
+
+                    {focusedMoveIdx === idx && moveSuggestions.length > 0 && (
+                      <div className="absolute z-40 left-0 right-0 mt-1 max-h-44 overflow-y-auto rounded-xl bg-white dark:bg-[#1f2430] border border-slate-200 dark:border-slate-700 shadow-lg divide-y divide-slate-100 dark:divide-slate-800">
+                        {moveSuggestions.map((mv) => (
+                          <button
+                            key={mv.name}
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              const next = [...editingPoke.moves];
+                              next[idx] = mv.name;
+                              setEditingPoke({ ...editingPoke, moves: next });
+                              setFocusedMoveIdx(null);
+                            }}
+                            className="w-full px-2.5 py-1.5 text-left flex items-center justify-between gap-1 hover:bg-indigo-50/70 dark:hover:bg-slate-800"
+                          >
+                            <span className="font-medium text-slate-800 dark:text-slate-100 truncate">
+                              {mv.name}
+                            </span>
+                            <span className="text-[10px] text-slate-400 shrink-0">
+                              {mv.type}·
+                              {mv.cat === 'physical'
+                                ? '物'
+                                : mv.cat === 'special'
+                                  ? '特'
+                                  : '变'}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 选填个人备注（默认空白，绝不预填无用废话） */}
             <div className="text-xs">
               <label className="font-medium text-slate-600 dark:text-slate-400 block mb-1">
-                简要备注
+                个人备注（选填）
               </label>
               <input
                 type="text"
-                value={editingPoke.shortWarning}
-                onChange={(e) =>
-                  setEditingPoke({ ...editingPoke, shortWarning: e.target.value })
-                }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#12151c]"
+                value={customNoteInput}
+                onChange={(e) => setCustomNoteInput(e.target.value)}
+                placeholder="留空则自动根据属性与特性生成弱点提示"
+                className="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#12151c] focus:outline-none"
               />
             </div>
 
-            <div className="flex gap-2 pt-2">
+            {/* 底部实时自动推算结果回显（代替原本手动选角色与勾选标签） */}
+            <div className="p-2.5 rounded-xl bg-[#f5f4ff] dark:bg-[#201e36] border border-indigo-200/70 dark:border-indigo-900/50 text-[11px] space-y-1">
+              <div className="flex items-center flex-wrap gap-1.5">
+                <span className="text-slate-500 dark:text-slate-400">自动识别定位：</span>
+                <span className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 font-semibold text-[#4c41a3] dark:text-indigo-300">
+                  {ROLE_LABEL_MAP[inferredPreview.role]}
+                </span>
+                {inferredPreview.capabilityTags.map((ct) => (
+                  <span
+                    key={ct}
+                    className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300"
+                  >
+                    {CAP_LABEL_MAP[ct]}
+                  </span>
+                ))}
+              </div>
+              <div className="text-slate-500 dark:text-slate-400 truncate">
+                抗性摘要：{inferredPreview.shortWarning}
+              </div>
+            </div>
+
+            <div className="flex gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setEditingPoke(null)}

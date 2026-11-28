@@ -87,6 +87,8 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'azumarill-fairy',
     order: 4,
+    spriteId: 184,
+    isShiny: true,
     nameZh: '闪光玛力露丽',
     pinyinInitials: 'sgmlll',
     nameEn: 'Azumarill-Fairy',
@@ -311,6 +313,8 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'corviknight',
     order: 12,
+    spriteId: 823,
+    isShiny: true,
     nameZh: '闪光钢铠鸦',
     pinyinInitials: 'sggky',
     nameEn: 'Corviknight',

@@ -120,6 +120,7 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
             <PokemonAvatar
               rosterId={pokemon.id}
               spriteId={pokemon.spriteId}
+              isShiny={pokemon.isShiny}
               nameZh={pokemon.nameZh}
               accentType={pokemon.teraType}
               size="md"

@@ -5,6 +5,7 @@ export interface OgerponMaskSpec {
   shortLabel: string;
   fullName: string;
   spriteKey: string;
+  spriteId: number;
   types: PokemonType[];
   teraType: PokemonType;
   ability: string;
@@ -25,6 +26,7 @@ export const OGERPON_MASKS: Record<
     shortLabel: '碧草面具',
     fullName: '厄诡椪(碧草)',
     spriteKey: 'ogerpon-teal',
+    spriteId: 1017,
     types: ['草'],
     teraType: '草',
     ability: '不服输',
@@ -46,6 +48,7 @@ export const OGERPON_MASKS: Record<
     shortLabel: '水井面具',
     fullName: '厄诡椪(水井)',
     spriteKey: 'ogerpon-wellspring',
+    spriteId: 10273,
     types: ['草', '水'],
     teraType: '水',
     ability: '储水',
@@ -67,6 +70,7 @@ export const OGERPON_MASKS: Record<
     shortLabel: '火灶面具',
     fullName: '厄诡椪(火灶)',
     spriteKey: 'ogerpon-hearthflame',
+    spriteId: 10274,
     types: ['草', '火'],
     teraType: '火',
     ability: '破格',
@@ -88,6 +92,7 @@ export const OGERPON_MASKS: Record<
     shortLabel: '础石面具',
     fullName: '厄诡椪(础石)',
     spriteKey: 'ogerpon-cornerstone',
+    spriteId: 10275,
     types: ['草', '岩石'],
     teraType: '岩石',
     ability: '结实',
@@ -121,6 +126,7 @@ export function materializeOgerponMask(
   return {
     ...baseOgerpon,
     id: maskKey === 'teal' ? baseOgerpon.id : `ogerpon-${maskKey}`,
+    spriteId: spec.spriteId,
     nameZh: spec.fullName,
     types: spec.types,
     teraType: spec.teraType,

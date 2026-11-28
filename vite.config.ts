@@ -11,7 +11,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('pokedex_sv.json') || id.includes('npcs_sv.json')) {
+          if (
+            id.includes('pokedex_sv.json') ||
+            id.includes('npcs_sv.json') ||
+            id.includes('moves_sv.json')
+          ) {
             return 'sv-static-data';
           }
           if (id.includes('node_modules')) {

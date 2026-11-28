@@ -96,6 +96,8 @@ export interface RosterPokemon {
   id: string;
   order: number;
   spriteId?: number;
+  /** 是否为闪光（异色）宝可梦，自动切换对应闪光高清立绘 */
+  isShiny?: boolean;
   /** 厄诡椪专属面具模式（支持四面具切换或交由引擎自动择优） */
   ogerponMaskMode?: OgerponMaskMode;
   nameZh: string;
