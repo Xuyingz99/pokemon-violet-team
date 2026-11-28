@@ -46,9 +46,8 @@ function scoreVsNpcTarget(
   enemyHasTrickRoom: boolean
 ): { score: number; hitsSuperEffective: boolean; resistTarget: boolean } {
   const traits = extractMemberTraits(attacker);
-  const targetEffectiveTypes: PokemonType[] = target.teraType
-    ? [target.teraType]
-    : target.types;
+  const targetEffectiveTypes: PokemonType[] =
+    target.isTeraAce && target.teraType ? [target.teraType] : target.types;
 
   const targetDefAbilities: string[] = [target.ability];
   if (target.hazardTags?.includes('飘浮')) targetDefAbilities.push('飘浮');
@@ -57,9 +56,15 @@ function scoreVsNpcTarget(
   if (target.hazardTags?.includes('避雷针/蓄电')) targetDefAbilities.push('蓄电');
   if (target.hazardTags?.includes('食草')) targetDefAbilities.push('食草');
 
+  const targetHasAirBalloon = Boolean(target.item?.includes('气球'));
+  const attackerIgnoresAbility = traits.cleanAbility === '破格';
+
   let bestOff = 0;
   const allCov = [...attacker.coverageTypes, ...(attacker.subCoverageTypes ?? [])];
   for (const cov of allCov) {
+    if (cov === '地面' && targetHasAirBalloon) {
+      continue;
+    }
     const m = getTypeEffectiveness(cov, targetEffectiveTypes, {
       attackerAbility: traits.cleanAbility,
       defenderAbilities: targetDefAbilities,
@@ -75,7 +80,7 @@ function scoreVsNpcTarget(
     });
     if (m > worstInc) worstInc = m;
   }
-  if (target.teraType) {
+  if (target.isTeraAce && target.teraType) {
     const m = getTypeEffectiveness(target.teraType, attacker.types, {
       defenderAbilities: [traits.cleanAbility],
     });
@@ -93,6 +98,30 @@ function scoreVsNpcTarget(
   else if (worstInc >= 4) score -= 28;
   else if (worstInc >= 2) score -= 14;
 
+  // 针对首发毒满地（晶光花）：优先特攻手一击秒杀，避免物理攻击触发满地毒菱
+  if (target.ability === '毒满地') {
+    if (traits.role === 'special_attacker') score += 16;
+    else if (traits.role === 'physical_attacker') score -= 8;
+  }
+
+  // 针对踩影（哥德小姐）：幽灵系完全不受踩影锁场限制
+  if (target.ability === '踩影' && attacker.types.includes('幽灵')) {
+    score += 12;
+  }
+
+  // 针对破格对手（如双斧战龙/巨锻匠/龙头地鼠）：若我方原本靠特性免疫其本系，需扣回虚高免伤分
+  if (target.ability === '破格' && !attackerIgnoresAbility) {
+    for (const tType of target.types) {
+      const rawMult = getTypeEffectiveness(tType, attacker.types);
+      const abMult = getTypeEffectiveness(tType, attacker.types, {
+        defenderAbilities: [traits.cleanAbility],
+      });
+      if (abMult === 0 && rawMult >= 2) {
+        score -= 22;
+      }
+    }
+  }
+
   if (target.isTeraAce) {
     score *= 1.35;
   }
@@ -103,6 +132,14 @@ function scoreVsNpcTarget(
       target.hazardTags?.includes('粗糙皮肤/铁刺') ||
       target.hazardTags?.includes('火焰之躯') ||
       target.hazardTags?.includes('静电') ||
+      target.ability === '持久力' ||
+      target.ability === '粗糙皮肤' ||
+      target.ability === '铁刺' ||
+      target.ability === '火焰之躯' ||
+      target.ability === '静电' ||
+      target.ability === '毒刺' ||
+      target.ability === '孢子' ||
+      Boolean(target.item?.includes('凸凸头盔')) ||
       targetEffectiveTypes.includes('幽灵') ||
       targetEffectiveTypes.includes('钢') ||
       targetEffectiveTypes.includes('岩石');
@@ -113,7 +150,10 @@ function scoreVsNpcTarget(
       if (
         target.hazardTags?.includes('气势披带') ||
         target.hazardTags?.includes('多重鳞片') ||
-        target.hazardTags?.includes('结实')
+        target.hazardTags?.includes('结实') ||
+        target.ability === '结实' ||
+        target.ability === '多重鳞片' ||
+        Boolean(target.item?.includes('气势披带'))
       ) {
         score += 28;
       }
@@ -123,7 +163,10 @@ function scoreVsNpcTarget(
     }
   } else if (
     traits.caps.has('multi_hit_breaker') &&
-    (target.hazardTags?.includes('气势披带') || target.hazardTags?.includes('结实')) &&
+    (target.hazardTags?.includes('气势披带') ||
+      target.hazardTags?.includes('结实') ||
+      target.ability === '结实' ||
+      Boolean(target.item?.includes('气势披带'))) &&
     bestOff >= 1
   ) {
     score += 12;
@@ -173,25 +216,66 @@ export function recommendNpcSquad(
     (p) =>
       p.hazardTags?.includes('粗糙皮肤/铁刺') ||
       p.hazardTags?.includes('火焰之躯') ||
-      p.hazardTags?.includes('静电')
+      p.hazardTags?.includes('静电') ||
+      p.ability === '粗糙皮肤' ||
+      p.ability === '铁刺' ||
+      p.ability === '火焰之躯' ||
+      p.ability === '静电' ||
+      p.ability === '孢子' ||
+      p.ability === '毒刺' ||
+      Boolean(p.item?.includes('凸凸头盔'))
   );
   const sashOrMultiscale = trainer.team.filter(
     (p) =>
       p.hazardTags?.includes('气势披带') ||
       p.hazardTags?.includes('多重鳞片') ||
-      p.hazardTags?.includes('结实')
+      p.hazardTags?.includes('结实') ||
+      p.ability === '结实' ||
+      p.ability === '多重鳞片' ||
+      Boolean(p.item?.includes('气势披带'))
   );
   const levitateHolders = trainer.team.filter(
-    (p) => p.hazardTags?.includes('飘浮') || p.ability === '飘浮'
+    (p) =>
+      p.hazardTags?.includes('飘浮') ||
+      p.ability === '飘浮' ||
+      p.ability === '食土'
   );
-  const waterImmune = trainer.team.filter((p) =>
-    p.hazardTags?.includes('储水/引水')
+  const airBalloonHolders = trainer.team.filter((p) =>
+    Boolean(p.item?.includes('气球'))
   );
-  const fireImmune = trainer.team.filter((p) => p.hazardTags?.includes('引火'));
-  const elecImmune = trainer.team.filter((p) =>
-    p.hazardTags?.includes('避雷针/蓄电')
+  const waterImmune = trainer.team.filter(
+    (p) =>
+      p.hazardTags?.includes('储水/引水') ||
+      p.ability === '储水' ||
+      p.ability === '引水' ||
+      p.ability === '干燥皮肤'
   );
-  const grassImmune = trainer.team.filter((p) => p.hazardTags?.includes('食草'));
+  const fireImmune = trainer.team.filter(
+    (p) =>
+      p.hazardTags?.includes('引火') ||
+      p.ability === '引火' ||
+      p.ability === '焦香之躯'
+  );
+  const elecImmune = trainer.team.filter(
+    (p) =>
+      p.hazardTags?.includes('避雷针/蓄电') ||
+      p.ability === '避雷针' ||
+      p.ability === '蓄电' ||
+      p.ability === '电气引擎'
+  );
+  const grassImmune = trainer.team.filter(
+    (p) => p.hazardTags?.includes('食草') || p.ability === '食草'
+  );
+  const antiDropHolders = trainer.team.filter(
+    (p) =>
+      p.ability === '唱反调' || p.ability === '好胜' || p.ability === '不服输'
+  );
+  const shadowTagHolders = trainer.team.filter((p) => p.ability === '踩影');
+  const priorityBlockers = trainer.team.filter(
+    (p) => p.ability === '尾甲' || p.ability === '女王的威严'
+  );
+  const toxicDebrisHolders = trainer.team.filter((p) => p.ability === '毒满地');
+  const myceliumHolders = trainer.team.filter((p) => p.ability === '菌丝之力');
 
   const hasTrickRoom = trickRoomSetters.length > 0;
   const hasIntimidate = intimidators.length > 0;
@@ -210,27 +294,57 @@ export function recommendNpcSquad(
 
   if (staminaHolders.length > 0) {
     pitfalls.push(
-      `持久力警告：敌方「${staminaHolders.map((p) => p.nameZh).join('、')}」为持久力特性，严禁三只一家鼠对其点鼠数儿（会瞬间帮对方叠满 +6 物防并被扑击反杀）。`
+      `持久力警告：敌方「${staminaHolders.map((p) => p.nameZh).join('、')}」为持久力特性，严禁三只一家鼠对其点鼠数儿（会瞬间帮对方叠满 +6 物防）。`
     );
   }
   if (contactPunishers.length > 0) {
     pitfalls.push(
-      `接触反伤：敌方「${contactPunishers.map((p) => `${p.nameZh}(${p.ability})`).join('、')}」带接触惩罚，三只一家鼠切勿对其点鼠数儿。`
+      `接触反伤：敌方「${contactPunishers.map((p) => `${p.nameZh}(${p.item?.includes('凸凸头盔') ? '凸凸头盔' : p.ability})`).join('、')}」带接触惩罚，三只一家鼠切勿对其点鼠数儿。`
+    );
+  }
+  if (antiDropHolders.length > 0) {
+    pitfalls.push(
+      `反降能力预警：敌方「${antiDropHolders.map((p) => `${p.nameZh}(${p.ability})`).join('、')}」被降能力会大幅反强化，切勿对其使用金属音/刺耳声/酸液炸弹/泼冷水/广域破坏。`
+    );
+  }
+  if (shadowTagHolders.length > 0) {
+    pitfalls.push(
+      `踩影锁场：敌方「${shadowTagHolders.map((p) => p.nameZh).join('、')}」具踩影特性禁止非幽灵系换人，幽灵系（振翼发/赛富豪/苍炎刃鬼/弃世猴）不受影响。`
+    );
+  }
+  if (priorityBlockers.length > 0) {
+    pitfalls.push(
+      `禁先制招：敌方「${priorityBlockers.map((p) => `${p.nameZh}(${p.ability})`).join('、')}」在场时，子弹拳等先制招式对其无效。`
+    );
+  }
+  if (toxicDebrisHolders.length > 0) {
+    pitfalls.push(
+      `毒满地预警：敌方「${toxicDebrisHolders.map((p) => p.nameZh).join('、')}」受物理攻击会自动铺设毒菱，推荐用特攻招直接击杀。`
+    );
+  }
+  if (myceliumHolders.length > 0) {
+    pitfalls.push(
+      `菌丝之力催眠：敌方「${myceliumHolders.map((p) => p.nameZh).join('、')}」后手蘑菇孢子可无视黄金之躯强行催眠，可用草系（厄诡椪）或电气场地免疫。`
     );
   }
   if (sashOrMultiscale.length > 0) {
     pitfalls.push(
-      `锁血/多鳞提示：敌方「${sashOrMultiscale.map((p) => `${p.nameZh}(${p.item || p.ability})`).join('、')}」具气势披带/结实/多重鳞片，可用多段连击或岩斧撒钉破除。`
+      `锁血/多鳞提示：敌方「${sashOrMultiscale.map((p) => `${p.nameZh}(${p.item?.includes('气势披带') ? '气势披带' : p.ability})`).join('、')}」具气势披带/结实/多重鳞片，可用多段连击或岩斧撒钉破除。`
     );
   }
   if (levitateHolders.length > 0) {
     pitfalls.push(
-      `飘浮免地：敌方「${levitateHolders.map((p) => p.nameZh).join('、')}」免疫地面系招式。`
+      `免地面特性：敌方「${levitateHolders.map((p) => `${p.nameZh}(${p.ability})`).join('、')}」免疫地面系招式。`
+    );
+  }
+  if (airBalloonHolders.length > 0) {
+    pitfalls.push(
+      `气球免地：敌方「${airBalloonHolders.map((p) => p.nameZh).join('、')}」携带气球，未受攻击破球前免疫地面系招式。`
     );
   }
   if (waterImmune.length > 0) {
     pitfalls.push(
-      `储水免水：敌方「${waterImmune.map((p) => p.nameZh).join('、')}」免疫水系招式并回血。`
+      `免疫水系：敌方「${waterImmune.map((p) => p.nameZh).join('、')}」免疫水系招式并回血。`
     );
   }
   if (fireImmune.length > 0) {
@@ -240,7 +354,7 @@ export function recommendNpcSquad(
   }
   if (elecImmune.length > 0) {
     pitfalls.push(
-      `免疫电系：敌方「${elecImmune.map((p) => p.nameZh).join('、')}」免疫电系招式。`
+      `免疫电系：敌方「${elecImmune.map((p) => `${p.nameZh}(${p.ability})`).join('、')}」免疫电系招式。`
     );
   }
   if (grassImmune.length > 0) {

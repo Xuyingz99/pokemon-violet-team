@@ -9,7 +9,7 @@ import {
 import { DEFAULT_ROSTER } from '../data/roster_default';
 import { evaluateRaidMatchup } from '../engine/raidEngine';
 import { recommendNpcSquad } from '../engine/npcEngine';
-import { searchPokedex } from '../engine/search';
+import { filterNpcs, searchPokedex } from '../engine/search';
 import {
   autoInferRosterBuild,
   searchMoves,
@@ -424,9 +424,11 @@ describe('4. V2 隐藏特性 / 反制特性“假克制陷阱”与特殊招式�
 });
 
 describe('5. V2 NPC 双打极端战术预警与图鉴检索回归测试', () => {
-  it('紫芋(bb-amarys)的人造细胞卵自动触发「戏法空间」预警', () => {
+  it('纳莉(bb-amarys · 钢)的人造细胞卵自动触发「戏法空间」预警', () => {
     const amarys = npcs.find((n) => n.id === 'bb-amarys')!;
     expect(amarys).toBeDefined();
+    expect(amarys.nameZh).toBe('纳莉');
+    expect(amarys.title).toContain('钢');
 
     const squad = recommendNpcSquad(DEFAULT_ROSTER, amarys);
     expect(
@@ -436,8 +438,10 @@ describe('5. V2 NPC 双打极端战术预警与图鉴检索回归测试', () => 
     ).toBe(true);
   });
 
-  it('纳莉(bb-lacey)的布鲁皇自动触发「威吓」预警，杜若(bb-drayton)的铝钢桥龙自动触发「持久力禁鼠数儿」预警', () => {
+  it('紫竽(bb-lacey · 妖精)的布鲁皇自动触发「威吓」预警，杜若(bb-drayton · 龙)的铝钢桥龙自动触发「持久力禁鼠数儿」预警', () => {
     const lacey = npcs.find((n) => n.id === 'bb-lacey')!;
+    expect(lacey.nameZh).toBe('紫竽');
+    expect(lacey.title).toContain('妖精');
     const laceySquad = recommendNpcSquad(DEFAULT_ROSTER, lacey);
     expect(
       laceySquad.pitfalls.some(
@@ -609,5 +613,106 @@ describe('5. V2 NPC 双打极端战术预警与图鉴检索回归测试', () => 
     );
     expect(gogglesEval.scoreDelta).toBeGreaterThan(0);
     expect(gogglesEval.reasons.some((r) => r.includes('防尘护目镜'))).toBe(true);
+  });
+});
+
+describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规则校验', () => {
+  it('蓝莓四天王与易错角色官方译名、专精属性、王牌太晶及单双打规则 100% 准确', () => {
+    const crispin = npcs.find((n) => n.id === 'bb-crispin')!;
+    const amarys = npcs.find((n) => n.id === 'bb-amarys')!;
+    const lacey = npcs.find((n) => n.id === 'bb-lacey')!;
+    const drayton = npcs.find((n) => n.id === 'bb-drayton')!;
+    const cyrano = npcs.find((n) => n.id === 'bb-cyrano')!;
+    const carmine = npcs.find((n) => n.id === 'bb-carmine')!;
+    const kieran = npcs.find((n) => n.id === 'bb-kieran')!;
+    const katy = npcs.find((n) => n.id === 'sc-katy')!;
+    const saguaro = npcs.find((n) => n.id === 'sc-saguaro')!;
+    const salvatore = npcs.find((n) => n.id === 'sc-salvatore')!;
+    const ryme = npcs.find((n) => n.id === 'sc-ryme')!;
+
+    // 1. 纳莉(钢) vs 紫竽(妖精) 绝不颠倒，且支持搜索“紫竽”与“紫芋”
+    expect(amarys.nameZh).toBe('纳莉');
+    expect(amarys.battleFormat).toBe('doubles');
+    expect(amarys.team.find((p) => p.isTeraAce)?.nameZh).toBe('巨金怪');
+    expect(amarys.team.find((p) => p.isTeraAce)?.teraType).toBe('钢');
+
+    expect(lacey.nameZh).toBe('紫竽');
+    expect(lacey.battleFormat).toBe('doubles');
+    expect(lacey.team.find((p) => p.isTeraAce)?.nameZh).toBe('龙头地鼠');
+    expect(lacey.team.find((p) => p.isTeraAce)?.teraType).toBe('妖精');
+    expect(filterNpcs(npcs, 'all', '紫竽').map((n) => n.id)).toContain('bb-lacey');
+    expect(filterNpcs(npcs, 'all', '紫芋').map((n) => n.id)).toContain('bb-lacey');
+    expect(filterNpcs(npcs, 'all', '纳莉').map((n) => n.id)).toContain('bb-amarys');
+
+    // 2. 赤松(加热洛托姆/烈箭鹰/椰蛋树/喷火驼/鸭嘴炎兽/火焰鸡) & 杜若(含蜥蜴王)
+    expect(crispin.nameZh).toBe('赤松');
+    expect(crispin.battleFormat).toBe('doubles');
+    expect(crispin.team.map((p) => p.nameZh)).toContain('加热洛托姆');
+    expect(drayton.nameZh).toBe('杜若');
+    expect(drayton.battleFormat).toBe('doubles');
+    expect(drayton.team.map((p) => p.nameZh)).toContain('蜥蜴王');
+
+    // 3. 阿枫(圆模虫馆主)、萨瓦罗(家政老师)、赛吉(语言老师)、莱姆(双打)、席蓝(双打合众队)
+    expect(katy.nameZh).toBe('阿枫');
+    expect(saguaro.nameZh).toBe('萨瓦罗');
+    expect(saguaro.title).toContain('家政');
+    expect(salvatore.nameZh).toBe('赛吉');
+    expect(salvatore.title).toContain('语言');
+    expect(ryme.battleFormat).toBe('doubles');
+    expect(cyrano.nameZh).toBe('席蓝');
+    expect(cyrano.battleFormat).toBe('doubles');
+    expect(cyrano.team.map((p) => p.nameZh)).toContain('哥德小姐');
+    expect(carmine.team.find((p) => p.isTeraAce)?.nameZh).toBe('来悲粗茶');
+    expect(kieran.team.map((p) => p.nameZh)).toContain('长毛巨魔');
+  });
+
+  it('全部 40 套 NPC 阵容共 240 只宝可梦的属性、合法特性与本地高清立绘 100% 匹配官方图鉴', () => {
+    const dexBySprite = new Map<number, PokedexEntry>();
+    for (const d of pokedex) {
+      dexBySprite.set(d.spriteId, d);
+    }
+    const normalDir = path.resolve(process.cwd(), 'public/sprites/dex');
+
+    expect(npcs.length).toBeGreaterThanOrEqual(40);
+    for (const trainer of npcs) {
+      expect(trainer.team, `${trainer.nameZh} 应满编 6 只`).toHaveLength(6);
+      const aces = trainer.team.filter((p) => p.isTeraAce);
+      expect(aces, `${trainer.nameZh} 应有且仅有 1 只太晶王牌`).toHaveLength(1);
+      expect(aces[0].teraType).toBeDefined();
+
+      for (const mon of trainer.team) {
+        expect(mon.spriteId, `${trainer.nameZh} -> ${mon.nameZh} 缺少 spriteId`).toBeDefined();
+        const dexEntry = dexBySprite.get(mon.spriteId!);
+        expect(dexEntry, `图鉴未找到 spriteId=${mon.spriteId}`).toBeDefined();
+        expect(mon.types, `${trainer.nameZh} -> ${mon.nameZh} 属性与图鉴不符`).toEqual(dexEntry!.types);
+        expect(
+          dexEntry!.abilities,
+          `${trainer.nameZh} -> ${mon.nameZh} 特性「${mon.ability}」不在图鉴合法特性内`
+        ).toContain(mon.ability);
+        expect(
+          fs.existsSync(path.join(normalDir, `${mon.spriteId}.webp`)),
+          `缺少 NPC 宝可梦立绘: ${mon.nameZh} (${mon.spriteId})`
+        ).toBe(true);
+      }
+    }
+  });
+
+  it('特殊特性与道具规则校验：洁净之盐/水泡减半伤害，NPC 气球免地、踩影/毒满地/菌丝之力/唱反调自动预警', () => {
+    expect(getTypeEffectiveness('幽灵', ['岩石'], { defenderAbilities: ['洁净之盐'] })).toBe(0.5);
+    expect(getTypeEffectiveness('火', ['水', '虫'], { defenderAbilities: ['水泡'] })).toBe(0.5);
+
+    const cyrano = npcs.find((n) => n.id === 'bb-cyrano')!;
+    const cyranoSquad = recommendNpcSquad(DEFAULT_ROSTER, cyrano);
+    expect(cyranoSquad.pitfalls.some((p) => p.includes('气球') && p.includes('雷电斑马'))).toBe(true);
+    expect(cyranoSquad.pitfalls.some((p) => p.includes('踩影') && p.includes('哥德小姐'))).toBe(true);
+    expect(cyranoSquad.pitfalls.some((p) => p.includes('唱反调') && p.includes('君主蛇'))).toBe(true);
+
+    const geeta = npcs.find((n) => n.id === 'sc-geeta')!;
+    const geetaSquad = recommendNpcSquad(DEFAULT_ROSTER, geeta);
+    expect(geetaSquad.pitfalls.some((p) => p.includes('毒满地') && p.includes('晶光花'))).toBe(true);
+
+    const arven = npcs.find((n) => n.id === 'sc-arven')!;
+    const arvenSquad = recommendNpcSquad(DEFAULT_ROSTER, arven);
+    expect(arvenSquad.pitfalls.some((p) => p.includes('菌丝之力') && p.includes('陆地水母'))).toBe(true);
   });
 });

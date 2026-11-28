@@ -226,6 +226,7 @@ export type NpcHazardTag =
 
 export interface NpcPokemon {
   nameZh: string;
+  spriteId?: number;
   level: number;
   types: PokemonType[];
   teraType?: PokemonType;
@@ -239,6 +240,7 @@ export interface NpcPokemon {
 export interface NpcTrainer {
   id: string;
   nameZh: string;
+  aliases?: string[];
   pinyinInitials: string;
   title: string;
   category: NpcCategory;

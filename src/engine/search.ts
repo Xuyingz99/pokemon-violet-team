@@ -51,7 +51,7 @@ export function searchPokedex(
 }
 
 /**
- * NPC 列表搜索（支持中文姓名、头衔、简拼、使用宝可梦名检索）
+ * NPC 列表搜索（支持中文姓名、常见同音别名如“紫芋”->“紫竽”、头衔、简拼、使用宝可梦名检索）
  */
 export function filterNpcs(
   trainers: NpcTrainer[],
@@ -59,11 +59,22 @@ export function filterNpcs(
   rawQuery: string
 ): NpcTrainer[] {
   const q = rawQuery.trim().toLowerCase();
+  const normalizedQ = q.replace(/紫芋/g, '紫竽');
   return trainers.filter((t) => {
     if (category !== 'all' && t.category !== category) return false;
     if (!q) return true;
-    if (t.nameZh.toLowerCase().includes(q)) return true;
-    if (t.pinyinInitials.toLowerCase().includes(q)) return true;
+    if (t.nameZh.toLowerCase().includes(q) || t.nameZh.toLowerCase().includes(normalizedQ)) {
+      return true;
+    }
+    if (t.aliases?.some((a) => a.toLowerCase().includes(q))) return true;
+    if (
+      t.pinyinInitials
+        .toLowerCase()
+        .split(',')
+        .some((py) => py.includes(q))
+    ) {
+      return true;
+    }
     if (t.title.toLowerCase().includes(q)) return true;
     if (t.team.some((p) => p.nameZh.toLowerCase().includes(q))) return true;
     return false;

@@ -26,7 +26,7 @@ interface NpcTabProps {
 const CATEGORY_TABS: { id: 'all' | NpcCategory; label: string }[] = [
   { id: 'all', label: '全部' },
   { id: 'bb_elite4', label: '蓝莓四天王' },
-  { id: 'special_coach', label: '特别讲师(23)' },
+  { id: 'special_coach', label: '特别讲师' },
   { id: 'bb_core', label: '蓝莓角色' },
   { id: 'academy_ace', label: '学院大赛' },
 ];
@@ -176,7 +176,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索训练家姓名、简拼或敌方宝可梦 (如 紫芋 / dr)..."
+            placeholder="搜索训练家姓名、简拼或敌方宝可梦 (如 纳莉 / 紫竽 / dr)..."
             className="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-slate-100/90 dark:bg-[#12151c] border border-transparent focus:border-slate-400 dark:focus:border-slate-600 focus:bg-white dark:focus:bg-[#191d26] focus:outline-none"
           />
           {query && (
@@ -320,6 +320,7 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                   }`}
                 >
                   <PokemonAvatar
+                    spriteId={enemy.spriteId}
                     nameZh={enemy.nameZh}
                     accentType={enemy.teraType ?? enemy.types[0]}
                     size="sm"

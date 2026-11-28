@@ -6,51 +6,284 @@
     "title": "蓝莓联盟四天王 · 火",
     "category": "bb_elite4",
     "battleFormat": "doubles",
-    "levelRange": "Lv.83–85",
-    "summary": "晴天双打强攻队，煤炭龟开日照配合狡猾天狗顺风，注意鸭嘴炎兽火焰之躯与电击魔兽气球。",
+    "levelRange": "Lv.82–84 (初战77–79)",
+    "summary": "晴天双打火系队：烈箭鹰与鸭嘴炎兽手动开大晴天且均具火焰之躯，加热洛托姆飘浮免地+凸凸头盔，王牌加速太晶火火焰鸡。",
     "team": [
-      { "nameZh": "煤炭龟", "level": 83, "types": ["火"], "ability": "日照", "item": "炽热岩石", "hazardTags": ["天气手"], "note": "出场开大晴天，物理耐久极高" },
-      { "nameZh": "狡猾天狗", "level": 83, "types": ["草", "恶"], "ability": "乘风", "item": "气势披带", "hazardTags": ["气势披带", "空间/控速"], "note": "会开顺风触发乘风加攻" },
-      { "nameZh": "巨沼怪", "level": 83, "types": ["水", "地面"], "ability": "激流", "item": "突击背心", "note": "仅4倍弱草，专抓盲上岩石/火系的玩家" },
-      { "nameZh": "电击魔兽", "level": 84, "types": ["电"], "ability": "电气引擎", "item": "气球", "hazardTags": ["避雷针/蓄电"], "note": "气球未破前免疫地面招式" },
-      { "nameZh": "鸭嘴炎兽", "level": 84, "types": ["火"], "ability": "火焰之躯", "item": "达人带", "hazardTags": ["火焰之躯"], "note": "火焰之躯严禁一家鼠点鼠数儿" },
-      { "nameZh": "火焰鸡", "level": 85, "types": ["火", "格斗"], "teraType": "火", "isTeraAce": true, "ability": "加速", "item": "生命宝珠", "note": "太晶火王牌，守住+加速爆发极高" }
+      {
+        "nameZh": "加热洛托姆",
+        "spriteId": 10008,
+        "level": 82,
+        "types": [
+          "电",
+          "火"
+        ],
+        "ability": "飘浮",
+        "item": "凸凸头盔",
+        "hazardTags": [
+          "飘浮",
+          "粗糙皮肤/铁刺"
+        ],
+        "note": "飘浮免地+凸凸头盔反伤，鬼火/过热/十万伏特/祸不单行"
+      },
+      {
+        "nameZh": "烈箭鹰",
+        "spriteId": 663,
+        "level": 82,
+        "types": [
+          "火",
+          "飞行"
+        ],
+        "ability": "火焰之躯",
+        "item": "气势披带",
+        "hazardTags": [
+          "气势披带",
+          "火焰之躯",
+          "天气手"
+        ],
+        "note": "气势披带开大晴天，火焰之躯严禁一家鼠点鼠数儿"
+      },
+      {
+        "nameZh": "椰蛋树",
+        "spriteId": 103,
+        "level": 83,
+        "types": [
+          "草",
+          "超能"
+        ],
+        "ability": "收获",
+        "item": "文柚果",
+        "note": "借晴天瞬发日光束+寄生种子+精神冲击，收获循环吃果"
+      },
+      {
+        "nameZh": "喷火驼",
+        "spriteId": 323,
+        "level": 83,
+        "types": [
+          "火",
+          "地面"
+        ],
+        "ability": "坚硬岩石",
+        "item": "达人带",
+        "note": "4倍弱水（坚硬岩石减伤1/4），热风AOE+大地之力"
+      },
+      {
+        "nameZh": "鸭嘴炎兽",
+        "spriteId": 467,
+        "level": 83,
+        "types": [
+          "火"
+        ],
+        "ability": "火焰之躯",
+        "item": "千香果",
+        "hazardTags": [
+          "火焰之躯",
+          "天气手"
+        ],
+        "note": "千香果减半首段水伤，大晴天+热风+十万伏特反制水系"
+      },
+      {
+        "nameZh": "火焰鸡",
+        "spriteId": 257,
+        "level": 84,
+        "types": [
+          "火",
+          "格斗"
+        ],
+        "ability": "加速",
+        "teraType": "火",
+        "isTeraAce": true,
+        "item": "突击背心",
+        "note": "太晶火王牌，每回合加速提速，妒火+真气弹+尖石攻击+暗影爪"
+      }
     ]
   },
   {
     "id": "bb-amarys",
-    "nameZh": "紫芋",
-    "pinyinInitials": "zy",
+    "nameZh": "纳莉",
+    "pinyinInitials": "nl",
     "title": "蓝莓联盟四天王 · 钢",
     "category": "bb_elite4",
     "battleFormat": "doubles",
-    "levelRange": "Lv.83–85",
-    "summary": "高耐久钢系联防+戏法空间队，首发阿罗拉三地鼠气势披带高速控场，盔甲鸟结实+凸凸头盔反伤。",
+    "levelRange": "Lv.83–85 (初战78–80)",
+    "summary": "峡谷广场钢系重装+戏法空间队：盔甲鸟结实凸凸头盔撒钉，阿罗拉三地鼠气势披带，人造细胞卵开启戏法空间掩护太晶钢巨金怪。",
     "team": [
-      { "nameZh": "三地鼠(阿罗拉)", "level": 83, "types": ["地面", "钢"], "ability": "卷发", "item": "气势披带", "hazardTags": ["气势披带"], "note": "卷发接触降速，气势披带保命" },
-      { "nameZh": "盔甲鸟", "level": 83, "types": ["钢", "飞行"], "ability": "结实", "item": "凸凸头盔", "hazardTags": ["结实", "粗糙皮肤/铁刺"], "note": "结实+凸凸头盔，严禁一家鼠鼠数儿自爆" },
-      { "nameZh": "帝王拿波", "level": 84, "types": ["水", "钢"], "ability": "好胜", "item": "神秘水滴", "note": "被降能力触发好胜+2特攻" },
-      { "nameZh": "巨钳螳螂", "level": 84, "types": ["虫", "钢"], "ability": "技术高手", "item": "文柚果", "note": "4倍弱火，子弹拳先制收割" },
-      { "nameZh": "人造细胞卵", "level": 84, "types": ["超能"], "ability": "防尘", "item": "生命宝珠", "hazardTags": ["戏法空间"], "note": "会开戏法空间掩护重装钢系队友" },
-      { "nameZh": "巨金怪", "level": 85, "types": ["钢", "超能"], "teraType": "钢", "isTeraAce": true, "ability": "恒净之躯", "item": "弱点保险", "note": "太晶钢王牌，吃克制不死会触发弱点保险" }
+      {
+        "nameZh": "盔甲鸟",
+        "spriteId": 227,
+        "level": 83,
+        "types": [
+          "钢",
+          "飞行"
+        ],
+        "ability": "结实",
+        "item": "凸凸头盔",
+        "hazardTags": [
+          "结实",
+          "粗糙皮肤/铁刺"
+        ],
+        "note": "结实+凸凸头盔严禁鼠数儿，隐形岩+扑击+吹飞"
+      },
+      {
+        "nameZh": "三地鼠(阿罗拉的样子)",
+        "spriteId": 10106,
+        "level": 83,
+        "types": [
+          "地面",
+          "钢"
+        ],
+        "ability": "卷发",
+        "item": "气势披带",
+        "hazardTags": [
+          "气势披带"
+        ],
+        "note": "卷发受接触降我方速度，气势披带+地震/突袭/铁头"
+      },
+      {
+        "nameZh": "巨钳螳螂",
+        "spriteId": 212,
+        "level": 84,
+        "types": [
+          "虫",
+          "钢"
+        ],
+        "ability": "技术高手",
+        "item": "巧可果",
+        "note": "巧可果减半首段火系4倍伤害，技术高手子弹拳先制"
+      },
+      {
+        "nameZh": "人造细胞卵",
+        "spriteId": 579,
+        "level": 84,
+        "types": [
+          "超能"
+        ],
+        "ability": "魔法防守",
+        "item": "吃剩的东西",
+        "hazardTags": [
+          "戏法空间"
+        ],
+        "note": "核心空间手！首回合优先集火秒杀或挑衅防其开戏法空间"
+      },
+      {
+        "nameZh": "帝王拿波",
+        "spriteId": 395,
+        "level": 84,
+        "types": [
+          "水",
+          "钢"
+        ],
+        "ability": "激流",
+        "item": "神秘水滴",
+        "note": "水炮+冰冻光束+加农光炮+打草结反抓火/地打手"
+      },
+      {
+        "nameZh": "巨金怪",
+        "spriteId": 376,
+        "level": 85,
+        "types": [
+          "钢",
+          "超能"
+        ],
+        "ability": "恒净之躯",
+        "teraType": "钢",
+        "isTeraAce": true,
+        "item": "达人带",
+        "note": "太晶钢王牌，恒净之躯免疫降防降攻，硬压+冰冻拳+意念头槌+劈瓦"
+      }
     ]
   },
   {
     "id": "bb-lacey",
-    "nameZh": "纳莉",
-    "pinyinInitials": "nl",
+    "nameZh": "紫竽",
+    "aliases": [
+      "紫芋"
+    ],
+    "pinyinInitials": "zy",
     "title": "蓝莓联盟四天王 · 妖精",
     "category": "bb_elite4",
     "battleFormat": "doubles",
-    "levelRange": "Lv.83–85",
-    "summary": "恶作剧之心风妖精顺风/光墙开局，王牌为破格太晶妖精龙头地鼠，专抓钢/毒盲点。",
+    "levelRange": "Lv.83–85 (初战78–80)",
+    "summary": "海岸广场妖精双打队：恶作剧之心风妖精先手顺风+光墙，布鲁皇威吓，压轴王牌为破格太晶妖精龙头地鼠，专抓毒/钢盲点。",
     "team": [
-      { "nameZh": "风妖精", "level": 83, "types": ["草", "妖精"], "ability": "恶作剧之心", "item": "气势披带", "hazardTags": ["气势披带", "空间/控速"], "note": "先制顺风/光墙/烦恼种子" },
-      { "nameZh": "布鲁皇", "level": 83, "types": ["妖精"], "ability": "威吓", "item": "突击背心", "hazardTags": ["威吓"], "note": "出场威吓降我方双人物攻" },
-      { "nameZh": "呆壳兽(伽勒尔)", "level": 84, "types": ["毒", "超能"], "ability": "速击", "item": "先制之爪", "note": "反制我方草系与妖精克星" },
-      { "nameZh": "西狮海壬", "level": 84, "types": ["水", "妖精"], "ability": "湿润之声", "item": "爽喉喷雾", "note": "巨声AOE变水系并触发特攻+1" },
-      { "nameZh": "霜奶仙", "level": 84, "types": ["妖精"], "ability": "甜幕", "item": "文柚果", "note": "装饰大幅强化身旁王牌双攻" },
-      { "nameZh": "龙头地鼠", "level": 85, "types": ["地面", "钢"], "teraType": "妖精", "isTeraAce": true, "ability": "破格", "item": "生命宝珠", "note": "太晶妖精王牌！地面本系反杀火/钢/毒打手" }
+      {
+        "nameZh": "风妖精",
+        "spriteId": 547,
+        "level": 83,
+        "types": [
+          "草",
+          "妖精"
+        ],
+        "ability": "恶作剧之心",
+        "item": "气势披带",
+        "hazardTags": [
+          "气势披带",
+          "空间/控速"
+        ],
+        "note": "恶作剧之心先制顺风+光墙，4倍弱毒"
+      },
+      {
+        "nameZh": "布鲁皇",
+        "spriteId": 210,
+        "level": 83,
+        "types": [
+          "妖精"
+        ],
+        "ability": "威吓",
+        "item": "达人带",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "出场威吓降双人物攻，嬉闹+火焰拳/冰冻拳/跺脚补盲"
+      },
+      {
+        "nameZh": "西狮海壬",
+        "spriteId": 730,
+        "level": 84,
+        "types": [
+          "水",
+          "妖精"
+        ],
+        "ability": "湿润之声",
+        "item": "爽喉喷雾",
+        "note": "湿润之声巨声变水系AOE并触发爽喉喷雾+1特攻"
+      },
+      {
+        "nameZh": "呆壳兽(伽勒尔的样子)",
+        "spriteId": 10165,
+        "level": 84,
+        "types": [
+          "毒",
+          "超能"
+        ],
+        "ability": "速击",
+        "item": "文柚果",
+        "note": "速击概率先手，带喷射火焰专烧我方钢系打手"
+      },
+      {
+        "nameZh": "霜奶仙",
+        "spriteId": 869,
+        "level": 84,
+        "types": [
+          "妖精"
+        ],
+        "ability": "甜幕",
+        "item": "吃剩的东西",
+        "note": "甜幕防全队睡眠，装饰直接给身旁王牌+2双攻"
+      },
+      {
+        "nameZh": "龙头地鼠",
+        "spriteId": 530,
+        "level": 85,
+        "types": [
+          "地面",
+          "钢"
+        ],
+        "ability": "破格",
+        "teraType": "妖精",
+        "isTeraAce": true,
+        "item": "突击背心",
+        "note": "太晶妖精王牌！十万马力+铁头反杀毒/火/钢打手，水露露/铁头壳稳解"
+      }
     ]
   },
   {
@@ -60,34 +293,458 @@
     "title": "蓝莓联盟四天王 · 龙",
     "category": "bb_elite4",
     "battleFormat": "doubles",
-    "levelRange": "Lv.84–85",
-    "summary": "蓝莓四天王最强守门员，快龙多重鳞片+沙漠蜻蜓飘浮，王牌铝钢桥龙具持久力特性严禁多段连击！",
+    "levelRange": "Lv.83–85 (初战78–80)",
+    "summary": "极地广场龙系双打队：快龙多重鳞片顺风+沙漠蜻蜓飘浮广域破坏，刺龙王求雨助推王牌持久力铝钢桥龙瞬发电光束。",
     "team": [
-      { "nameZh": "沙漠蜻蜓", "level": 84, "types": ["地面", "龙"], "ability": "飘浮", "item": "讲究围巾", "hazardTags": ["飘浮", "空间/控速"], "note": "飘浮免地，高速顺风/急速折返" },
-      { "nameZh": "快龙", "level": 84, "types": ["龙", "飞行"], "ability": "多重鳞片", "item": "讲究头带", "hazardTags": ["多重鳞片"], "note": "满血多重鳞片减半伤害，神速收割" },
-      { "nameZh": "双斧战龙", "level": 84, "types": ["龙"], "ability": "破格", "item": "生命宝珠", "note": "高物攻地震（会连沙漠蜻蜓一起配合）" },
-      { "nameZh": "雷电斑马", "level": 84, "types": ["电"], "ability": "食草", "item": "气球", "hazardTags": ["食草"], "note": "放电AOE麻痹压制" },
-      { "nameZh": "刺龙王", "level": 84, "types": ["水", "龙"], "ability": "悠游自如", "item": "神秘水滴", "note": "仅弱龙与妖精" },
-      { "nameZh": "铝钢桥龙", "level": 85, "types": ["钢", "龙"], "teraType": "龙", "isTeraAce": true, "ability": "持久力", "item": "突击背心", "hazardTags": ["持久力"], "note": "持久力每挨打1次物防+1且自带扑击，严禁一家鼠鼠数儿！" }
+      {
+        "nameZh": "快龙",
+        "spriteId": 149,
+        "level": 83,
+        "types": [
+          "龙",
+          "飞行"
+        ],
+        "ability": "多重鳞片",
+        "item": "番荔果",
+        "hazardTags": [
+          "多重鳞片",
+          "空间/控速"
+        ],
+        "note": "满血多鳞减半+番荔果抗冰，顺风+神速+冰旋+雷电拳"
+      },
+      {
+        "nameZh": "沙漠蜻蜓",
+        "spriteId": 330,
+        "level": 83,
+        "types": [
+          "地面",
+          "龙"
+        ],
+        "ability": "飘浮",
+        "item": "生命宝珠",
+        "hazardTags": [
+          "飘浮"
+        ],
+        "note": "飘浮免地，广域破坏AOE降物攻+地震"
+      },
+      {
+        "nameZh": "双斧战龙",
+        "spriteId": 612,
+        "level": 84,
+        "types": [
+          "龙"
+        ],
+        "ability": "破格",
+        "item": "气势披带",
+        "hazardTags": [
+          "气势披带"
+        ],
+        "note": "气势披带+龙之舞，破格地震+铁头反抓妖精"
+      },
+      {
+        "nameZh": "蜥蜴王",
+        "spriteId": 254,
+        "level": 84,
+        "types": [
+          "草"
+        ],
+        "ability": "轻装",
+        "item": "弱点保险",
+        "note": "龙声鼓舞给龙系队友提升暴击率，消耗道具后轻装翻倍速度"
+      },
+      {
+        "nameZh": "刺龙王",
+        "spriteId": 230,
+        "level": 84,
+        "types": [
+          "水",
+          "龙"
+        ],
+        "ability": "悠游自如",
+        "item": "达人带",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "手动求雨翻倍速度并助推铝钢桥龙，仅弱龙与妖精"
+      },
+      {
+        "nameZh": "铝钢桥龙",
+        "spriteId": 1018,
+        "level": 85,
+        "types": [
+          "钢",
+          "龙"
+        ],
+        "ability": "持久力",
+        "teraType": "龙",
+        "isTeraAce": true,
+        "item": "突击背心",
+        "hazardTags": [
+          "持久力"
+        ],
+        "note": "太晶龙王牌，持久力挨打叠物防+借雨天瞬发电光束，严禁一家鼠鼠数儿！"
+      }
     ]
   },
-
+  {
+    "id": "bb-kieran",
+    "nameZh": "乌栗",
+    "pinyinInitials": "wl",
+    "title": "蓝莓联盟冠军 · 联盟社再战",
+    "category": "bb_core",
+    "battleFormat": "doubles",
+    "levelRange": "Lv.85–87 (冠军战80–82)",
+    "summary": "标准VGC雨天双打强队：蚊香蛙皇降雨+快龙必中暴风打雷，长毛巨魔先制开双墙，咆哮虎威吓击掌奇袭，压轴太晶格斗蜜集大蛇。",
+    "team": [
+      {
+        "nameZh": "蚊香蛙皇",
+        "spriteId": 186,
+        "level": 85,
+        "types": [
+          "水"
+        ],
+        "ability": "降雨",
+        "item": "烛木果",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "出场降雨+帮助增伤，烛木果减半首段电系克制伤害"
+      },
+      {
+        "nameZh": "快龙",
+        "spriteId": 149,
+        "level": 85,
+        "types": [
+          "龙",
+          "飞行"
+        ],
+        "ability": "多重鳞片",
+        "item": "达人带",
+        "hazardTags": [
+          "多重鳞片"
+        ],
+        "note": "雨天必中暴风+必中打雷+广域破坏+神速"
+      },
+      {
+        "nameZh": "长毛巨魔",
+        "spriteId": 861,
+        "level": 86,
+        "types": [
+          "恶",
+          "妖精"
+        ],
+        "ability": "恶作剧之心",
+        "item": "气势披带",
+        "hazardTags": [
+          "气势披带"
+        ],
+        "note": "恶作剧之心先制反射壁+光墙，灵魂冲击降特攻+突袭"
+      },
+      {
+        "nameZh": "多边兽乙型",
+        "spriteId": 474,
+        "level": 86,
+        "types": [
+          "一般"
+        ],
+        "ability": "适应力",
+        "item": "生命宝珠",
+        "note": "适应力2倍本系+生命宝珠破坏光线单点核爆"
+      },
+      {
+        "nameZh": "炽焰咆哮虎",
+        "spriteId": 727,
+        "level": 86,
+        "types": [
+          "火",
+          "恶"
+        ],
+        "ability": "威吓",
+        "item": "文柚果",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "出场威吓+击掌奇袭拍停首回合，劈瓦可碎墙"
+      },
+      {
+        "nameZh": "蜜集大蛇",
+        "spriteId": 1019,
+        "level": 87,
+        "types": [
+          "草",
+          "龙"
+        ],
+        "ability": "甘露之蜜",
+        "teraType": "格斗",
+        "isTeraAce": true,
+        "item": "突击背心",
+        "note": "太晶格斗王牌！出场降我方闪避，反复无常光束+太晶爆发，振翼发免疫格斗稳杀"
+      }
+    ]
+  },
+  {
+    "id": "bb-carmine",
+    "nameZh": "丹瑜",
+    "pinyinInitials": "dy",
+    "title": "北上乡学姐 · 联盟社再战",
+    "category": "bb_core",
+    "battleFormat": "doubles",
+    "levelRange": "Lv.82–83",
+    "summary": "双威吓（大狼犬+头巾混混）配合气势披带莫鲁贝可控场，王牌来悲粗茶出场款待回队友HP并放刷茶炮AOE。",
+    "team": [
+      {
+        "nameZh": "大狼犬",
+        "spriteId": 262,
+        "level": 82,
+        "types": [
+          "恶"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "出场威吓+愤怒门牙折半血量+哈欠+突袭"
+      },
+      {
+        "nameZh": "铳嘴大鸟",
+        "spriteId": 733,
+        "level": 82,
+        "types": [
+          "一般",
+          "飞行"
+        ],
+        "ability": "强行",
+        "note": "鸟嘴加农炮蓄力回合若受接触攻击会令我方烧伤"
+      },
+      {
+        "nameZh": "莫鲁贝可",
+        "spriteId": 877,
+        "level": 82,
+        "types": [
+          "电",
+          "恶"
+        ],
+        "ability": "饱了又饿",
+        "item": "气势披带",
+        "hazardTags": [
+          "气势披带",
+          "空间/控速"
+        ],
+        "note": "气势披带+电磁波控速，气场轮每回合电/恶属性交替"
+      },
+      {
+        "nameZh": "九尾",
+        "spriteId": 38,
+        "level": 82,
+        "types": [
+          "火"
+        ],
+        "ability": "引火",
+        "hazardTags": [
+          "引火"
+        ],
+        "note": "引火免火，鬼火+定身法干扰"
+      },
+      {
+        "nameZh": "头巾混混",
+        "spriteId": 560,
+        "level": 82,
+        "types": [
+          "恶",
+          "格斗"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "第2只威吓手，4倍弱妖精，健美+劈瓦+冰冻拳"
+      },
+      {
+        "nameZh": "来悲粗茶",
+        "spriteId": 1013,
+        "level": 83,
+        "types": [
+          "草",
+          "幽灵"
+        ],
+        "ability": "款待",
+        "teraType": "草",
+        "isTeraAce": true,
+        "item": "巧可果",
+        "note": "太晶草王牌，出场款待回队友血量，巧可果抗火，刷茶炮AOE吸血烧伤"
+      }
+    ]
+  },
+  {
+    "id": "bb-cyrano",
+    "nameZh": "席蓝",
+    "aliases": [
+      "席蓝校长"
+    ],
+    "pinyinInitials": "xl,xlxz",
+    "title": "蓝莓学园校长 · 隐藏最终战",
+    "category": "bb_core",
+    "battleFormat": "doubles",
+    "levelRange": "Lv.86–87",
+    "summary": "交换满10名特别讲师后解锁的合众全明星双打隐藏Boss！气球食草雷电斑马+踩影哥德小姐锁场，压轴唱反调太晶岩石君主蛇！",
+    "team": [
+      {
+        "nameZh": "雷电斑马",
+        "spriteId": 523,
+        "level": 86,
+        "types": [
+          "电"
+        ],
+        "ability": "食草",
+        "item": "气球",
+        "hazardTags": [
+          "食草"
+        ],
+        "note": "食草免草+气球未破前免地面！重踏降速+豁命电击"
+      },
+      {
+        "nameZh": "秃鹰娜",
+        "spriteId": 630,
+        "level": 86,
+        "types": [
+          "恶",
+          "飞行"
+        ],
+        "ability": "防尘",
+        "item": "文柚果",
+        "hazardTags": [
+          "空间/控速"
+        ],
+        "note": "顺风控速+大声咆哮AOE降特攻+剧毒"
+      },
+      {
+        "nameZh": "哥德小姐",
+        "spriteId": 576,
+        "level": 86,
+        "types": [
+          "超能"
+        ],
+        "ability": "踩影",
+        "item": "零余果",
+        "note": "踩影禁止我方非幽灵宝可梦换人！冥想+睡觉秒醒+辅助力量"
+      },
+      {
+        "nameZh": "炎武王",
+        "spriteId": 500,
+        "level": 87,
+        "types": [
+          "火",
+          "格斗"
+        ],
+        "ability": "舍身",
+        "item": "生命宝珠",
+        "note": "舍身+生命宝珠闪焰冲锋/双刃头槌极高爆发，带突袭"
+      },
+      {
+        "nameZh": "大剑鬼",
+        "spriteId": 503,
+        "level": 87,
+        "types": [
+          "水"
+        ],
+        "ability": "激流",
+        "item": "突击背心",
+        "note": "圣剑+水流喷射+直冲钻+十字剪"
+      },
+      {
+        "nameZh": "君主蛇",
+        "spriteId": 497,
+        "level": 87,
+        "types": [
+          "草"
+        ],
+        "ability": "唱反调",
+        "teraType": "岩石",
+        "isTeraAce": true,
+        "item": "吃剩的东西",
+        "note": "太晶岩石王牌！唱反调飞叶风暴越打特攻越高，太晶爆发反杀火/冰/飞，严禁降其能力！"
+      }
+    ]
+  },
   {
     "id": "sc-katy",
-    "nameZh": "枫木",
-    "pinyinInitials": "fm",
+    "nameZh": "阿枫",
+    "pinyinInitials": "af",
     "title": "特别讲师 · 圆模道馆馆主(虫)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "强化版虫系阵容，佛烈托斯结实撒钉，王牌太晶虫圈圈熊硬刚。",
+    "levelRange": "Lv.80–81",
+    "summary": "操陷蛛黏黏网毒菱开局，佛烈托斯结实，滴蛛霸水泡减半火伤，王牌太晶虫圈圈熊。",
     "team": [
-      { "nameZh": "烈腿蝗", "level": 82, "types": ["虫", "恶"], "ability": "有色眼镜", "note": "迎头一击先制高伤" },
-      { "nameZh": "佛烈托斯", "level": 82, "types": ["虫", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "结实保命，4倍弱火" },
-      { "nameZh": "操陷蛛", "level": 82, "types": ["虫"], "ability": "不眠", "note": "黏黏网降速" },
-      { "nameZh": "远古巨蜓", "level": 82, "types": ["虫", "飞行"], "ability": "加速", "note": "虫鸣+空气斩特攻" },
-      { "nameZh": "赫拉克罗斯", "level": 82, "types": ["虫", "格斗"], "ability": "毅力", "item": "火焰宝珠", "note": "毅力触发后近身战极痛" },
-      { "nameZh": "圈圈熊", "level": 83, "types": ["一般"], "teraType": "虫", "isTeraAce": true, "ability": "毅力", "note": "太晶虫王牌，火/飞行/岩石克制" }
+      {
+        "nameZh": "操陷蛛",
+        "spriteId": 918,
+        "level": 80,
+        "types": [
+          "虫"
+        ],
+        "ability": "不眠",
+        "note": "黏黏网降速+毒菱+丝线阱"
+      },
+      {
+        "nameZh": "赫拉克罗斯",
+        "spriteId": 214,
+        "level": 80,
+        "types": [
+          "虫",
+          "格斗"
+        ],
+        "ability": "虫之预感",
+        "note": "超级角击+岩石爆击"
+      },
+      {
+        "nameZh": "佛烈托斯",
+        "spriteId": 205,
+        "level": 80,
+        "types": [
+          "虫",
+          "钢"
+        ],
+        "ability": "结实",
+        "hazardTags": [
+          "结实"
+        ],
+        "note": "结实保命，4倍弱火"
+      },
+      {
+        "nameZh": "烈腿蝗",
+        "spriteId": 920,
+        "level": 80,
+        "types": [
+          "虫",
+          "恶"
+        ],
+        "ability": "虫之预感",
+        "note": "迎头一击+突袭+挑衅"
+      },
+      {
+        "nameZh": "滴蛛霸",
+        "spriteId": 752,
+        "level": 81,
+        "types": [
+          "水",
+          "虫"
+        ],
+        "ability": "水泡",
+        "note": "水泡特性令火伤减半且水招威力翻倍！用飞行/电/岩石克制"
+      },
+      {
+        "nameZh": "圈圈熊",
+        "spriteId": 217,
+        "level": 81,
+        "types": [
+          "一般"
+        ],
+        "ability": "毅力",
+        "teraType": "虫",
+        "isTeraAce": true,
+        "note": "太晶虫王牌，带十万马力+嬉闹+咬碎补盲，苍炎刃鬼/钢铠鸦稳吃"
+      }
     ]
   },
   {
@@ -97,15 +754,77 @@
     "title": "特别讲师 · 深钵道馆馆主(草)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "草系阵地队，王牌树才怪自带结实特性变太晶草，火/冰/毒/飞行轻松压制。",
+    "levelRange": "Lv.80–81",
+    "summary": "斗笠菇蘑菇孢子催眠+甜冷美后女王的威严封锁先制招，王牌结实太晶草树才怪带双刃头槌反扑火/飞。",
     "team": [
-      { "nameZh": "裙儿小姐", "level": 82, "types": ["草"], "ability": "我行我素", "note": "蝶舞强化" },
-      { "nameZh": "向日花怪", "level": 82, "types": ["草"], "ability": "叶绿素", "note": "高特攻草火覆盖" },
-      { "nameZh": "热带龙", "level": 82, "types": ["草", "飞行"], "ability": "收获", "note": "4倍弱冰" },
-      { "nameZh": "罗丝雷朵", "level": 82, "types": ["草", "毒"], "ability": "自然回复", "note": "污泥炸弹+能量球" },
-      { "nameZh": "兰螳花", "level": 82, "types": ["草"], "ability": "唱反调", "note": "飞叶风暴越打特攻越高" },
-      { "nameZh": "树才怪", "level": 83, "types": ["岩石"], "teraType": "草", "isTeraAce": true, "ability": "结实", "hazardTags": ["结实"], "note": "太晶草王牌，结实防一击秒杀且带双刃头槌" }
+      {
+        "nameZh": "斗笠菇",
+        "spriteId": 286,
+        "level": 80,
+        "types": [
+          "草",
+          "格斗"
+        ],
+        "ability": "孢子",
+        "note": "蘑菇孢子催眠+音速拳，赛富豪/厄诡椪完封"
+      },
+      {
+        "nameZh": "奥利瓦",
+        "spriteId": 930,
+        "level": 80,
+        "types": [
+          "草",
+          "一般"
+        ],
+        "ability": "掉出种子",
+        "note": "挨打自动铺青草场地，吸取力量降物攻回血"
+      },
+      {
+        "nameZh": "霸王花",
+        "spriteId": 45,
+        "level": 80,
+        "types": [
+          "草",
+          "毒"
+        ],
+        "ability": "孢子",
+        "note": "麻痹粉+污泥炸弹+月亮之力"
+      },
+      {
+        "nameZh": "甜冷美后",
+        "spriteId": 763,
+        "level": 80,
+        "types": [
+          "草"
+        ],
+        "ability": "女王的威严",
+        "note": "女王的威严封锁子弹拳等一切先制招，三旋击补盲"
+      },
+      {
+        "nameZh": "裙儿小姐",
+        "spriteId": 549,
+        "level": 80,
+        "types": [
+          "草"
+        ],
+        "ability": "我行我素",
+        "note": "蝶舞+花瓣舞强化"
+      },
+      {
+        "nameZh": "树才怪",
+        "spriteId": 185,
+        "level": 81,
+        "types": [
+          "岩石"
+        ],
+        "ability": "结实",
+        "teraType": "草",
+        "isTeraAce": true,
+        "hazardTags": [
+          "结实"
+        ],
+        "note": "太晶草王牌，结实防秒杀且带双刃头槌反击火/飞，钢系/毒系最稳"
+      }
     ]
   },
   {
@@ -115,15 +834,87 @@
     "title": "特别讲师 · 酿光道馆馆主(电)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "电系高干扰阵容，王牌太晶电梦妖魔具飘浮特性，实现零弱点电鬼！",
+    "levelRange": "Lv.80–81",
+    "summary": "高干扰电系队：顽皮雷弹雨天打雷+欺诈，电击魔兽电气引擎免电，王牌飘浮太晶电梦妖魔实现零弱点！",
     "team": [
-      { "nameZh": "大电海燕", "level": 82, "types": ["电", "飞行"], "ability": "蓄电", "hazardTags": ["避雷针/蓄电"], "note": "顺风+暴风" },
-      { "nameZh": "顽皮雷弹", "level": 82, "types": ["电"], "ability": "静电", "hazardTags": ["静电"], "note": "极速放电，静电反麻痹接触招" },
-      { "nameZh": "伦琴猫", "level": 82, "types": ["电"], "ability": "威吓", "hazardTags": ["威吓"], "note": "威吓降物攻" },
-      { "nameZh": "自爆磁怪", "level": 82, "types": ["电", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "结实+加农光炮，4倍弱地" },
-      { "nameZh": "电肚蛙", "level": 82, "types": ["电"], "ability": "电力转换", "note": "挨打充电翻倍电系伤害" },
-      { "nameZh": "梦妖魔", "level": 83, "types": ["幽灵"], "teraType": "电", "isTeraAce": true, "ability": "飘浮", "hazardTags": ["飘浮"], "note": "太晶电+飘浮=零弱点！勿用地面打它，用高特攻强拆" }
+      {
+        "nameZh": "大电海燕",
+        "spriteId": 941,
+        "level": 80,
+        "types": [
+          "电",
+          "飞行"
+        ],
+        "ability": "风力发电",
+        "hazardTags": [
+          "空间/控速"
+        ],
+        "note": "顺风+暴风+放电"
+      },
+      {
+        "nameZh": "顽皮雷弹",
+        "spriteId": 101,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "静电",
+        "hazardTags": [
+          "静电"
+        ],
+        "note": "欺诈反制物攻手，求雨+打雷+电气场地"
+      },
+      {
+        "nameZh": "电肚蛙",
+        "spriteId": 939,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "电力转换",
+        "note": "挨打充电翻倍电伤，酸液炸弹+水之波动"
+      },
+      {
+        "nameZh": "伦琴猫",
+        "spriteId": 405,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "威吓降物攻+冰冻牙补盲"
+      },
+      {
+        "nameZh": "电击魔兽",
+        "spriteId": 466,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "电气引擎",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "电气引擎免电，冰冻拳抓地面系"
+      },
+      {
+        "nameZh": "梦妖魔",
+        "spriteId": 429,
+        "level": 81,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "飘浮",
+        "teraType": "电",
+        "isTeraAce": true,
+        "hazardTags": [
+          "飘浮"
+        ],
+        "note": "太晶电+飘浮=零弱点！地面招0×无效，直接用高特攻1×本系强拆"
+      }
     ]
   },
   {
@@ -133,15 +924,77 @@
     "title": "特别讲师 · 玻瓶道馆馆主(水)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "大嘴鸥降雨水系速攻队，密勒顿与碧草厄诡椪可全程碾压。",
+    "levelRange": "Lv.80–81",
+    "summary": "大嘴鸥降雨水系猛攻队，无蓄电/储水干扰，密勒顿与碧草/水井厄诡椪全程克制。",
     "team": [
-      { "nameZh": "大嘴鸥", "level": 82, "types": ["水", "飞行"], "ability": "降雨", "hazardTags": ["天气手"], "note": "开局降雨，4倍弱电" },
-      { "nameZh": "三海地鼠", "level": 82, "types": ["水"], "ability": "黏滑", "note": "三连钻" },
-      { "nameZh": "轻身鳕", "level": 82, "types": ["水", "超能"], "ability": "锋锐", "note": "切肉强化" },
-      { "nameZh": "吃吼霸", "level": 82, "types": ["水"], "ability": "纯朴", "note": "高HP重装物理盾" },
-      { "nameZh": "刺龙王", "level": 82, "types": ["水", "龙"], "ability": "悠游自如", "note": "雨天翻倍速度" },
-      { "nameZh": "好胜毛蟹", "level": 83, "types": ["格斗", "冰"], "teraType": "水", "isTeraAce": true, "ability": "铁拳", "note": "太晶水王牌，电/草克制" }
+      {
+        "nameZh": "大嘴鸥",
+        "spriteId": 279,
+        "level": 80,
+        "types": [
+          "水",
+          "飞行"
+        ],
+        "ability": "降雨",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "开局降雨+必中暴风/暴风雪，4倍弱电"
+      },
+      {
+        "nameZh": "轻身鳕",
+        "spriteId": 976,
+        "level": 80,
+        "types": [
+          "水",
+          "超能"
+        ],
+        "ability": "破格",
+        "note": "破格水流喷射+精神利刃"
+      },
+      {
+        "nameZh": "大力鳄",
+        "spriteId": 160,
+        "level": 80,
+        "types": [
+          "水"
+        ],
+        "ability": "强行",
+        "note": "强行水流裂破+冰冻拳+地震"
+      },
+      {
+        "nameZh": "三海地鼠",
+        "spriteId": 961,
+        "level": 80,
+        "types": [
+          "水"
+        ],
+        "ability": "黏滑",
+        "note": "三连钻+突袭"
+      },
+      {
+        "nameZh": "钢炮臂虾",
+        "spriteId": 693,
+        "level": 80,
+        "types": [
+          "水"
+        ],
+        "ability": "超级发射器",
+        "note": "波动招式威力×1.5（水之波动/恶之波动/波导弹）"
+      },
+      {
+        "nameZh": "好胜毛蟹",
+        "spriteId": 740,
+        "level": 81,
+        "types": [
+          "格斗",
+          "冰"
+        ],
+        "ability": "铁拳",
+        "teraType": "水",
+        "isTeraAce": true,
+        "note": "太晶水王牌，蟹钳锤+冰锤+近身战，密勒顿/铁臂膀瞬秒"
+      }
     ]
   },
   {
@@ -151,15 +1004,80 @@
     "title": "特别讲师 · 锦汇馆主 & 四天王(普/飞)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "一般与飞行复合精锐队，土龙节节麻痹干扰，王牌太晶一般姆克鹰硬撑爆发惊人。",
+    "levelRange": "Lv.82–83",
+    "summary": "一般与飞行混编队：双威吓（肯泰罗+姆克鹰），缠红鹤胆量格斗招可打穿幽灵系，铁臂膀与闪光钢铠鸦优势巨大。",
     "team": [
-      { "nameZh": "树枕尾熊", "level": 83, "types": ["一般"], "ability": "绝对睡眠", "note": "免疫异常状态，突袭偷血" },
-      { "nameZh": "土龙节节", "level": 83, "types": ["一般"], "ability": "天恩", "note": "大蛇瞪眼+头槌害怕连控" },
-      { "nameZh": "勇士雄鹰", "level": 83, "types": ["一般", "飞行"], "ability": "强行", "note": "勇鸟猛攻高伤" },
-      { "nameZh": "缠红鹤", "level": 83, "types": ["飞行", "格斗"], "ability": "胆量", "note": "胆量格斗招可打中幽灵系！" },
-      { "nameZh": "七夕青鸟", "level": 83, "types": ["龙", "飞行"], "ability": "自然回复", "note": "月亮之力+喷射火焰" },
-      { "nameZh": "姆克鹰", "level": 84, "types": ["一般", "飞行"], "teraType": "一般", "isTeraAce": true, "ability": "威吓", "hazardTags": ["威吓"], "note": "太晶一般王牌，铁臂膀/钢铠鸦/赛富豪完封" }
+      {
+        "nameZh": "飘香豚",
+        "spriteId": 916,
+        "level": 82,
+        "types": [
+          "一般"
+        ],
+        "ability": "贪吃鬼",
+        "note": "泰山压顶麻痹+嬉闹+铁头"
+      },
+      {
+        "nameZh": "肯泰罗",
+        "spriteId": 128,
+        "level": 82,
+        "types": [
+          "一般"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "威吓+怒牛+地震+尖石攻击"
+      },
+      {
+        "nameZh": "土龙节节",
+        "spriteId": 982,
+        "level": 82,
+        "types": [
+          "一般"
+        ],
+        "ability": "天恩",
+        "note": "大蛇瞪眼麻痹+直冲钻"
+      },
+      {
+        "nameZh": "七夕青鸟",
+        "spriteId": 334,
+        "level": 82,
+        "types": [
+          "龙",
+          "飞行"
+        ],
+        "ability": "自然回复",
+        "note": "月亮之力+喷射火焰+冰冻光束"
+      },
+      {
+        "nameZh": "缠红鹤",
+        "spriteId": 973,
+        "level": 82,
+        "types": [
+          "飞行",
+          "格斗"
+        ],
+        "ability": "胆量",
+        "note": "胆量特性近身战可命中幽灵系！切勿盲上幽灵挡格斗"
+      },
+      {
+        "nameZh": "姆克鹰",
+        "spriteId": 398,
+        "level": 83,
+        "types": [
+          "一般",
+          "飞行"
+        ],
+        "ability": "威吓",
+        "teraType": "一般",
+        "isTeraAce": true,
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "太晶一般王牌，硬撑+勇鸟猛攻+近身战，闪光钢铠鸦/铁臂膀完克"
+      }
     ]
   },
   {
@@ -169,15 +1087,78 @@
     "title": "特别讲师 · 冰柜道馆馆主(幽灵)",
     "category": "special_coach",
     "battleFormat": "doubles",
-    "levelRange": "Lv.82–83",
-    "summary": "灵魂说唱幽灵双打！谜拟丘画皮+水晶灯火灵引火，一击流武道熊师与赛富豪优势极大。",
+    "levelRange": "Lv.80–81",
+    "summary": "特别讲师中唯一的双打馆主！诅咒娃娃冰冻之风控速+谜拟丘画皮+泥偶巨人无防守爆裂拳，一击流武道熊师与赛富豪领衔速推。",
     "team": [
-      { "nameZh": "诅咒娃娃", "level": 82, "types": ["幽灵"], "ability": "察觉", "hazardTags": ["空间/控速"], "note": "冰冻之风控速+突袭" },
-      { "nameZh": "谜拟丘", "level": 82, "types": ["幽灵", "妖精"], "ability": "画皮", "note": "画皮免首击伤害" },
-      { "nameZh": "墓扬犬", "level": 82, "types": ["幽灵"], "ability": "毛皮大衣", "note": "队友倒地越多扫墓威力越高" },
-      { "nameZh": "水晶灯火灵", "level": 82, "types": ["幽灵", "火"], "ability": "引火", "hazardTags": ["引火"], "note": "特攻极高，引火免火" },
-      { "nameZh": "黑夜魔灵", "level": 82, "types": ["幽灵"], "ability": "压迫感", "note": "鬼火干扰物攻手" },
-      { "nameZh": "颤弦蝾螈", "level": 83, "types": ["电", "毒"], "teraType": "幽灵", "isTeraAce": true, "ability": "庞克摇滚", "note": "太晶幽灵王牌，破音AOE" }
+      {
+        "nameZh": "诅咒娃娃",
+        "spriteId": 354,
+        "level": 80,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "不眠",
+        "hazardTags": [
+          "空间/控速"
+        ],
+        "note": "冰冻之风AOE降速+突袭+影子偷袭"
+      },
+      {
+        "nameZh": "谜拟丘",
+        "spriteId": 778,
+        "level": 80,
+        "types": [
+          "幽灵",
+          "妖精"
+        ],
+        "ability": "画皮",
+        "note": "画皮免首击直伤，剑舞+嬉闹"
+      },
+      {
+        "nameZh": "泥偶巨人",
+        "spriteId": 623,
+        "level": 80,
+        "types": [
+          "地面",
+          "幽灵"
+        ],
+        "ability": "无防守",
+        "note": "无防守100%必中爆裂拳混乱！优先先手秒杀"
+      },
+      {
+        "nameZh": "花岩怪",
+        "spriteId": 442,
+        "level": 80,
+        "types": [
+          "幽灵",
+          "恶"
+        ],
+        "ability": "压迫感",
+        "note": "仅弱妖精，鬼火+突袭+分担痛楚"
+      },
+      {
+        "nameZh": "墓扬犬",
+        "spriteId": 972,
+        "level": 80,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "拨沙",
+        "note": "潜灵奇袭+嬉闹+咬碎"
+      },
+      {
+        "nameZh": "颤弦蝾螈",
+        "spriteId": 10184,
+        "level": 81,
+        "types": [
+          "电",
+          "毒"
+        ],
+        "ability": "庞克摇滚",
+        "teraType": "幽灵",
+        "isTeraAce": true,
+        "note": "太晶幽灵王牌，庞克摇滚破音+爆音波双AOE，一击流武道熊师一拳秒"
+      }
     ]
   },
   {
@@ -187,15 +1168,75 @@
     "title": "特别讲师 · 焙固道馆馆主(超能)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "精神场地超能特攻队，赛富豪与一击流武道熊师（注意避开妖精王牌）可轮转击破。",
+    "levelRange": "Lv.80–81",
+    "summary": "奇麒麟铺精神场地+广域战力且尾甲封锁先制招，超能艳鸵流光冲激降特防，赛富豪与一击流武道熊师轮转横扫。",
     "team": [
-      { "nameZh": "爱管侍", "level": 82, "types": ["超能", "一般"], "ability": "精神制造者", "note": "铺精神场地防先制并增伤超能" },
-      { "nameZh": "奇麒麟", "level": 82, "types": ["一般", "超能"], "ability": "反刍", "note": "双墙辅助" },
-      { "nameZh": "沙奈朵", "level": 82, "types": ["超能", "妖精"], "ability": "同步", "note": "月亮之力反抓恶系" },
-      { "nameZh": "艾路雷朵", "level": 82, "types": ["超能", "格斗"], "ability": "锋锐", "note": "圣剑+精神利刃高物攻" },
-      { "nameZh": "超能艳鸵", "level": 82, "types": ["超能"], "ability": "加速", "note": "流光冲激降2级特防" },
-      { "nameZh": "花洁夫人", "level": 83, "types": ["妖精"], "teraType": "超能", "isTeraAce": true, "ability": "共生", "note": "太晶超能王牌，赛富豪淘金潮/暗影球通吃" }
+      {
+        "nameZh": "奇麒麟",
+        "spriteId": 981,
+        "level": 80,
+        "types": [
+          "一般",
+          "超能"
+        ],
+        "ability": "尾甲",
+        "note": "尾甲封锁先制招，开启精神场地+广域战力"
+      },
+      {
+        "nameZh": "沙奈朵",
+        "spriteId": 282,
+        "level": 80,
+        "types": [
+          "超能",
+          "妖精"
+        ],
+        "ability": "同步",
+        "note": "广域战力+魔法闪耀+魔法火焰"
+      },
+      {
+        "nameZh": "超能艳鸵",
+        "spriteId": 956,
+        "level": 80,
+        "types": [
+          "超能"
+        ],
+        "ability": "跟风",
+        "note": "流光冲激必降2级特防，跟风复制我方能力提升！"
+      },
+      {
+        "nameZh": "艾路雷朵",
+        "spriteId": 475,
+        "level": 80,
+        "types": [
+          "超能",
+          "格斗"
+        ],
+        "ability": "不屈之心",
+        "note": "精神利刃+近身战+叶刃"
+      },
+      {
+        "nameZh": "妖火红狐",
+        "spriteId": 655,
+        "level": 80,
+        "types": [
+          "火",
+          "超能"
+        ],
+        "ability": "猛火",
+        "note": "喷射火焰+热沙大地反抓钢系"
+      },
+      {
+        "nameZh": "花洁夫人",
+        "spriteId": 671,
+        "level": 81,
+        "types": [
+          "妖精"
+        ],
+        "ability": "花幕",
+        "teraType": "超能",
+        "isTeraAce": true,
+        "note": "太晶超能王牌，高特防冥想+月亮之力，赛富豪淘金潮/暗影球通吃"
+      }
     ]
   },
   {
@@ -205,15 +1246,78 @@
     "title": "特别讲师 · 霜抹山道馆馆主(冰)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "阿罗拉九尾降雪极光幕开局，苍炎刃鬼、巨钳螳螂、赛富豪、铁臂膀全面克制。",
+    "levelRange": "Lv.80–81",
+    "summary": "阿罗拉九尾降雪+极光幕减伤开局，冷冻干燥反制水系，苍炎刃鬼、红莲铠骑、赛富豪、铁臂膀全面碾压。",
     "team": [
-      { "nameZh": "九尾(阿罗拉)", "level": 82, "types": ["冰", "妖精"], "ability": "降雪", "hazardTags": ["天气手"], "note": "出场下雪并开极光幕减伤" },
-      { "nameZh": "浩大鲸", "level": 82, "types": ["冰"], "ability": "拨雪", "note": "雪天翻倍速度" },
-      { "nameZh": "冻原熊", "level": 82, "types": ["冰"], "ability": "拨雪", "note": "水流裂破+冰柱坠击" },
-      { "nameZh": "玛狃拉", "level": 82, "types": ["恶", "冰"], "ability": "压迫感", "note": "4倍弱格斗，高速拍落" },
-      { "nameZh": "几何雪花", "level": 82, "types": ["冰"], "ability": "飘浮", "hazardTags": ["飘浮"], "note": "高特防，飘浮免地" },
-      { "nameZh": "七夕青鸟", "level": 83, "types": ["龙", "飞行"], "teraType": "冰", "isTeraAce": true, "ability": "自然回复", "note": "太晶冰王牌，钢/火/格斗/岩石克制" }
+      {
+        "nameZh": "九尾(阿罗拉的样子)",
+        "spriteId": 10104,
+        "level": 80,
+        "types": [
+          "冰",
+          "妖精"
+        ],
+        "ability": "降雪",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "出场降雪开极光幕，冷冻干燥2倍克水系！"
+      },
+      {
+        "nameZh": "冻原熊",
+        "spriteId": 614,
+        "level": 80,
+        "types": [
+          "冰"
+        ],
+        "ability": "雪隐",
+        "note": "冰柱坠击+地震+水流喷射"
+      },
+      {
+        "nameZh": "雪绒蛾",
+        "spriteId": 873,
+        "level": 80,
+        "types": [
+          "冰",
+          "虫"
+        ],
+        "ability": "鳞粉",
+        "note": "4倍弱火/岩石，蝶舞+暴风雪"
+      },
+      {
+        "nameZh": "浩大鲸",
+        "spriteId": 975,
+        "level": 80,
+        "types": [
+          "冰"
+        ],
+        "ability": "厚脂肪",
+        "note": "厚脂肪减半火/冰伤，冰旋+地震+水流裂破"
+      },
+      {
+        "nameZh": "玛狃拉",
+        "spriteId": 461,
+        "level": 80,
+        "types": [
+          "恶",
+          "冰"
+        ],
+        "ability": "压迫感",
+        "note": "4倍弱格斗，高速冰柱坠击+暗袭要害"
+      },
+      {
+        "nameZh": "七夕青鸟",
+        "spriteId": 334,
+        "level": 81,
+        "types": [
+          "龙",
+          "飞行"
+        ],
+        "ability": "自然回复",
+        "teraType": "冰",
+        "isTeraAce": true,
+        "note": "太晶冰王牌，冰冻光束+月亮之力+暴风，钢/火/格斗/岩石稳解"
+      }
     ]
   },
   {
@@ -223,15 +1327,84 @@
     "title": "特别讲师 · 帕底亚四天王(地面)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "双储水（土王/沼王）封锁水系打手，重泥挽马持久力禁鼠数儿，碧草厄诡椪与戟脊龙最佳！",
+    "levelRange": "Lv.82–83",
+    "summary": "沙暴地面队：顿甲结实，王牌太晶地面土王具储水特性免水，戟脊龙与厄诡椪(碧草/水井)推队最快。",
     "team": [
-      { "nameZh": "三地鼠", "level": 83, "types": ["地面"], "ability": "沙穴", "note": "高速地震+突袭" },
-      { "nameZh": "鲶鱼王", "level": 83, "types": ["水", "地面"], "ability": "迟钝", "note": "4倍弱草" },
-      { "nameZh": "沼王", "level": 83, "types": ["水", "地面"], "ability": "储水", "hazardTags": ["储水/引水"], "note": "储水免水，4倍弱草" },
-      { "nameZh": "顿甲", "level": 83, "types": ["地面"], "ability": "结实", "hazardTags": ["结实"], "note": "结实保命+冰砾先制" },
-      { "nameZh": "重泥挽马", "level": 83, "types": ["地面"], "ability": "持久力", "hazardTags": ["持久力"], "note": "持久力越打物防越高" },
-      { "nameZh": "土王", "level": 84, "types": ["毒", "地面"], "teraType": "地面", "isTeraAce": true, "ability": "储水", "hazardTags": ["储水/引水"], "note": "太晶地面王牌，储水免水，用冰/草强杀" }
+      {
+        "nameZh": "三地鼠",
+        "spriteId": 51,
+        "level": 82,
+        "types": [
+          "地面"
+        ],
+        "ability": "沙隐",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "高速沙暴+地震+突袭"
+      },
+      {
+        "nameZh": "鲶鱼王",
+        "spriteId": 340,
+        "level": 82,
+        "types": [
+          "水",
+          "地面"
+        ],
+        "ability": "迟钝",
+        "note": "4倍弱草，隐形岩+冰冻光束"
+      },
+      {
+        "nameZh": "喷火驼",
+        "spriteId": 323,
+        "level": 82,
+        "types": [
+          "火",
+          "地面"
+        ],
+        "ability": "熔岩铠甲",
+        "note": "4倍弱水，哈欠催眠+喷烟反烧草/冰系"
+      },
+      {
+        "nameZh": "土台龟",
+        "spriteId": 389,
+        "level": 82,
+        "types": [
+          "草",
+          "地面"
+        ],
+        "ability": "硬壳盔甲",
+        "note": "4倍弱冰，地震+种子炸弹+铁头"
+      },
+      {
+        "nameZh": "顿甲",
+        "spriteId": 232,
+        "level": 82,
+        "types": [
+          "地面"
+        ],
+        "ability": "结实",
+        "hazardTags": [
+          "结实"
+        ],
+        "note": "结实保命+地震+尖石攻击"
+      },
+      {
+        "nameZh": "土王",
+        "spriteId": 980,
+        "level": 83,
+        "types": [
+          "毒",
+          "地面"
+        ],
+        "ability": "储水",
+        "teraType": "地面",
+        "isTeraAce": true,
+        "hazardTags": [
+          "储水/引水"
+        ],
+        "note": "太晶地面王牌，储水免水！用戟脊龙/铁头壳/碧草厄诡椪击杀"
+      }
     ]
   },
   {
@@ -241,15 +1414,85 @@
     "title": "特别讲师 · 帕底亚四天王(钢)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "多结实重装钢队，苍炎刃鬼与红莲铠骑双引火火系平推全场（注意青铜钟飘浮与大王铜象地面招）。",
+    "levelRange": "Lv.82–83",
+    "summary": "重装多结实钢队：护城龙结实+金属爆炸反伤，青铜钟飘浮免地，王牌破格巨锻匠无视引火特性！",
     "team": [
-      { "nameZh": "大王铜象", "level": 83, "types": ["钢"], "ability": "强行", "note": "高HP带十万马力" },
-      { "nameZh": "护城龙", "level": 83, "types": ["岩石", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "4倍弱格斗与地面，结实金属爆炸小心反伤！" },
-      { "nameZh": "青铜钟", "level": 83, "types": ["钢", "超能"], "ability": "飘浮", "hazardTags": ["飘浮"], "note": "飘浮免地，火/鬼/恶克制" },
-      { "nameZh": "钢铠鸦", "level": 83, "types": ["飞行", "钢"], "ability": "压迫感", "note": "铁壁扑击" },
-      { "nameZh": "自爆磁怪", "level": 83, "types": ["电", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "结实放电" },
-      { "nameZh": "巨锻匠", "level": 84, "types": ["妖精", "钢"], "teraType": "钢", "isTeraAce": true, "ability": "破格", "note": "破格无视引火！巨力锤威力160" }
+      {
+        "nameZh": "大王铜象",
+        "spriteId": 879,
+        "level": 82,
+        "types": [
+          "钢"
+        ],
+        "ability": "强行",
+        "note": "隐形岩+十万马力+重磅冲撞"
+      },
+      {
+        "nameZh": "护城龙",
+        "spriteId": 411,
+        "level": 82,
+        "types": [
+          "岩石",
+          "钢"
+        ],
+        "ability": "结实",
+        "hazardTags": [
+          "结实"
+        ],
+        "note": "结实+金属爆炸1.5倍反伤秒人！先蹭破结实再斩杀"
+      },
+      {
+        "nameZh": "青铜钟",
+        "spriteId": 437,
+        "level": 82,
+        "types": [
+          "钢",
+          "超能"
+        ],
+        "ability": "飘浮",
+        "hazardTags": [
+          "飘浮"
+        ],
+        "note": "飘浮免地，用火/幽灵/恶系击破"
+      },
+      {
+        "nameZh": "自爆磁怪",
+        "spriteId": 462,
+        "level": 82,
+        "types": [
+          "电",
+          "钢"
+        ],
+        "ability": "结实",
+        "hazardTags": [
+          "结实"
+        ],
+        "note": "4倍弱地，结实+光墙+放电"
+      },
+      {
+        "nameZh": "钢铠鸦",
+        "spriteId": 823,
+        "level": 82,
+        "types": [
+          "飞行",
+          "钢"
+        ],
+        "ability": "压迫感",
+        "note": "铁壁+扑击"
+      },
+      {
+        "nameZh": "巨锻匠",
+        "spriteId": 959,
+        "level": 83,
+        "types": [
+          "妖精",
+          "钢"
+        ],
+        "ability": "破格",
+        "teraType": "钢",
+        "isTeraAce": true,
+        "note": "太晶钢王牌，巨力锤威力160，火系/地面系一击带走"
+      }
     ]
   },
   {
@@ -259,15 +1502,79 @@
     "title": "特别讲师 · 帕底亚四天王(龙)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "纯正高攻龙系军团，振翼发、闪光玛力露丽（免疫龙系！）与戟脊龙完美收割。",
+    "levelRange": "Lv.82–83",
+    "summary": "高爆发纯龙军团：铝钢龙隐形岩，双斧战龙破格铁头，振翼发、闪光玛力露丽与戟脊龙全程优势。",
     "team": [
-      { "nameZh": "音波龙", "level": 83, "types": ["飞行", "龙"], "ability": "穿透", "note": "4倍弱冰，高速暴风" },
-      { "nameZh": "毒藻龙", "level": 83, "types": ["毒", "龙"], "ability": "适应力", "note": "污泥波反制纯妖精，但打振翼发仅1倍" },
-      { "nameZh": "丰蜜龙", "level": 83, "types": ["草", "龙"], "ability": "厚脂肪", "note": "高耐久寄生种子" },
-      { "nameZh": "双斧战龙", "level": 83, "types": ["龙"], "ability": "破格", "note": "带铁头补盲" },
-      { "nameZh": "暴飞龙", "level": 83, "types": ["龙", "飞行"], "ability": "威吓", "hazardTags": ["威吓"], "note": "4倍弱冰" },
-      { "nameZh": "戟脊龙", "level": 84, "types": ["龙", "冰"], "teraType": "龙", "isTeraAce": true, "ability": "热交换", "note": "太晶龙王牌，妖精系免疫其巨剑突击直接反杀" }
+      {
+        "nameZh": "铝钢龙",
+        "spriteId": 884,
+        "level": 82,
+        "types": [
+          "钢",
+          "龙"
+        ],
+        "ability": "坚毅",
+        "note": "首发撒隐形岩+流星群+十万伏特"
+      },
+      {
+        "nameZh": "音波龙",
+        "spriteId": 715,
+        "level": 82,
+        "types": [
+          "飞行",
+          "龙"
+        ],
+        "ability": "穿透",
+        "note": "穿透无视光墙，愤怒门牙折半HP+爆音波"
+      },
+      {
+        "nameZh": "双斧战龙",
+        "spriteId": 612,
+        "level": 82,
+        "types": [
+          "龙"
+        ],
+        "ability": "破格",
+        "note": "广域破坏+铁头反抓妖精"
+      },
+      {
+        "nameZh": "毒藻龙",
+        "spriteId": 691,
+        "level": 82,
+        "types": [
+          "毒",
+          "龙"
+        ],
+        "ability": "毒刺",
+        "hazardTags": [
+          "粗糙皮肤/铁刺"
+        ],
+        "note": "污泥炸弹克纯妖精，但打振翼发仅1倍"
+      },
+      {
+        "nameZh": "快龙",
+        "spriteId": 149,
+        "level": 82,
+        "types": [
+          "龙",
+          "飞行"
+        ],
+        "ability": "精神力",
+        "note": "4倍弱冰，神速+地震"
+      },
+      {
+        "nameZh": "戟脊龙",
+        "spriteId": 998,
+        "level": 83,
+        "types": [
+          "龙",
+          "冰"
+        ],
+        "ability": "热交换",
+        "teraType": "龙",
+        "isTeraAce": true,
+        "note": "太晶龙王牌，热交换吃火加攻！带铁头+地震，玛力露丽/铁臂膀稳吃"
+      }
     ]
   },
   {
@@ -278,32 +1585,347 @@
     "category": "special_coach",
     "battleFormat": "singles",
     "levelRange": "Lv.84–85",
-    "summary": "蓝盘重排后真本事阵容！晶光花改打首发撒毒钉，压轴大将换为太晶飞行/恶仆刀将军！",
+    "summary": "蓝盘重排完全体！晶光花改任首发撒毒钉，布里卡隆防弹免球弹招，压轴大将仆刀将军开太晶飞行免地！",
     "team": [
-      { "nameZh": "晶光花", "level": 84, "types": ["岩石", "毒"], "ability": "毒满地", "note": "改任首发！受物理攻击自动铺满毒菱" },
-      { "nameZh": "超能艳鸵", "level": 84, "types": ["超能"], "ability": "加速", "note": "流光冲激+冥想" },
-      { "nameZh": "雪妖女", "level": 84, "types": ["冰", "幽灵"], "ability": "雪隐", "note": "鬼火+暴风雪" },
-      { "nameZh": "坐骑山羊", "level": 84, "types": ["草"], "ability": "食草", "hazardTags": ["食草"], "note": "食草免草" },
-      { "nameZh": "冰岩怪", "level": 84, "types": ["冰"], "ability": "结实", "hazardTags": ["结实"], "note": "结实+扑击" },
-      { "nameZh": "仆刀将军", "level": 85, "types": ["恶", "钢"], "teraType": "飞行", "isTeraAce": true, "ability": "大将", "note": "压轴大将+50%全伤且开太晶飞行免地！用密勒顿直接秒" }
+      {
+        "nameZh": "晶光花",
+        "spriteId": 970,
+        "level": 84,
+        "types": [
+          "岩石",
+          "毒"
+        ],
+        "ability": "毒满地",
+        "note": "首发！务必用赛富豪/铁头壳等特攻招秒杀，物理攻击会触发满地毒菱"
+      },
+      {
+        "nameZh": "超能艳鸵",
+        "spriteId": 956,
+        "level": 84,
+        "types": [
+          "超能"
+        ],
+        "ability": "跟风",
+        "note": "流光冲激降2级特防+守住"
+      },
+      {
+        "nameZh": "布里卡隆",
+        "spriteId": 652,
+        "level": 84,
+        "types": [
+          "草",
+          "格斗"
+        ],
+        "ability": "防弹",
+        "note": "防弹免疫暗影球/酸液炸弹/污泥炸弹！用火/超能/飞行/妖精打"
+      },
+      {
+        "nameZh": "冰岩怪",
+        "spriteId": 713,
+        "level": 84,
+        "types": [
+          "冰"
+        ],
+        "ability": "我行我素",
+        "note": "极高物防但特防仅46，特攻手一发秒"
+      },
+      {
+        "nameZh": "多龙巴鲁托",
+        "spriteId": 887,
+        "level": 84,
+        "types": [
+          "龙",
+          "幽灵"
+        ],
+        "ability": "恒净之躯",
+        "note": "142极速龙箭+突袭+暗影球"
+      },
+      {
+        "nameZh": "仆刀将军",
+        "spriteId": 983,
+        "level": 85,
+        "types": [
+          "恶",
+          "钢"
+        ],
+        "ability": "大将",
+        "teraType": "飞行",
+        "isTeraAce": true,
+        "note": "压轴大将+50%全伤且开太晶飞行免地面/格斗弱点！密勒顿闪电猛冲一招秒"
+      }
     ]
   },
   {
     "id": "sc-clavell",
-    "nameZh": "克拉韦尔",
+    "nameZh": "克拉韦尔(选水主·假面喵线)",
     "pinyinInitials": "klwe",
-    "title": "特别讲师 · 葡萄学院校长",
+    "title": "特别讲师 · 学园校长(主角选润水鸭线)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "均衡联防学院队，注意败露球菇蘑菇孢子催眠与双威吓轮转。",
+    "levelRange": "Lv.80–81",
+    "summary": "智挥猩戏法空间+欺诈开局，暴雪王极光幕，怖思壶破壳，压轴太晶草魔幻假面喵。",
     "team": [
-      { "nameZh": "智挥猩", "level": 83, "types": ["一般", "超能"], "ability": "精神力", "note": "哈欠+反射壁" },
-      { "nameZh": "暴雪王", "level": 83, "types": ["草", "冰"], "ability": "降雪", "hazardTags": ["天气手"], "note": "4倍弱火" },
-      { "nameZh": "败露球菇", "level": 83, "types": ["草", "毒"], "ability": "再生力", "note": "蘑菇孢子100%催眠！赛富豪/厄诡椪完克" },
-      { "nameZh": "暴鲤龙", "level": 83, "types": ["水", "飞行"], "ability": "威吓", "hazardTags": ["威吓"], "note": "4倍弱电" },
-      { "nameZh": "风速狗", "level": 83, "types": ["火"], "ability": "威吓", "hazardTags": ["威吓"], "note": "神速+闪焰冲锋" },
-      { "nameZh": "魔幻假面喵", "level": 84, "types": ["草", "恶"], "teraType": "草", "isTeraAce": true, "ability": "变幻自在", "note": "千变万花必中暴击，苍炎刃鬼/红莲铠骑完封" }
+      {
+        "nameZh": "智挥猩",
+        "spriteId": 765,
+        "level": 80,
+        "types": [
+          "一般",
+          "超能"
+        ],
+        "ability": "精神力",
+        "hazardTags": [
+          "戏法空间"
+        ],
+        "note": "戏法空间+欺诈！一击流武道熊师首回合秒杀最稳"
+      },
+      {
+        "nameZh": "暴雪王",
+        "spriteId": 460,
+        "level": 80,
+        "types": [
+          "草",
+          "冰"
+        ],
+        "ability": "降雪",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "4倍弱火，出场下雪开极光幕"
+      },
+      {
+        "nameZh": "怖思壶",
+        "spriteId": 855,
+        "level": 80,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "碎裂铠甲",
+        "note": "破壳强化+吸取力量回血"
+      },
+      {
+        "nameZh": "暴鲤龙",
+        "spriteId": 130,
+        "level": 80,
+        "types": [
+          "水",
+          "飞行"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "4倍弱电，龙之舞+攀瀑"
+      },
+      {
+        "nameZh": "黑鲁加",
+        "spriteId": 229,
+        "level": 80,
+        "types": [
+          "恶",
+          "火"
+        ],
+        "ability": "引火",
+        "hazardTags": [
+          "引火"
+        ],
+        "note": "引火免火，突袭+大字爆炎"
+      },
+      {
+        "nameZh": "魔幻假面喵",
+        "spriteId": 908,
+        "level": 81,
+        "types": [
+          "草",
+          "恶"
+        ],
+        "ability": "茂盛",
+        "teraType": "草",
+        "isTeraAce": true,
+        "note": "太晶草王牌，千变万花必中暴击，苍炎刃鬼/红莲铠骑完封"
+      }
+    ]
+  },
+  {
+    "id": "sc-clavell-skele",
+    "nameZh": "克拉韦尔(选草主·巨声鳄线)",
+    "pinyinInitials": "klwe",
+    "title": "特别讲师 · 学园校长(主角选新叶喵线)",
+    "category": "special_coach",
+    "battleFormat": "singles",
+    "levelRange": "Lv.80–81",
+    "summary": "智挥猩戏法空间+败露球菇蘑菇孢子双控场，压轴太晶火骨纹巨声鳄闪焰高歌滚雪球。",
+    "team": [
+      {
+        "nameZh": "智挥猩",
+        "spriteId": 765,
+        "level": 80,
+        "types": [
+          "一般",
+          "超能"
+        ],
+        "ability": "精神力",
+        "hazardTags": [
+          "戏法空间"
+        ],
+        "note": "戏法空间+欺诈"
+      },
+      {
+        "nameZh": "暴雪王",
+        "spriteId": 460,
+        "level": 80,
+        "types": [
+          "草",
+          "冰"
+        ],
+        "ability": "降雪",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "4倍弱火，极光幕减伤"
+      },
+      {
+        "nameZh": "怖思壶",
+        "spriteId": 855,
+        "level": 80,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "碎裂铠甲",
+        "note": "破壳+暗影球"
+      },
+      {
+        "nameZh": "败露球菇",
+        "spriteId": 591,
+        "level": 80,
+        "types": [
+          "草",
+          "毒"
+        ],
+        "ability": "孢子",
+        "hazardTags": [
+          "粗糙皮肤/铁刺"
+        ],
+        "note": "蘑菇孢子催眠+接触触发孢子异常"
+      },
+      {
+        "nameZh": "暴鲤龙",
+        "spriteId": 130,
+        "level": 80,
+        "types": [
+          "水",
+          "飞行"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "4倍弱电，威吓轮转"
+      },
+      {
+        "nameZh": "骨纹巨声鳄",
+        "spriteId": 911,
+        "level": 81,
+        "types": [
+          "火",
+          "幽灵"
+        ],
+        "ability": "猛火",
+        "teraType": "火",
+        "isTeraAce": true,
+        "note": "太晶火王牌，闪焰高歌每发+1特攻，水露露/最强烈咬陆鲨克制"
+      }
+    ]
+  },
+  {
+    "id": "sc-clavell-quaq",
+    "nameZh": "克拉韦尔(选火主·浪舞鸭线)",
+    "pinyinInitials": "klwe",
+    "title": "特别讲师 · 学园校长(主角选呆火鳄线)",
+    "category": "special_coach",
+    "battleFormat": "singles",
+    "levelRange": "Lv.80–81",
+    "summary": "智挥猩戏法空间+黑鲁加引火+败露球菇催眠，压轴太晶水狂欢浪舞鸭流水旋舞提速。",
+    "team": [
+      {
+        "nameZh": "智挥猩",
+        "spriteId": 765,
+        "level": 80,
+        "types": [
+          "一般",
+          "超能"
+        ],
+        "ability": "精神力",
+        "hazardTags": [
+          "戏法空间"
+        ],
+        "note": "戏法空间+欺诈"
+      },
+      {
+        "nameZh": "暴雪王",
+        "spriteId": 460,
+        "level": 80,
+        "types": [
+          "草",
+          "冰"
+        ],
+        "ability": "降雪",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "4倍弱火，极光幕减伤"
+      },
+      {
+        "nameZh": "怖思壶",
+        "spriteId": 855,
+        "level": 80,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "碎裂铠甲",
+        "note": "破壳+辅助力量"
+      },
+      {
+        "nameZh": "黑鲁加",
+        "spriteId": 229,
+        "level": 80,
+        "types": [
+          "恶",
+          "火"
+        ],
+        "ability": "引火",
+        "hazardTags": [
+          "引火"
+        ],
+        "note": "引火免火"
+      },
+      {
+        "nameZh": "败露球菇",
+        "spriteId": 591,
+        "level": 80,
+        "types": [
+          "草",
+          "毒"
+        ],
+        "ability": "孢子",
+        "hazardTags": [
+          "粗糙皮肤/铁刺"
+        ],
+        "note": "蘑菇孢子催眠，赛富豪/密勒顿免疫"
+      },
+      {
+        "nameZh": "狂欢浪舞鸭",
+        "spriteId": 914,
+        "level": 81,
+        "types": [
+          "水",
+          "格斗"
+        ],
+        "ability": "激流",
+        "teraType": "水",
+        "isTeraAce": true,
+        "note": "太晶水王牌，流水旋舞提速，密勒顿/碧草厄诡椪秒杀"
+      }
     ]
   },
   {
@@ -313,15 +1935,83 @@
     "title": "特别讲师 · 生物老师",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "多草系与重泥挽马持久力组合，苍炎刃鬼、红莲铠骑、戟脊龙推队极快。",
+    "levelRange": "Lv.80–81",
+    "summary": "吞食兽污泥浆反制吸血招+重泥挽马持久力禁鼠数儿，王牌尾甲太晶超能奇麒麟封锁先制招。",
     "team": [
-      { "nameZh": "吞食兽", "level": 82, "types": ["毒"], "ability": "黏着", "note": "剧毒消耗" },
-      { "nameZh": "萌芽鹿", "level": 82, "types": ["一般", "草"], "ability": "天恩", "note": "木角续航" },
-      { "nameZh": "重泥挽马", "level": 82, "types": ["地面"], "ability": "持久力", "hazardTags": ["持久力"], "note": "持久力禁多段物攻" },
-      { "nameZh": "肯泰罗(帕底亚水澜种)", "level": 82, "types": ["格斗", "水"], "ability": "威吓", "hazardTags": ["威吓"], "note": "威吓+波动冲" },
-      { "nameZh": "布里姆温", "level": 82, "types": ["超能", "妖精"], "ability": "魔法镜", "note": "反弹一切变化招" },
-      { "nameZh": "奥利瓦", "level": 83, "types": ["草", "一般"], "teraType": "草", "isTeraAce": true, "ability": "掉出种子", "note": "挨打自动铺青草场地，火系直接烧穿" }
+      {
+        "nameZh": "大食花",
+        "spriteId": 71,
+        "level": 80,
+        "types": [
+          "草",
+          "毒"
+        ],
+        "ability": "叶绿素",
+        "hazardTags": [
+          "天气手"
+        ],
+        "note": "大晴天+气象球+吸取力量"
+      },
+      {
+        "nameZh": "风速狗",
+        "spriteId": 59,
+        "level": 80,
+        "types": [
+          "火"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "威吓+神速+闪焰冲锋+近身战"
+      },
+      {
+        "nameZh": "吞食兽",
+        "spriteId": 317,
+        "level": 80,
+        "types": [
+          "毒"
+        ],
+        "ability": "污泥浆",
+        "note": "污泥浆令吸收拳/木角/吸取之吻反扣我方HP！请用直伤招击杀"
+      },
+      {
+        "nameZh": "重泥挽马",
+        "spriteId": 750,
+        "level": 80,
+        "types": [
+          "地面"
+        ],
+        "ability": "持久力",
+        "hazardTags": [
+          "持久力"
+        ],
+        "note": "持久力挨打叠物防，严禁鼠数儿"
+      },
+      {
+        "nameZh": "呆壳兽(伽勒尔的样子)",
+        "spriteId": 10165,
+        "level": 80,
+        "types": [
+          "毒",
+          "超能"
+        ],
+        "ability": "速击",
+        "note": "伽勒尔呆壳兽，速击先手+冲浪+臂贝武器"
+      },
+      {
+        "nameZh": "奇麒麟",
+        "spriteId": 981,
+        "level": 81,
+        "types": [
+          "一般",
+          "超能"
+        ],
+        "ability": "尾甲",
+        "teraType": "超能",
+        "isTeraAce": true,
+        "note": "太晶超能王牌，尾甲封锁先制招，一击流武道熊师暗冥强击瞬秒"
+      }
     ]
   },
   {
@@ -331,15 +2021,74 @@
     "title": "特别讲师 · 历史老师",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "诡诈幽灵/恶/超混合队，小心索罗亚克幻觉伪装与青铜钟飘浮。",
+    "levelRange": "Lv.80–81",
+    "summary": "首发索罗亚克幻觉伪装成耿鬼，乌贼王唱反调蛮力越打越强，王牌太晶幽灵耿鬼。",
     "team": [
-      { "nameZh": "梦妖魔", "level": 82, "types": ["幽灵"], "ability": "飘浮", "hazardTags": ["飘浮"], "note": "暗影球+魔法火焰" },
-      { "nameZh": "青铜钟", "level": 82, "types": ["钢", "超能"], "ability": "飘浮", "hazardTags": ["飘浮"], "note": "催眠术+铁壁" },
-      { "nameZh": "勾魂眼", "level": 82, "types": ["恶", "幽灵"], "ability": "恶作剧之心", "note": "仅弱妖精，先制鬼火" },
-      { "nameZh": "耿鬼", "level": 82, "types": ["幽灵", "毒"], "ability": "诅咒之躯", "note": "同命防备！" },
-      { "nameZh": "索罗亚克", "level": 82, "types": ["恶"], "ability": "幻觉", "note": "伪装成队尾路卡利欧出场" },
-      { "nameZh": "路卡利欧", "level": 83, "types": ["格斗", "钢"], "teraType": "恶", "isTeraAce": true, "ability": "精神力", "note": "太晶恶王牌，铁臂膀/振翼发一招秒" }
+      {
+        "nameZh": "索罗亚克",
+        "spriteId": 571,
+        "level": 80,
+        "types": [
+          "恶"
+        ],
+        "ability": "幻觉",
+        "note": "首发伪装成队尾耿鬼！看破幻觉勿用超能招空大，用妖精/虫/格斗秒"
+      },
+      {
+        "nameZh": "饭匙蛇",
+        "spriteId": 336,
+        "level": 80,
+        "types": [
+          "毒"
+        ],
+        "ability": "蜕皮",
+        "note": "大蛇瞪眼麻痹+垃圾射击"
+      },
+      {
+        "nameZh": "噗噗猪",
+        "spriteId": 326,
+        "level": 80,
+        "types": [
+          "超能"
+        ],
+        "ability": "厚脂肪",
+        "note": "厚脂肪减半火/冰，大地之力+力量宝石"
+      },
+      {
+        "nameZh": "乌贼王",
+        "spriteId": 687,
+        "level": 80,
+        "types": [
+          "恶",
+          "超能"
+        ],
+        "ability": "唱反调",
+        "note": "4倍弱虫！唱反调蛮力自加攻防，严禁对其使用降能力招"
+      },
+      {
+        "nameZh": "巨钳螳螂",
+        "spriteId": 212,
+        "level": 80,
+        "types": [
+          "虫",
+          "钢"
+        ],
+        "ability": "技术高手",
+        "note": "4倍弱火，技术高手子弹拳"
+      },
+      {
+        "nameZh": "耿鬼",
+        "spriteId": 94,
+        "level": 81,
+        "types": [
+          "幽灵",
+          "毒"
+        ],
+        "ability": "咒术之躯",
+        "teraType": "幽灵",
+        "isTeraAce": true,
+        "note": "真身压轴太晶幽灵耿鬼！暗影球+污泥炸弹+魔法闪耀，赛富豪/恶熊秒杀"
+      }
     ]
   },
   {
@@ -349,33 +2098,157 @@
     "title": "特别讲师 · 数学老师(前岩石馆主)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "沙暴岩石重炮队，铁臂膀、水露露、闪光钢铠鸦、赛富豪完克。",
+    "levelRange": "Lv.80–81",
+    "summary": "纯岩石硬派阵容：劈斧螳螂首发岩斧撒隐形岩，巨炭山蒸汽机，王牌洁净之盐太晶岩石盐石巨灵。",
     "team": [
-      { "nameZh": "鬃岩狼人", "level": 82, "types": ["岩石"], "ability": "锐利目光", "note": "隐形岩+冲岩" },
-      { "nameZh": "巨石丁", "level": 82, "types": ["岩石"], "ability": "能量点", "note": "极高物防，特攻极脆" },
-      { "nameZh": "战槌龙", "level": 82, "types": ["岩石"], "ability": "破格", "note": "165物攻双刃头槌" },
-      { "nameZh": "盐石巨灵", "level": 82, "types": ["岩石"], "ability": "清净之盐", "note": "免疫异常且幽灵伤害减半，盐腌磨血" },
-      { "nameZh": "班基拉斯", "level": 82, "types": ["岩石", "恶"], "ability": "扬沙", "hazardTags": ["天气手"], "note": "沙暴岩石特防×1.5，4倍弱格斗" },
-      { "nameZh": "墓扬犬", "level": 83, "types": ["幽灵"], "teraType": "岩石", "isTeraAce": true, "ability": "拨沙", "note": "太晶岩石王牌，借班基拉斯沙暴翻倍速度！" }
+      {
+        "nameZh": "劈斧螳螂",
+        "spriteId": 900,
+        "level": 80,
+        "types": [
+          "虫",
+          "岩石"
+        ],
+        "ability": "锋锐",
+        "note": "首发岩斧直接铺隐形岩"
+      },
+      {
+        "nameZh": "鬃岩狼人(黄昏)",
+        "spriteId": 10152,
+        "level": 80,
+        "types": [
+          "岩石"
+        ],
+        "ability": "硬爪",
+        "note": "黄昏鬃岩狼人，冲岩先制+近身战"
+      },
+      {
+        "nameZh": "暴噬龟",
+        "spriteId": 834,
+        "level": 80,
+        "types": [
+          "水",
+          "岩石"
+        ],
+        "ability": "强壮之颚",
+        "note": "4倍弱草，紧咬不放锁换人"
+      },
+      {
+        "nameZh": "巨石丁",
+        "spriteId": 874,
+        "level": 80,
+        "types": [
+          "岩石"
+        ],
+        "ability": "能量点",
+        "note": "极高物防但特防仅20，特攻摸一下即碎"
+      },
+      {
+        "nameZh": "巨炭山",
+        "spriteId": 839,
+        "level": 80,
+        "types": [
+          "岩石",
+          "火"
+        ],
+        "ability": "蒸汽机",
+        "note": "4倍弱水/地面，吃水/火招不死会触发蒸汽机速度+6"
+      },
+      {
+        "nameZh": "盐石巨灵",
+        "spriteId": 934,
+        "level": 81,
+        "types": [
+          "岩石"
+        ],
+        "ability": "洁净之盐",
+        "teraType": "岩石",
+        "isTeraAce": true,
+        "note": "太晶岩石王牌，洁净之盐免疫异常且幽灵伤害减半，铁臂膀/赛富豪/水露露完克"
+      }
     ]
   },
   {
     "id": "sc-salvatore",
-    "nameZh": "萨瓦罗",
-    "pinyinInitials": "swl",
+    "nameZh": "赛吉",
+    "pinyinInitials": "sj",
     "title": "特别讲师 · 语言老师",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "多属性萌宠特攻队，最强烈咬陆鲨与赛富豪轻松横扫。",
+    "levelRange": "Lv.80–81",
+    "summary": "多属性技巧队：哥德小姐好胜反制降能力，乌鸦头头顺风，阿罗拉穿山王冰钢双属性，王牌太晶电雷丘带冲浪真气弹。",
     "team": [
-      { "nameZh": "猫老大", "level": 82, "types": ["一般"], "ability": "技术高手", "note": "击掌奇袭蹭血" },
-      { "nameZh": "大电海燕", "level": 82, "types": ["电", "飞行"], "ability": "蓄电", "hazardTags": ["避雷针/蓄电"], "note": "高速电飞" },
-      { "nameZh": "花洁夫人", "level": 82, "types": ["妖精"], "ability": "花幕", "note": "高特防妖精" },
-      { "nameZh": "爱管侍", "level": 82, "types": ["超能", "一般"], "ability": "精神制造者", "note": "开启精神场地" },
-      { "nameZh": "仙子伊布", "level": 82, "types": ["妖精"], "ability": "妖精皮肤", "note": "巨声高特攻" },
-      { "nameZh": "雷丘(阿罗拉)", "level": 83, "types": ["电", "超能"], "teraType": "超能", "isTeraAce": true, "ability": "冲浪之尾", "note": "太晶超能王牌，一击流武道熊师/赛富豪秒杀" }
+      {
+        "nameZh": "哥德小姐",
+        "spriteId": 576,
+        "level": 80,
+        "types": [
+          "超能"
+        ],
+        "ability": "好胜",
+        "note": "好胜特性严禁降能力招，反射壁+精神强念"
+      },
+      {
+        "nameZh": "乌鸦头头",
+        "spriteId": 430,
+        "level": 80,
+        "types": [
+          "恶",
+          "飞行"
+        ],
+        "ability": "超幸运",
+        "hazardTags": [
+          "空间/控速"
+        ],
+        "note": "顺风+高暴击突袭+热风"
+      },
+      {
+        "nameZh": "猫老大",
+        "spriteId": 53,
+        "level": 80,
+        "types": [
+          "一般"
+        ],
+        "ability": "技术高手",
+        "note": "击掌奇袭蹭血+大声咆哮降特攻"
+      },
+      {
+        "nameZh": "噬沙堡爷",
+        "spriteId": 770,
+        "level": 80,
+        "types": [
+          "幽灵",
+          "地面"
+        ],
+        "ability": "遇水凝固",
+        "note": "大地之力+暗影球+终极吸取"
+      },
+      {
+        "nameZh": "穿山王(阿罗拉的样子)",
+        "spriteId": 10102,
+        "level": 80,
+        "types": [
+          "冰",
+          "钢"
+        ],
+        "ability": "雪隐",
+        "note": "阿罗拉穿山王，4倍弱火与格斗"
+      },
+      {
+        "nameZh": "雷丘",
+        "spriteId": 26,
+        "level": 81,
+        "types": [
+          "电"
+        ],
+        "ability": "静电",
+        "teraType": "电",
+        "isTeraAce": true,
+        "hazardTags": [
+          "静电"
+        ],
+        "note": "太晶电王牌，静电麻痹接触招，带冲浪+打草结反抓地面系！用赫月/密勒顿稳吃"
+      }
     ]
   },
   {
@@ -385,33 +2258,160 @@
     "title": "特别讲师 · 对战学老师(格斗)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "纯物理格斗猛男队，振翼发、铁头壳、桃歹郎、赛富豪几乎无伤通关。",
+    "levelRange": "Lv.80–81",
+    "summary": "全物理格斗队：水火双帕底亚肯泰罗双威吓轮转，战舞郎技术高手先制连打，振翼发、铁头壳、桃歹郎天克全队。",
     "team": [
-      { "nameZh": "恰雷姆", "level": 82, "types": ["格斗", "超能"], "ability": "瑜伽之力", "note": "物攻翻倍，飞膝踢" },
-      { "nameZh": "快拳郎", "level": 82, "types": ["格斗"], "ability": "铁拳", "note": "三色拳补盲" },
-      { "nameZh": "赫拉克罗斯", "level": 82, "types": ["虫", "格斗"], "ability": "自信过度", "note": "超级角击+近身战" },
-      { "nameZh": "修建老匠", "level": 82, "types": ["格斗"], "ability": "铁拳", "note": "音速拳+吸收拳" },
-      { "nameZh": "路卡利欧", "level": 82, "types": ["格斗", "钢"], "ability": "正义之心", "note": "子弹拳可打振翼发，注意换挡" },
-      { "nameZh": "肯泰罗(帕底亚火炽种)", "level": 83, "types": ["格斗", "火"], "teraType": "格斗", "isTeraAce": true, "ability": "威吓", "hazardTags": ["威吓"], "note": "太晶格斗王牌，超能/妖精特攻手瞬秒" }
+      {
+        "nameZh": "战舞郎",
+        "spriteId": 237,
+        "level": 80,
+        "types": [
+          "格斗"
+        ],
+        "ability": "技术高手",
+        "note": "击掌奇袭+子弹拳+音速拳+三旋击（小心子弹拳蹭振翼发）"
+      },
+      {
+        "nameZh": "肯泰罗(帕底亚火炽种)",
+        "spriteId": 10251,
+        "level": 80,
+        "types": [
+          "格斗",
+          "火"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "火炽种肯泰罗，威吓+火系怒牛碎墙"
+      },
+      {
+        "nameZh": "肯泰罗(帕底亚水澜种)",
+        "spriteId": 10252,
+        "level": 80,
+        "types": [
+          "格斗",
+          "水"
+        ],
+        "ability": "威吓",
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "水澜种肯泰罗，威吓+水系怒牛+水流喷射"
+      },
+      {
+        "nameZh": "恰雷姆",
+        "spriteId": 308,
+        "level": 80,
+        "types": [
+          "格斗",
+          "超能"
+        ],
+        "ability": "瑜伽之力",
+        "note": "物攻翻倍，下压踢+子弹拳+冰冻拳"
+      },
+      {
+        "nameZh": "摔角鹰人",
+        "spriteId": 701,
+        "level": 80,
+        "types": [
+          "格斗",
+          "飞行"
+        ],
+        "ability": "柔软",
+        "note": "飞身重压（格斗+飞行复合属性伤害）"
+      },
+      {
+        "nameZh": "铁掌力士",
+        "spriteId": 297,
+        "level": 81,
+        "types": [
+          "格斗"
+        ],
+        "ability": "厚脂肪",
+        "teraType": "格斗",
+        "isTeraAce": true,
+        "note": "太晶格斗王牌，厚脂肪减半火/冰，近身战+重磅冲撞，振翼发/铁头壳瞬秒"
+      }
     ]
   },
   {
     "id": "sc-saguaro",
-    "nameZh": "赛吉",
-    "pinyinInitials": "sj",
+    "nameZh": "萨瓦罗",
+    "pinyinInitials": "swl",
     "title": "特别讲师 · 家政老师",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "甜品系耐久回复队，赛富豪与巨钳螳螂钢系双核完克。",
+    "levelRange": "Lv.80–81",
+    "summary": "高耐久消耗队：帕奇利兹愤怒门牙+蹭蹭脸颊麻痹，保姆曼波开光墙，黏美龙食草免草，王牌太晶妖精布莉姆温。",
     "team": [
-      { "nameZh": "胖可丁", "level": 82, "types": ["一般", "妖精"], "ability": "好胜", "note": "高HP干扰" },
-      { "nameZh": "裙儿小姐", "level": 82, "types": ["草"], "ability": "叶绿素", "note": "催眠粉+蝶舞" },
-      { "nameZh": "奇麒麟", "level": 82, "types": ["一般", "超能"], "ability": "尾甲", "note": "尾甲封锁我方先制招（子弹拳无效！）" },
-      { "nameZh": "霜奶仙", "level": 82, "types": ["妖精"], "ability": "甜幕", "note": "溶化+自我再生" },
-      { "nameZh": "麻麻鳗鱼王", "level": 82, "types": ["电"], "ability": "飘浮", "hazardTags": ["飘浮"], "note": "飘浮零弱点，盘蜷强化" },
-      { "nameZh": "布里姆温", "level": 83, "types": ["超能", "妖精"], "teraType": "妖精", "isTeraAce": true, "ability": "魔法镜", "note": "太晶妖精王牌，赛富豪淘金潮一击必杀" }
+      {
+        "nameZh": "帕奇利兹",
+        "spriteId": 417,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "逃跑",
+        "note": "愤怒门牙折半HP+蹭蹭脸颊100%麻痹+圆瞳"
+      },
+      {
+        "nameZh": "保姆曼波",
+        "spriteId": 594,
+        "level": 80,
+        "types": [
+          "水"
+        ],
+        "ability": "湿润之躯",
+        "note": "光墙减半我方特攻伤害，高HP物理盾"
+      },
+      {
+        "nameZh": "霜奶仙",
+        "spriteId": 869,
+        "level": 80,
+        "types": [
+          "妖精"
+        ],
+        "ability": "甜幕",
+        "note": "魔法闪耀+圆瞳降物攻"
+      },
+      {
+        "nameZh": "蜂女王",
+        "spriteId": 416,
+        "level": 80,
+        "types": [
+          "虫",
+          "飞行"
+        ],
+        "ability": "压迫感",
+        "note": "4倍弱岩石，攻击指令+力量宝石"
+      },
+      {
+        "nameZh": "黏美龙",
+        "spriteId": 706,
+        "level": 80,
+        "types": [
+          "龙"
+        ],
+        "ability": "食草",
+        "hazardTags": [
+          "食草"
+        ],
+        "note": "食草免草！带喷射火焰+强力鞭打"
+      },
+      {
+        "nameZh": "布莉姆温",
+        "spriteId": 858,
+        "level": 81,
+        "types": [
+          "超能",
+          "妖精"
+        ],
+        "ability": "治愈之心",
+        "teraType": "妖精",
+        "isTeraAce": true,
+        "note": "太晶妖精王牌（特性为治愈之心非魔法镜），赛富豪/巨钳螳螂一击秒杀"
+      }
     ]
   },
   {
@@ -421,33 +2421,322 @@
     "title": "特别讲师 · 保健室校医",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.82–83",
-    "summary": "剧毒消耗与高特防幸福蛋组合，铁头壳与赛富豪免疫全毒且物理招秒幸福蛋。",
+    "levelRange": "Lv.80–81",
+    "summary": "异常干扰联防队：啪嚓海胆避雷针免电+撒菱，麻麻鳗鱼王飘浮免地，王牌太晶毒超坏星碉堡消耗。",
     "team": [
-      { "nameZh": "超坏星", "level": 82, "types": ["毒", "水"], "ability": "不仁不义", "note": "碉堡防接触+剧毒" },
-      { "nameZh": "罗丝雷朵", "level": 82, "types": ["草", "毒"], "ability": "毒刺", "note": "毒菱+能量球" },
-      { "nameZh": "败露球菇", "level": 82, "types": ["草", "毒"], "ability": "再生力", "note": "蘑菇孢子催眠" },
-      { "nameZh": "幸福蛋", "level": 82, "types": ["一般"], "ability": "自然回复", "note": "255HP特防怪，务必切物攻手一拳打穿！" },
-      { "nameZh": "毒骷蛙", "level": 82, "types": ["毒", "格斗"], "ability": "干燥皮肤", "hazardTags": ["储水/引水"], "note": "4倍弱超能，干燥皮肤免水" },
-      { "nameZh": "耿鬼", "level": 83, "types": ["幽灵", "毒"], "teraType": "毒", "isTeraAce": true, "ability": "诅咒之躯", "note": "太晶毒王牌，铁头壳/最强烈咬陆鲨直接秒杀" }
+      {
+        "nameZh": "引梦貘人",
+        "spriteId": 97,
+        "level": 80,
+        "types": [
+          "超能"
+        ],
+        "ability": "不眠",
+        "note": "催眠术+反射壁+吸收拳"
+      },
+      {
+        "nameZh": "啪嚓海胆",
+        "spriteId": 871,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "避雷针",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "避雷针免电！撒菱+突袭"
+      },
+      {
+        "nameZh": "大竺葵",
+        "spriteId": 154,
+        "level": 80,
+        "types": [
+          "草"
+        ],
+        "ability": "茂盛",
+        "note": "寄生种子+替身+扑击"
+      },
+      {
+        "nameZh": "冰鬼护",
+        "spriteId": 362,
+        "level": 80,
+        "types": [
+          "冰"
+        ],
+        "ability": "精神力",
+        "note": "冷冻干燥+地震+冰砾"
+      },
+      {
+        "nameZh": "麻麻鳗鱼王",
+        "spriteId": 604,
+        "level": 80,
+        "types": [
+          "电"
+        ],
+        "ability": "飘浮",
+        "hazardTags": [
+          "飘浮"
+        ],
+        "note": "飘浮免地零弱点，盘蜷+豁命电击"
+      },
+      {
+        "nameZh": "超坏星",
+        "spriteId": 748,
+        "level": 81,
+        "types": [
+          "毒",
+          "水"
+        ],
+        "ability": "不仁不义",
+        "teraType": "毒",
+        "isTeraAce": true,
+        "note": "太晶毒王牌，碉堡接触中毒触发不仁不义100%暴击！用铁头壳/赛富豪特攻无接触秒杀"
+      }
     ]
   },
   {
     "id": "sc-nemona",
-    "nameZh": "妮莫",
+    "nameZh": "妮莫(选草主·浪舞鸭线)",
     "pinyinInitials": "nm",
-    "title": "特别讲师 · 冠军级劲敌(紫版)",
+    "title": "特别讲师 · 冠军劲敌(主角选新叶喵线)",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.85–86",
-    "summary": "帕底亚高配劲敌，鬃岩狼人撒隐形岩，巴布土拨复生祈祷救人，压轴太晶水狂欢浪舞鸭。",
+    "levelRange": "Lv.86–87",
+    "summary": "全特别讲师最高等级！鬃岩狼人撒钉，杖尾鳞甲龙防弹，巴布土拨蓄电，王牌狂欢浪舞鸭改开太晶格斗！",
     "team": [
-      { "nameZh": "鬃岩狼人", "level": 85, "types": ["岩石"], "ability": "沙拨", "item": "气势披带", "hazardTags": ["气势披带"], "note": "首发必撒隐形岩+冲岩" },
-      { "nameZh": "土龙节节", "level": 85, "types": ["一般"], "ability": "天恩", "note": "盘蜷+爆音波" },
-      { "nameZh": "黑夜魔灵", "level": 85, "types": ["幽灵"], "ability": "压迫感", "note": "鬼火+痛苦平分" },
-      { "nameZh": "杖尾鳞甲龙", "level": 85, "types": ["龙", "格斗"], "ability": "防弹", "note": "4倍弱妖精！振翼发/玛力露丽瞬秒" },
-      { "nameZh": "巴布土拨", "level": 85, "types": ["电", "格斗"], "ability": "自然回复", "note": "电击双冲高伤" },
-      { "nameZh": "狂欢浪舞鸭", "level": 86, "types": ["水", "格斗"], "teraType": "水", "isTeraAce": true, "ability": "自信过度", "note": "太晶水王牌，流水旋舞提速+自信过度滚雪球，密勒顿秒杀" }
+      {
+        "nameZh": "鬃岩狼人",
+        "spriteId": 745,
+        "level": 86,
+        "types": [
+          "岩石"
+        ],
+        "ability": "拨沙",
+        "note": "首发隐形岩+冲岩+直冲钻"
+      },
+      {
+        "nameZh": "杖尾鳞甲龙",
+        "spriteId": 784,
+        "level": 86,
+        "types": [
+          "龙",
+          "格斗"
+        ],
+        "ability": "隔音",
+        "note": "4倍弱妖精，魂舞烈音爆全能力+1（隔音免疫金属音/刺耳声！）"
+      },
+      {
+        "nameZh": "狙射树枭",
+        "spriteId": 724,
+        "level": 86,
+        "types": [
+          "草",
+          "幽灵"
+        ],
+        "ability": "茂盛",
+        "note": "缝影锁换人+突袭+叶刃"
+      },
+      {
+        "nameZh": "蝶结萌虻",
+        "spriteId": 743,
+        "level": 86,
+        "types": [
+          "虫",
+          "妖精"
+        ],
+        "ability": "鳞粉",
+        "note": "高速月亮之力+虫鸣"
+      },
+      {
+        "nameZh": "巴布土拨",
+        "spriteId": 923,
+        "level": 86,
+        "types": [
+          "电",
+          "格斗"
+        ],
+        "ability": "蓄电",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "蓄电免电！电击双冲+冰冻拳+音速拳"
+      },
+      {
+        "nameZh": "狂欢浪舞鸭",
+        "spriteId": 914,
+        "level": 87,
+        "types": [
+          "水",
+          "格斗"
+        ],
+        "ability": "激流",
+        "teraType": "格斗",
+        "isTeraAce": true,
+        "note": "太晶格斗王牌（蓝盘升级为副属性太晶）！振翼发/铁头壳直接秒杀"
+      }
+    ]
+  },
+  {
+    "id": "sc-nemona-meow",
+    "nameZh": "妮莫(选火主·假面喵线)",
+    "pinyinInitials": "nm",
+    "title": "特别讲师 · 冠军劲敌(主角选呆火鳄线)",
+    "category": "special_coach",
+    "battleFormat": "singles",
+    "levelRange": "Lv.86–87",
+    "summary": "蓝盘满配劲敌：新增烈焰猴与好胜美纳斯，巴布土拨蓄电免电，王牌魔幻假面喵改开太晶恶免疫超能！",
+    "team": [
+      {
+        "nameZh": "鬃岩狼人",
+        "spriteId": 745,
+        "level": 86,
+        "types": [
+          "岩石"
+        ],
+        "ability": "拨沙",
+        "note": "首发隐形岩+冲岩"
+      },
+      {
+        "nameZh": "杖尾鳞甲龙",
+        "spriteId": 784,
+        "level": 86,
+        "types": [
+          "龙",
+          "格斗"
+        ],
+        "ability": "隔音",
+        "note": "4倍弱妖精，魂舞烈音爆强化"
+      },
+      {
+        "nameZh": "烈焰猴",
+        "spriteId": 392,
+        "level": 86,
+        "types": [
+          "火",
+          "格斗"
+        ],
+        "ability": "猛火",
+        "note": "近身战+闪焰冲锋+音速拳+尖石攻击"
+      },
+      {
+        "nameZh": "美纳斯",
+        "spriteId": 350,
+        "level": 86,
+        "types": [
+          "水"
+        ],
+        "ability": "好胜",
+        "note": "好胜特性严禁降能力招，冲浪+冰冻光束+吸取之吻"
+      },
+      {
+        "nameZh": "巴布土拨",
+        "spriteId": 923,
+        "level": 86,
+        "types": [
+          "电",
+          "格斗"
+        ],
+        "ability": "蓄电",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "蓄电免电！电击双冲高伤"
+      },
+      {
+        "nameZh": "魔幻假面喵",
+        "spriteId": 908,
+        "level": 87,
+        "types": [
+          "草",
+          "恶"
+        ],
+        "ability": "茂盛",
+        "teraType": "恶",
+        "isTeraAce": true,
+        "note": "太晶恶王牌！千变万花必中暴击+雷电拳+嬉闹，振翼发/玛力露丽/铁臂膀瞬秒"
+      }
+    ]
+  },
+  {
+    "id": "sc-nemona-skele",
+    "nameZh": "妮莫(选水主·巨声鳄线)",
+    "pinyinInitials": "nm",
+    "title": "特别讲师 · 冠军劲敌(主角选润水鸭线)",
+    "category": "special_coach",
+    "battleFormat": "singles",
+    "levelRange": "Lv.86–87",
+    "summary": "蓝盘满配劲敌：新增甲贺忍蛙与黑夜魔灵，巴布土拨蓄电免电，王牌骨纹巨声鳄改开太晶幽灵！",
+    "team": [
+      {
+        "nameZh": "鬃岩狼人",
+        "spriteId": 745,
+        "level": 86,
+        "types": [
+          "岩石"
+        ],
+        "ability": "拨沙",
+        "note": "首发隐形岩+冲岩"
+      },
+      {
+        "nameZh": "杖尾鳞甲龙",
+        "spriteId": 784,
+        "level": 86,
+        "types": [
+          "龙",
+          "格斗"
+        ],
+        "ability": "隔音",
+        "note": "4倍弱妖精，魂舞烈音爆强化"
+      },
+      {
+        "nameZh": "甲贺忍蛙",
+        "spriteId": 658,
+        "level": 86,
+        "types": [
+          "水",
+          "恶"
+        ],
+        "ability": "激流",
+        "note": "飞水手里剑先制+恶之波动+冰冻光束+打草结"
+      },
+      {
+        "nameZh": "黑夜魔灵",
+        "spriteId": 477,
+        "level": 86,
+        "types": [
+          "幽灵"
+        ],
+        "ability": "压迫感",
+        "note": "影子偷袭+地震+冰冻拳+雷电拳"
+      },
+      {
+        "nameZh": "巴布土拨",
+        "spriteId": 923,
+        "level": 86,
+        "types": [
+          "电",
+          "格斗"
+        ],
+        "ability": "蓄电",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "蓄电免电！电击双冲高伤"
+      },
+      {
+        "nameZh": "骨纹巨声鳄",
+        "spriteId": 911,
+        "level": 87,
+        "types": [
+          "火",
+          "幽灵"
+        ],
+        "ability": "猛火",
+        "teraType": "幽灵",
+        "isTeraAce": true,
+        "note": "太晶幽灵王牌！闪焰高歌叠特攻+大地之力，一击流武道熊师暗冥强击秒杀"
+      }
     ]
   },
   {
@@ -457,15 +2746,77 @@
     "title": "特别讲师 · 秘传料理搭档",
     "category": "special_coach",
     "battleFormat": "singles",
-    "levelRange": "Lv.84–85",
-    "summary": "树果续航与结实盐石巨灵耗血队，铁臂膀与闪光钢铠鸦优势明显。",
+    "levelRange": "Lv.82–83",
+    "summary": "陆地水母菌丝之力后手无视黄金之躯强行催眠！刺甲贝连续攻击开光墙，压轴威吓太晶恶獒教父。",
     "team": [
-      { "nameZh": "贪心栗鼠", "level": 84, "types": ["一般"], "ability": "颊囊", "item": "文柚果", "note": "腹鼓吃果回血" },
-      { "nameZh": "陆地水母", "level": 84, "types": ["地面", "草"], "ability": "菌丝之力", "note": "后手蘑菇孢子无视黄金之躯！用碧草厄诡椪草系免疫" },
-      { "nameZh": "刺甲贝", "level": 84, "types": ["水", "冰"], "ability": "连续攻击", "item": "气势披带", "hazardTags": ["气势披带"], "note": "破壳+冰锥5连击" },
-      { "nameZh": "盐石巨灵", "level": 84, "types": ["岩石"], "ability": "结实", "hazardTags": ["结实"], "note": "结实+盐腌重创钢/水系" },
-      { "nameZh": "狠辣椒", "level": 84, "types": ["草", "火"], "ability": "叶绿素", "note": "火焰喷射+能量球" },
-      { "nameZh": "獒教父", "level": 85, "types": ["恶"], "teraType": "恶", "isTeraAce": true, "ability": "威吓", "hazardTags": ["威吓"], "note": "太晶恶王牌，振翼发/玛力露丽/铁臂膀克制" }
+      {
+        "nameZh": "藏饱栗鼠",
+        "spriteId": 820,
+        "level": 82,
+        "types": [
+          "一般"
+        ],
+        "ability": "颊囊",
+        "note": "种子机关枪+泰山压顶+地震"
+      },
+      {
+        "nameZh": "刺甲贝",
+        "spriteId": 91,
+        "level": 82,
+        "types": [
+          "水",
+          "冰"
+        ],
+        "ability": "连续攻击",
+        "note": "光墙减半特攻+冰锥/岩石爆击5连击，物防180但特防极脆"
+      },
+      {
+        "nameZh": "狠辣椒",
+        "spriteId": 952,
+        "level": 82,
+        "types": [
+          "草",
+          "火"
+        ],
+        "ability": "叶绿素",
+        "note": "大字爆炎+能量球"
+      },
+      {
+        "nameZh": "陆地水母",
+        "spriteId": 949,
+        "level": 82,
+        "types": [
+          "地面",
+          "草"
+        ],
+        "ability": "菌丝之力",
+        "note": "菌丝之力蘑菇孢子可无视赛富豪黄金之躯催眠！用厄诡椪/密勒顿免疫"
+      },
+      {
+        "nameZh": "盐石巨灵",
+        "spriteId": 934,
+        "level": 82,
+        "types": [
+          "岩石"
+        ],
+        "ability": "洁净之盐",
+        "note": "隐形岩+扑击+地震，洁净之盐幽灵伤害减半"
+      },
+      {
+        "nameZh": "獒教父",
+        "spriteId": 943,
+        "level": 83,
+        "types": [
+          "恶"
+        ],
+        "ability": "威吓",
+        "teraType": "恶",
+        "isTeraAce": true,
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "太晶恶王牌，威吓+咬碎+火焰牙+嬉闹，铁臂膀/玛力露丽稳吃"
+      }
     ]
   },
   {
@@ -476,142 +2827,561 @@
     "category": "special_coach",
     "battleFormat": "singles",
     "levelRange": "Lv.84–85",
-    "summary": "六伊布圆瞳降攻轮转队（含引火/储水/蓄电三大免疫），铁臂膀与赛富豪可贯穿全队。",
+    "summary": "全员携带先制圆瞳降物攻！水伊布储水免水、火伊布引火免火（注：雷伊布为飞毛腿非蓄电），赛富豪与铁头壳特攻无视圆瞳平推。",
     "team": [
-      { "nameZh": "月亮伊布", "level": 84, "types": ["恶"], "ability": "同步", "note": "高双防圆瞳+欺诈" },
-      { "nameZh": "火伊布", "level": 84, "types": ["火"], "ability": "引火", "hazardTags": ["引火"], "note": "引火免火，闪焰冲锋" },
-      { "nameZh": "水伊布", "level": 84, "types": ["水"], "ability": "储水", "hazardTags": ["储水/引水"], "note": "储水免水，溶化强化" },
-      { "nameZh": "雷伊布", "level": 84, "types": ["电"], "ability": "蓄电", "hazardTags": ["避雷针/蓄电"], "note": "蓄电免电，130高速" },
-      { "nameZh": "叶伊布", "level": 84, "types": ["草"], "ability": "叶绿素", "note": "高物防刃叶斩" },
-      { "nameZh": "仙子伊布", "level": 85, "types": ["妖精"], "teraType": "妖精", "isTeraAce": true, "ability": "妖精皮肤", "note": "太晶妖精王牌，巨钳螳螂/赛富豪一锤定音" }
+      {
+        "nameZh": "月亮伊布",
+        "spriteId": 197,
+        "level": 84,
+        "types": [
+          "恶"
+        ],
+        "ability": "同步",
+        "note": "高双防圆瞳+恶之波动+精神强念"
+      },
+      {
+        "nameZh": "水伊布",
+        "spriteId": 134,
+        "level": 84,
+        "types": [
+          "水"
+        ],
+        "ability": "储水",
+        "hazardTags": [
+          "储水/引水"
+        ],
+        "note": "储水免水，水炮+极光束"
+      },
+      {
+        "nameZh": "雷伊布",
+        "spriteId": 135,
+        "level": 84,
+        "types": [
+          "电"
+        ],
+        "ability": "飞毛腿",
+        "note": "130高速打雷+圆瞳（特性为飞毛腿）"
+      },
+      {
+        "nameZh": "火伊布",
+        "spriteId": 136,
+        "level": 84,
+        "types": [
+          "火"
+        ],
+        "ability": "引火",
+        "hazardTags": [
+          "引火"
+        ],
+        "note": "引火免火，闪焰冲锋+火焰旋涡"
+      },
+      {
+        "nameZh": "叶伊布",
+        "spriteId": 470,
+        "level": 84,
+        "types": [
+          "草"
+        ],
+        "ability": "叶子防守",
+        "note": "130物防叶刃+十字剪"
+      },
+      {
+        "nameZh": "仙子伊布",
+        "spriteId": 700,
+        "level": 85,
+        "types": [
+          "妖精"
+        ],
+        "ability": "迷人之躯",
+        "teraType": "妖精",
+        "isTeraAce": true,
+        "note": "太晶妖精王牌，迷人之躯接触概率着迷，赛富豪淘金潮一发秒杀"
+      }
     ]
   },
-
-  {
-    "id": "bb-cyrano",
-    "nameZh": "席蓝校长",
-    "pinyinInitials": "xlxz",
-    "title": "蓝莓学院校长 · 历代御三家",
-    "category": "bb_core",
-    "battleFormat": "singles",
-    "levelRange": "Lv.86–87",
-    "summary": "全社团最高等级(Lv.86–87)历代御三家全明星！压轴气势披带唱反调君主蛇变太晶岩石反杀火/飞！",
-    "team": [
-      { "nameZh": "大剑鬼", "level": 86, "types": ["水"], "ability": "硬壳盔甲", "note": "贝壳刃+水流喷射" },
-      { "nameZh": "炎武王", "level": 86, "types": ["火", "格斗"], "ability": "舍身", "note": "闪焰冲锋+双刃头槌反伤极猛" },
-      { "nameZh": "巨沼怪", "level": 86, "types": ["水", "地面"], "ability": "激流", "note": "地震+水流裂破，4倍弱草" },
-      { "nameZh": "蜥蜴王", "level": 86, "types": ["草"], "ability": "轻装", "item": "白色香草", "note": "飞叶风暴消耗香草触发轻装速度翻倍！" },
-      { "nameZh": "火焰鸡", "level": 86, "types": ["火", "格斗"], "ability": "加速", "note": "剑舞+加速" },
-      { "nameZh": "君主蛇", "level": 87, "types": ["草"], "teraType": "岩石", "isTeraAce": true, "ability": "唱反调", "item": "气势披带", "hazardTags": ["气势披带"], "note": "气势披带+唱反调飞叶风暴+太晶岩石反杀火系！用铁臂膀/赛富豪稳解" }
-    ]
-  },
-  {
-    "id": "bb-carmine",
-    "nameZh": "丹瑜",
-    "pinyinInitials": "dy",
-    "title": "蓝莓核心角色 · 北上乡学姐",
-    "category": "bb_core",
-    "battleFormat": "doubles",
-    "levelRange": "Lv.84–86",
-    "summary": "蓝莓双打战术队，九尾晴天掩护，斯魔茶出场触发款待回队友HP并撒抹茶炮烧伤。",
-    "team": [
-      { "nameZh": "大朝北鼻", "level": 84, "types": ["岩石", "钢"], "ability": "结实", "hazardTags": ["结实"], "note": "广域防守防我方AOE！4倍弱格斗/地面" },
-      { "nameZh": "九尾", "level": 84, "types": ["火"], "ability": "日照", "hazardTags": ["天气手"], "note": "出场开晴天+热风AOE" },
-      { "nameZh": "随风球", "level": 84, "types": ["幽灵", "飞行"], "ability": "轻装", "hazardTags": ["空间/控速"], "note": "顺风控速" },
-      { "nameZh": "美纳斯", "level": 85, "types": ["水"], "ability": "好胜", "note": "严禁威吓/广域破坏触发其好胜+2特攻！" },
-      { "nameZh": "酷豹", "level": 85, "types": ["恶"], "ability": "恶作剧之心", "note": "击掌奇袭干扰首回合" },
-      { "nameZh": "斯魔茶", "level": 86, "types": ["草", "幽灵"], "teraType": "草", "isTeraAce": true, "ability": "款待", "note": "太晶草王牌，刷茶炮AOE吸血+烧伤，苍炎刃鬼免疫烧伤直接秒" }
-    ]
-  },
-  {
-    "id": "bb-kieran",
-    "nameZh": "乌栗",
-    "pinyinInitials": "wl",
-    "title": "蓝莓核心角色 · 前蓝莓冠军",
-    "category": "bb_core",
-    "battleFormat": "doubles",
-    "levelRange": "Lv.85–87",
-    "summary": "世界赛标准VGC级双打阵容！咆哮虎威吓击掌奇袭+蚊香蛙皇雨天+快龙多鳞+气势披带多边兽Z！",
-    "team": [
-      { "nameZh": "蚊香蛙皇", "level": 85, "types": ["水"], "ability": "降雨", "item": "潮湿岩石", "hazardTags": ["天气手"], "note": "出场降雨助推打雷/暴风必中" },
-      { "nameZh": "炽焰咆哮虎", "level": 85, "types": ["火", "恶"], "ability": "威吓", "item": "文柚果", "hazardTags": ["威吓"], "note": "出场威吓+击掌奇袭+抛下狠话轮转" },
-      { "nameZh": "快龙", "level": 85, "types": ["龙", "飞行"], "ability": "多重鳞片", "item": "突击背心", "hazardTags": ["多重鳞片"], "note": "雨天必中暴风+打雷+神速" },
-      { "nameZh": "多边兽Ｚ", "level": 86, "types": ["一般"], "ability": "适应力", "item": "气势披带", "hazardTags": ["气势披带"], "note": "2倍本系破坏光线核弹，气势披带保命" },
-      { "nameZh": "天蝎王", "level": 86, "types": ["地面", "飞行"], "ability": "毒疗", "item": "剧毒宝珠", "note": "4倍弱冰，剑舞地震" },
-      { "nameZh": "蜜集大蛇", "level": 87, "types": ["草", "龙"], "teraType": "格斗", "isTeraAce": true, "ability": "再生力", "item": "吃剩的东西", "note": "太晶格斗王牌！糖浆炸弹降速+太晶爆发，振翼发/铁头壳瞬秒" }
-    ]
-  },
-
   {
     "id": "ace-geeta",
-    "nameZh": "也慈(大赛强化版)",
+    "nameZh": "也慈(大赛·蓝盘强化)",
     "pinyinInitials": "yc",
-    "title": "学院最强大赛 · 首席冠军",
+    "title": "学院最强大赛 · 首席冠军(蓝盘通关后)",
     "category": "academy_ace",
     "battleFormat": "singles",
     "levelRange": "Lv.84–85",
-    "summary": "蓝之圆盘通关后学院最强大赛压轴强敌，首发晶光花毒钉，王牌仆刀将军大将收割。",
+    "summary": "蓝之圆盘通关后学院最强大赛压轴强敌：首发晶光花毒满地，布里卡隆防弹，大将仆刀将军开太晶飞行。",
     "team": [
-      { "nameZh": "晶光花", "level": 84, "types": ["岩石", "毒"], "ability": "毒满地", "note": "特攻招击杀可不触发毒满地" },
-      { "nameZh": "超能艳鸵", "level": 84, "types": ["超能"], "ability": "加速", "note": "流光冲激" },
-      { "nameZh": "坐骑山羊", "level": 84, "types": ["草"], "ability": "食草", "hazardTags": ["食草"], "note": "木角+地震" },
-      { "nameZh": "冰岩怪", "level": 84, "types": ["冰"], "ability": "结实", "hazardTags": ["结实"], "note": "特攻一发入魂（注意结实）" },
-      { "nameZh": "雪妖女", "level": 84, "types": ["冰", "幽灵"], "ability": "雪隐", "note": "暴风雪+暗影球" },
-      { "nameZh": "仆刀将军", "level": 85, "types": ["恶", "钢"], "teraType": "飞行", "isTeraAce": true, "ability": "大将", "note": "太晶飞行大将，密勒顿闪电猛冲一击秒杀" }
+      {
+        "nameZh": "晶光花",
+        "spriteId": 970,
+        "level": 84,
+        "types": [
+          "岩石",
+          "毒"
+        ],
+        "ability": "毒满地",
+        "note": "特攻招秒杀可避免触发毒满地铺毒菱"
+      },
+      {
+        "nameZh": "超能艳鸵",
+        "spriteId": 956,
+        "level": 84,
+        "types": [
+          "超能"
+        ],
+        "ability": "跟风",
+        "note": "流光冲激+守住"
+      },
+      {
+        "nameZh": "布里卡隆",
+        "spriteId": 652,
+        "level": 84,
+        "types": [
+          "草",
+          "格斗"
+        ],
+        "ability": "防弹",
+        "note": "防弹免疫暗影球/酸液炸弹/污泥炸弹"
+      },
+      {
+        "nameZh": "冰岩怪",
+        "spriteId": 713,
+        "level": 84,
+        "types": [
+          "冰"
+        ],
+        "ability": "我行我素",
+        "note": "高物防低特防，特攻一击秒"
+      },
+      {
+        "nameZh": "多龙巴鲁托",
+        "spriteId": 887,
+        "level": 84,
+        "types": [
+          "龙",
+          "幽灵"
+        ],
+        "ability": "恒净之躯",
+        "note": "高速龙箭+突袭"
+      },
+      {
+        "nameZh": "仆刀将军",
+        "spriteId": 983,
+        "level": 85,
+        "types": [
+          "恶",
+          "钢"
+        ],
+        "ability": "大将",
+        "teraType": "飞行",
+        "isTeraAce": true,
+        "note": "太晶飞行大将，密勒顿闪电猛冲一击秒杀"
+      }
+    ]
+  },
+  {
+    "id": "ace-geeta-base",
+    "nameZh": "也慈(大赛·本体阶段)",
+    "pinyinInitials": "yc",
+    "title": "学院最强大赛 · 首席冠军(蓝盘通关前)",
+    "category": "academy_ace",
+    "battleFormat": "singles",
+    "levelRange": "Lv.69–70",
+    "summary": "未通关蓝之圆盘时的原版大赛阵容：超能艳鸵首发，坐骑山羊食草，仆刀将军中途登场，晶光花压轴太晶岩石。",
+    "team": [
+      {
+        "nameZh": "超能艳鸵",
+        "spriteId": 956,
+        "level": 69,
+        "types": [
+          "超能"
+        ],
+        "ability": "跟风",
+        "note": "首发流光冲激+反射壁"
+      },
+      {
+        "nameZh": "坐骑山羊",
+        "spriteId": 673,
+        "level": 69,
+        "types": [
+          "草"
+        ],
+        "ability": "食草",
+        "hazardTags": [
+          "食草"
+        ],
+        "note": "食草免草，木角+嬉闹"
+      },
+      {
+        "nameZh": "轻身鳕",
+        "spriteId": 976,
+        "level": 69,
+        "types": [
+          "水",
+          "超能"
+        ],
+        "ability": "破格",
+        "note": "破格水流喷射+精神利刃"
+      },
+      {
+        "nameZh": "冰岩怪",
+        "spriteId": 713,
+        "level": 69,
+        "types": [
+          "冰"
+        ],
+        "ability": "我行我素",
+        "note": "雪崩+扑击+地震"
+      },
+      {
+        "nameZh": "仆刀将军",
+        "spriteId": 983,
+        "level": 69,
+        "types": [
+          "恶",
+          "钢"
+        ],
+        "ability": "大将",
+        "note": "恶/钢本系，4倍弱格斗"
+      },
+      {
+        "nameZh": "晶光花",
+        "spriteId": 970,
+        "level": 70,
+        "types": [
+          "岩石",
+          "毒"
+        ],
+        "ability": "毒满地",
+        "teraType": "岩石",
+        "isTeraAce": true,
+        "note": "太晶岩石压轴王牌，赛富豪淘金潮直接秒杀"
+      }
     ]
   },
   {
     "id": "ace-nemona",
-    "nameZh": "妮莫(大赛强化版)",
+    "nameZh": "妮莫(大赛·蓝盘强化)",
     "pinyinInitials": "nm",
-    "title": "学院最强大赛 · 冠军劲敌",
+    "title": "学院最强大赛 · 冠军劲敌(蓝盘通关后)",
     "category": "academy_ace",
     "battleFormat": "singles",
-    "levelRange": "Lv.84–85",
-    "summary": "学院大赛高赏金对手，首发气势披带鬃岩狼人，密勒顿+振翼发+铁臂膀铁三角稳刷。",
+    "levelRange": "Lv.86–87",
+    "summary": "蓝盘通关后大赛最高等级劲敌（此处以选草主·太晶格斗浪舞鸭线为例；选火/水主对应上表特别讲师妮莫阵容）。",
     "team": [
-      { "nameZh": "鬃岩狼人", "level": 84, "types": ["岩石"], "ability": "锐利目光", "item": "气势披带", "hazardTags": ["气势披带"], "note": "隐形岩开局" },
-      { "nameZh": "黑夜魔灵", "level": 84, "types": ["幽灵"], "ability": "压迫感", "note": "三色拳+影袭" },
-      { "nameZh": "土龙节节", "level": 84, "types": ["一般"], "ability": "天恩", "note": "直冲钻+爆音波" },
-      { "nameZh": "杖尾鳞甲龙", "level": 84, "types": ["龙", "格斗"], "ability": "防弹", "note": "魂舞烈音爆" },
-      { "nameZh": "巴布土拨", "level": 84, "types": ["电", "格斗"], "ability": "蓄电", "hazardTags": ["避雷针/蓄电"], "note": "蓄电免电！切最强烈咬陆鲨/振翼发处理" },
-      { "nameZh": "狂欢浪舞鸭", "level": 85, "types": ["水", "格斗"], "teraType": "水", "isTeraAce": true, "ability": "自信过度", "note": "太晶水王牌，密勒顿/碧草厄诡椪秒杀" }
+      {
+        "nameZh": "鬃岩狼人",
+        "spriteId": 745,
+        "level": 86,
+        "types": [
+          "岩石"
+        ],
+        "ability": "拨沙",
+        "note": "隐形岩+冲岩开局"
+      },
+      {
+        "nameZh": "杖尾鳞甲龙",
+        "spriteId": 784,
+        "level": 86,
+        "types": [
+          "龙",
+          "格斗"
+        ],
+        "ability": "隔音",
+        "note": "4倍弱妖精，魂舞烈音爆"
+      },
+      {
+        "nameZh": "狙射树枭",
+        "spriteId": 724,
+        "level": 86,
+        "types": [
+          "草",
+          "幽灵"
+        ],
+        "ability": "茂盛",
+        "note": "缝影+叶刃+突袭"
+      },
+      {
+        "nameZh": "蝶结萌虻",
+        "spriteId": 743,
+        "level": 86,
+        "types": [
+          "虫",
+          "妖精"
+        ],
+        "ability": "鳞粉",
+        "note": "月亮之力+虫鸣"
+      },
+      {
+        "nameZh": "巴布土拨",
+        "spriteId": 923,
+        "level": 86,
+        "types": [
+          "电",
+          "格斗"
+        ],
+        "ability": "蓄电",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "蓄电免电！切振翼发/赫月处理"
+      },
+      {
+        "nameZh": "狂欢浪舞鸭",
+        "spriteId": 914,
+        "level": 87,
+        "types": [
+          "水",
+          "格斗"
+        ],
+        "ability": "激流",
+        "teraType": "格斗",
+        "isTeraAce": true,
+        "note": "太晶格斗王牌（若选火主则为太晶恶假面喵，选水主则为太晶鬼巨声鳄）"
+      }
+    ]
+  },
+  {
+    "id": "ace-nemona-base",
+    "nameZh": "妮莫(大赛·本体阶段)",
+    "pinyinInitials": "nm",
+    "title": "学院最强大赛 · 冠军劲敌(蓝盘通关前)",
+    "category": "academy_ace",
+    "battleFormat": "singles",
+    "levelRange": "Lv.71–72",
+    "summary": "未通关蓝之圆盘时的原版大赛阵容：含食草黏美龙、食土拖拖蚓与蓄电巴布土拨三大属性免疫！",
+    "team": [
+      {
+        "nameZh": "鬃岩狼人",
+        "spriteId": 745,
+        "level": 71,
+        "types": [
+          "岩石"
+        ],
+        "ability": "拨沙",
+        "note": "首发隐形岩+冲岩"
+      },
+      {
+        "nameZh": "黏美龙",
+        "spriteId": 706,
+        "level": 71,
+        "types": [
+          "龙"
+        ],
+        "ability": "食草",
+        "hazardTags": [
+          "食草"
+        ],
+        "note": "食草免草！龙之波动+冰冻光束+污泥炸弹"
+      },
+      {
+        "nameZh": "土龙节节",
+        "spriteId": 982,
+        "level": 71,
+        "types": [
+          "一般"
+        ],
+        "ability": "天恩",
+        "note": "盘蜷+直冲钻"
+      },
+      {
+        "nameZh": "拖拖蚓",
+        "spriteId": 968,
+        "level": 71,
+        "types": [
+          "钢"
+        ],
+        "ability": "食土",
+        "hazardTags": [
+          "飘浮"
+        ],
+        "note": "食土特性免地面并回血！用火/格斗特攻秒杀"
+      },
+      {
+        "nameZh": "巴布土拨",
+        "spriteId": 923,
+        "level": 71,
+        "types": [
+          "电",
+          "格斗"
+        ],
+        "ability": "蓄电",
+        "hazardTags": [
+          "避雷针/蓄电"
+        ],
+        "note": "蓄电免电！电击双冲+近身战"
+      },
+      {
+        "nameZh": "狂欢浪舞鸭",
+        "spriteId": 914,
+        "level": 72,
+        "types": [
+          "水",
+          "格斗"
+        ],
+        "ability": "激流",
+        "teraType": "水",
+        "isTeraAce": true,
+        "note": "原版太晶水王牌（若选火主为太晶草假面喵，选水主为太晶火巨声鳄）"
+      }
     ]
   },
   {
     "id": "ace-penny",
-    "nameZh": "牡丹(大赛刷钱热点)",
+    "nameZh": "牡丹(学院最强大赛)",
     "pinyinInitials": "md",
     "title": "学院最强大赛 · 仙后伊布队",
     "category": "academy_ace",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "学院最强大赛经典遭遇战，无气势披带无结实，高输出国家队速推首选。",
+    "levelRange": "Lv.84–85 (本体69–70)",
+    "summary": "大赛经典刷钱阵容：六伊布（恶/水/电/火/草/妖精）无结实无气势披带，特攻核心赛富豪/铁头壳无视圆瞳连推。",
     "team": [
-      { "nameZh": "月亮伊布", "level": 83, "types": ["恶"], "ability": "同步", "note": "圆瞳降物攻，推荐特攻或格斗打穿" },
-      { "nameZh": "火伊布", "level": 83, "types": ["火"], "ability": "引火", "hazardTags": ["引火"], "note": "物防偏低" },
-      { "nameZh": "水伊布", "level": 83, "types": ["水"], "ability": "储水", "hazardTags": ["储水/引水"], "note": "高HP" },
-      { "nameZh": "雷伊布", "level": 83, "types": ["电"], "ability": "蓄电", "hazardTags": ["避雷针/蓄电"], "note": "高速特攻" },
-      { "nameZh": "冰伊布", "level": 83, "types": ["冰"], "ability": "雪隐", "note": "暴风雪高特攻" },
-      { "nameZh": "仙子伊布", "level": 84, "types": ["妖精"], "teraType": "妖精", "isTeraAce": true, "ability": "妖精皮肤", "note": "赛富豪/巨钳螳螂/铁头壳克制" }
+      {
+        "nameZh": "月亮伊布",
+        "spriteId": 197,
+        "level": 84,
+        "types": [
+          "恶"
+        ],
+        "ability": "同步",
+        "note": "圆瞳降物攻，推荐特攻或格斗打穿"
+      },
+      {
+        "nameZh": "水伊布",
+        "spriteId": 134,
+        "level": 84,
+        "types": [
+          "水"
+        ],
+        "ability": "储水",
+        "hazardTags": [
+          "储水/引水"
+        ],
+        "note": "储水免水"
+      },
+      {
+        "nameZh": "雷伊布",
+        "spriteId": 135,
+        "level": 84,
+        "types": [
+          "电"
+        ],
+        "ability": "飞毛腿",
+        "note": "高速打雷+圆瞳"
+      },
+      {
+        "nameZh": "火伊布",
+        "spriteId": 136,
+        "level": 84,
+        "types": [
+          "火"
+        ],
+        "ability": "引火",
+        "hazardTags": [
+          "引火"
+        ],
+        "note": "引火免火"
+      },
+      {
+        "nameZh": "叶伊布",
+        "spriteId": 470,
+        "level": 84,
+        "types": [
+          "草"
+        ],
+        "ability": "叶子防守",
+        "note": "叶伊布（高物防草系，非冰伊布）"
+      },
+      {
+        "nameZh": "仙子伊布",
+        "spriteId": 700,
+        "level": 85,
+        "types": [
+          "妖精"
+        ],
+        "ability": "迷人之躯",
+        "teraType": "妖精",
+        "isTeraAce": true,
+        "note": "太晶妖精王牌，赛富豪/巨钳螳螂/铁头壳克制"
+      }
     ]
   },
   {
     "id": "ace-arven",
-    "nameZh": "派帕(大赛强化版)",
+    "nameZh": "派帕(学院最强大赛)",
     "pinyinInitials": "pp",
     "title": "学院最强大赛 · 帕底亚伙伴",
     "category": "academy_ace",
     "battleFormat": "singles",
-    "levelRange": "Lv.83–84",
-    "summary": "注意盐石巨灵结实与刺甲贝破壳连击，格斗+钢系主轴稳过。",
+    "levelRange": "Lv.82–83 (本体67–68)",
+    "summary": "注意陆地水母菌丝之力催眠与刺甲贝开光墙，铁臂膀+厄诡椪+赛富豪稳健速通。",
     "team": [
-      { "nameZh": "贪心栗鼠", "level": 83, "types": ["一般"], "ability": "颊囊", "note": "高耐久物理" },
-      { "nameZh": "陆地水母", "level": 83, "types": ["地面", "草"], "ability": "菌丝之力", "note": "蘑菇孢子警告，4倍弱冰" },
-      { "nameZh": "刺甲贝", "level": 83, "types": ["水", "冰"], "ability": "连续攻击", "note": "特防极脆(45)，特攻手一击秒" },
-      { "nameZh": "盐石巨灵", "level": 83, "types": ["岩石"], "ability": "结实", "hazardTags": ["结实"], "note": "结实+盐腌" },
-      { "nameZh": "狠辣椒", "level": 83, "types": ["草", "火"], "ability": "不眠", "note": "大晴天+日光束" },
-      { "nameZh": "獒教父", "level": 84, "types": ["恶"], "teraType": "恶", "isTeraAce": true, "ability": "威吓", "hazardTags": ["威吓"], "note": "铁臂膀/振翼发轻松收割" }
+      {
+        "nameZh": "藏饱栗鼠",
+        "spriteId": 820,
+        "level": 82,
+        "types": [
+          "一般"
+        ],
+        "ability": "颊囊",
+        "note": "藏饱栗鼠，高HP物理盾"
+      },
+      {
+        "nameZh": "刺甲贝",
+        "spriteId": 91,
+        "level": 82,
+        "types": [
+          "水",
+          "冰"
+        ],
+        "ability": "连续攻击",
+        "note": "光墙+连续攻击冰锥，特防极低"
+      },
+      {
+        "nameZh": "狠辣椒",
+        "spriteId": 952,
+        "level": 82,
+        "types": [
+          "草",
+          "火"
+        ],
+        "ability": "叶绿素",
+        "note": "大字爆炎+能量球"
+      },
+      {
+        "nameZh": "陆地水母",
+        "spriteId": 949,
+        "level": 82,
+        "types": [
+          "地面",
+          "草"
+        ],
+        "ability": "菌丝之力",
+        "note": "菌丝之力蘑菇孢子警告，4倍弱冰"
+      },
+      {
+        "nameZh": "盐石巨灵",
+        "spriteId": 934,
+        "level": 82,
+        "types": [
+          "岩石"
+        ],
+        "ability": "洁净之盐",
+        "note": "洁净之盐幽灵减半，扑击+隐形岩"
+      },
+      {
+        "nameZh": "獒教父",
+        "spriteId": 943,
+        "level": 83,
+        "types": [
+          "恶"
+        ],
+        "ability": "威吓",
+        "teraType": "恶",
+        "isTeraAce": true,
+        "hazardTags": [
+          "威吓"
+        ],
+        "note": "太晶恶王牌，铁臂膀/振翼发/玛力露丽轻松收割"
+      }
     ]
   }
 ]

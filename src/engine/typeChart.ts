@@ -165,15 +165,15 @@ export function getTypeEffectiveness(
     }
   }
 
-  // 防御方减半伤害特性（清净之盐对幽灵减半，厚脂肪/耐热对火冰减半）
+  // 防御方减半伤害特性（洁净之盐/清净之盐对幽灵减半，厚脂肪/耐热/水泡对火冰减半）
   if (!hasBypassAbility && multiplier > 0 && defenderAbilities.length > 0) {
     for (const rawAb of defenderAbilities) {
       const ab = rawAb.trim();
-      if (ab === '清净之盐' && attackType === '幽灵') {
+      if ((ab === '洁净之盐' || ab === '清净之盐') && attackType === '幽灵') {
         multiplier *= 0.5;
       } else if ((ab === '厚脂肪' || ab === '厚脂肪/耐热') && (attackType === '火' || attackType === '冰')) {
         multiplier *= 0.5;
-      } else if (ab === '耐热' && attackType === '火') {
+      } else if ((ab === '耐热' || ab === '水泡') && attackType === '火') {
         multiplier *= 0.5;
       }
     }

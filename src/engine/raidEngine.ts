@@ -30,6 +30,8 @@ const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '食土',
   '飘浮',
   '清净之盐',
+  '洁净之盐',
+  '水泡',
 ]);
 
 const ABILITY_IMMUNE_TYPE_MAP: Record<string, PokemonType> = {
@@ -142,13 +144,16 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     pokemon.types.includes('火') ||
     cleanAbility === '热交换' ||
     cleanAbility === '水幕' ||
+    cleanAbility === '水泡' ||
     cleanAbility === '黄金之躯' ||
-    cleanAbility === '清净之盐';
+    cleanAbility === '清净之盐' ||
+    cleanAbility === '洁净之盐';
 
   const isStatusImmune =
     caps.has('status_immune') ||
     cleanAbility === '黄金之躯' ||
     cleanAbility === '清净之盐' ||
+    cleanAbility === '洁净之盐' ||
     cleanAbility === '绝对睡眠';
 
   const isPowderImmune =
@@ -289,7 +294,12 @@ export function evaluateRaidMatchup(
     CONTACT_PUNISH_ABILITIES.includes(ab)
   );
   const bossHalfDmgMatches = bossAbilities.filter(
-    (ab) => ab === '厚脂肪' || ab === '耐热' || ab === '清净之盐'
+    (ab) =>
+      ab === '厚脂肪' ||
+      ab === '耐热' ||
+      ab === '水泡' ||
+      ab === '清净之盐' ||
+      ab === '洁净之盐'
   );
   const bossHasGoodAsGold = bossAbilities.includes('黄金之躯');
   const bossHasBulletproof = bossAbilities.includes('防弹');
@@ -553,15 +563,19 @@ export function evaluateRaidMatchup(
         trapAlerts.push(
           `减伤提示：${bossEntry?.nameZh}可能携带「厚脂肪」，火/冰系伤害减半。`
         );
-      } else if (mainCheckType === '火' && bossAbilities.includes('耐热')) {
+      } else if (mainCheckType === '火' && (bossAbilities.includes('耐热') || bossAbilities.includes('水泡'))) {
+        const halfAb = bossAbilities.includes('水泡') ? '水泡' : '耐热';
         halfDamagePenalty = 16;
         trapAlerts.push(
-          `减伤提示：${bossEntry?.nameZh}可能携带「耐热」，火系伤害减半。`
+          `减伤提示：${bossEntry?.nameZh}可能携带「${halfAb}」，火系伤害减半。`
         );
-      } else if (mainCheckType === '幽灵' && bossAbilities.includes('清净之盐')) {
+      } else if (
+        mainCheckType === '幽灵' &&
+        (bossAbilities.includes('清净之盐') || bossAbilities.includes('洁净之盐'))
+      ) {
         halfDamagePenalty = 18;
         trapAlerts.push(
-          `减伤提示：${bossEntry?.nameZh}可能携带「清净之盐」，幽灵系伤害减半。`
+          `减伤提示：${bossEntry?.nameZh}可能携带「洁净之盐」，幽灵系伤害减半。`
         );
       }
     }
