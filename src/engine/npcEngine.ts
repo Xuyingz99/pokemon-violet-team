@@ -68,19 +68,40 @@ function scoreVsNpcTarget(
   const targetHasAirBalloon = Boolean(target.item?.includes('气球'));
   const attackerIgnoresAbility = traits.cleanAbility === '破格';
 
-  let bestOff = 0;
-  const allCov = [...attacker.coverageTypes, ...(attacker.subCoverageTypes ?? [])];
-  for (const cov of allCov) {
-    if (cov === '地面' && targetHasAirBalloon) {
-      continue;
-    }
+  let bestPrimaryOff = 0;
+  let bestSubOff = 0;
+  let usedStellarOnly = false;
+
+  for (const cov of attacker.coverageTypes) {
+    if (cov === '地面' && targetHasAirBalloon) continue;
     const m = getTypeEffectiveness(cov, targetEffectiveTypes, {
       attackerAbility: traits.cleanAbility,
       defenderAbilities: targetDefAbilities,
       isDefenderTerastallized: Boolean(target.isTeraAce),
     });
-    if (m > bestOff) bestOff = m;
+    if (cov === '星晶') {
+      if (m > bestSubOff) {
+        bestSubOff = m;
+        usedStellarOnly = true;
+      }
+    } else if (m > bestPrimaryOff) {
+      bestPrimaryOff = m;
+    }
   }
+  for (const cov of attacker.subCoverageTypes ?? []) {
+    if (cov === '地面' && targetHasAirBalloon) continue;
+    const m = getTypeEffectiveness(cov, targetEffectiveTypes, {
+      attackerAbility: traits.cleanAbility,
+      defenderAbilities: targetDefAbilities,
+      isDefenderTerastallized: Boolean(target.isTeraAce),
+    });
+    if (m > bestSubOff) {
+      bestSubOff = m;
+      usedStellarOnly = false;
+    }
+  }
+
+  const bestOff = Math.max(bestPrimaryOff, bestSubOff);
 
   let worstInc = 0;
   for (const tType of target.types) {
@@ -97,13 +118,16 @@ function scoreVsNpcTarget(
   }
 
   let score = 0;
-  if (bestOff >= 4) score += 36;
-  else if (bestOff >= 2) score += 24;
+  if (bestPrimaryOff >= 4) score += 40;
+  else if (bestPrimaryOff >= 2) score += 28;
+  else if (bestSubOff >= 4) score += 28;
+  else if (bestSubOff >= 2) score += usedStellarOnly ? 12 : 16;
   else if (bestOff === 1) score += 8;
   else score -= 15;
 
-  if (worstInc === 0) score += 16;
-  else if (worstInc <= 0.5) score += 10;
+  // 防御抗性/免疫加分与进攻压制挂钩：无克制招的纯免伤站场不能反超真正的 2× 克制输出手
+  if (worstInc === 0) score += bestOff >= 2 ? 16 : 6;
+  else if (worstInc <= 0.5) score += bestOff >= 2 ? 10 : 4;
   else if (worstInc >= 4) score -= 28;
   else if (worstInc >= 2) score -= 14;
 
@@ -489,6 +513,25 @@ export function recommendNpcSquad(
       }
     }
 
+    // 1. 无任何克制压制目标的纯等倍/纯免伤队员大幅降权（避免如赫月月月熊打幽灵系莱姆无压制却挤掉幽灵/恶系打手）
+    if (
+      hitTargets.length === 0 &&
+      traits.role !== 'dedicated_support' &&
+      !traits.isMultiHitContact
+    ) {
+      totalScore -= 55;
+    } else if (
+      hitTargets.length >= Math.max(2, Math.ceil(trainer.team.length * 0.75))
+    ) {
+      // 全队高覆盖克制加权（如火系通杀草系全队含草/毒霸王花）
+      totalScore += 16;
+    }
+
+    // 2. 太乐巴戈斯（星晶）严格降为兜底解法：需消耗全队太晶且星晶爆发自降双攻，不抢占专精属性打手推荐位
+    if (member.teraType === '星晶') {
+      totalScore -= 55;
+    }
+
     return {
       pokemon: member,
       totalScore,
@@ -519,7 +562,7 @@ export function recommendNpcSquad(
     let bestLeadIdx = 0;
     let bestLeadRank = -Infinity;
     selected6.forEach((cand, idx) => {
-      const rankScore = cand.lead0Score * 1.4 + cand.totalScore * 0.35;
+      const rankScore = cand.lead0Score * 2.0 + cand.totalScore * 0.25;
       if (rankScore > bestLeadRank) {
         bestLeadRank = rankScore;
         bestLeadIdx = idx;

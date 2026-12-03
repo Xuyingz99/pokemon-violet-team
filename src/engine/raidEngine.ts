@@ -625,8 +625,11 @@ export function evaluateRaidMatchup(
       reasons.push(playMode === 'online' ? '联机辅助保排' : '辅助定位');
     } else if (primaryTeraAtkMult >= 2) {
       if (pokemon.teraType === '星晶') {
-        score += 64;
-        reasons.push('星晶2×克制 · 0.75×破盾');
+        score += 22;
+        reasons.push('星晶兜底(需3珠开太晶)');
+        cautionNotes.push(
+          '兜底定位：星晶需先攒满 3 珠开太晶且每发星晶爆发自降双攻，有专精克制打手时请优先使用专精手'
+        );
       } else {
         const isNativeStab = pokemon.types.includes(pokemon.teraType as PokemonType);
         score += isNativeStab ? 58 : 52;
@@ -1005,12 +1008,13 @@ export function evaluateRaidMatchup(
 
     if (pokemon.teraType === '星晶' && traits.clearsWeatherTerrainOnTera) {
       if (playMode === 'online') {
-        score -= 30;
+        score -= 36;
         cautionNotes.push(
-          '联机队友掉血快，星晶攒珠偏慢且归零化境会清队友场地，优先选快攻手'
+          '联机慎选：星晶攒珠偏慢且归零化境会清掉队友天气/场地，仅作极端兜底'
         );
       } else {
-        reasons.push('多属性死局兜底');
+        score -= 10;
+        reasons.push('仅作死局兜底');
       }
     }
 

@@ -29,12 +29,12 @@ type CategoryTabId = 'all' | 'blueberry' | NpcCategory;
 
 const CATEGORY_TABS: { id: CategoryTabId; label: string }[] = [
   { id: 'all', label: '全部' },
-  { id: 'paldea_story', label: '一周目主线' },
-  { id: 'paldea_postgame', label: '二周目再战' },
-  { id: 'academy_ace', label: '校园大赛' },
-  { id: 'kitakami', label: '北上乡剧情' },
-  { id: 'blueberry', label: '蓝莓学院' },
   { id: 'special_coach', label: '特别讲师' },
+  { id: 'blueberry', label: '蓝莓学院' },
+  { id: 'kitakami', label: '北上乡剧情' },
+  { id: 'academy_ace', label: '校园大赛' },
+  { id: 'paldea_postgame', label: '二周目再战' },
+  { id: 'paldea_story', label: '一周目主线' },
 ];
 
 /** 章节细分标签：蓝莓学院下自动拆分「蓝莓四天王 / 蓝莓角色」 */
@@ -46,10 +46,10 @@ function getSubGroup(t: NpcTrainer): string | undefined {
 }
 
 export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
-  const [category, setCategory] = useState<CategoryTabId>('paldea_story');
+  const [category, setCategory] = useState<CategoryTabId>('special_coach');
   const [subGroupFilter, setSubGroupFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState<string>('story-katy');
+  const [selectedId, setSelectedId] = useState<string>('sc-katy');
   const [formatOverride, setFormatOverride] = useState<'doubles' | 'singles' | null>(
     null
   );

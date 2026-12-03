@@ -300,8 +300,9 @@ describe('3. V2 3 属性复合死局：绿/黄/橙 3 级降级兜底机制测试
       (x) => x.promotedFallback === 'deadlock_yellow'
     );
     expect(promotedYellows.length).toBeGreaterThanOrEqual(1);
-    expect(promotedYellows[0].pokemon.id).toBe('terapagos');
     expect(promotedYellows[0].reasons).toContain('死局兜底');
+    // 降低太乐巴戈斯优先级后，高抗性/免疫的 1× 专精手（如 0×免电+0.5×抗火的最强烈咬陆鲨）可优先于太乐巴戈斯，太乐巴戈斯稳定保留在黄榜作为兜底
+    expect(res.yellowList.map((x) => x.pokemon.id)).toContain('terapagos');
   });
 
   it('死局用例 2（太晶格斗 + 原属性钢/幽灵）：自动触发黄榜1×本系站撸兜底，且绝不误推2×弱格斗的太乐巴戈斯', () => {
@@ -895,6 +896,36 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(rymeSquad.backline).toHaveLength(4);
     expect(rymeSquad.leads[0].roleLabel).toBe('首发核心');
     expect(rymeSquad.leads[1].roleLabel).toBe('首发搭档');
+
+    // 莱姆幽灵系双打严禁推荐无压制目标的赫月月月熊，也不应由太乐巴戈斯抢占首发
+    const rymeIds = [...rymeSquad.leads, ...rymeSquad.backline].map((m) => m.pokemon.id);
+    expect(rymeIds).not.toContain('ursaluna-bloodmoon');
+    expect(rymeSquad.leads.map((m) => m.pokemon.id)).not.toContain('terapagos');
+
+    // 特别讲师寇沙（草系单打）：伽勒尔呆呆王(毒/超能)6/6全克制+不触发孢子+不弱王牌结实树才怪岩石招排第1，火系苍炎刃鬼紧随其后排第一轮转位
+    const brassiusCoach = npcs.find((n) => n.id === 'sc-brassius')!;
+    const brassiusSquad = recommendNpcSquad(DEFAULT_ROSTER, brassiusCoach);
+    expect(brassiusSquad.leads[0].pokemon.id).toBe('slowking-galar');
+    expect(brassiusSquad.backline[0].pokemon.types).toContain('火');
+
+    // 太乐巴戈斯严格降为兜底解法：不进入任何 NPC 的首发，也不占据单属性太晶坑绿榜
+    for (const trainer of npcs) {
+      const sq = recommendNpcSquad(DEFAULT_ROSTER, trainer);
+      expect(
+        sq.leads.map((m) => m.pokemon.id),
+        `${trainer.nameZh} 首发不应推荐太乐巴戈斯`
+      ).not.toContain('terapagos');
+    }
+    for (const tt of ALL_POKEMON_TYPES) {
+      const raidRes = evaluateRaidMatchup(DEFAULT_ROSTER, {
+        teraType: tt,
+        bossEntry: null,
+        manualBaseTypes: [],
+        starLevel: '6star',
+        playMode: 'solo',
+      });
+      expect(raidRes.topRecommendations.map((x) => x.pokemon.id)).not.toContain('terapagos');
+    }
   });
 
   it('特殊特性与道具规则校验：洁净之盐/水泡减半伤害，NPC 气球免地、踩影/毒满地/菌丝之力/唱反调自动预警', () => {
