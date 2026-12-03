@@ -109,9 +109,9 @@ describe('1. 18×18 属性相克矩阵全量验证与易错双属性测试', () 
   });
 });
 
-describe('2. 现役 25 只国家队纯净名册与自定义扩展性测试', () => {
-  it('默认内置 25 只现役主力（物攻/物防 14 只 + 特攻 11 只），含盖欧卡与铝钢桥龙，严禁混入超梦或月亮伊布', () => {
-    expect(DEFAULT_ROSTER).toHaveLength(25);
+describe('2. 现役 26 只国家队纯净名册与自定义扩展性测试', () => {
+  it('默认内置 26 只现役主力（物攻/物防 14 只 + 特攻 12 只），含盖欧卡、铝钢桥龙与仙子伊布，严禁混入超梦或月亮伊布', () => {
+    expect(DEFAULT_ROSTER).toHaveLength(26);
     expect(DEFAULT_ROSTER.every((p) => p.enabled && !p.isReserveTemplate)).toBe(true);
 
     const physicalAndDef = DEFAULT_ROSTER.filter(
@@ -119,17 +119,18 @@ describe('2. 现役 25 只国家队纯净名册与自定义扩展性测试', () 
     );
     const special = DEFAULT_ROSTER.filter((p) => p.role === 'special_attacker');
     expect(physicalAndDef).toHaveLength(14);
-    expect(special).toHaveLength(11);
+    expect(special).toHaveLength(12);
 
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
     expect(allNames).toContain('盖欧卡');
     expect(allNames).toContain('铝钢桥龙');
+    expect(allNames).toContain('仙子伊布');
     expect(allNames).not.toContain('超梦');
     expect(allNames).not.toContain('月亮伊布');
     expect(allNames).not.toContain('波荡水');
   });
 
-  it('盖欧卡在火/地面/岩石太晶坑进入绿榜特攻推荐位；铝钢桥龙在一般/冰/岩石/恶/钢太晶坑并列推荐并标注「物理/多段坑首选」', () => {
+  it('盖欧卡在火/地面/岩石坑、铝钢桥龙在一般/冰/岩/恶/钢坑、仙子伊布在龙/恶/格斗坑均精准进入绿榜推荐并附专属标签', () => {
     for (const teraType of ['火', '地面', '岩石'] as const) {
       const res = evaluateRaidMatchup(DEFAULT_ROSTER, {
         teraType,
@@ -157,6 +158,23 @@ describe('2. 现役 25 只国家队纯净名册与自定义扩展性测试', () 
       expect(greenIds, `${teraType}太晶坑应并列展示闪光钢铠鸦`).toContain('corviknight');
       const archa = res.greenList.find((x) => x.pokemon.id === 'archaludon')!;
       expect(archa.reasons).toContain('物理/多段坑首选');
+    }
+
+    for (const teraType of ['龙', '恶', '格斗'] as const) {
+      const res = evaluateRaidMatchup(DEFAULT_ROSTER, {
+        teraType,
+        bossEntry: null,
+        manualBaseTypes: [],
+        starLevel: '6star',
+        playMode: 'solo',
+      });
+      const greenIds = res.greenList.map((x) => x.pokemon.id);
+      expect(greenIds, `${teraType}太晶坑应推荐仙子伊布`).toContain('sylveon');
+      expect(greenIds, `${teraType}太晶坑应与闪光玛力露丽物特互补`).toContain('azumarill-fairy');
+      expect(greenIds, `${teraType}太晶坑应与振翼发并列`).toContain('flutter-mane');
+      const sylv = res.greenList.find((x) => x.pokemon.id === 'sylveon')!;
+      expect(sylv.reasons).toContain('高特耐单刷首选');
+      expect(res.topRecommendations.map((x) => x.pokemon.id)).toContain('sylveon');
     }
   });
 
@@ -813,7 +831,7 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(scizorDex.hiddenAbility).toBe('轻金属');
     expect(gholdDex.hiddenAbility).toBeUndefined();
 
-    // 默认队伍 25 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
+    // 默认队伍 26 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
     for (const member of DEFAULT_ROSTER) {
       const matched = findDexEntryForMember(member, pokedex);
       expect(matched, `${member.nameZh} 未能解析本命图鉴条目`).not.toBeNull();

@@ -32,6 +32,7 @@ export const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
   pecharunt: 1025,
   'flutter-mane': 987,
   kyogre: 382,
+  sylveon: 700,
 };
 
 // 全量朱紫图鉴中文名 -> 本地立绘编号映射（普通与闪光两套立绘均100%内置于仓库 public/sprites/ 中！）

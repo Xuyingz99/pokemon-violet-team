@@ -39,6 +39,7 @@ const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '清净之盐',
   '洁净之盐',
   '水泡',
+  '妖精皮肤',
 ]);
 
 const ABILITY_IMMUNE_TYPE_MAP: Record<string, PokemonType> = {
@@ -742,6 +743,17 @@ export function evaluateRaidMatchup(
     if (traits.cleanAbility === '持久力' && traits.role === 'body_press_tank') {
       score += 6;
       reasons.unshift('物理/多段坑首选');
+    }
+
+    // 妖精皮肤特攻手（仙子伊布等）：巨声 108 威力妖精本系，高特耐单刷首选
+    if (traits.cleanAbility === '妖精皮肤' && traits.role === 'special_attacker') {
+      if (pokemon.teraType === '妖精' && primaryTeraAtkMult >= 2) {
+        score += 10;
+        reasons.unshift('高特耐单刷首选');
+      } else {
+        score += 4;
+        reasons.push('妖精皮肤巨声1.2×');
+      }
     }
 
     // 厄诡椪换戴面具提示标签

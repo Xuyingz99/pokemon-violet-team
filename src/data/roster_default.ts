@@ -406,7 +406,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
     ],
   },
 
-  // ==================== B. 特攻输出端（11 只） ====================
+  // ==================== B. 特攻输出端（12 只） ====================
   {
     id: 'gholdengo',
     order: 15,
@@ -717,6 +717,38 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
       '单刷火/地面/岩石太晶坑特攻首选位（与水露露形成物特互补），降雨自带水系 ×1.5 增伤',
       '冥想强化 + 水流环/贝壳之铃双续航稳住高血线，满血喷水爆发极高',
       '联盟社双打可与密勒顿组成「降雨＋电气场地」核爆队',
+    ],
+  },
+  {
+    id: 'sylveon',
+    order: 26,
+    spriteId: 700,
+    nameZh: '仙子伊布',
+    pinyinInitials: 'xzyb',
+    nameEn: 'Sylveon',
+    enabled: true,
+    role: 'special_attacker',
+    damageClass: 'special',
+    capabilityTags: [],
+    types: ['妖精'],
+    teraType: '妖精',
+    ability: '妖精皮肤',
+    nature: '内敛',
+    evs: 'HP 252 / 特攻 252',
+    item: '贝壳之铃',
+    moves: ['巨声', '吸取之吻', '冥想', '假哭'],
+    coverageTypes: ['妖精'],
+    shieldBlockedMoves: ['假哭'],
+    hasSafeDoublesSpread: true,
+    effectiveSpeedScore: 60,
+    raidRotation: '【高特耐单刷首选】开局冥想 + 假哭破盾 → 攒满太晶珠开妖精太晶，妖精皮肤巨声(108威力必中)配合贝壳之铃高额回血，低血量穿插吸取之吻兜底。',
+    npcStrategy: '牡丹交换的搭档奖章仙子伊布，妖精皮肤巨声双打为不伤队友的群体大招，95 HP / 130 特防稳度明显优于脆皮振翼发。',
+    shortWarning: '高特耐单刷首选！妖精皮肤巨声 108 威力无副作用；弱毒/钢，清强化回合妖精皮肤失效 1 回合',
+    notes: [
+      '牡丹交换的搭档奖章仙子伊布，内敛性格（+特攻 -物攻），努力值 HP 252 / 特攻 252 / 物防 4',
+      '妖精皮肤加持下「巨声」为 108 威力 100% 命中无副作用妖精本系大招（双打为不伤队友群体技）',
+      '开局冥想 + 假哭破盾，太晶妖精后巨声配合贝壳之铃高额回血，低血量可穿插吸取之吻兜底，耐久与稳度明显优于脆皮振翼发',
+      '在龙、恶、格斗太晶坑为妖精系特攻首选位（与闪光玛力露丽物特互补，与振翼发并列）',
     ],
   },
 ];
