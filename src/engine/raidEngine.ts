@@ -722,6 +722,28 @@ export function evaluateRaidMatchup(
       }
     }
 
+    // 降雨特性（盖欧卡等）：水系输出 ×1.5 且削弱火系打击面
+    if (traits.cleanAbility === '降雨') {
+      if (pokemon.teraType === '水' && !hasWeatherConflict) {
+        score += 10;
+        reasons.push('降雨水招×1.5');
+      }
+      if (bossAttackTypes.includes('火')) {
+        score += 6;
+        reasons.push('雨天火伤减半');
+      }
+      if (hasWeatherConflict) {
+        score += 10;
+        reasons.push('降雨抢占天气');
+      }
+    }
+
+    // 持久力扑击手（铝钢桥龙等）：挨打自动叠物防，物理与多段攻击坑首选
+    if (traits.cleanAbility === '持久力' && traits.role === 'body_press_tank') {
+      score += 6;
+      reasons.unshift('物理/多段坑首选');
+    }
+
     // 厄诡椪换戴面具提示标签
     if (pokemon.ogerponMaskMode && pokemon.ogerponMaskMode !== 'auto') {
       const mSpec = OGERPON_MASKS[pokemon.ogerponMaskMode];

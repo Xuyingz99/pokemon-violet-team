@@ -109,16 +109,55 @@ describe('1. 18×18 属性相克矩阵全量验证与易错双属性测试', () 
   });
 });
 
-describe('2. 现役 23 只国家队纯净名册与自定义扩展性测试', () => {
-  it('默认仅内置 23 只现役主力（已彻底移除候补模板），严禁混入超梦或月亮伊布', () => {
-    expect(DEFAULT_ROSTER).toHaveLength(23);
+describe('2. 现役 25 只国家队纯净名册与自定义扩展性测试', () => {
+  it('默认内置 25 只现役主力（物攻/物防 14 只 + 特攻 11 只），含盖欧卡与铝钢桥龙，严禁混入超梦或月亮伊布', () => {
+    expect(DEFAULT_ROSTER).toHaveLength(25);
     expect(DEFAULT_ROSTER.every((p) => p.enabled && !p.isReserveTemplate)).toBe(true);
 
+    const physicalAndDef = DEFAULT_ROSTER.filter(
+      (p) => p.role === 'physical_attacker' || p.role === 'body_press_tank'
+    );
+    const special = DEFAULT_ROSTER.filter((p) => p.role === 'special_attacker');
+    expect(physicalAndDef).toHaveLength(14);
+    expect(special).toHaveLength(11);
+
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
+    expect(allNames).toContain('盖欧卡');
+    expect(allNames).toContain('铝钢桥龙');
     expect(allNames).not.toContain('超梦');
     expect(allNames).not.toContain('月亮伊布');
     expect(allNames).not.toContain('波荡水');
-    expect(allNames).not.toContain('盖欧卡');
+  });
+
+  it('盖欧卡在火/地面/岩石太晶坑进入绿榜特攻推荐位；铝钢桥龙在一般/冰/岩石/恶/钢太晶坑并列推荐并标注「物理/多段坑首选」', () => {
+    for (const teraType of ['火', '地面', '岩石'] as const) {
+      const res = evaluateRaidMatchup(DEFAULT_ROSTER, {
+        teraType,
+        bossEntry: null,
+        manualBaseTypes: [],
+        starLevel: '6star',
+        playMode: 'solo',
+      });
+      const greenIds = res.greenList.map((x) => x.pokemon.id);
+      expect(greenIds, `${teraType}太晶坑应推荐盖欧卡`).toContain('kyogre');
+      expect(greenIds, `${teraType}太晶坑应与水露露形成物特互补`).toContain('azumarill-water');
+    }
+
+    for (const teraType of ['一般', '冰', '岩石', '恶', '钢'] as const) {
+      const res = evaluateRaidMatchup(DEFAULT_ROSTER, {
+        teraType,
+        bossEntry: null,
+        manualBaseTypes: [],
+        starLevel: '6star',
+        playMode: 'solo',
+      });
+      const greenIds = res.greenList.map((x) => x.pokemon.id);
+      expect(greenIds, `${teraType}太晶坑应推荐铝钢桥龙`).toContain('archaludon');
+      expect(greenIds, `${teraType}太晶坑应并列展示铁臂膀`).toContain('iron-hands');
+      expect(greenIds, `${teraType}太晶坑应并列展示闪光钢铠鸦`).toContain('corviknight');
+      const archa = res.greenList.find((x) => x.pokemon.id === 'archaludon')!;
+      expect(archa.reasons).toContain('物理/多段坑首选');
+    }
   });
 
   it('自定义新增专职辅助或特殊输出手无需改引擎即可自动适配', () => {
@@ -417,7 +456,10 @@ describe('4. V2 隐藏特性 / 反制特性“假克制陷阱”与特殊招式�
     const redIds = res.redList.map((x) => x.pokemon.id);
     expect(redIds).toContain('iron-hands');
     expect(redIds).toContain('azumarill-fairy');
-    expect(res.topRecommendations[0].pokemon.id).toBe('corviknight');
+    expect(['corviknight', 'archaludon']).toContain(res.topRecommendations[0].pokemon.id);
+    expect(res.topRecommendations.slice(0, 2).map((x) => x.pokemon.id)).toEqual(
+      expect.arrayContaining(['corviknight', 'archaludon'])
+    );
   });
 
   it('6★ 坑全属性屏蔽三只一家鼠；太晶格斗坑绝不推荐弱格斗名单', () => {
@@ -771,7 +813,7 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(scizorDex.hiddenAbility).toBe('轻金属');
     expect(gholdDex.hiddenAbility).toBeUndefined();
 
-    // 默认队伍 23 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
+    // 默认队伍 25 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
     for (const member of DEFAULT_ROSTER) {
       const matched = findDexEntryForMember(member, pokedex);
       expect(matched, `${member.nameZh} 未能解析本命图鉴条目`).not.toBeNull();

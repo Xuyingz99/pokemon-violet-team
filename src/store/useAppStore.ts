@@ -5,6 +5,8 @@ import { DEFAULT_ROSTER } from '../data/roster_default';
 const ROSTER_STORAGE_KEY_V2 = 'pokemon_sv_violet_team_v2';
 const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v1';
+const ROSTER_SCHEMA_VERSION = 3;
+const V3_ADDED_DEFAULT_IDS = ['archaludon', 'kyogre'];
 
 function normalizeRosterItem(
   item: RosterPokemon,
@@ -40,11 +42,26 @@ function loadInitialRoster(): RosterPokemon[] {
       const parsed = JSON.parse(rawV2);
       if (parsed && Array.isArray(parsed.roster)) {
         const defMap = new Map(DEFAULT_ROSTER.map((d) => [d.id, d]));
-        return parsed.roster
+        const normalized = parsed.roster
           .filter((item: RosterPokemon) => !item.isReserveTemplate)
           .map((item: RosterPokemon) =>
             normalizeRosterItem(item, defMap.get(item.id))
           );
+
+        // 从 V2 升级至 V3 时，自动为未清空列表的老用户补入新增的预设主力（铝钢桥龙、盖欧卡）
+        if ((parsed.version ?? 2) < ROSTER_SCHEMA_VERSION && normalized.length > 0) {
+          const existingIds = new Set(normalized.map((p: RosterPokemon) => p.id));
+          const existingNames = new Set(normalized.map((p: RosterPokemon) => p.nameZh));
+          for (const addedId of V3_ADDED_DEFAULT_IDS) {
+            const defPoke = defMap.get(addedId);
+            if (defPoke && !existingIds.has(defPoke.id) && !existingNames.has(defPoke.nameZh)) {
+              normalized.push(defPoke);
+            }
+          }
+          normalized.sort((a: RosterPokemon, b: RosterPokemon) => (a.order ?? 99) - (b.order ?? 99));
+        }
+
+        return normalized;
       }
     }
 
@@ -86,7 +103,7 @@ export function useAppStore() {
     try {
       localStorage.setItem(
         ROSTER_STORAGE_KEY_V2,
-        JSON.stringify({ version: 2, roster })
+        JSON.stringify({ version: ROSTER_SCHEMA_VERSION, roster })
       );
     } catch {
       // Ignore quota errors
@@ -149,7 +166,7 @@ export function useAppStore() {
     setRoster([]);
   }, []);
 
-  /** 清除本机所有修改缓存，恢复出厂 23 只初始队伍 */
+  /** 清除本机所有修改缓存，恢复出厂 25 只初始队伍 */
   const resetRoster = useCallback(() => {
     setRoster(DEFAULT_ROSTER);
     try {

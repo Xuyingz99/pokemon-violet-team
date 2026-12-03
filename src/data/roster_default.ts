@@ -1,7 +1,7 @@
 import { RosterPokemon } from '../types/pokemon';
 
 export const DEFAULT_ROSTER: RosterPokemon[] = [
-  // ==================== A. 物理 / 物防输出端（13 只） ====================
+  // ==================== A. 物理 / 物防输出端（14 只） ====================
   {
     id: 'annihilape',
     order: 1,
@@ -372,11 +372,44 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
       '开太晶冰后不再弱龙与妖精（洗掉龙属性弱点），但会失去龙属性对火/水/电的抗性',
     ],
   },
+  {
+    id: 'archaludon',
+    order: 14,
+    spriteId: 1018,
+    nameZh: '铝钢桥龙',
+    pinyinInitials: 'lgql',
+    nameEn: 'Archaludon',
+    enabled: true,
+    role: 'body_press_tank',
+    damageClass: 'physical',
+    usesBodyPress: true,
+    capabilityTags: ['pierce_atk_down'],
+    types: ['钢', '龙'],
+    teraType: '格斗',
+    ability: '持久力',
+    nature: '大胆',
+    evs: 'HP 252 / 物防 252',
+    item: '贝壳之铃',
+    moves: ['扑击', '铁壁', '广域破坏', '金属音'],
+    coverageTypes: ['格斗'],
+    piercingMoves: ['广域破坏'],
+    shieldBlockedMoves: ['金属音'],
+    effectiveSpeedScore: 85,
+    raidRotation: '【物理/多段坑首选】挨打触发持久力自动叠物防 → 广域破坏穿盾降物攻 + 铁壁快速叠满 +6 物防 → 开格斗太晶扑击收割（单刷可按需将金属音换为电光束或大声咆哮）。',
+    npcStrategy: '杜若交换的搭档奖章铝钢桥龙，格斗太晶持久力扑击流。抗电、平火，与闪光钢铠鸦形成物耐扑击双保险，专治多段攻击型 6★ 物理坑。',
+    shortWarning: '物理/多段坑首选！仅弱格斗/地面；抗电且火系1×等倍，与闪光钢铠鸦互补',
+    notes: [
+      '杜若交换的搭档奖章铝钢桥龙，大胆性格（+物防 -物攻），努力值 HP 252 / 物防 252 / 其余 4',
+      '持久力特性每次挨打自动叠物防 +1，配合广域破坏降攻与铁壁快速叠满 +6 扑击收割',
+      '与闪光钢铠鸦形成物耐扑击双保险：抗电、火系 1× 等倍，专治多段攻击型 6★ 物理坑',
+      '单刷可按需将金属音替换为电光束（搭档盖欧卡雨天瞬发）或大声咆哮',
+    ],
+  },
 
-  // ==================== B. 特攻输出端（10 只） ====================
+  // ==================== B. 特攻输出端（11 只） ====================
   {
     id: 'gholdengo',
-    order: 14,
+    order: 15,
     nameZh: '赛富豪',
     pinyinInitials: 'sfh',
     nameEn: 'Gholdengo',
@@ -405,7 +438,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'armarouge',
-    order: 15,
+    order: 16,
     nameZh: '红莲铠骑',
     pinyinInitials: 'hlkq',
     nameEn: 'Armarouge',
@@ -433,7 +466,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'miraidon',
-    order: 16,
+    order: 17,
     nameZh: '密勒顿',
     pinyinInitials: 'mld',
     nameEn: 'Miraidon',
@@ -462,7 +495,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'iron-crown',
-    order: 17,
+    order: 18,
     nameZh: '铁头壳',
     pinyinInitials: 'ttk',
     nameEn: 'Iron Crown',
@@ -491,7 +524,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'slowking-galar',
-    order: 18,
+    order: 19,
     nameZh: '伽勒尔呆呆王',
     pinyinInitials: 'gleddw',
     nameEn: 'Slowking-Galar',
@@ -518,7 +551,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'ursaluna-bloodmoon',
-    order: 19,
+    order: 20,
     nameZh: '赫月月月熊',
     pinyinInitials: 'hyyyx',
     nameEn: 'Ursaluna-Bloodmoon',
@@ -546,7 +579,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'goodra-hisui',
-    order: 20,
+    order: 21,
     nameZh: '洗翠黏美龙',
     pinyinInitials: 'xcnml',
     nameEn: 'Goodra-Hisui',
@@ -574,7 +607,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'terapagos',
-    order: 21,
+    order: 22,
     nameZh: '太乐巴戈斯',
     pinyinInitials: 'tlbgs',
     nameEn: 'Terapagos',
@@ -602,7 +635,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'pecharunt',
-    order: 22,
+    order: 23,
     nameZh: '桃歹郎',
     pinyinInitials: 'tdl',
     nameEn: 'Pecharunt',
@@ -629,7 +662,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   },
   {
     id: 'flutter-mane',
-    order: 23,
+    order: 24,
     nameZh: '振翼发',
     pinyinInitials: 'zyf',
     nameEn: 'Flutter Mane',
@@ -653,6 +686,37 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
       '幽灵+妖精黄金属性：免疫一般、格斗、龙三系，且幽灵抗毒抵消了妖精弱毒（被毒系打为 1× 等倍！）',
       '吸取之吻自带高达 75% 伤害转化为 HP 回复，配合 135 特防在特攻坑几乎不掉血',
       '基础物防仅 55，面对高物攻物理 Boss（尤其带铁头/子弹拳/暗影爪）严禁硬接',
+    ],
+  },
+  {
+    id: 'kyogre',
+    order: 25,
+    spriteId: 382,
+    nameZh: '盖欧卡',
+    pinyinInitials: 'gok',
+    nameEn: 'Kyogre',
+    enabled: true,
+    role: 'special_attacker',
+    damageClass: 'special',
+    capabilityTags: [],
+    types: ['水'],
+    teraType: '水',
+    ability: '降雨',
+    nature: '内敛',
+    evs: 'HP 252 / 特攻 252',
+    item: '贝壳之铃',
+    moves: ['冥想', '喷水', '冲浪', '水流环'],
+    coverageTypes: ['水'],
+    hasSafeDoublesSpread: true,
+    effectiveSpeedScore: 90,
+    raidRotation: '出场降雨水招×1.5且火伤减半 → 冥想强化 + 水流环/贝壳之铃双续航稳住满血 → 开水太晶满血喷水爆发（血线偏低时切冲浪稳定输出）。',
+    npcStrategy: '水系特攻大核，满血雨天喷水清场；联盟社双打可与密勒顿组成「降雨＋电气场地」核爆队（双打优先点喷水不伤队友）。',
+    shortWarning: '水系特攻大核（与水露露物特互补）；弱电/草，雨天下火系伤害减半',
+    notes: [
+      '内敛性格（+特攻 -物攻），努力值 HP 252 / 特攻 252 / 其余 4，特攻 150 / 特防 140',
+      '单刷火/地面/岩石太晶坑特攻首选位（与水露露形成物特互补），降雨自带水系 ×1.5 增伤',
+      '冥想强化 + 水流环/贝壳之铃双续航稳住高血线，满血喷水爆发极高',
+      '联盟社双打可与密勒顿组成「降雨＋电气场地」核爆队',
     ],
   },
 ];

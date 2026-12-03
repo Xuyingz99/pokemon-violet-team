@@ -20,6 +20,7 @@ export const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
   'maushold-three': 10257,
   corviknight: 823,
   baxcalibur: 998,
+  archaludon: 1018,
   gholdengo: 1000,
   armarouge: 936,
   miraidon: 1008,
@@ -30,6 +31,7 @@ export const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
   terapagos: 10276,
   pecharunt: 1025,
   'flutter-mane': 987,
+  kyogre: 382,
 };
 
 // 全量朱紫图鉴中文名 -> 本地立绘编号映射（普通与闪光两套立绘均100%内置于仓库 public/sprites/ 中！）
