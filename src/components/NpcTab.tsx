@@ -268,7 +268,10 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button
               type="button"
-              onClick={() => setSubGroupFilter('all')}
+              onClick={() => {
+                setSubGroupFilter('all');
+                setFormatOverride(null);
+              }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
                 subGroupFilter === 'all'
                   ? 'bg-sky-600 text-white dark:bg-sky-500'
@@ -281,7 +284,10 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
               <button
                 key={sg}
                 type="button"
-                onClick={() => setSubGroupFilter(sg)}
+                onClick={() => {
+                  setSubGroupFilter(sg);
+                  setFormatOverride(null);
+                }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
                   subGroupFilter === sg
                     ? 'bg-sky-600 text-white dark:bg-sky-500'
@@ -413,12 +419,16 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             </section>
           )}
 
-          {/* 推荐 2 首发 + 4 后排（全部原因与注意事项完整展示） */}
+          {/* 推荐出战编队：单打 1 首发 + 5 后排 / 双打 2 首发 + 4 后排 */}
           <section className="space-y-2">
             <div className="flex items-center justify-between px-1">
               <h3 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                 <span className="rotom-bar" />
-                <span>推荐出战编队（2 首发 + 4 后排）</span>
+                <span>
+                  {effectiveFormat === 'doubles'
+                    ? `推荐出战编队（${squad.leads.length} 首发 + ${squad.backline.length} 后排）`
+                    : `推荐出战编队（${squad.leads.length} 首发 + ${squad.backline.length} 后排 · 单打顺序）`}
+                </span>
               </h3>
               <span className="text-[11px] text-slate-400">点底部可展开 4 招式</span>
             </div>

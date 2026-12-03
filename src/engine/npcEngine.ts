@@ -379,10 +379,22 @@ export function recommendNpcSquad(
   const candidates = activeRoster.map((member) => {
     const traits = extractMemberTraits(member);
     let totalScore = 0;
+    let lead0Score = 0;
     const hitTargets: string[] = [];
 
     trainer.team.forEach((enemy, idx) => {
-      const weight = idx < 2 ? 1.25 : enemy.isTeraAce ? 1.3 : 1.0;
+      const weight =
+        format === 'doubles'
+          ? idx < 2
+            ? 1.25
+            : enemy.isTeraAce
+              ? 1.3
+              : 1.0
+          : idx === 0
+            ? 1.3
+            : enemy.isTeraAce
+              ? 1.25
+              : 1.0;
       const res = scoreVsNpcTarget(
         member,
         enemy,
@@ -390,6 +402,9 @@ export function recommendNpcSquad(
         hasIntimidate,
         hasTrickRoom
       );
+      if (idx === 0) {
+        lead0Score = res.score;
+      }
       totalScore += res.score * weight;
       if (res.hitsSuperEffective || (traits.isMultiHitContact && res.score >= 25)) {
         hitTargets.push(enemy.isTeraAce ? `${enemy.nameZh}(王牌)` : enemy.nameZh);
@@ -469,7 +484,7 @@ export function recommendNpcSquad(
       if (traits.cleanAbility === '无形拳') totalScore += 12;
     } else {
       if (member.item.includes('贝壳之铃')) totalScore += 8;
-      if (realSpe >= fastBenchmark || member.hasSafeDoublesSpread) {
+      if (realSpe >= fastBenchmark) {
         totalScore += 12;
       }
     }
@@ -477,6 +492,7 @@ export function recommendNpcSquad(
     return {
       pokemon: member,
       totalScore,
+      lead0Score,
       hitTargets,
     };
   });
@@ -497,6 +513,23 @@ export function recommendNpcSquad(
   });
 
   const selected6 = uniqueCandidates.slice(0, 6);
+
+  // 单打专属首发排序：从 6 人名单中选出对位敌方第 1 只首发最稳的先锋排第 1 位，其余 5 只按全队综合得分排后排
+  if (format === 'singles' && selected6.length >= 2 && trainer.team.length > 0) {
+    let bestLeadIdx = 0;
+    let bestLeadRank = -Infinity;
+    selected6.forEach((cand, idx) => {
+      const rankScore = cand.lead0Score * 1.4 + cand.totalScore * 0.35;
+      if (rankScore > bestLeadRank) {
+        bestLeadRank = rankScore;
+        bestLeadIdx = idx;
+      }
+    });
+    if (bestLeadIdx > 0) {
+      const [chosenLead] = selected6.splice(bestLeadIdx, 1);
+      selected6.unshift(chosenLead);
+    }
+  }
 
   if (format === 'doubles' && selected6.length >= 2) {
     for (let i = 0; i < selected6.length; i++) {
@@ -598,8 +631,18 @@ export function recommendNpcSquad(
   ): NpcSquadMemberRec => {
     const p = cand.pokemon;
     const traits = extractMemberTraits(p);
-    const roleLabel =
-      idx === 0 ? '首发核心' : idx === 1 ? '首发搭档' : '后排联防/收割';
+    const roleLabel: NpcSquadMemberRec['roleLabel'] =
+      format === 'doubles'
+        ? idx === 0
+          ? '首发核心'
+          : idx === 1
+            ? '首发搭档'
+            : '后排联防/收割'
+        : idx === 0
+          ? '首发核心'
+          : idx === 1
+            ? '第一轮转位'
+            : '后排联防/收割';
 
     const spreadTypes = format === 'doubles' ? getFriendlySpreadTypes(p) : [];
     const warnings: string[] = [];
@@ -628,7 +671,11 @@ export function recommendNpcSquad(
       warnings.push(`严禁对「${badNames}」点鼠数儿`);
     }
 
-    if (hasTrickRoom && computeRealBattleSpeed(p) >= 160 && idx <= 1) {
+    if (
+      hasTrickRoom &&
+      computeRealBattleSpeed(p) >= 160 &&
+      (format === 'doubles' ? idx <= 1 : idx === 0)
+    ) {
       warnings.push(
         `首回合集火敌方空间手「${trickRoomSetters.map((s) => s.nameZh).join('/')}」`
       );
@@ -658,17 +705,24 @@ export function recommendNpcSquad(
     };
   };
 
-  const leads = selected6.slice(0, 2).map((c, i) => buildMemberRec(c, i));
+  const leadCount = format === 'doubles' ? 2 : 1;
+  const leads = selected6.slice(0, leadCount).map((c, i) => buildMemberRec(c, i));
   const backline = selected6
-    .slice(2, 6)
-    .map((c, i) => buildMemberRec(c, i + 2));
+    .slice(leadCount, 6)
+    .map((c, i) => buildMemberRec(c, i + leadCount));
 
   const tacticalSummary =
     format === 'doubles'
       ? `双打建议「${leads.map((l) => l.pokemon.nameZh).join(' + ')}」首发${
           hasTrickRoom ? '（首回合优先处理空间手）' : '压制前排'
-        }，后排 4 只负责联防与收割。`
-      : `单打建议「${leads[0]?.pokemon.nameZh ?? ''}」首发抢节奏，「${leads[1]?.pokemon.nameZh ?? ''}」作为第一轮转位。`;
+        }，后排 ${backline.length} 只负责联防与收割。`
+      : `单打建议「${leads[0]?.pokemon.nameZh ?? ''}」首发对位敌方「${
+          trainer.team[0]?.nameZh ?? '首发'
+        }」抢节奏${
+          backline[0]
+            ? `，「${backline[0].pokemon.nameZh}」作为第一轮转位，其余 ${Math.max(0, backline.length - 1)} 只负责联防与收割。`
+            : '。'
+        }`;
 
   return {
     leads,

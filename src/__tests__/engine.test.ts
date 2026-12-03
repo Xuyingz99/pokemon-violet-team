@@ -848,9 +848,35 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     };
     expect(evaluateNpcLevelDelta(lv20Ceru, 48).isSeverelyUnderleveled).toBe(true);
     const storySquad = recommendNpcSquad([lv20Ceru, lv48Ceru], grushaStory);
+    expect(storySquad.leads).toHaveLength(1);
     expect(storySquad.leads[0].pokemon.id).toBe('ceru-lv48');
-    expect(storySquad.leads[1].warning).toContain('Lv.20');
+    expect(storySquad.backline[0].pokemon.id).toBe('ceru-lv20');
+    expect(storySquad.backline[0].warning).toContain('Lv.20');
     expect(computeRealBattleSpeed(lv48Ceru)).toBeGreaterThan(computeRealBattleSpeed(lv20Ceru));
+  });
+
+  it('特别讲师与剧情单打 NPC 严格采用 1 首发 + 5 后排单打顺序，双打 NPC 保持 2 首发 + 4 后排', () => {
+    const singlesIds = ['sc-katy', 'sc-iono', 'sc-larry', 'sc-arven', 'story-katy'];
+    for (const id of singlesIds) {
+      const trainer = npcs.find((n) => n.id === id)!;
+      expect(trainer.battleFormat).toBe('singles');
+      const squad = recommendNpcSquad(DEFAULT_ROSTER, trainer);
+      expect(squad.leads, `${trainer.nameZh} 单打应仅有 1 只首发`).toHaveLength(1);
+      expect(squad.backline, `${trainer.nameZh} 单打应有 5 只后排`).toHaveLength(5);
+      expect(squad.leads[0].roleLabel).toBe('首发核心');
+      expect(squad.backline[0].roleLabel).toBe('第一轮转位');
+      expect(
+        [...squad.leads, ...squad.backline].some((m) => m.roleLabel === '首发搭档')
+      ).toBe(false);
+    }
+
+    const rymeCoach = npcs.find((n) => n.id === 'sc-ryme')!;
+    expect(rymeCoach.battleFormat).toBe('doubles');
+    const rymeSquad = recommendNpcSquad(DEFAULT_ROSTER, rymeCoach);
+    expect(rymeSquad.leads).toHaveLength(2);
+    expect(rymeSquad.backline).toHaveLength(4);
+    expect(rymeSquad.leads[0].roleLabel).toBe('首发核心');
+    expect(rymeSquad.leads[1].roleLabel).toBe('首发搭档');
   });
 
   it('特殊特性与道具规则校验：洁净之盐/水泡减半伤害，NPC 气球免地、踩影/毒满地/菌丝之力/唱反调自动预警', () => {

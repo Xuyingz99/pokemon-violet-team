@@ -267,7 +267,7 @@ export interface NpcTrainer {
 
 export interface NpcSquadMemberRec {
   pokemon: RosterPokemon;
-  roleLabel: '首发核心' | '首发搭档' | '后排联防/收割';
+  roleLabel: '首发核心' | '首发搭档' | '第一轮转位' | '后排联防/收割';
   targetNames: string[];
   actionPlan: string;
   warning?: string;
