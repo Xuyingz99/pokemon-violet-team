@@ -406,7 +406,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
     ],
   },
 
-  // ==================== B. 特攻输出端（12 只） ====================
+  // ==================== B. 特攻输出端（13 只） ====================
   {
     id: 'gholdengo',
     order: 15,
@@ -749,6 +749,38 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
       '妖精皮肤加持下「巨声」为 108 威力 100% 命中无副作用妖精本系大招（双打为不伤队友群体技）',
       '开局冥想 + 假哭破盾，太晶妖精后巨声配合贝壳之铃高额回血，低血量可穿插吸取之吻兜底，耐久与稳度明显优于脆皮振翼发',
       '在龙、恶、格斗太晶坑为妖精系特攻首选位（与闪光玛力露丽物特互补，与振翼发并列）',
+    ],
+  },
+  {
+    id: 'skeledirge',
+    order: 27,
+    spriteId: 911,
+    nameZh: '骨纹巨声鳄',
+    pinyinInitials: 'gwjse',
+    nameEn: 'Skeledirge',
+    enabled: true,
+    role: 'special_attacker',
+    damageClass: 'special',
+    capabilityTags: ['burn_immune'],
+    types: ['火', '幽灵'],
+    teraType: '火',
+    ability: '纯朴',
+    nature: '内敛',
+    evs: 'HP 252 / 特攻 252',
+    item: '贝壳之铃',
+    moves: ['闪焰高歌', '偷懒', '鬼火 / 大声咆哮', '暗影球'],
+    coverageTypes: ['火'],
+    subCoverageTypes: ['幽灵'],
+    shieldBlockedMoves: ['鬼火'],
+    effectiveSpeedScore: 66,
+    raidRotation: '【纯朴防强化首选】特性纯朴无视 Boss 一切强化 → 鬼火压物攻（特攻坑换大声咆哮） → 连点闪焰高歌边破盾攒珠边免费 +1 特攻 → 开火太晶配合偷懒/贝壳之铃双续航（超能/幽灵坑叠高特攻后可切暗影球输出）。',
+    npcStrategy: '帕底亚初始御三家伙伴！纯朴无视对手强化、免疫一般/格斗与烧伤，闪焰高歌越打越痛，专治强化型高难 Boss。',
+    shortWarning: '纯朴防强化首选！闪焰高歌边打边+1特攻不怕清强化；弱水/地/岩/鬼/恶，清特性回合纯朴失效 1 回合',
+    notes: [
+      '帕底亚初始御三家伙伴，内敛性格（+特攻 -物攻），努力值 HP 252 / 特攻 252 / 物防 4',
+      '特性纯朴无视 Boss 一切能力强化，专治高危强化型 6★ 坑',
+      '专属技闪焰高歌每回合边破盾攒太晶边免费 +1 特攻，不怕被清能力断节奏；配合鬼火（特攻坑可换大声咆哮）与偷懒＋贝壳之铃双续航极稳',
+      '草/冰/虫/钢太晶坑为火系特攻推荐位；超能/幽灵太晶坑可先闪焰高歌叠特攻后用暗影球客串幽灵输出',
     ],
   },
 ];

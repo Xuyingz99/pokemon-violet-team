@@ -5,10 +5,11 @@ import { DEFAULT_ROSTER } from '../data/roster_default';
 const ROSTER_STORAGE_KEY_V2 = 'pokemon_sv_violet_team_v2';
 const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v1';
-const ROSTER_SCHEMA_VERSION = 4;
+const ROSTER_SCHEMA_VERSION = 5;
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
   { version: 3, ids: ['archaludon', 'kyogre'] },
   { version: 4, ids: ['sylveon'] },
+  { version: 5, ids: ['skeledirge'] },
 ];
 
 function normalizeRosterItem(
@@ -180,7 +181,7 @@ export function useAppStore() {
     setRoster([]);
   }, []);
 
-  /** 清除本机所有修改缓存，恢复出厂 26 只初始队伍 */
+  /** 清除本机所有修改缓存，恢复出厂 27 只初始队伍 */
   const resetRoster = useCallback(() => {
     setRoster(DEFAULT_ROSTER);
     try {

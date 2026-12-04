@@ -40,6 +40,7 @@ const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '洁净之盐',
   '水泡',
   '妖精皮肤',
+  '纯朴',
 ]);
 
 const ABILITY_IMMUNE_TYPE_MAP: Record<string, PokemonType> = {
@@ -756,6 +757,21 @@ export function evaluateRaidMatchup(
       } else {
         score += 4;
         reasons.push('妖精皮肤巨声1.2×');
+      }
+    }
+
+    // 纯朴 + 闪焰高歌特攻手（骨纹巨声鳄等）：无视 Boss 强化、边破盾边叠特攻
+    const hasTorchSong = pokemon.moves.some((m) => m.includes('闪焰高歌'));
+    if (traits.cleanAbility === '纯朴' && hasTorchSong) {
+      if (primaryTeraAtkMult >= 2) {
+        score += 8;
+        reasons.unshift('纯朴防强化首选');
+      } else if (usingOffTeraMove && bestNonStellarType === '幽灵' && bestOffensiveMult >= 2) {
+        score += 8;
+        reasons.unshift('闪焰高歌叠特攻后暗影球输出');
+      } else {
+        score += 4;
+        reasons.push('纯朴防强化');
       }
     }
 
