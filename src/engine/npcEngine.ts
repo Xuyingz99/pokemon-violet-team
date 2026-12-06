@@ -405,6 +405,8 @@ export function recommendNpcSquad(
     let totalScore = 0;
     let lead0Score = 0;
     const hitTargets: string[] = [];
+    const hitIndices: number[] = [];
+    const perTargetScores: number[] = [];
 
     trainer.team.forEach((enemy, idx) => {
       const weight =
@@ -429,9 +431,11 @@ export function recommendNpcSquad(
       if (idx === 0) {
         lead0Score = res.score;
       }
+      perTargetScores[idx] = res.score;
       totalScore += res.score * weight;
       if (res.hitsSuperEffective || (traits.isMultiHitContact && res.score >= 25)) {
         hitTargets.push(enemy.isTeraAce ? `${enemy.nameZh}(王牌)` : enemy.nameZh);
+        hitIndices.push(idx);
       }
     });
 
@@ -537,6 +541,8 @@ export function recommendNpcSquad(
       totalScore,
       lead0Score,
       hitTargets,
+      hitIndices,
+      perTargetScores,
     };
   });
 
@@ -555,7 +561,64 @@ export function recommendNpcSquad(
     return false;
   });
 
-  const selected6 = uniqueCandidates.slice(0, 6);
+  // 全队覆盖补位选人（Set-Cover 互补编队）：
+  // 避免 6 个位置被同属性打手扎堆占满而漏掉敌方 1~2 只关键宝可梦
+  const selected6: (typeof candidates)[number][] = [];
+  const coveredEnemyIndices = new Set<number>();
+  const remainingPool = [...uniqueCandidates];
+
+  while (selected6.length < 6 && remainingPool.length > 0) {
+    let pickIdx = 0;
+    if (selected6.length > 0 && coveredEnemyIndices.size < trainer.team.length) {
+      let bestCombined = -Infinity;
+      for (let i = 0; i < remainingPool.length; i++) {
+        const cand = remainingPool[i];
+        let coverageBonus = 0;
+        if (cand.pokemon.teraType !== '星晶') {
+          for (const enemyIdx of cand.hitIndices) {
+            if (!coveredEnemyIndices.has(enemyIdx)) {
+              const targetScore = cand.perTargetScores[enemyIdx] ?? 0;
+              const isAce = Boolean(trainer.team[enemyIdx]?.isTeraAce);
+              if (targetScore >= 5) {
+                coverageBonus += isAce ? 68 : 54;
+              } else if (targetScore > -10) {
+                coverageBonus += isAce ? 34 : 26;
+              }
+            }
+          }
+        }
+        const combined = cand.totalScore + coverageBonus;
+        if (combined > bestCombined) {
+          bestCombined = combined;
+          pickIdx = i;
+        }
+      }
+    }
+    const [picked] = remainingPool.splice(pickIdx, 1);
+    selected6.push(picked);
+    for (const enemyIdx of picked.hitIndices) {
+      coveredEnemyIndices.add(enemyIdx);
+    }
+  }
+
+  // 若仍存在因「飘浮+纯电/太晶电」等机制导致全场无 2× 弱点的敌方宝可梦，主动给出硬灌对策提示
+  const trulyZeroWeaknessEnemies = trainer.team.filter((enemy, idx) => {
+    if (coveredEnemyIndices.has(idx)) return false;
+    const effTypes: PokemonType[] =
+      enemy.isTeraAce && enemy.teraType ? [enemy.teraType] : enemy.types;
+    return (
+      effTypes.length === 1 &&
+      effTypes[0] === '电' &&
+      (enemy.ability === '飘浮' || enemy.hazardTags?.includes('飘浮'))
+    );
+  });
+  if (trulyZeroWeaknessEnemies.length > 0) {
+    pitfalls.push(
+      `无弱点对策：敌方「${trulyZeroWeaknessEnemies
+        .map((e) => (e.isTeraAce ? `${e.nameZh}(太晶电+飘浮)` : `${e.nameZh}(电+飘浮)`))
+        .join('、')}」因飘浮免疫地面系，全场不存在 2× 属性弱点，请用高威力 1× 本系主力（如振翼发、密勒顿、赛富豪、一击流武道熊师）直接硬灌。`
+    );
+  }
 
   // 单打专属首发排序：从 6 人名单中选出对位敌方第 1 只首发最稳的先锋排第 1 位，其余 5 只按全队综合得分排后排
   if (format === 'singles' && selected6.length >= 2 && trainer.team.length > 0) {
@@ -736,13 +799,13 @@ export function recommendNpcSquad(
 
     let actionPlan = p.npcStrategy;
     if (cand.hitTargets.length > 0) {
-      actionPlan = `压制目标：${cand.hitTargets.slice(0, 4).join('、')}。${p.npcStrategy}`;
+      actionPlan = `压制目标：${cand.hitTargets.join('、')}。${p.npcStrategy}`;
     }
 
     return {
       pokemon: p,
       roleLabel,
-      targetNames: cand.hitTargets.slice(0, 4),
+      targetNames: cand.hitTargets,
       actionPlan,
       warning: warnings.length > 0 ? warnings.join('；') : undefined,
     };

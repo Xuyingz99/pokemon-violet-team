@@ -970,6 +970,35 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     }
   });
 
+  it('全量 90 套 NPC 编队实现全覆盖压制（不截断压制列表且互补补位，仅无弱点飘浮电系给出硬灌对策提示）', () => {
+    for (const trainer of npcs) {
+      const sq = recommendNpcSquad(DEFAULT_ROSTER, trainer);
+      const covered = new Set<string>();
+      for (const m of [...sq.leads, ...sq.backline]) {
+        for (const tn of m.targetNames) covered.add(tn);
+      }
+      for (const enemy of trainer.team) {
+        const label = enemy.isTeraAce ? `${enemy.nameZh}(王牌)` : enemy.nameZh;
+        const effTypes = enemy.isTeraAce && enemy.teraType ? [enemy.teraType] : enemy.types;
+        const isZeroWeaknessLevitateElec =
+          effTypes.length === 1 && effTypes[0] === '电' && enemy.ability === '飘浮';
+        if (isZeroWeaknessLevitateElec) {
+          if (!covered.has(label)) {
+            expect(
+              sq.pitfalls.some((p) => p.includes('无弱点对策') && p.includes(enemy.nameZh)),
+              `${trainer.nameZh} 的无弱点 ${enemy.nameZh} 应给出硬灌对策提示`
+            ).toBe(true);
+          }
+        } else {
+          expect(
+            covered.has(label),
+            `${trainer.nameZh}(${trainer.id}) 的 ${label} 应被推荐 6 人编队压制覆盖`
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
   it('特殊特性与道具规则校验：洁净之盐/水泡减半伤害，NPC 气球免地、踩影/毒满地/菌丝之力/唱反调自动预警', () => {
     expect(getTypeEffectiveness('幽灵', ['岩石'], { defenderAbilities: ['洁净之盐'] })).toBe(0.5);
     expect(getTypeEffectiveness('火', ['水', '虫'], { defenderAbilities: ['水泡'] })).toBe(0.5);
