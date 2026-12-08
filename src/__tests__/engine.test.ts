@@ -1083,17 +1083,41 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     const violetTracks = violetReport.recommendations.map((r) => r.trackKey);
     expect(new Set(violetTracks).size).toBe(violetTracks.length);
 
-    // 每张卡片均输出透明分项（totalScore === offenseGapScore + mechanismScore + bulkScore - typeRiskPenalty）
+    // 每张卡片均输出透明分项（totalScore === offenseGapScore + offenseStatScore + mechanismScore + bulkScore - typeRiskPenalty）
     for (const rec of violetReport.recommendations) {
       const b = rec.breakdown;
       expect(b.totalScore).toBe(
-        b.offenseGapScore + b.mechanismScore + b.bulkScore - b.typeRiskPenalty
+        b.offenseGapScore +
+          b.offenseStatScore +
+          b.mechanismScore +
+          b.bulkScore -
+          b.typeRiskPenalty
       );
-      expect(b.bulkIndex).toBe(
-        rec.baseStats.hp * (rec.baseStats.def + rec.baseStats.spd)
-      );
+      const expectedBulk =
+        (2 * rec.baseStats.hp + 204) *
+        (2 * rec.baseStats.def + 36 + 2 * rec.baseStats.spd + 36);
+      expect(b.realBulkIndex).toBe(expectedBulk);
       expect(b.tags.length).toBeGreaterThan(0);
     }
+
+    // 稀缺机制去重校验：同一队内 ≤1 只的稀缺机制（如纯朴）在 Top 5 中最多只占 1 个名额
+    const scarceMechIds = new Set(
+      violetReport.mechanismStatus.filter((m) => m.teamCount <= 1).map((m) => m.id)
+    );
+    const seenScarce = new Set<string>();
+    for (const rec of violetReport.recommendations) {
+      for (const m of rec.candidate.mechanismTags) {
+        if (scarceMechIds.has(m)) {
+          expect(seenScarce.has(m)).toBe(false);
+          seenScarce.add(m);
+        }
+      }
+    }
+
+    // 60 特攻的纯辅助月亮伊布不应以输出手混进进攻榜，吃吼霸与水君也不应靠已双修的水系重复占榜
+    const violetNames = violetReport.recommendations.map((r) => r.candidate.nameZh);
+    expect(violetNames).not.toContain('月亮伊布');
+    expect(violetNames).not.toContain('幸福蛋');
 
     // 2. 切换橙子学院（《宝可梦 朱》）模式：自动过滤紫版限定，允许朱版限定参与公平竞争
     const scarletReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'scarlet', [], 5);

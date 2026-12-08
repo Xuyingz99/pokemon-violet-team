@@ -16,6 +16,7 @@ import { evaluateRaidMatchup } from './raidEngine';
 import { BUILTIN_ROSTER_SPRITE_ID } from '../components/PokemonAvatar';
 
 export type VersionAvailability = 'both' | 'violet' | 'scarlet';
+export type CandidateRole = 'attacker' | 'support';
 
 /** 客观机制标签（完全按游戏招式/特性规则判定，无主观偏置） */
 export type ObjectiveMechanismTag =
@@ -35,6 +36,7 @@ export interface NeutralCandidateSpec {
   id: string;
   spriteId: number;
   nameZh: string;
+  role: CandidateRole;
   teraType: TeraType;
   damageClass: 'physical' | 'special';
   usesBodyPress?: boolean;
@@ -45,7 +47,7 @@ export interface NeutralCandidateSpec {
   moves: string[];
   /** 版本归属：仅做客观版本过滤（葡萄=violet / 橙子=scarlet），不加任何主观分 */
   versionAvailability: VersionAvailability;
-  /** 纯展示用获取途径标签（不参与加分！） */
+  /** 纯展示用获取途径标签（不参与加分） */
   obtainTag: string;
   /** 客观机制标签列表 */
   mechanismTags: ObjectiveMechanismTag[];
@@ -53,11 +55,15 @@ export interface NeutralCandidateSpec {
 
 export interface ScoreBreakdown {
   offenseGapScore: number;
+  offenseStatScore: number;
   mechanismScore: number;
   bulkScore: number;
   typeRiskPenalty: number;
   totalScore: number;
-  bulkIndex: number;
+  /** Lv.100 31个体 HP252 真实有效面板：(2*HP+204) * (2*Def+36 + 2*SpD+36) */
+  realBulkIndex: number;
+  /** 经特性真实倍率折算后的有效主攻数值（扑击按物防结算） */
+  effectiveOffenseStat: number;
   quadWeakTypes: PokemonType[];
   doubleWeakTypes: PokemonType[];
   /** 简短客观加减分标签，供用户直接检验算法 */
@@ -78,17 +84,11 @@ export interface GapAnalysisReport {
   gameVersion: GameVersion;
   academyLabel: string;
   enabledCount: number;
-  /** 物特双端皆 0 覆盖属性 */
   bothZeroTypes: PokemonType[];
-  /** 物理端 0 覆盖属性 */
   physicalZeroTypes: PokemonType[];
-  /** 特攻端 0 覆盖属性 */
   specialZeroTypes: PokemonType[];
-  /** 已有扑击/防降攻特性主力兜底（另一端缺口权重自动折半）的属性 */
   mitigatedTypes: PokemonType[];
-  /** 5 项纯客观机制覆盖计数 */
   mechanismStatus: ObjectiveMechanismGap[];
-  /** 顶部体检摘要缺口列表 */
   priorityGapLabels: string[];
   recommendations: DynamicReinforcementItem[];
 }
@@ -109,9 +109,10 @@ for (const entry of pokedexData as PokedexEntry[]) {
 }
 
 /**
- * 覆盖全 18 属性的中立太晶坑强宠候选池（共 52 只）
+ * 覆盖全 18 属性的中立太晶坑强宠候选池（54 只）
  * - 零硬编码黑名单（超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙一律公平参与客观评分）
  * - 零人工特权加分：属性与六维种族值直接读取官方 pokedex_sv.json
+ * - 严格区分 role='attacker'（进攻输出）与 role='support'（纯辅助不吃进攻缺口分）
  */
 export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
   // ---------- 草系（物/特） ----------
@@ -119,6 +120,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-hydrapple',
     spriteId: 1019,
     nameZh: '蜜集大蛇',
+    role: 'attacker',
     teraType: '草',
     damageClass: 'special',
     ability: '再生力',
@@ -134,6 +136,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-serperior',
     spriteId: 497,
     nameZh: '君主蛇',
+    role: 'attacker',
     teraType: '草',
     damageClass: 'special',
     ability: '唱反调（梦特）',
@@ -149,6 +152,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-sinistcha',
     spriteId: 1013,
     nameZh: '来悲粗茶',
+    role: 'attacker',
     teraType: '草',
     damageClass: 'special',
     ability: '耐热（梦特）',
@@ -164,6 +168,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-venusaur',
     spriteId: 3,
     nameZh: '妙蛙花',
+    role: 'attacker',
     teraType: '草',
     damageClass: 'special',
     ability: '叶绿素',
@@ -179,6 +184,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-rillaboom',
     spriteId: 812,
     nameZh: '轰擂金刚猩',
+    role: 'attacker',
     teraType: '草',
     damageClass: 'physical',
     ability: '青草制造者（梦特）',
@@ -194,6 +200,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-wo-chien',
     spriteId: 1001,
     nameZh: '古简蜗',
+    role: 'attacker',
     teraType: '草',
     damageClass: 'special',
     ability: '灾祸之简',
@@ -211,6 +218,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-bellibolt',
     spriteId: 939,
     nameZh: '电肚蛙',
+    role: 'attacker',
     teraType: '电',
     damageClass: 'special',
     ability: '电力转换',
@@ -226,6 +234,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-raging-bolt',
     spriteId: 1021,
     nameZh: '猛雷鼓',
+    role: 'attacker',
     teraType: '电',
     damageClass: 'special',
     ability: '古代活性',
@@ -241,6 +250,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-miraidon',
     spriteId: 1008,
     nameZh: '密勒顿',
+    role: 'attacker',
     teraType: '电',
     damageClass: 'special',
     ability: '强子引擎',
@@ -258,6 +268,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-clodsire',
     spriteId: 980,
     nameZh: '土王',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '纯朴（梦特）',
@@ -273,6 +284,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-quagsire',
     spriteId: 195,
     nameZh: '沼王',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '纯朴（梦特）',
@@ -288,6 +300,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-sandy-shocks',
     spriteId: 989,
     nameZh: '沙铁皮',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'special',
     ability: '古代活性',
@@ -303,6 +316,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-gastrodon',
     spriteId: 423,
     nameZh: '海兔兽',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'special',
     ability: '引水',
@@ -318,6 +332,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-ting-lu',
     spriteId: 1003,
     nameZh: '古鼎鹿',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '灾祸之鼎',
@@ -333,6 +348,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-great-tusk',
     spriteId: 984,
     nameZh: '雄伟牙',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '古代活性',
@@ -348,6 +364,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-iron-treads',
     spriteId: 990,
     nameZh: '铁辙迹',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '夸克充能',
@@ -363,6 +380,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-mudsdale',
     spriteId: 750,
     nameZh: '重泥挽马',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '持久力',
@@ -378,6 +396,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-groudon',
     spriteId: 383,
     nameZh: '固拉多',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '日照',
@@ -393,6 +412,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-swampert',
     spriteId: 260,
     nameZh: '巨沼怪',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'physical',
     ability: '激流',
@@ -408,6 +428,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-landorus',
     spriteId: 645,
     nameZh: '土地云',
+    role: 'attacker',
     teraType: '地面',
     damageClass: 'special',
     ability: '强行（梦特）',
@@ -425,6 +446,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-hatterene',
     spriteId: 858,
     nameZh: '布莉姆温',
+    role: 'attacker',
     teraType: '妖精',
     damageClass: 'special',
     ability: '魔法镜（梦特）',
@@ -440,6 +462,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-clefable',
     spriteId: 36,
     nameZh: '皮可西',
+    role: 'attacker',
     teraType: '妖精',
     damageClass: 'special',
     ability: '纯朴（梦特）',
@@ -455,6 +478,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-primarina',
     spriteId: 730,
     nameZh: '西狮海壬',
+    role: 'attacker',
     teraType: '妖精',
     damageClass: 'special',
     ability: '湿润之声（梦特）',
@@ -470,6 +494,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-espathra',
     spriteId: 956,
     nameZh: '超能艳鸵',
+    role: 'attacker',
     teraType: '超能',
     damageClass: 'special',
     ability: '加速（梦特）',
@@ -479,12 +504,13 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     moves: ['琉光冲激', '辅助力量', '冥想', '羽栖'],
     versionAvailability: 'both',
     obtainTag: '联盟社免费换',
-    mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
     id: 'cand-mewtwo',
     spriteId: 150,
     nameZh: '超梦',
+    role: 'attacker',
     teraType: '超能',
     damageClass: 'special',
     ability: '压迫感',
@@ -500,6 +526,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-mew',
     spriteId: 151,
     nameZh: '梦幻',
+    role: 'attacker',
     teraType: '超能',
     damageClass: 'special',
     ability: '同步',
@@ -509,12 +536,13 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     moves: ['酸液炸弹', '诡计', '辅助力量', '生命水滴'],
     versionAvailability: 'both',
     obtainTag: '活动 / HOME',
-    mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
     id: 'cand-slowbro',
     spriteId: 80,
     nameZh: '呆壳兽',
+    role: 'attacker',
     teraType: '超能',
     damageClass: 'special',
     ability: '迟钝',
@@ -524,12 +552,13 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     moves: ['铁壁', '诡计', '辅助力量', '偷懒'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    mechanismTags: ['attack_boost', 'reliable_recovery'],
+    mechanismTags: ['reliable_recovery'],
   },
   {
     id: 'cand-latias',
     spriteId: 380,
     nameZh: '拉帝亚斯',
+    role: 'attacker',
     teraType: '超能',
     damageClass: 'special',
     ability: '飘浮',
@@ -539,12 +568,13 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     moves: ['薄雾球', '冥想', '辅助力量', '自我再生'],
     versionAvailability: 'both',
     obtainTag: '点心大叔',
-    mechanismTags: ['attack_boost', 'reliable_recovery'],
+    mechanismTags: ['reliable_recovery'],
   },
   {
     id: 'cand-latios',
     spriteId: 381,
     nameZh: '拉帝欧斯',
+    role: 'attacker',
     teraType: '超能',
     damageClass: 'special',
     ability: '飘浮',
@@ -557,11 +587,12 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     mechanismTags: ['reliable_recovery'],
   },
 
-  // ---------- 恶 / 幽灵系（物/特） ----------
+  // ---------- 恶 / 幽灵 / 纯辅助 ----------
   {
     id: 'cand-umbreon',
     spriteId: 197,
     nameZh: '月亮伊布',
+    role: 'support',
     teraType: '恶',
     damageClass: 'special',
     ability: '精神力（梦特）',
@@ -577,6 +608,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-chi-yu',
     spriteId: 1004,
     nameZh: '古玉鱼',
+    role: 'attacker',
     teraType: '恶',
     damageClass: 'special',
     ability: '灾祸之玉',
@@ -592,6 +624,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-hydreigon',
     spriteId: 635,
     nameZh: '三首恶龙',
+    role: 'attacker',
     teraType: '恶',
     damageClass: 'special',
     ability: '飘浮',
@@ -607,13 +640,14 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-darkrai',
     spriteId: 491,
     nameZh: '达克莱伊',
+    role: 'attacker',
     teraType: '恶',
     damageClass: 'special',
     ability: '梦魇',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['恶之波动', '诡计', '大声咆哮', '吸取拳'],
+    moves: ['恶之波动', '诡计', '大声咆哮', '挑衅'],
     versionAvailability: 'both',
     obtainTag: '活动 / HOME',
     mechanismTags: ['pierce_debuff'],
@@ -622,6 +656,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-chien-pao',
     spriteId: 1002,
     nameZh: '古剑豹',
+    role: 'attacker',
     teraType: '冰',
     damageClass: 'physical',
     ability: '灾祸之剑',
@@ -639,6 +674,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-kommo-o',
     spriteId: 784,
     nameZh: '杖尾鳞甲龙',
+    role: 'attacker',
     teraType: '格斗',
     damageClass: 'physical',
     usesBodyPress: true,
@@ -655,6 +691,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-koraidon',
     spriteId: 1007,
     nameZh: '故勒顿',
+    role: 'attacker',
     teraType: '格斗',
     damageClass: 'physical',
     ability: '绯红脉动',
@@ -670,6 +707,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-lucario',
     spriteId: 448,
     nameZh: '路卡利欧',
+    role: 'attacker',
     teraType: '格斗',
     damageClass: 'special',
     ability: '精神力',
@@ -685,6 +723,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-keldeo',
     spriteId: 647,
     nameZh: '凯路迪欧',
+    role: 'attacker',
     teraType: '格斗',
     damageClass: 'special',
     ability: '正义之心',
@@ -700,6 +739,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-kyurem',
     spriteId: 646,
     nameZh: '酋雷姆',
+    role: 'attacker',
     teraType: '冰',
     damageClass: 'special',
     ability: '压迫感',
@@ -717,6 +757,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-dondozo',
     spriteId: 977,
     nameZh: '吃吼霸',
+    role: 'attacker',
     teraType: '水',
     damageClass: 'physical',
     ability: '纯朴',
@@ -732,6 +773,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-walking-wake',
     spriteId: 1009,
     nameZh: '波荡水',
+    role: 'attacker',
     teraType: '水',
     damageClass: 'special',
     ability: '古代活性',
@@ -747,6 +789,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-suicune',
     spriteId: 245,
     nameZh: '水君',
+    role: 'attacker',
     teraType: '水',
     damageClass: 'special',
     ability: '压迫感',
@@ -762,6 +805,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-iron-bundle',
     spriteId: 991,
     nameZh: '铁包袱',
+    role: 'attacker',
     teraType: '冰',
     damageClass: 'special',
     ability: '夸克充能',
@@ -774,11 +818,12 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     mechanismTags: ['pierce_debuff'],
   },
 
-  // ---------- 火 / 毒 / 钢 / 岩石 / 飞行 / 一般 ----------
+  // ---------- 火 / 毒 / 钢 / 岩石 / 飞行 / 辅助 ----------
   {
     id: 'cand-iron-moth',
     spriteId: 994,
     nameZh: '铁毒蛾',
+    role: 'attacker',
     teraType: '毒',
     damageClass: 'special',
     ability: '夸克充能',
@@ -794,6 +839,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-heatran',
     spriteId: 485,
     nameZh: '席多蓝恩',
+    role: 'attacker',
     teraType: '钢',
     damageClass: 'special',
     ability: '引火',
@@ -809,6 +855,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-metagross',
     spriteId: 376,
     nameZh: '巨金怪',
+    role: 'attacker',
     teraType: '钢',
     damageClass: 'physical',
     ability: '恒净之躯',
@@ -818,12 +865,13 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     moves: ['彗星拳', '磨爪', '铁壁', '扑击'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    mechanismTags: ['attack_boost'],
+    mechanismTags: [],
   },
   {
     id: 'cand-garganacl',
     spriteId: 934,
     nameZh: '盐石巨灵',
+    role: 'attacker',
     teraType: '岩石',
     damageClass: 'physical',
     usesBodyPress: true,
@@ -834,12 +882,13 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     moves: ['铁壁', '扑击', '盐腌', '自我再生'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    mechanismTags: ['anti_status_bounce', 'reliable_recovery'],
+    mechanismTags: ['reliable_recovery'],
   },
   {
     id: 'cand-volcarona',
     spriteId: 637,
     nameZh: '火神蛾',
+    role: 'attacker',
     teraType: '虫',
     damageClass: 'special',
     ability: '火焰之躯',
@@ -855,6 +904,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-lugia',
     spriteId: 249,
     nameZh: '洛奇亚',
+    role: 'attacker',
     teraType: '飞行',
     damageClass: 'special',
     ability: '多重鳞片（梦特）',
@@ -870,6 +920,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-dragonite',
     spriteId: 149,
     nameZh: '快龙',
+    role: 'attacker',
     teraType: '飞行',
     damageClass: 'physical',
     ability: '多重鳞片（梦特）',
@@ -885,21 +936,23 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-ho-oh',
     spriteId: 250,
     nameZh: '凤王',
+    role: 'attacker',
     teraType: '火',
     damageClass: 'physical',
     ability: '再生力（梦特）',
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['神圣之火', '自我再生', '神鸟猛击', '蓄能焰袭'],
+    moves: ['神圣之火', '自我再生', '神鸟猛击', '勇鸟猛攻'],
     versionAvailability: 'both',
     obtainTag: '点心大叔',
-    mechanismTags: ['attack_boost', 'reliable_recovery'],
+    mechanismTags: ['reliable_recovery'],
   },
   {
     id: 'cand-blissey',
     spriteId: 242,
     nameZh: '幸福蛋',
+    role: 'support',
     teraType: '一般',
     damageClass: 'special',
     ability: '天恩',
@@ -916,6 +969,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-kyogre',
     spriteId: 382,
     nameZh: '盖欧卡',
+    role: 'attacker',
     teraType: '水',
     damageClass: 'special',
     ability: '降雨',
@@ -931,6 +985,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     id: 'cand-gholdengo',
     spriteId: 1000,
     nameZh: '赛富豪',
+    role: 'attacker',
     teraType: '钢',
     damageClass: 'special',
     ability: '黄金之躯',
@@ -951,7 +1006,77 @@ function normalizeNameForDedup(name: string): string {
     .trim();
 }
 
-/** 扫描当前启用队伍在 5 项客观机制标签上的真实覆盖数量 */
+/**
+ * 客观计算 Lv.100 31个体、HP 252 的真实有效耐久面板：
+ * realBulk = (2*HP + 204) * ((2*Def + 36) + (2*SpD + 36))
+ */
+export function computeLv100RealBulk(baseStats: BaseStats): {
+  realHp: number;
+  realDef: number;
+  realSpd: number;
+  realBulkIndex: number;
+} {
+  const realHp = 2 * baseStats.hp + 204;
+  const realDef = 2 * baseStats.def + 36;
+  const realSpd = 2 * baseStats.spd + 36;
+  return {
+    realHp,
+    realDef,
+    realSpd,
+    realBulkIndex: realHp * (realDef + realSpd),
+  };
+}
+
+/**
+ * 客观计算候选打手的「有效主攻数值」（严格按官方种族值 + 特性真实倍率折算，扑击按物防结算）
+ */
+export function computeEffectiveOffenseStat(
+  cand: NeutralCandidateSpec,
+  baseStats: BaseStats
+): number {
+  const rawStat = cand.usesBodyPress
+    ? baseStats.def
+    : cand.damageClass === 'special'
+      ? baseStats.spa
+      : baseStats.atk;
+
+  const cleanAb = cand.ability.split(/[（(/]/)[0].trim();
+  const mvStr = cand.moves.join(' ');
+  let mult = 1.0;
+
+  if (
+    cand.damageClass === 'physical' &&
+    !cand.usesBodyPress &&
+    (cleanAb === '大力士' || cleanAb === '瑜伽之力')
+  ) {
+    mult = 1.6;
+  } else if (cleanAb === '唱反调' && mvStr.includes('飞叶风暴')) {
+    mult = 1.45;
+  } else if (cleanAb === '电力转换' && cand.teraType === '电') {
+    mult = 1.35;
+  } else if (
+    (cleanAb === '灾祸之玉' && cand.damageClass === 'special') ||
+    (cleanAb === '灾祸之剑' && cand.damageClass === 'physical') ||
+    cleanAb === '强行' ||
+    cleanAb === '强子引擎' ||
+    cleanAb === '绯红脉动' ||
+    (cleanAb === '古代活性' &&
+      (mvStr.includes('大晴天') || cand.item.includes('驱劲能量'))) ||
+    (cleanAb === '夸克充能' &&
+      (mvStr.includes('电气场地') || cand.item.includes('驱劲能量')))
+  ) {
+    mult = 1.18;
+  } else if (
+    (cleanAb === '降雨' && cand.teraType === '水') ||
+    (cleanAb === '日照' && cand.teraType === '火')
+  ) {
+    mult = 1.15;
+  }
+
+  return Math.round(rawStat * mult);
+}
+
+/** 严格扫描当前启用队伍在 5 项客观机制标签上的真实覆盖数量（修正愤怒之拳/辅助力量误判） */
 function countRosterMechanisms(
   enabledRoster: RosterPokemon[]
 ): Record<ObjectiveMechanismTag, number> {
@@ -968,12 +1093,7 @@ function countRosterMechanisms(
     const mvStr = p.moves.join(' ');
 
     if (ab.includes('纯朴')) counts.unaware++;
-    if (
-      ab.includes('魔法镜') ||
-      ab.includes('黄金之躯') ||
-      ab.includes('洁净之盐') ||
-      ab.includes('清净之盐')
-    ) {
+    if (ab.includes('魔法镜') || ab.includes('黄金之躯')) {
       counts.anti_status_bounce++;
     }
     if (
@@ -983,8 +1103,9 @@ function countRosterMechanisms(
     ) {
       counts.pierce_debuff++;
     }
+    // 严格限定「攻击同时高概率/必然提升己方攻击/特攻等级」的招式（剔除 20% 概率彗星拳及愤怒之拳/辅助力量/蓄能焰袭误判）
     if (
-      /闪焰高歌|愤怒之拳|烈焰舞|辅助力量|蓄能焰袭/.test(mvStr) ||
+      /闪焰高歌|烈焰舞|流星光束|电光束|增强拳/.test(mvStr) ||
       (ab.includes('唱反调') && mvStr.includes('飞叶风暴'))
     ) {
       counts.attack_boost++;
@@ -1002,8 +1123,8 @@ function countRosterMechanisms(
 }
 
 /**
- * 纯客观动态补强推荐引擎（零黑名单、零人工特权分）：
- * 总分 = 进攻缺口分 + 机制覆盖分 + 耐久底线分 - 属性风险惩罚
+ * 纯客观动态补强推荐引擎（零黑名单、零人工偏心分）：
+ * 总分 = 有效进攻缺口分 + 有效主攻输出分 + 机制覆盖分 + Lv.100真实坦度分 - 属性风险惩罚
  */
 export function analyzeTeamGapsAndRecommend(
   currentRoster: RosterPokemon[],
@@ -1016,7 +1137,7 @@ export function analyzeTeamGapsAndRecommend(
   const academyLabel =
     gameVersion === 'violet' ? '葡萄学院（紫）' : '橙子学院（朱）';
 
-  // 1. 客观扫描当前启用队伍对 18 种太晶属性的物/特覆盖深度与防降攻/扑击兜底状态
+  // 1. 客观扫描 18 属性覆盖深度与防降攻/扑击兜底状态
   const bothZeroTypes: PokemonType[] = [];
   const physicalZeroTypes: PokemonType[] = [];
   const specialZeroTypes: PokemonType[] = [];
@@ -1072,7 +1193,7 @@ export function analyzeTeamGapsAndRecommend(
     }
   }
 
-  // 2. 客观扫描 5 项机制覆盖数
+  // 2. 客观扫描 5 项机制覆盖数，确定稀缺机制集合（≤1 只）用于 Top 5 稀缺机制去重
   const mechCounts = countRosterMechanisms(enabledRoster);
   const mechanismStatus: ObjectiveMechanismGap[] = (
     Object.keys(MECHANISM_LABEL_MAP) as ObjectiveMechanismTag[]
@@ -1081,8 +1202,11 @@ export function analyzeTeamGapsAndRecommend(
     label: MECHANISM_LABEL_MAP[id],
     teamCount: mechCounts[id],
   }));
+  const scarceMechanismSet = new Set<ObjectiveMechanismTag>(
+    mechanismStatus.filter((m) => m.teamCount <= 1).map((m) => m.id)
+  );
 
-  // 3. 构建当前队伍去重集合（按 spriteId 与标准化名称）
+  // 3. 构建当前队伍去重集合
   const existingSpriteIds = new Set<number>();
   const existingNormNames = new Set<string>();
   for (const p of enabledRoster) {
@@ -1091,22 +1215,14 @@ export function analyzeTeamGapsAndRecommend(
     existingNormNames.add(normalizeNameForDedup(p.nameZh));
   }
 
-  // 4. 对全候选池执行纯客观公式评分
+  // 4. 全候选池执行纯客观 5 维公式算分
   const scored: DynamicReinforcementItem[] = [];
 
   for (const cand of NEUTRAL_CANDIDATE_POOL) {
-    // 4.1 用户自主点击「暂不考虑」的屏蔽列表
     if (dismissedSet.has(cand.id)) continue;
+    if (gameVersion === 'violet' && cand.versionAvailability === 'scarlet') continue;
+    if (gameVersion === 'scarlet' && cand.versionAvailability === 'violet') continue;
 
-    // 4.2 客观版本过滤（仅过滤对立版本限定，不针对特定名字写特判）
-    if (gameVersion === 'violet' && cand.versionAvailability === 'scarlet') {
-      continue;
-    }
-    if (gameVersion === 'scarlet' && cand.versionAvailability === 'violet') {
-      continue;
-    }
-
-    // 4.3 排除当前已在启用队伍中的成员
     const normCandName = normalizeNameForDedup(cand.nameZh);
     if (
       existingSpriteIds.has(cand.spriteId) ||
@@ -1122,80 +1238,129 @@ export function analyzeTeamGapsAndRecommend(
     const tags: ScoreBreakdown['tags'] = [];
     const dynamicReasons: string[] = [];
 
-    // -------- (1) 有效进攻缺口分 --------
+    // -------- (1) 有效进攻缺口分（最高单属性 + 次高折半封顶；成熟双修属性归零；纯辅助不吃进攻分） --------
     let offenseGapScore = 0;
-    const hitBothZero: PokemonType[] = [];
-    const hitSingleZeroFull: PokemonType[] = [];
-    const hitSingleZeroHalved: PokemonType[] = [];
-    const hitThin: PokemonType[] = [];
+    const perTypeGains: { type: PokemonType; pts: number; kind: string }[] = [];
 
-    for (const targetTera of ALL_POKEMON_TYPES) {
-      const offMult = getTypeEffectiveness(cand.teraType, [targetTera]);
-      if (offMult < 2) continue;
-      const defMult = getTypeEffectiveness(targetTera, dex.types, {
-        defenderAbilities: [cleanAb],
-      });
-      if (defMult >= 2) continue;
+    if (cand.role === 'attacker') {
+      for (const targetTera of ALL_POKEMON_TYPES) {
+        const offMult = getTypeEffectiveness(cand.teraType, [targetTera]);
+        if (offMult < 2) continue;
+        const defMult = getTypeEffectiveness(targetTera, dex.types, {
+          defenderAbilities: [cleanAb],
+        });
+        if (defMult >= 2) continue;
 
-      const cov = typeCoverage.get(targetTera)!;
-      const mySideCount = cand.damageClass === 'special' ? cov.spec : cov.phys;
-      const otherSideCount = cand.damageClass === 'special' ? cov.phys : cov.spec;
+        const cov = typeCoverage.get(targetTera)!;
+        const mySide = cand.damageClass === 'special' ? cov.spec : cov.phys;
+        const otherSide = cand.damageClass === 'special' ? cov.phys : cov.spec;
 
-      if (mySideCount === 0 && otherSideCount === 0) {
-        offenseGapScore += 44;
-        hitBothZero.push(targetTera);
-      } else if (mySideCount === 0) {
-        if (cov.hasAntiDropOrBodyPress) {
-          offenseGapScore += 12; // 已有扑击或防降攻打手兜底，缺口权重折半
-          hitSingleZeroHalved.push(targetTera);
-        } else {
-          offenseGapScore += 24;
-          hitSingleZeroFull.push(targetTera);
+        if (mySide === 0 && otherSide === 0) {
+          perTypeGains.push({ type: targetTera, pts: 36, kind: 'both_zero' });
+        } else if (mySide === 0) {
+          const pts = cov.hasAntiDropOrBodyPress ? 12 : 24;
+          perTypeGains.push({
+            type: targetTera,
+            pts,
+            kind: cov.hasAntiDropOrBodyPress ? 'zero_halved' : 'zero_full',
+          });
+        } else if (mySide === 1 && otherSide <= 1) {
+          // 仅在双端均较薄（各 ≤1 只）时给予轻微补强分；成熟双修（总计 ≥3 只）严格归零！
+          perTypeGains.push({ type: targetTera, pts: 6, kind: 'thin' });
         }
-      } else if (mySideCount === 1) {
-        offenseGapScore += cov.hasAntiDropOrBodyPress ? 5 : 10;
-        hitThin.push(targetTera);
+      }
+
+      perTypeGains.sort((a, b) => b.pts - a.pts);
+      const top1 = perTypeGains[0]?.pts ?? 0;
+      const top2 = perTypeGains[1]?.pts ?? 0;
+      offenseGapScore = Math.min(54, top1 + Math.round(top2 * 0.5));
+
+      if (offenseGapScore > 0) {
+        tags.push({
+          label: `进攻缺口 +${offenseGapScore}`,
+          delta: offenseGapScore,
+          kind: 'pos',
+        });
+        const clsText = cand.damageClass === 'special' ? '特攻' : '物攻/扑击';
+        const topLabels = perTypeGains
+          .slice(0, 2)
+          .map((g) => g.type)
+          .join('/');
+        if (perTypeGains[0].kind === 'both_zero') {
+          dynamicReasons.push(`填补「${topLabels}」物特双端 0 覆盖缺口`);
+        } else if (perTypeGains[0].kind === 'zero_full') {
+          dynamicReasons.push(`补齐「${topLabels}」${clsText}端 0 覆盖缺口`);
+        } else if (perTypeGains[0].kind === 'zero_halved') {
+          dynamicReasons.push(
+            `补足「${topLabels}」${clsText}互补（该属性已有扑击/防降攻主力，缺口折半）`
+          );
+        } else {
+          dynamicReasons.push(`加深「${topLabels}」双端偏薄属性厚度`);
+        }
       } else {
-        offenseGapScore += 2;
+        tags.push({
+          label: '对应属性已双修 +0',
+          delta: 0,
+          kind: 'neutral',
+        });
+      }
+    } else {
+      tags.push({
+        label: '纯辅助位(不计进攻分)',
+        delta: 0,
+        kind: 'neutral',
+      });
+    }
+
+    // -------- (2) 有效主攻输出力分（仅输出位计分，低攻严格扣分） --------
+    const effectiveOffenseStat = computeEffectiveOffenseStat(cand, dex.baseStats);
+    let offenseStatScore = 0;
+    if (cand.role === 'attacker') {
+      if (effectiveOffenseStat >= 135) {
+        offenseStatScore = 14;
+        tags.push({
+          label: `高输出 +14 (折算${effectiveOffenseStat})`,
+          delta: 14,
+          kind: 'pos',
+        });
+      } else if (effectiveOffenseStat >= 115) {
+        offenseStatScore = 8;
+        tags.push({
+          label: `主力输出 +8 (折算${effectiveOffenseStat})`,
+          delta: 8,
+          kind: 'pos',
+        });
+      } else if (effectiveOffenseStat >= 95) {
+        offenseStatScore = 2;
+        tags.push({
+          label: `输出达标 +2 (折算${effectiveOffenseStat})`,
+          delta: 2,
+          kind: 'neutral',
+        });
+      } else if (effectiveOffenseStat >= 85) {
+        offenseStatScore = -6;
+        tags.push({
+          label: `输出偏低 -6 (折算${effectiveOffenseStat})`,
+          delta: -6,
+          kind: 'neg',
+        });
+      } else {
+        offenseStatScore = -18;
+        tags.push({
+          label: `输出不足 -18 (折算${effectiveOffenseStat})`,
+          delta: -18,
+          kind: 'neg',
+        });
       }
     }
 
-    if (offenseGapScore > 0) {
-      tags.push({
-        label: `进攻缺口 +${offenseGapScore}`,
-        delta: offenseGapScore,
-        kind: 'pos',
-      });
-    }
-    const clsText = cand.damageClass === 'special' ? '特攻' : '物攻/扑击';
-    if (hitBothZero.length > 0) {
-      dynamicReasons.push(
-        `填补「${hitBothZero.join('/')}」物特双端 0 覆盖缺口`
-      );
-    }
-    if (hitSingleZeroFull.length > 0) {
-      dynamicReasons.push(
-        `补齐「${hitSingleZeroFull.join('/')}」${clsText}端 0 覆盖`
-      );
-    }
-    if (hitSingleZeroHalved.length > 0) {
-      dynamicReasons.push(
-        `补足「${hitSingleZeroHalved.join('/')}」${clsText}互补（已有扑击/防降攻主力，权重折半）`
-      );
-    }
-    if (hitBothZero.length === 0 && hitSingleZeroFull.length === 0 && hitThin.length > 0) {
-      dynamicReasons.push(
-        `加深「${hitThin.slice(0, 3).join('/')}」${clsText}轮换厚度`
-      );
-    }
-
-    // -------- (2) 纯机制标签缺口分 --------
+    // -------- (3) 纯机制标签缺口分 --------
     let mechanismScore = 0;
     const scarceMechLabels: string[] = [];
     for (const mTag of cand.mechanismTags) {
       const cnt = mechCounts[mTag];
       if (cnt === 0) {
-        mechanismScore += 32;
+        mechanismScore += 30;
         scarceMechLabels.push(`${MECHANISM_LABEL_MAP[mTag]}(队内0只)`);
       } else if (cnt === 1) {
         mechanismScore += 18;
@@ -1214,48 +1379,42 @@ export function analyzeTeamGapsAndRecommend(
       dynamicReasons.push(`补强稀缺机制：${scarceMechLabels.join('、')}`);
     }
 
-    // -------- (3) 客观耐久底线分：HP × (物防 + 特防) --------
-    const bulkIndex = dex.baseStats.hp * (dex.baseStats.def + dex.baseStats.spd);
+    // -------- (4) Lv.100 满HP真实有效坦度分 + 单防极脆修正 --------
+    const { realDef, realSpd, realBulkIndex } = computeLv100RealBulk(dex.baseStats);
+    const bulkK = `${(realBulkIndex / 1000).toFixed(1)}k`;
     let bulkScore = 0;
-    if (bulkIndex >= 20000) {
+    if (realBulkIndex >= 200000) {
       bulkScore = 14;
-      tags.push({
-        label: `高坦度 +14 (${bulkIndex})`,
-        delta: 14,
-        kind: 'pos',
-      });
-    } else if (bulkIndex >= 16000) {
+      tags.push({ label: `超高坦度 +14 (${bulkK})`, delta: 14, kind: 'pos' });
+    } else if (realBulkIndex >= 170000) {
       bulkScore = 8;
-      tags.push({
-        label: `耐久稳健 +8 (${bulkIndex})`,
-        delta: 8,
-        kind: 'pos',
-      });
-    } else if (bulkIndex >= 13000) {
+      tags.push({ label: `高坦度 +8 (${bulkK})`, delta: 8, kind: 'pos' });
+    } else if (realBulkIndex >= 145000) {
       bulkScore = 2;
-      tags.push({
-        label: `耐久达标 +2 (${bulkIndex})`,
-        delta: 2,
-        kind: 'neutral',
-      });
-    } else if (bulkIndex >= 10500) {
-      bulkScore = -12;
-      tags.push({
-        label: `身板偏脆 -12 (${bulkIndex})`,
-        delta: -12,
-        kind: 'neg',
-      });
+      tags.push({ label: `坦度达标 +2 (${bulkK})`, delta: 2, kind: 'neutral' });
+    } else if (realBulkIndex >= 130000) {
+      bulkScore = -8;
+      tags.push({ label: `身板偏脆 -8 (${bulkK})`, delta: -8, kind: 'neg' });
     } else {
-      bulkScore = -24;
-      tags.push({
-        label: `耐久偏低 -24 (${bulkIndex})`,
-        delta: -24,
-        kind: 'neg',
-      });
+      bulkScore = -18;
+      tags.push({ label: `脆皮告急 -18 (${bulkK})`, delta: -18, kind: 'neg' });
     }
 
-    // -------- (4) 客观属性风险惩罚（通过 18×18 表自动计算） --------
+    const minSideDef = Math.min(realDef, realSpd);
+    if (minSideDef < 120) {
+      bulkScore -= 14;
+      tags.push({ label: `单防极脆 -14 (最低防${minSideDef})`, delta: -14, kind: 'neg' });
+    } else if (minSideDef < 150) {
+      bulkScore -= 4;
+      tags.push({ label: `单防偏弱 -4 (最低防${minSideDef})`, delta: -4, kind: 'neg' });
+    }
+
+    // -------- (5) 客观属性风险惩罚（18×18 表 + 太晶后能否洗掉 4× 弱点区分） --------
     const defProfile = getDefensiveProfile(dex.types, [cleanAb]);
+    const postTeraTypes: PokemonType[] =
+      cand.teraType === '星晶' ? dex.types : [cand.teraType as PokemonType];
+    const postTeraProfile = getDefensiveProfile(postTeraTypes, [cleanAb]);
+
     const quadWeakTypes: PokemonType[] = [];
     const doubleWeakTypes: PokemonType[] = [];
     for (const atkT of ALL_POKEMON_TYPES) {
@@ -1265,45 +1424,54 @@ export function analyzeTeamGapsAndRecommend(
     }
 
     let typeRiskPenalty = 0;
-    if (quadWeakTypes.length > 0) {
-      typeRiskPenalty += quadWeakTypes.length * 18;
+    for (const qt of quadWeakTypes) {
+      const washed = postTeraProfile[qt] < 4;
+      const pen = washed ? 10 : 18;
+      typeRiskPenalty += pen;
       tags.push({
-        label: `4×弱${quadWeakTypes.join('/')} -${quadWeakTypes.length * 18}`,
-        delta: -(quadWeakTypes.length * 18),
+        label: washed ? `太晶前4×弱${qt} -10` : `4×弱${qt} -18`,
+        delta: -pen,
         kind: 'neg',
       });
     }
     if (doubleWeakTypes.length >= 5) {
-      const extraWeakPen = (doubleWeakTypes.length - 4) * 6;
-      typeRiskPenalty += extraWeakPen;
+      const extraPen = (doubleWeakTypes.length - 4) * 6;
+      typeRiskPenalty += extraPen;
       tags.push({
-        label: `弱点偏多(${doubleWeakTypes.length}个) -${extraWeakPen}`,
-        delta: -extraWeakPen,
+        label: `弱点偏多(${doubleWeakTypes.length}个) -${extraPen}`,
+        delta: -extraPen,
         kind: 'neg',
       });
     } else if (quadWeakTypes.length === 0 && doubleWeakTypes.length <= 2) {
-      // 抗性优良无 4× 弱点且 2× 弱点 ≤ 2 个，负惩罚为奖励
       typeRiskPenalty -= 6;
-      tags.push({
-        label: `抗性优良 +6`,
-        delta: 6,
-        kind: 'pos',
-      });
+      tags.push({ label: '抗性优良 +6', delta: 6, kind: 'pos' });
     }
 
     const totalScore =
-      offenseGapScore + mechanismScore + bulkScore - typeRiskPenalty;
+      offenseGapScore + offenseStatScore + mechanismScore + bulkScore - typeRiskPenalty;
 
     if (dynamicReasons.length === 0) {
       dynamicReasons.push(
-        `综合坦度 ${bulkIndex}，可作为太晶${cand.teraType}（${clsText}）稳健轮换位`
+        cand.role === 'support'
+          ? `专职辅助定位，Lv.100 综合坦度 ${bulkK}`
+          : `折算主攻 ${effectiveOffenseStat}、Lv.100 坦度 ${bulkK}，可补强太晶${cand.teraType}轮换位`
       );
     }
 
-    const trackKey = `${cand.teraType}-${cand.damageClass}`;
-    const trackLabel = `太晶${cand.teraType}·${
-      cand.damageClass === 'special' ? '特攻' : cand.usesBodyPress ? '扑击' : '物攻'
-    }`;
+    const trackKey =
+      cand.role === 'support'
+        ? 'support'
+        : `${cand.teraType}-${cand.damageClass}`;
+    const trackLabel =
+      cand.role === 'support'
+        ? '专职辅助'
+        : `太晶${cand.teraType}·${
+            cand.damageClass === 'special'
+              ? '特攻'
+              : cand.usesBodyPress
+                ? '扑击'
+                : '物攻'
+          }`;
 
     scored.push({
       candidate: cand,
@@ -1313,11 +1481,13 @@ export function analyzeTeamGapsAndRecommend(
       trackLabel,
       breakdown: {
         offenseGapScore,
+        offenseStatScore,
         mechanismScore,
         bulkScore,
         typeRiskPenalty,
         totalScore,
-        bulkIndex,
+        realBulkIndex,
+        effectiveOffenseStat,
         quadWeakTypes,
         doubleWeakTypes,
         tags,
@@ -1326,29 +1496,40 @@ export function analyzeTeamGapsAndRecommend(
     });
   }
 
-  // 纯按客观总分降序排列，同分按坦度与图鉴号稳定排序
+  // 纯按客观总分降序排列
   scored.sort(
     (a, b) =>
       b.breakdown.totalScore - a.breakdown.totalScore ||
-      b.breakdown.bulkIndex - a.breakdown.bulkIndex ||
+      b.breakdown.effectiveOffenseStat - a.breakdown.effectiveOffenseStat ||
+      b.breakdown.realBulkIndex - a.breakdown.realBulkIndex ||
       a.candidate.spriteId - b.candidate.spriteId
   );
 
-  // 赛道自动去重：同一「太晶属性 + 物/特」赛道最多只展示得分最高的 1 只
+  // 双重去重：1) 同赛道（太晶+物/特）最多占 1 位；2) 同一核心稀缺机制（队内 ≤1 只）最多占 1 位
   const picked: DynamicReinforcementItem[] = [];
   const usedTracks = new Set<string>();
+  const usedScarceMechs = new Set<ObjectiveMechanismTag>();
+
   for (const item of scored) {
     if (picked.length >= maxRecommendations) break;
     if (usedTracks.has(item.trackKey)) continue;
+
+    const itemScarceMechs = item.candidate.mechanismTags.filter((m) =>
+      scarceMechanismSet.has(m)
+    );
+    if (itemScarceMechs.some((m) => usedScarceMechs.has(m))) {
+      continue;
+    }
+
     picked.push(item);
     usedTracks.add(item.trackKey);
+    for (const sm of itemScarceMechs) usedScarceMechs.add(sm);
   }
 
   if (picked.length === 0 && scored.length > 0) {
     picked.push(scored[0]);
   }
 
-  // 动态构建顶部「当前队伍体检摘要」优先缺口标签
   const priorityGapLabels: string[] = [];
   if (bothZeroTypes.length > 0) {
     priorityGapLabels.push(`双端0覆盖(${bothZeroTypes.join('/')})`);
