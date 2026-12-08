@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Gift,
   HeartHandshake,
@@ -10,8 +12,8 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
-import { RosterPokemon } from '../types/pokemon';
-import { analyzeTeamGapsAndRecommend } from '../engine/gapAdvisorEngine';
+import { GameVersion, RosterPokemon } from '../types/pokemon';
+import { ObtainTag, analyzeTeamGapsAndRecommend } from '../engine/gapAdvisorEngine';
 import leagueClubData from '../data/league_club_30.json';
 import {
   LETS_GO_SPEED_TIERS,
@@ -47,17 +49,37 @@ const CLUB_BY_ID = new Map(LEAGUE_CLUB_NPCS.map((n) => [n.id, n]));
 
 interface GuideTabProps {
   roster: RosterPokemon[];
+  gameVersion: GameVersion;
 }
 
-export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
+const OBTAIN_TAG_STYLE: Record<ObtainTag, string> = {
+  联盟社免费换:
+    'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border-emerald-400/30',
+  紫版直抓:
+    'bg-violet-500/12 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300 border-violet-400/30',
+  朱版直抓:
+    'bg-orange-500/12 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300 border-orange-400/30',
+  全版本通用:
+    'bg-sky-500/12 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 border-sky-400/30',
+  帕底亚灾兽:
+    'bg-amber-500/12 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border-amber-400/30',
+  点心大叔:
+    'bg-indigo-500/12 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 border-indigo-400/30',
+};
+
+export const GuideTab: React.FC<GuideTabProps> = ({ roster, gameVersion }) => {
   const [section, setSection] = useState<GuideSection>('advisor');
   const [query, setQuery] = useState('');
   const [clubGroup, setClubGroup] = useState<ClubGroupFilter>('all');
   const [highlightedNpcId, setHighlightedNpcId] = useState<string | null>(null);
-  const [sandwichMode, setSandwichMode] = useState<'outbreak' | 'isolated'>('outbreak');
+  const [sandwichMode, setSandwichMode] = useState<'isolated' | 'outbreak'>('isolated');
+  const [showNoSaltyFallback, setShowNoSaltyFallback] = useState(false);
 
-  // 实时读取当前「我的队伍」数组动态计算缺口与补强推荐（绝不写死）
-  const gapReport = useMemo(() => analyzeTeamGapsAndRecommend(roster, 5), [roster]);
+  // 实时读取当前「我的队伍」数组 + 顶部学院版本，动态计算缺口与补强推荐（绝不写死）
+  const gapReport = useMemo(
+    () => analyzeTeamGapsAndRecommend(roster, gameVersion, 5),
+    [roster, gameVersion]
+  );
 
   const q = query.trim().toLowerCase();
 
@@ -77,7 +99,9 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
   const filteredSandwiches = useMemo(() => {
     if (!q) return SHINY_SANDWICH_RECIPES;
     return SHINY_SANDWICH_RECIPES.filter((r) =>
-      `${r.type} ${r.outbreakIngredient} ${r.isolatedIngredient}`.toLowerCase().includes(q)
+      `${r.type} ${r.mainIngredient} ${r.outbreakRecipe} ${r.isolatedMinimalRecipe} ${r.isolatedNoSaltyRecipe}`
+        .toLowerCase()
+        .includes(q)
     );
   }, [q]);
 
@@ -156,26 +180,44 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
       {/* ==================== 模块 1：队伍实时动态补强推荐引擎 ==================== */}
       {section === 'advisor' && (
         <div className="space-y-3">
+          {/* 顶部「当前队伍体检摘要」状态条（切换葡萄/橙子学院或增删队伍时实时更新） */}
+          <section className="rounded-xl px-3.5 py-2.5 bg-gradient-to-r from-[#fff3e8] via-white to-[#eef8ff] dark:from-[#231f42] dark:via-[#181b2e] dark:to-[#132238] border border-[var(--academy-soft-border)] dark:border-sky-500/30 text-xs leading-relaxed shadow-sm">
+            <span className="font-bold text-[var(--academy-text)] dark:text-sky-300">
+              当前版本：{gapReport.academyLabel}
+            </span>
+            <span className="mx-1.5 text-slate-300 dark:text-slate-600">｜</span>
+            <span className="text-slate-700 dark:text-slate-200">
+              优先补强缺口：
+              <strong className="font-semibold text-slate-900 dark:text-white">
+                {gapReport.priorityGapLabels.length > 0
+                  ? gapReport.priorityGapLabels.join(' · ')
+                  : '核心赛道已全部齐备'}
+              </strong>
+            </span>
+          </section>
+
           {/* 实时缺口雷达面板 */}
           <section className="rotom-card p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Compass className="w-4 h-4 text-[var(--academy-primary)]" />
                 <span>当前启用队伍实时诊断（{gapReport.enabledCount} 只）</span>
               </div>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium">
-                随「我的队伍」增删改实时重算
+                {gameVersion === 'violet'
+                  ? '已过滤朱版限定 · 赛道互斥去重'
+                  : '已过滤紫版限定 · 赛道互斥去重'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
               <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1">
                 <div className="font-semibold text-slate-700 dark:text-slate-200">
-                  物攻 / 防御结算 0 覆盖属性
+                  物攻 / 防御结算有效缺口
                 </div>
                 {gapReport.physicalZeroTypes.length === 0 ? (
                   <p className="text-emerald-600 dark:text-emerald-400">
-                    全 18 属性已完整覆盖！薄弱单点：{gapReport.physicalThinTypes.slice(0, 5).join(' / ') || '无'}
+                    全 18 属性已完整覆盖！单点偏薄：{gapReport.physicalThinTypes.slice(0, 5).join(' / ') || '无'}
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-1">
@@ -188,11 +230,11 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
 
               <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1">
                 <div className="font-semibold text-slate-700 dark:text-slate-200">
-                  特攻端 0 覆盖属性
+                  特攻端有效缺口
                 </div>
                 {gapReport.specialZeroTypes.length === 0 ? (
                   <p className="text-emerald-600 dark:text-emerald-400">
-                    全 18 属性已完整覆盖！薄弱单点：{gapReport.specialThinTypes.slice(0, 5).join(' / ') || '无'}
+                    无有效特攻盲区！
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-1">
@@ -201,13 +243,18 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
                     ))}
                   </div>
                 )}
+                {gapReport.bodyPressCoveredSpecialTypes.length > 0 && (
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500">
+                    注：{gapReport.bodyPressCoveredSpecialTypes.join('/')} 已有无视威吓的扑击铁壁，不计为特攻缺口
+                  </p>
+                )}
               </div>
             </div>
 
             {gapReport.mechanismGaps.length > 0 && (
               <div className="space-y-1">
                 <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                  检出的 6★ 高难机制缺口：
+                  6★ 不可替代机制缺口：
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {gapReport.mechanismGaps.slice(0, 6).map((mg) => (
@@ -231,7 +278,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
                 <span>动态补强推荐 Top {gapReport.recommendations.length}</span>
               </h3>
               <span className="text-[10px] text-slate-400">
-                已自动排除现有成员与黑名单 5 只
+                已排除现有队员、异版本限定与黑名单 5 只
               </span>
             </div>
 
@@ -263,9 +310,18 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
                           ))}
                           <TypeBadge type={candidate.teraType} isTera size="xs" />
                         </div>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">
-                          {candidate.damageClass === 'special' ? '特攻补强' : '物攻/物防补强'}
-                        </span>
+                        <div className="flex items-center gap-1">
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+                              OBTAIN_TAG_STYLE[candidate.obtainTag]
+                            }`}
+                          >
+                            {candidate.obtainTag}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {rec.trackLabel}
+                          </span>
+                        </div>
                       </div>
 
                       {/* 动态推荐理由 */}
@@ -504,17 +560,6 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
               <div className="flex items-center bg-[#f2eee8] dark:bg-[#121524] p-0.5 rounded-lg text-[11px]">
                 <button
                   type="button"
-                  onClick={() => setSandwichMode('outbreak')}
-                  className={`px-2 py-1 rounded-md font-semibold transition ${
-                    sandwichMode === 'outbreak'
-                      ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                >
-                  大量出现(闪+称+大大)
-                </button>
-                <button
-                  type="button"
                   onClick={() => setSandwichMode('isolated')}
                   className={`px-2 py-1 rounded-md font-semibold transition ${
                     sandwichMode === 'isolated'
@@ -524,30 +569,96 @@ export const GuideTab: React.FC<GuideTabProps> = ({ roster }) => {
                 >
                   孤立刷闪(闪+称+遭遇)
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setSandwichMode('outbreak')}
+                  className={`px-2 py-1 rounded-md font-semibold transition ${
+                    sandwichMode === 'outbreak'
+                      ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  大量出现(闪+称+大大)
+                </button>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              {sandwichMode === 'outbreak'
-                ? '大量出现配方：对应主食材 ×1 + 秘传：辣味料 ×1 + 任意另 1 种秘传（避开甜+酸组合）；先打 60 只再野餐！'
-                : '孤立刷闪配方：黄瓜片 ×1 + 腌黄瓜 ×1 + 对应主食材 ×3 + 任意 2 种秘传（避开甜+酸组合，一般系可用炸豆腐×3）。'}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              {filteredSandwiches.map((rec) => (
-                <div
-                  key={rec.type}
-                  className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
-                >
-                  <TypeBadge type={rec.type} size="xs" />
-                  <div className="min-w-0 flex-1 text-[11px] text-slate-700 dark:text-slate-200 leading-snug">
-                    {sandwichMode === 'outbreak'
-                      ? rec.outbreakIngredient
-                      : rec.isolatedIngredient}
-                  </div>
+            {sandwichMode === 'isolated' ? (
+              <div className="space-y-2">
+                <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/50 text-[11px] text-emerald-900 dark:text-emerald-200 leading-relaxed">
+                  <strong>极简省事版（默认推荐）：</strong>仅需 <strong>1 份对应主食材 ＋ 2 颗咸秘传调味料</strong>，绝不塌盘且直出「闪耀力 Lv.3 + 称号力 Lv.3 + 遭遇力 Lv.3」。
                 </div>
-              ))}
-            </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {filteredSandwiches.map((rec) => (
+                    <div
+                      key={rec.type}
+                      className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
+                    >
+                      <TypeBadge type={rec.type} size="xs" />
+                      <div className="min-w-0 flex-1 text-[11px] font-medium text-slate-800 dark:text-slate-100">
+                        {rec.isolatedMinimalRecipe}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 轻量折叠开关：无咸秘传通用版 */}
+                <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowNoSaltyFallback((v) => !v)}
+                    className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-50/70 dark:bg-[#141728]"
+                  >
+                    <span>无咸秘传通用版（咸秘传用完时展开查看）</span>
+                    {showNoSaltyFallback ? (
+                      <ChevronUp className="w-4 h-4 text-slate-400" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-slate-400" />
+                    )}
+                  </button>
+                  {showNoSaltyFallback && (
+                    <div className="p-2.5 space-y-2 bg-white/70 dark:bg-[#121524]">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        通用公式：<strong>黄瓜 ×1 ＋ 腌黄瓜 ×1 ＋ 对应主食材 ×3 ＋ 任意 2 颗秘传</strong>（避开「甜＋酸」组合，一般系主食材为「豆腐」）。
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        {filteredSandwiches.map((rec) => (
+                          <div
+                            key={`${rec.type}-nosalty`}
+                            className="p-2 rounded-lg bg-slate-50/90 dark:bg-[#161a2c] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
+                          >
+                            <TypeBadge type={rec.type} size="xs" />
+                            <div className="min-w-0 flex-1 text-[10px] text-slate-600 dark:text-slate-300 leading-snug">
+                              {rec.isolatedNoSaltyRecipe}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  大量出现配方：先用 R 键打倒 60 只再野餐，用「对应主食材 ×1 ＋ 秘传 ×2（推荐辣＋任意非甜酸）」直出闪耀力 3 + 称号力 3 + 大大力 3。
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {filteredSandwiches.map((rec) => (
+                    <div
+                      key={rec.type}
+                      className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
+                    >
+                      <TypeBadge type={rec.type} size="xs" />
+                      <div className="min-w-0 flex-1 text-[11px] text-slate-700 dark:text-slate-200 leading-snug">
+                        {rec.outbreakRecipe}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Let's Go 移速榜 */}

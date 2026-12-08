@@ -19,6 +19,7 @@ export type PokemonType =
   | '妖精';
 
 export type TeraType = PokemonType | '星晶';
+export type GameVersion = 'violet' | 'scarlet';
 
 export type RaidHazardTag =
   | '飘浮'

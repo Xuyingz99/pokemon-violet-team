@@ -53,6 +53,7 @@ export const App: React.FC = () => {
   const {
     roster,
     darkMode,
+    gameVersion,
     setDarkMode,
     togglePokemonEnabled,
     setOgerponMaskMode,
@@ -104,11 +105,11 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* 橙子学院(日) ↔ 葡萄学院(夜) 风格切换胶囊 */}
+          {/* 葡萄学院(紫) ↔ 橙子学院(朱) 主题与版本双联动胶囊 */}
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            title="切换橙子学院(日间)与葡萄学院(夜间)风格"
+            title="切换葡萄学院（《宝可梦 紫》深色）与橙子学院（《宝可梦 朱》浅色），同步联动 Tab 4 版本限定过滤"
             className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition active:scale-95 bg-[#fff0e4] text-[#a3401d] border-[#ebc4a8] hover:bg-[#ffe6d2] dark:bg-[#242042] dark:text-[#d5ceff] dark:border-[#493f80] dark:hover:bg-[#2e2854]"
           >
             <span
@@ -118,7 +119,7 @@ export const App: React.FC = () => {
                   : 'bg-[#e26437] shadow-[#e26437]/40'
               }`}
             />
-            <span>{darkMode ? '葡萄学院' : '橙子学院'}</span>
+            <span>{darkMode ? '葡萄学院 · 紫' : '橙子学院 · 朱'}</span>
           </button>
         </div>
       </header>
@@ -144,7 +145,9 @@ export const App: React.FC = () => {
             onExportJson={exportRosterJson}
           />
         )}
-        {activeTab === 'guide' && <GuideTab roster={roster} />}
+        {activeTab === 'guide' && (
+          <GuideTab roster={roster} gameVersion={gameVersion} />
+        )}
       </main>
 
       {/* 底部洛托姆应用坞四栏导航 */}

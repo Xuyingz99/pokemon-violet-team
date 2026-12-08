@@ -2,12 +2,14 @@ import { PokemonType } from '../types/pokemon';
 
 export interface SandwichRecipe {
   type: PokemonType;
-  /** 大量出现（闪耀3 + 称号3 + 大大力3）：固定 1 份主食材 + 任意 2 种不冲突秘传（常用：辣+甜/酸/咸/苦，避开甜+酸） */
-  outbreakIngredient: string;
-  /** 孤立刷闪（闪耀3 + 称号3 + 遭遇力3）：通用 1 黄瓜 + 1 腌黄瓜 + 3 份对应主食材 + 2 份秘传（任意组合，注意避开特定冲突） */
-  isolatedIngredient: string;
-  /** 秘传调味料避坑说明 */
-  herbaNote: string;
+  /** 18 属性标准核心主食材（严格按游戏内实装食材名，无幻觉食材） */
+  mainIngredient: string;
+  /** 大量出现（闪耀3 + 称号3 + 大大力3）：1 份主食材 + 2 颗秘传（辣 + 任意非甜酸） */
+  outbreakRecipe: string;
+  /** 孤立刷闪极简版（默认推荐）：1 份对应主食材 + 2 颗咸秘传调味料（摆盘最稳不塌盘） */
+  isolatedMinimalRecipe: string;
+  /** 孤立刷闪无咸秘传通用版（折叠备选）：黄瓜×1 + 腌黄瓜×1 + 主食材×3 + 任意 2 秘传（避开甜+酸） */
+  isolatedNoSaltyRecipe: string;
 }
 
 export const SHINY_PICNIC_RULES: { title: string; detail: string }[] = [
@@ -29,26 +31,41 @@ export const SHINY_PICNIC_RULES: { title: string; detail: string }[] = [
   },
 ];
 
-export const SHINY_SANDWICH_RECIPES: SandwichRecipe[] = [
-  { type: '一般', outbreakIngredient: '豆腐 ×1', isolatedIngredient: '小番茄×1 + 洋葱×1 + 青椒×1 + 汉堡排×1 + 豆腐×2（或炸豆腐×2）', herbaNote: '孤立通用：黄瓜×1 + 腌黄瓜×1 + 炸豆腐×3 + 任意2秘传（避开甜+酸）' },
-  { type: '火', outbreakIngredient: '红椒片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 红椒片×3', herbaNote: '任意 2 秘传（避开甜+酸）；大量出现用 1 辣 + 1 任意非甜酸' },
-  { type: '水', outbreakIngredient: '黄瓜片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 黄瓜片×3（总计黄瓜×4）', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '电', outbreakIngredient: '黄椒片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 黄椒片×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '草', outbreakIngredient: '生菜 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 生菜×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '冰', outbreakIngredient: '伪龙宝主食材：蟹肉棒 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 蟹肉棒×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '格斗', outbreakIngredient: '腌黄瓜 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×4', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '毒', outbreakIngredient: '青椒片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 青椒片×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '地面', outbreakIngredient: '火腿片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 火腿片×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '飞行', outbreakIngredient: '生火腿 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 生火腿×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '超能', outbreakIngredient: '洋葱片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 洋葱片×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '虫', outbreakIngredient: '小番茄 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 小番茄×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '岩石', outbreakIngredient: '培根 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 培根×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '幽灵', outbreakIngredient: '紫洋葱 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 紫洋葱×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '龙', outbreakIngredient: '牛油果 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 牛油果×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '恶', outbreakIngredient: '烟熏鱼片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 烟熏鱼片×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
-  { type: '钢', outbreakIngredient: '汉堡排 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 汉堡排×3', herbaNote: '任意 2 秘传（避开甜+酸，推荐咸+辣最稳）' },
-  { type: '妖精', outbreakIngredient: '番茄片 ×1', isolatedIngredient: '黄瓜×1 + 腌黄瓜×1 + 番茄片×3', herbaNote: '任意 2 秘传（避开甜+酸）' },
+const RAW_18_INGREDIENTS: { type: PokemonType; ingredient: string }[] = [
+  { type: '一般', ingredient: '豆腐' },
+  { type: '火', ingredient: '红甜椒' },
+  { type: '水', ingredient: '黄瓜' },
+  { type: '电', ingredient: '黄甜椒' },
+  { type: '草', ingredient: '生菜' },
+  { type: '冰', ingredient: '毛崖蟹棒' },
+  { type: '格斗', ingredient: '腌黄瓜' },
+  { type: '毒', ingredient: '青椒' },
+  { type: '地面', ingredient: '火腿片' },
+  { type: '飞行', ingredient: '生火腿' },
+  { type: '超能', ingredient: '洋葱' },
+  { type: '虫', ingredient: '小番茄' },
+  { type: '岩石', ingredient: '培根' },
+  { type: '幽灵', ingredient: '红洋葱' },
+  { type: '龙', ingredient: '酪梨' },
+  { type: '恶', ingredient: '烟熏鱼片' },
+  { type: '钢', ingredient: '汉堡排' },
+  { type: '妖精', ingredient: '番茄片' },
 ];
+
+export const SHINY_SANDWICH_RECIPES: SandwichRecipe[] = RAW_18_INGREDIENTS.map(
+  ({ type, ingredient }) => ({
+    type,
+    mainIngredient: ingredient,
+    outbreakRecipe: `${ingredient} ×1 ＋ 秘传调味料 ×2（推荐辣＋任意非甜酸）`,
+    isolatedMinimalRecipe: `${ingredient} ×1 ＋ 咸秘传 ×2`,
+    isolatedNoSaltyRecipe:
+      ingredient === '黄瓜'
+        ? '黄瓜 ×4 ＋ 腌黄瓜 ×1 ＋ 任意 2 秘传（避开甜+酸）'
+        : ingredient === '腌黄瓜'
+          ? '黄瓜 ×1 ＋ 腌黄瓜 ×4 ＋ 任意 2 秘传（避开甜+酸）'
+          : `黄瓜 ×1 ＋ 腌黄瓜 ×1 ＋ ${ingredient} ×3 ＋ 任意 2 秘传（避开甜+酸）`,
+  })
+);
 
 export const LETS_GO_SPEED_TIERS: {
   tier: string;

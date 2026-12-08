@@ -1,16 +1,17 @@
 import { useState, useEffect, useCallback } from 'react';
-import { OgerponMaskMode, RosterPokemon } from '../types/pokemon';
+import { GameVersion, OgerponMaskMode, RosterPokemon } from '../types/pokemon';
 import { DEFAULT_ROSTER } from '../data/roster_default';
 
 const ROSTER_STORAGE_KEY_V2 = 'pokemon_sv_violet_team_v2';
 const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
-const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v1';
-const ROSTER_SCHEMA_VERSION = 6;
+const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v2';
+const ROSTER_SCHEMA_VERSION = 7;
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
   { version: 3, ids: ['archaludon', 'kyogre'] },
   { version: 4, ids: ['sylveon'] },
   { version: 5, ids: ['skeledirge'] },
   { version: 6, ids: ['scizor-shiny', 'kingambit-shiny'] },
+  { version: 7, ids: ['scizor-shiny', 'kingambit-shiny'] },
 ];
 
 function normalizeRosterItem(
@@ -56,15 +57,16 @@ function loadInitialRoster(): RosterPokemon[] {
         // 按版本号增量迁移：为未清空列表的老用户自动补入新版本新增的预设主力
         const savedVersion = parsed.version ?? 2;
         if (savedVersion < ROSTER_SCHEMA_VERSION && normalized.length > 0) {
-          // v6 特殊迁移：若老用户仍保持旧版默认钢太晶巨钳螳螂未改动，则平滑升级为虫太晶巨钳螳螂（钢太晶由新增闪光巨钳螳螂接管）
-          if (savedVersion < 6) {
+          // v6/v7 特殊迁移：若老用户尚未拥有闪光巨钳螳螂，且原巨钳螳螂仍为旧版钢太晶，则平滑升级为虫太晶巨钳螳螂（钢太晶由闪光巨钳螳螂接管）
+          if (savedVersion < 7) {
             const defBugScizor = defMap.get('scizor');
+            const hasShinyScizor = normalized.some((p: RosterPokemon) => p.id === 'scizor-shiny');
             const scizorIdx = normalized.findIndex((p: RosterPokemon) => p.id === 'scizor');
             if (
               defBugScizor &&
+              !hasShinyScizor &&
               scizorIdx !== -1 &&
-              normalized[scizorIdx].teraType === '钢' &&
-              normalized[scizorIdx].moves.some((m: string) => m.includes('虫咬 / 十字剪'))
+              normalized[scizorIdx].teraType === '钢'
             ) {
               normalized[scizorIdx] = {
                 ...defBugScizor,
@@ -123,15 +125,18 @@ function loadInitialRoster(): RosterPokemon[] {
 export function useAppStore() {
   const [roster, setRoster] = useState<RosterPokemon[]>(loadInitialRoster);
 
+  // 默认选中「葡萄学院（《宝可梦 紫》）」，点击可与「橙子学院（《宝可梦 朱》）」双向切换
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
       if (saved !== null) return saved === 'dark';
-      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+      return true;
     } catch {
-      return false;
+      return true;
     }
   });
+
+  const gameVersion: GameVersion = darkMode ? 'violet' : 'scarlet';
 
   useEffect(() => {
     try {
@@ -266,6 +271,7 @@ export function useAppStore() {
   return {
     roster,
     darkMode,
+    gameVersion,
     setDarkMode,
     togglePokemonEnabled,
     setOgerponMaskMode,
