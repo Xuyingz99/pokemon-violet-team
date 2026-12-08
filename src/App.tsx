@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Compass, Layers, Swords } from 'lucide-react';
+import { BookOpen, Compass, Layers, Moon, Sun, Swords } from 'lucide-react';
 import pokedexData from './data/pokedex_sv.json';
 import npcsData from './data/npcs_sv.json';
 import { NpcTrainer, PokedexEntry } from './types/pokemon';
@@ -14,9 +14,15 @@ type ActiveTab = 'raid' | 'npc' | 'roster' | 'guide';
 const pokedex = pokedexData as PokedexEntry[];
 const npcs = npcsData as NpcTrainer[];
 
-/** 洛托姆手机微型标志图标（还原朱紫洛托姆电浆双眼与闪电天线） */
+/** 洛托姆手机微型标志图标（随当前学院配色自适应，独立于深浅色模式） */
 const RotomPhoneEmblem: React.FC = () => (
-  <div className="relative w-7 h-7 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#ea6239] to-[#c44520] dark:from-[#7262ee] dark:to-[#4739a6] shadow-sm ring-1 ring-black/5 dark:ring-sky-400/30 shrink-0">
+  <div
+    style={{
+      background:
+        'linear-gradient(135deg, var(--academy-primary) 0%, var(--academy-primary-deep) 100%)',
+    }}
+    className="relative w-7 h-7 rounded-xl flex items-center justify-center shadow-sm ring-1 ring-black/5 dark:ring-sky-400/30 shrink-0"
+  >
     <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none">
       {/* 顶部闪电电浆角 */}
       <polygon points="16,1.5 19.2,6.8 16.8,6.8 18,9.8 13.8,5.8 15.8,5.8" fill="#7dd3fc" />
@@ -55,6 +61,7 @@ export const App: React.FC = () => {
     darkMode,
     gameVersion,
     setDarkMode,
+    setGameVersion,
     dismissedAdvisorIds,
     dismissAdvisorCandidate,
     resetDismissedAdvisor,
@@ -74,56 +81,75 @@ export const App: React.FC = () => {
   const activeCount = roster.filter((p) => p.enabled).length;
 
   return (
-    <div className="min-h-screen flex flex-col rotom-screen bg-[#f7f5f0] dark:bg-[#111320] text-slate-800 dark:text-slate-100 transition-colors duration-200">
-      {/* 洛托姆手机状态顶栏（融合橙子学院 / 葡萄学院双主题） */}
-      <header className="sticky top-0 z-20 backdrop-blur-md rotom-header-stripes bg-gradient-to-r from-[#fff3e8]/95 via-[#fffaf5]/95 to-[#eef9ff]/90 dark:from-[#201c38]/95 dark:via-[#161829]/95 dark:to-[#132033]/95 border-b border-[#ead6c5]/85 dark:border-sky-500/20 overflow-hidden transition-colors duration-200">
-        {/* 底部电浆细光边 */}
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[var(--academy-primary)]/50 via-sky-400/50 to-[var(--academy-primary)]/30 pointer-events-none" />
+    <div className="min-h-screen flex flex-col rotom-screen text-slate-800 dark:text-slate-100 transition-colors duration-200">
+      {/* 洛托姆手机状态顶栏（葡萄学院 / 橙子学院 × 独立浅色 / 深色双解耦主题） */}
+      <header className="sticky top-0 z-20 backdrop-blur-md rotom-header-surface overflow-hidden transition-colors duration-200">
+        <div className="rotom-header-stripes">
+          {/* 底部电浆细光边 */}
+          <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[var(--academy-primary)]/50 via-sky-400/50 to-[var(--academy-primary)]/30 pointer-events-none" />
 
-        <div className="max-w-lg mx-auto px-4 h-12 flex items-center justify-between relative">
-          {/* 右侧半透明洛托姆图鉴球环底纹 */}
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute right-24 -top-5 w-20 h-20 text-[#d65630]/[0.06] dark:text-sky-400/[0.07] pointer-events-none"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="7"
-          >
-            <circle cx="50" cy="50" r="40" />
-            <line x1="10" y1="50" x2="90" y2="50" />
-            <circle cx="50" cy="50" r="13" />
-          </svg>
+          <div className="max-w-lg mx-auto px-3.5 h-12 flex items-center justify-between gap-2 relative">
+            {/* 右侧半透明洛托姆图鉴球环底纹 */}
+            <svg
+              viewBox="0 0 100 100"
+              className="absolute right-24 -top-5 w-20 h-20 text-[var(--academy-primary)]/[0.08] dark:text-sky-400/[0.07] pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="7"
+            >
+              <circle cx="50" cy="50" r="40" />
+              <line x1="10" y1="50" x2="90" y2="50" />
+              <circle cx="50" cy="50" r="13" />
+            </svg>
 
-          <div className="flex items-center gap-2.5 min-w-0">
-            <RotomPhoneEmblem />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight truncate">
-                  宝可梦朱紫对战助手
-                </h1>
-                <span className="hidden xs:inline-block px-1.5 py-[1px] rounded text-[9px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300 border border-sky-500/20">
-                  ROTOM OS
-                </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <RotomPhoneEmblem />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight truncate">
+                    宝可梦朱紫对战助手
+                  </h1>
+                  <span className="hidden xs:inline-block px-1.5 py-[1px] rounded text-[9px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300 border border-sky-500/20">
+                    ROTOM OS
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* 葡萄学院(紫) ↔ 橙子学院(朱) 主题与版本双联动胶囊 */}
-          <button
-            type="button"
-            onClick={() => setDarkMode(!darkMode)}
-            title="切换葡萄学院（《宝可梦 紫》深色）与橙子学院（《宝可梦 朱》浅色），同步联动 Tab 4 版本限定过滤"
-            className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition active:scale-95 bg-[#fff0e4] text-[#a3401d] border-[#ebc4a8] hover:bg-[#ffe6d2] dark:bg-[#242042] dark:text-[#d5ceff] dark:border-[#493f80] dark:hover:bg-[#2e2854]"
-          >
-            <span
-              className={`w-2 h-2 rounded-full shadow-sm ${
-                darkMode
-                  ? 'bg-sky-400 shadow-sky-400/50'
-                  : 'bg-[#e26437] shadow-[#e26437]/40'
-              }`}
-            />
-            <span>{darkMode ? '葡萄学院 · 紫' : '橙子学院 · 朱'}</span>
-          </button>
+            {/* 右侧控件组：独立版本切换（葡萄/橙子）+ 独立深浅色切换（🌙/☀️） */}
+            <div className="relative z-10 flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setGameVersion(gameVersion === 'violet' ? 'scarlet' : 'violet')
+                }
+                title="切换葡萄学院（《宝可梦 紫》）与橙子学院（《宝可梦 朱》），实时联动获取途径与版本限定过滤"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition active:scale-95 bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border-[var(--academy-soft-border)] shadow-sm"
+              >
+                <span
+                  style={{ backgroundColor: 'var(--academy-primary)' }}
+                  className="w-2 h-2 rounded-full shadow-sm"
+                />
+                <span>
+                  {gameVersion === 'violet' ? '葡萄学院 · 紫' : '橙子学院 · 朱'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDarkMode(!darkMode)}
+                aria-label={darkMode ? '切换为浅色模式' : '切换为深色模式'}
+                title={darkMode ? '当前：深色模式（点击切换浅色）' : '当前：浅色模式（点击切换深色）'}
+                className="w-7 h-7 rounded-full inline-flex items-center justify-center border bg-white/85 dark:bg-slate-800/85 border-[var(--academy-soft-border)] text-slate-600 dark:text-amber-300 hover:text-[var(--academy-primary)] shadow-sm transition active:scale-95"
+              >
+                {darkMode ? (
+                  <Sun className="w-3.5 h-3.5" />
+                ) : (
+                  <Moon className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -161,7 +187,7 @@ export const App: React.FC = () => {
 
       {/* 底部洛托姆应用坞四栏导航 */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-30 bg-[#fffdfa]/95 dark:bg-[#151728]/95 backdrop-blur-md border-t border-[#e6ddd2] dark:border-[#282b44]"
+        className="fixed bottom-0 left-0 right-0 z-30 rotom-nav-surface backdrop-blur-md"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="max-w-lg mx-auto grid grid-cols-4 h-14 px-1">

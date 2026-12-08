@@ -17,6 +17,13 @@ import { BUILTIN_ROSTER_SPRITE_ID } from '../components/PokemonAvatar';
 
 export type VersionAvailability = 'both' | 'violet' | 'scarlet';
 export type CandidateRole = 'attacker' | 'support';
+export type ObtainTier = 'solo' | 'union_circle' | 'home_trade';
+
+export interface ObtainInfo {
+  tier: ObtainTier;
+  /** 随当前所选学院动态展示的精确获取门槛标签（零隐藏加分） */
+  label: string;
+}
 
 /** 客观机制标签（完全按游戏招式/特性规则判定，无主观偏置） */
 export type ObjectiveMechanismTag =
@@ -47,8 +54,8 @@ export interface NeutralCandidateSpec {
   moves: string[];
   /** 版本归属：仅做客观版本过滤（葡萄=violet / 橙子=scarlet），不加任何主观分 */
   versionAvailability: VersionAvailability;
-  /** 纯展示用获取途径标签（不参与加分） */
-  obtainTag: string;
+  /** 双版本精确获取门槛（零隐藏加分，随学院实时切换 3 级徽章并支持单人可抓过滤） */
+  obtainByVersion: Record<GameVersion, ObtainInfo>;
   /** 客观机制标签列表 */
   mechanismTags: ObjectiveMechanismTag[];
 }
@@ -72,6 +79,7 @@ export interface ScoreBreakdown {
 
 export interface DynamicReinforcementItem {
   candidate: NeutralCandidateSpec;
+  obtainInfo: ObtainInfo;
   types: PokemonType[];
   baseStats: BaseStats;
   trackKey: string;
@@ -83,6 +91,7 @@ export interface DynamicReinforcementItem {
 export interface GapAnalysisReport {
   gameVersion: GameVersion;
   academyLabel: string;
+  onlySoloCatchable: boolean;
   enabledCount: number;
   bothZeroTypes: PokemonType[];
   physicalZeroTypes: PokemonType[];
@@ -108,6 +117,41 @@ for (const entry of pokedexData as PokedexEntry[]) {
   }
 }
 
+const obBoth = (
+  tier: ObtainTier,
+  label: string
+): Record<GameVersion, ObtainInfo> => ({
+  violet: { tier, label },
+  scarlet: { tier, label },
+});
+
+const OB_SOLO_COMMON = obBoth('solo', '本版单人直抓');
+const OB_SOLO_KITAKAMI = obBoth('solo', '北上乡单人直抓');
+const OB_SOLO_RUIN = obBoth('solo', '帕底亚灾兽');
+const OB_SOLO_LEAGUE_CLUB = obBoth('solo', '联盟社免费换');
+const OB_SOLO_VIOLET_ONLY: Record<GameVersion, ObtainInfo> = {
+  violet: { tier: 'solo', label: '紫版单人直抓' },
+  scarlet: { tier: 'home_trade', label: '需与紫版交换' },
+};
+const OB_SOLO_SCARLET_ONLY: Record<GameVersion, ObtainInfo> = {
+  violet: { tier: 'home_trade', label: '需与朱版交换' },
+  scarlet: { tier: 'solo', label: '朱版单人直抓' },
+};
+const OB_SNACK_VIOLET_SOLO: Record<GameVersion, ObtainInfo> = {
+  violet: { tier: 'solo', label: '本版单人点心' },
+  scarlet: { tier: 'union_circle', label: '需集友圈联机（点心大叔）' },
+};
+const OB_SNACK_SCARLET_SOLO: Record<GameVersion, ObtainInfo> = {
+  violet: { tier: 'union_circle', label: '需集友圈联机（点心大叔）' },
+  scarlet: { tier: 'solo', label: '本版单人点心' },
+};
+const OB_SNACK_GROUP_BOTH = obBoth('union_circle', '需集友圈联机（点心大叔）');
+const OB_HOME_BOTH = obBoth('home_trade', '需 HOME 传入 / 交换');
+const OB_EVENT_SCARLET_ONLY: Record<GameVersion, ObtainInfo> = {
+  violet: { tier: 'home_trade', label: '需 HOME 传入 / 交换' },
+  scarlet: { tier: 'home_trade', label: '往期活动 / 需 HOME 交换' },
+};
+
 /**
  * 覆盖全 18 属性的中立太晶坑强宠候选池（54 只）
  * - 零硬编码黑名单（超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙一律公平参与客观评分）
@@ -129,7 +173,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['终极吸取', '诡计', '糖浆炸弹', '自我再生'],
     versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -145,7 +189,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['飞叶风暴', '终极吸取', '胃液', '青草场地'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['attack_boost', 'reliable_recovery'],
   },
   {
@@ -161,7 +205,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['刷刷茶炮', '诡计', '反射壁', '力量吸取'],
     versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -177,7 +221,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['终极吸取', '酸液炸弹', '生长', '光合作用'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -193,7 +237,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['鼓击', '剑舞', '木槌', '挑衅'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -209,7 +253,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['终极吸取', '大声咆哮', '花粉团', '反射壁'],
     versionAvailability: 'both',
-    obtainTag: '帕底亚灾兽',
+    obtainByVersion: OB_SOLO_RUIN,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
 
@@ -227,7 +271,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '节拍器 / 贝壳之铃',
     moves: ['抛物面充电', '酸液炸弹', '泼冷水', '电气场地'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -243,7 +287,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['迅雷', '冥想', '大声咆哮', '十万伏特'],
     versionAvailability: 'scarlet',
-    obtainTag: '朱版限定',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -259,7 +303,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['闪电猛冲', '抛物面充电', '金属音', '龙之波动'],
     versionAvailability: 'violet',
-    obtainTag: '紫版直抓',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
     mechanismTags: ['reliable_recovery'],
   },
 
@@ -277,7 +321,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['地震', '诅咒', '自我再生', '酸液炸弹'],
     versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['unaware', 'pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -293,7 +337,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['地震', '诅咒', '自我再生', '泼冷水'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['unaware', 'pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -309,7 +353,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['大地之力', '金属音', '电气场地', '抛物面充电'],
     versionAvailability: 'scarlet',
-    obtainTag: '朱版直抓',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -325,7 +369,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['大地之力', '自我再生', '清除之烟', '泼冷水'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -341,7 +385,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['地震', '大声咆哮', '健美', '睡觉'],
     versionAvailability: 'both',
-    obtainTag: '帕底亚灾兽',
+    obtainByVersion: OB_SOLO_RUIN,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -357,7 +401,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['突飞猛扑', '健美', '地震', '吸收拳'],
     versionAvailability: 'scarlet',
-    obtainTag: '朱版直抓',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -373,7 +417,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['地震', '铁壁', '扑击', '电气场地'],
     versionAvailability: 'violet',
-    obtainTag: '紫版直抓',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
     mechanismTags: [],
   },
   {
@@ -389,7 +433,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['十万马力', '铁壁', '扑击', '睡觉'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: [],
   },
   {
@@ -405,7 +449,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['断崖之剑', '健美', '剑舞', '火焰拳'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_SCARLET_SOLO,
     mechanismTags: [],
   },
   {
@@ -421,7 +465,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['地震', '健美', '水流裂破', '哈欠'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: [],
   },
   {
@@ -437,7 +481,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['大地之力', '冥想', '污泥炸弹', '挑衅'],
     versionAvailability: 'both',
-    obtainTag: 'HOME 传输入库',
+    obtainByVersion: OB_HOME_BOTH,
     mechanismTags: [],
   },
 
@@ -455,7 +499,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['冥想', '吸取之吻', '精神强念', '魔法火焰'],
     versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['anti_status_bounce', 'reliable_recovery'],
   },
   {
@@ -471,7 +515,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['月亮之力', '冥想', '月光', '生命水滴'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['unaware', 'reliable_recovery'],
   },
   {
@@ -487,7 +531,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['月亮之力', '吸取之吻', '冥想', '生命水滴'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -503,7 +547,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['琉光冲激', '辅助力量', '冥想', '羽栖'],
     versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -519,7 +563,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['精神击破', '冥想', '自我再生', '波导弹'],
     versionAvailability: 'both',
-    obtainTag: '活动 / HOME',
+    obtainByVersion: OB_HOME_BOTH,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -535,7 +579,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['酸液炸弹', '诡计', '辅助力量', '生命水滴'],
     versionAvailability: 'both',
-    obtainTag: '活动 / HOME',
+    obtainByVersion: OB_HOME_BOTH,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -551,7 +595,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['铁壁', '诡计', '辅助力量', '偷懒'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -567,7 +611,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['薄雾球', '冥想', '辅助力量', '自我再生'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_VIOLET_SOLO,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -583,7 +627,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['洁净光芒', '冥想', '自我再生', '龙之波动'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_SCARLET_SOLO,
     mechanismTags: ['reliable_recovery'],
   },
 
@@ -601,7 +645,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '光之黏土 / 吃剩的东西',
     moves: ['大声咆哮', '假哭', '挑衅', '月光'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -617,7 +661,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['恶之波动', '诡计', '大声咆哮', '喷射火焰'],
     versionAvailability: 'both',
-    obtainTag: '帕底亚灾兽',
+    obtainByVersion: OB_SOLO_RUIN,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -633,7 +677,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['恶之波动', '诡计', '大声咆哮', '挑衅'],
     versionAvailability: 'scarlet',
-    obtainTag: '朱版直抓',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -649,7 +693,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['恶之波动', '诡计', '大声咆哮', '挑衅'],
     versionAvailability: 'both',
-    obtainTag: '活动 / HOME',
+    obtainByVersion: OB_HOME_BOTH,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -665,7 +709,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['冰柱坠击', '剑舞', '咬碎', '自我再生'],
     versionAvailability: 'both',
-    obtainTag: '帕底亚灾兽',
+    obtainByVersion: OB_SOLO_RUIN,
     mechanismTags: ['reliable_recovery'],
   },
 
@@ -684,7 +728,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['扑击', '铁壁', '魂舞烈音爆', '吸收拳'],
     versionAvailability: 'both',
-    obtainTag: '北上乡直抓',
+    obtainByVersion: OB_SOLO_KITAKAMI,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -700,7 +744,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['碰撞冲击', '吸收拳', '剑舞', '广域破坏'],
     versionAvailability: 'scarlet',
-    obtainTag: '朱版直抓',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -716,7 +760,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['波导弹', '诡计', '金属音', '治愈波动'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: [],
   },
   {
@@ -732,7 +776,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['神秘之剑', '冥想', '波导弹', '冲浪'],
     versionAvailability: 'both',
-    obtainTag: 'HOME 传输入库',
+    obtainByVersion: OB_HOME_BOTH,
     mechanismTags: [],
   },
   {
@@ -748,7 +792,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['冰冻光束', '下雪', '龙之波动', '广域破坏'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_GROUP_BOTH,
     mechanismTags: ['pierce_debuff'],
   },
 
@@ -766,7 +810,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['水流裂破', '诅咒', '泼冷水', '睡觉'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['unaware', 'pierce_debuff'],
   },
   {
@@ -782,7 +826,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['水蒸气', '大晴天', '大声咆哮', '龙之波动'],
     versionAvailability: 'scarlet',
-    obtainTag: '朱版活动',
+    obtainByVersion: OB_EVENT_SCARLET_ONLY,
     mechanismTags: ['pierce_debuff'],
   },
   {
@@ -798,7 +842,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['热水', '冥想', '大声咆哮', '水流环'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_SCARLET_SOLO,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -814,7 +858,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['冷冻干燥', '泼冷水', '下雪', '冰冻光束'],
     versionAvailability: 'violet',
-    obtainTag: '紫版直抓',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
     mechanismTags: ['pierce_debuff'],
   },
 
@@ -832,7 +876,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['酸液炸弹', '污泥波', '烈焰舞', '晨光'],
     versionAvailability: 'violet',
-    obtainTag: '紫版直抓',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
     mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
   },
   {
@@ -848,7 +892,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['加农光炮', '金属音', '熔岩风暴', '挑衅'],
     versionAvailability: 'both',
-    obtainTag: 'HOME 传输入库',
+    obtainByVersion: OB_HOME_BOTH,
     mechanismTags: [],
   },
   {
@@ -864,7 +908,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['彗星拳', '磨爪', '铁壁', '扑击'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: [],
   },
   {
@@ -881,7 +925,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '吃剩的东西 / 贝壳之铃',
     moves: ['铁壁', '扑击', '盐腌', '自我再生'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -897,7 +941,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['虫鸣', '蝶舞', '虫之抵抗', '晨光'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -913,7 +957,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['气旋攻击', '冥想', '自我再生', '羽栖'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_VIOLET_SOLO,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -929,7 +973,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['龙之舞', '燕返', '广域破坏', '羽栖'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
@@ -945,7 +989,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['神圣之火', '自我再生', '神鸟猛击', '勇鸟猛攻'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_SCARLET_SOLO,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -961,7 +1005,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '光之黏土',
     moves: ['生命水滴', '光墙', '生蛋', '帮助'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['reliable_recovery'],
   },
   // 核心主力回补条目（仅当用户将对应主力从队伍删除/停用时才会进入候选）
@@ -978,7 +1022,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['喷水', '冲浪', '冥想', '水流环'],
     versionAvailability: 'both',
-    obtainTag: '点心大叔',
+    obtainByVersion: OB_SNACK_VIOLET_SOLO,
     mechanismTags: ['reliable_recovery'],
   },
   {
@@ -994,7 +1038,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     item: '贝壳之铃',
     moves: ['淘金潮', '暗影球', '诡计', '金属音'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
+    obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['anti_status_bounce'],
   },
 ];
@@ -1123,14 +1167,15 @@ function countRosterMechanisms(
 }
 
 /**
- * 纯客观动态补强推荐引擎（零黑名单、零人工偏心分）：
- * 总分 = 有效进攻缺口分 + 有效主攻输出分 + 机制覆盖分 + Lv.100真实坦度分 - 属性风险惩罚
+ * 纯客观动态补强推荐引擎（定位：纯补短板，零黑名单、零人工偏心分）：
+ * 总分 = 有效进攻缺口分 + 稀缺机制覆盖分 + 压缩静态面板分(有效主攻 + Lv.100真实坦度 + 抗性修正)
  */
 export function analyzeTeamGapsAndRecommend(
   currentRoster: RosterPokemon[],
   gameVersion: GameVersion = 'violet',
   dismissedIds: string[] = [],
-  maxRecommendations = 5
+  maxRecommendations = 5,
+  onlySoloCatchable = false
 ): GapAnalysisReport {
   const enabledRoster = currentRoster.filter((p) => p.enabled);
   const dismissedSet = new Set(dismissedIds);
@@ -1215,13 +1260,16 @@ export function analyzeTeamGapsAndRecommend(
     existingNormNames.add(normalizeNameForDedup(p.nameZh));
   }
 
-  // 4. 全候选池执行纯客观 5 维公式算分
+  // 4. 全候选池执行纯补短板公式算分
   const scored: DynamicReinforcementItem[] = [];
 
   for (const cand of NEUTRAL_CANDIDATE_POOL) {
     if (dismissedSet.has(cand.id)) continue;
     if (gameVersion === 'violet' && cand.versionAvailability === 'scarlet') continue;
     if (gameVersion === 'scarlet' && cand.versionAvailability === 'violet') continue;
+
+    const obtainInfo = cand.obtainByVersion[gameVersion];
+    if (onlySoloCatchable && obtainInfo.tier !== 'solo') continue;
 
     const normCandName = normalizeNameForDedup(cand.nameZh);
     if (
@@ -1312,49 +1360,7 @@ export function analyzeTeamGapsAndRecommend(
       });
     }
 
-    // -------- (2) 有效主攻输出力分（仅输出位计分，低攻严格扣分） --------
-    const effectiveOffenseStat = computeEffectiveOffenseStat(cand, dex.baseStats);
-    let offenseStatScore = 0;
-    if (cand.role === 'attacker') {
-      if (effectiveOffenseStat >= 135) {
-        offenseStatScore = 14;
-        tags.push({
-          label: `高输出 +14 (折算${effectiveOffenseStat})`,
-          delta: 14,
-          kind: 'pos',
-        });
-      } else if (effectiveOffenseStat >= 115) {
-        offenseStatScore = 8;
-        tags.push({
-          label: `主力输出 +8 (折算${effectiveOffenseStat})`,
-          delta: 8,
-          kind: 'pos',
-        });
-      } else if (effectiveOffenseStat >= 95) {
-        offenseStatScore = 2;
-        tags.push({
-          label: `输出达标 +2 (折算${effectiveOffenseStat})`,
-          delta: 2,
-          kind: 'neutral',
-        });
-      } else if (effectiveOffenseStat >= 85) {
-        offenseStatScore = -6;
-        tags.push({
-          label: `输出偏低 -6 (折算${effectiveOffenseStat})`,
-          delta: -6,
-          kind: 'neg',
-        });
-      } else {
-        offenseStatScore = -18;
-        tags.push({
-          label: `输出不足 -18 (折算${effectiveOffenseStat})`,
-          delta: -18,
-          kind: 'neg',
-        });
-      }
-    }
-
-    // -------- (3) 纯机制标签缺口分 --------
+    // -------- (2) 纯稀缺机制缺口分 --------
     let mechanismScore = 0;
     const scarceMechLabels: string[] = [];
     for (const mTag of cand.mechanismTags) {
@@ -1372,44 +1378,91 @@ export function analyzeTeamGapsAndRecommend(
     }
     if (mechanismScore > 0) {
       tags.push({
-        label: `机制覆盖 +${mechanismScore}`,
+        label: `稀缺机制 +${mechanismScore}`,
         delta: mechanismScore,
         kind: 'pos',
       });
       dynamicReasons.push(`补强稀缺机制：${scarceMechLabels.join('、')}`);
     }
 
-    // -------- (4) Lv.100 满HP真实有效坦度分 + 单防极脆修正 --------
+    // 硬性纯补短板入榜门槛：对当前队伍既不补进攻缺口、也不补任何稀缺机制（均为 0），直接不进入补强榜
+    if (offenseGapScore === 0 && mechanismScore === 0) {
+      continue;
+    }
+
+    // -------- (3) 有效主攻输出力分（权重减半压缩：正面上限 +7，用于补短板候选间分高低） --------
+    const effectiveOffenseStat = computeEffectiveOffenseStat(cand, dex.baseStats);
+    let offenseStatScore = 0;
+    if (cand.role === 'attacker') {
+      if (effectiveOffenseStat >= 135) {
+        offenseStatScore = 7;
+        tags.push({
+          label: `高输出 +7 (${effectiveOffenseStat})`,
+          delta: 7,
+          kind: 'pos',
+        });
+      } else if (effectiveOffenseStat >= 115) {
+        offenseStatScore = 4;
+        tags.push({
+          label: `主力输出 +4 (${effectiveOffenseStat})`,
+          delta: 4,
+          kind: 'pos',
+        });
+      } else if (effectiveOffenseStat >= 95) {
+        offenseStatScore = 1;
+        tags.push({
+          label: `输出达标 +1 (${effectiveOffenseStat})`,
+          delta: 1,
+          kind: 'neutral',
+        });
+      } else if (effectiveOffenseStat >= 85) {
+        offenseStatScore = -4;
+        tags.push({
+          label: `输出偏低 -4 (${effectiveOffenseStat})`,
+          delta: -4,
+          kind: 'neg',
+        });
+      } else {
+        offenseStatScore = -12;
+        tags.push({
+          label: `输出不足 -12 (${effectiveOffenseStat})`,
+          delta: -12,
+          kind: 'neg',
+        });
+      }
+    }
+
+    // -------- (4) Lv.100 满HP真实有效坦度分（权重减半压缩：正面上限 +7，含单防极脆修正） --------
     const { realDef, realSpd, realBulkIndex } = computeLv100RealBulk(dex.baseStats);
     const bulkK = `${(realBulkIndex / 1000).toFixed(1)}k`;
     let bulkScore = 0;
     if (realBulkIndex >= 200000) {
-      bulkScore = 14;
-      tags.push({ label: `超高坦度 +14 (${bulkK})`, delta: 14, kind: 'pos' });
+      bulkScore = 7;
+      tags.push({ label: `高坦度 +7 (${bulkK})`, delta: 7, kind: 'pos' });
     } else if (realBulkIndex >= 170000) {
-      bulkScore = 8;
-      tags.push({ label: `高坦度 +8 (${bulkK})`, delta: 8, kind: 'pos' });
+      bulkScore = 4;
+      tags.push({ label: `耐久优良 +4 (${bulkK})`, delta: 4, kind: 'pos' });
     } else if (realBulkIndex >= 145000) {
-      bulkScore = 2;
-      tags.push({ label: `坦度达标 +2 (${bulkK})`, delta: 2, kind: 'neutral' });
+      bulkScore = 1;
+      tags.push({ label: `坦度达标 +1 (${bulkK})`, delta: 1, kind: 'neutral' });
     } else if (realBulkIndex >= 130000) {
-      bulkScore = -8;
-      tags.push({ label: `身板偏脆 -8 (${bulkK})`, delta: -8, kind: 'neg' });
+      bulkScore = -4;
+      tags.push({ label: `身板偏脆 -4 (${bulkK})`, delta: -4, kind: 'neg' });
     } else {
-      bulkScore = -18;
-      tags.push({ label: `脆皮告急 -18 (${bulkK})`, delta: -18, kind: 'neg' });
+      bulkScore = -12;
+      tags.push({ label: `脆皮告急 -12 (${bulkK})`, delta: -12, kind: 'neg' });
     }
 
     const minSideDef = Math.min(realDef, realSpd);
     if (minSideDef < 120) {
-      bulkScore -= 14;
-      tags.push({ label: `单防极脆 -14 (最低防${minSideDef})`, delta: -14, kind: 'neg' });
+      bulkScore -= 8;
+      tags.push({ label: `单防极脆 -8 (最低防${minSideDef})`, delta: -8, kind: 'neg' });
     } else if (minSideDef < 150) {
-      bulkScore -= 4;
-      tags.push({ label: `单防偏弱 -4 (最低防${minSideDef})`, delta: -4, kind: 'neg' });
+      bulkScore -= 2;
+      tags.push({ label: `单防偏弱 -2 (最低防${minSideDef})`, delta: -2, kind: 'neg' });
     }
 
-    // -------- (5) 客观属性风险惩罚（18×18 表 + 太晶后能否洗掉 4× 弱点区分） --------
+    // -------- (5) 客观属性风险与压缩抗性奖励（抗性正面上限 +2，静态面板三项总正面上限 7+7+2=16） --------
     const defProfile = getDefensiveProfile(dex.types, [cleanAb]);
     const postTeraTypes: PokemonType[] =
       cand.teraType === '星晶' ? dex.types : [cand.teraType as PokemonType];
@@ -1426,16 +1479,16 @@ export function analyzeTeamGapsAndRecommend(
     let typeRiskPenalty = 0;
     for (const qt of quadWeakTypes) {
       const washed = postTeraProfile[qt] < 4;
-      const pen = washed ? 10 : 18;
+      const pen = washed ? 8 : 14;
       typeRiskPenalty += pen;
       tags.push({
-        label: washed ? `太晶前4×弱${qt} -10` : `4×弱${qt} -18`,
+        label: washed ? `太晶前4×弱${qt} -8` : `4×弱${qt} -14`,
         delta: -pen,
         kind: 'neg',
       });
     }
     if (doubleWeakTypes.length >= 5) {
-      const extraPen = (doubleWeakTypes.length - 4) * 6;
+      const extraPen = (doubleWeakTypes.length - 4) * 4;
       typeRiskPenalty += extraPen;
       tags.push({
         label: `弱点偏多(${doubleWeakTypes.length}个) -${extraPen}`,
@@ -1443,8 +1496,8 @@ export function analyzeTeamGapsAndRecommend(
         kind: 'neg',
       });
     } else if (quadWeakTypes.length === 0 && doubleWeakTypes.length <= 2) {
-      typeRiskPenalty -= 6;
-      tags.push({ label: '抗性优良 +6', delta: 6, kind: 'pos' });
+      typeRiskPenalty -= 2;
+      tags.push({ label: '抗性优良 +2', delta: 2, kind: 'pos' });
     }
 
     const totalScore =
@@ -1475,6 +1528,7 @@ export function analyzeTeamGapsAndRecommend(
 
     scored.push({
       candidate: cand,
+      obtainInfo,
       types: dex.types,
       baseStats: dex.baseStats,
       trackKey,
@@ -1555,6 +1609,7 @@ export function analyzeTeamGapsAndRecommend(
   return {
     gameVersion,
     academyLabel,
+    onlySoloCatchable,
     enabledCount: enabledRoster.length,
     bothZeroTypes,
     physicalZeroTypes,

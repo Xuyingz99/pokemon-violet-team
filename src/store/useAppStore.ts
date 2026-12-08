@@ -4,7 +4,8 @@ import { DEFAULT_ROSTER } from '../data/roster_default';
 
 const ROSTER_STORAGE_KEY_V2 = 'pokemon_sv_violet_team_v2';
 const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
-const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v2';
+const ACADEMY_STORAGE_KEY = 'pokemon_sv_academy_v3';
+const DARK_MODE_STORAGE_KEY = 'pokemon_sv_dark_mode_v3';
 const ADVISOR_DISMISSED_KEY = 'pokemon_sv_advisor_dismissed_v1';
 const ROSTER_SCHEMA_VERSION = 7;
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
@@ -126,18 +127,28 @@ function loadInitialRoster(): RosterPokemon[] {
 export function useAppStore() {
   const [roster, setRoster] = useState<RosterPokemon[]>(loadInitialRoster);
 
-  // 默认选中「葡萄学院（《宝可梦 紫》）」，点击可与「橙子学院（《宝可梦 朱》）」双向切换
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
+  // 默认选中「葡萄学院（《宝可梦 紫》）」，与深浅色模式彻底解耦、独立持久化
+  const [gameVersion, setGameVersion] = useState<GameVersion>(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved !== null) return saved === 'dark';
-      return true;
+      const saved = localStorage.getItem(ACADEMY_STORAGE_KEY);
+      if (saved === 'scarlet' || saved === 'violet') return saved;
+      return 'violet';
     } catch {
-      return true;
+      return 'violet';
     }
   });
 
-  const gameVersion: GameVersion = darkMode ? 'violet' : 'scarlet';
+  // 默认使用清爽浅色模式（手机微信白天阅读清晰），独立 🌙/☀️ 按钮切换并持久化
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(DARK_MODE_STORAGE_KEY);
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return false;
+    } catch {
+      return false;
+    }
+  });
 
   const [dismissedAdvisorIds, setDismissedAdvisorIds] = useState<string[]>(() => {
     try {
@@ -184,17 +195,32 @@ export function useAppStore() {
 
   useEffect(() => {
     const root = document.documentElement;
+    root.setAttribute('data-academy', gameVersion);
     if (darkMode) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute(
+        'content',
+        darkMode
+          ? gameVersion === 'violet'
+            ? '#111320'
+            : '#151218'
+          : gameVersion === 'violet'
+            ? '#f6f4fb'
+            : '#f8f5f0'
+      );
+    }
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
+      localStorage.setItem(ACADEMY_STORAGE_KEY, gameVersion);
+      localStorage.setItem(DARK_MODE_STORAGE_KEY, darkMode ? 'dark' : 'light');
     } catch {
       // Ignore
     }
-  }, [darkMode]);
+  }, [darkMode, gameVersion]);
 
   const togglePokemonEnabled = useCallback((id: string) => {
     setRoster((prev) =>
@@ -306,6 +332,7 @@ export function useAppStore() {
     darkMode,
     gameVersion,
     setDarkMode,
+    setGameVersion,
     dismissedAdvisorIds,
     dismissAdvisorCandidate,
     resetDismissedAdvisor,

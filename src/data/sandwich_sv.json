@@ -1,0 +1,6348 @@
+{
+  "fillings": [
+    {
+      "id": "apple",
+      "nameEn": "Apple",
+      "nameZh": "苹果片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/apple.png",
+      "tastes": {
+        "Sweet": 4,
+        "Sour": 3,
+        "Bitter": 1
+      },
+      "powers": {
+        "Egg": 4,
+        "Catch": -1,
+        "Item": 7,
+        "Humungo": -5
+      },
+      "types": {
+        "飞行": 7,
+        "钢": 7,
+        "冰": 7
+      }
+    },
+    {
+      "id": "avocado",
+      "nameEn": "Avocado",
+      "nameZh": "牛油果",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/avocado.png",
+      "tastes": {
+        "Sweet": 3,
+        "Sour": 1
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "龙": 6
+      }
+    },
+    {
+      "id": "bacon",
+      "nameEn": "Bacon",
+      "nameZh": "煎培根",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/bacon.png",
+      "tastes": {
+        "Sweet": 1,
+        "Salty": 5,
+        "Sour": 1,
+        "Bitter": 4
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "岩石": 6
+      }
+    },
+    {
+      "id": "banana",
+      "nameEn": "Banana",
+      "nameZh": "香蕉片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/banana.png",
+      "tastes": {
+        "Sweet": 4,
+        "Sour": 1
+      },
+      "powers": {
+        "Egg": 4,
+        "Catch": -1,
+        "Item": 7,
+        "Humungo": -5
+      },
+      "types": {
+        "一般": 7,
+        "虫": 7,
+        "电": 7
+      }
+    },
+    {
+      "id": "basil",
+      "nameEn": "Basil",
+      "nameZh": "罗勒",
+      "pieces": 4,
+      "maxPiecesOnDish": 4,
+      "icon": "./ingredients/basil.png",
+      "tastes": {
+        "Salty": 1,
+        "Sour": 1,
+        "Bitter": 4
+      },
+      "powers": {
+        "Egg": 2,
+        "Raid": 2,
+        "Encounter": -2
+      },
+      "types": {
+        "火": 1,
+        "水": 1,
+        "草": 1,
+        "电": 1,
+        "超能": 1,
+        "冰": 1,
+        "龙": 1,
+        "恶": 1,
+        "妖精": 1
+      }
+    },
+    {
+      "id": "cheese",
+      "nameEn": "Cheese",
+      "nameZh": "芝士片",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/cheese.png",
+      "tastes": {
+        "Sweet": 1,
+        "Salty": 3
+      },
+      "powers": {
+        "Catch": 2,
+        "Exp": 2,
+        "Item": 2,
+        "Encounter": -2
+      },
+      "types": {
+        "一般": 5,
+        "格斗": 5,
+        "飞行": 5,
+        "毒": 5,
+        "地面": 5,
+        "岩石": 5,
+        "虫": 5,
+        "幽灵": 5,
+        "钢": 5,
+        "火": 5,
+        "水": 5,
+        "草": 5,
+        "电": 5,
+        "超能": 5,
+        "冰": 5,
+        "龙": 5,
+        "恶": 5,
+        "妖精": 5
+      }
+    },
+    {
+      "id": "cherry-tomatoes",
+      "nameEn": "Cherry Tomatoes",
+      "nameZh": "小番茄块",
+      "pieces": 3,
+      "maxPiecesOnDish": 9,
+      "icon": "./ingredients/cherry-tomatoes.png",
+      "tastes": {
+        "Sweet": 3,
+        "Sour": 5,
+        "Bitter": 1
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "虫": 6
+      }
+    },
+    {
+      "id": "chorizo",
+      "nameEn": "Chorizo",
+      "nameZh": "煎辣香肠",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/chorizo.png",
+      "tastes": {
+        "Salty": 4,
+        "Bitter": 2,
+        "Hot": 4
+      },
+      "powers": {
+        "Exp": 7,
+        "Item": -1,
+        "Encounter": 4
+      },
+      "types": {
+        "一般": 12,
+        "毒": 12,
+        "虫": 12,
+        "火": 12,
+        "电": 12,
+        "龙": 12
+      }
+    },
+    {
+      "id": "cucumber",
+      "nameEn": "Cucumber",
+      "nameZh": "小黄瓜片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/cucumber.png",
+      "tastes": {
+        "Sour": 1,
+        "Bitter": 1
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "水": 6
+      }
+    },
+    {
+      "id": "sliced-egg",
+      "nameEn": "Sliced Egg",
+      "nameZh": "水煮蛋片",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/sliced-egg.png",
+      "tastes": {
+        "Sweet": 1,
+        "Salty": 2,
+        "Bitter": 1
+      },
+      "powers": {
+        "Exp": 7,
+        "Item": -1,
+        "Encounter": 4
+      },
+      "types": {
+        "飞行": 12,
+        "岩石": 12,
+        "钢": 12,
+        "草": 12,
+        "冰": 12,
+        "妖精": 12
+      }
+    },
+    {
+      "id": "fried-fillet",
+      "nameEn": "Fried Fillet",
+      "nameZh": "炸鱼片",
+      "pieces": 1,
+      "maxPiecesOnDish": 1,
+      "icon": "./ingredients/fried-fillet.png",
+      "tastes": {
+        "Sweet": 2,
+        "Salty": 3,
+        "Bitter": 3
+      },
+      "powers": {
+        "Catch": 21,
+        "Raid": 12,
+        "Encounter": -3
+      },
+      "types": {
+        "一般": 20,
+        "飞行": 20,
+        "地面": 20,
+        "虫": 20,
+        "钢": 20,
+        "水": 20,
+        "电": 20,
+        "冰": 20,
+        "恶": 20
+      }
+    },
+    {
+      "id": "green-bell-pepper",
+      "nameEn": "Green Bell Pepper",
+      "nameZh": "青椒片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/green-bell-pepper.png",
+      "tastes": {
+        "Sweet": 1,
+        "Sour": 1,
+        "Bitter": 5
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "毒": 6
+      }
+    },
+    {
+      "id": "ham",
+      "nameEn": "Ham",
+      "nameZh": "火腿片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/ham.png",
+      "tastes": {
+        "Sweet": 1,
+        "Salty": 5
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "地面": 6
+      }
+    },
+    {
+      "id": "hamburger",
+      "nameEn": "Hamburger",
+      "nameZh": "汉堡排",
+      "pieces": 1,
+      "maxPiecesOnDish": 1,
+      "icon": "./ingredients/hamburger.png",
+      "tastes": {
+        "Sweet": 6,
+        "Salty": 12,
+        "Bitter": 9
+      },
+      "powers": {
+        "Catch": 12,
+        "Raid": -3,
+        "Encounter": 21
+      },
+      "types": {
+        "钢": 18
+      }
+    },
+    {
+      "id": "herbed-sausage",
+      "nameEn": "Herbed Sausage",
+      "nameZh": "香草香肠",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/herbed-sausage.png",
+      "tastes": {
+        "Sweet": 1,
+        "Salty": 4,
+        "Bitter": 4
+      },
+      "powers": {
+        "Exp": 7,
+        "Item": -1,
+        "Encounter": 4
+      },
+      "types": {
+        "格斗": 12,
+        "地面": 12,
+        "幽灵": 12,
+        "水": 12,
+        "超能": 12,
+        "恶": 12
+      }
+    },
+    {
+      "id": "jalapeno",
+      "nameEn": "Jalapeno",
+      "nameZh": "小辣椒",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/jalapeno.png",
+      "tastes": {
+        "Sour": 2,
+        "Hot": 5
+      },
+      "powers": {
+        "Egg": 4,
+        "Catch": -1,
+        "Item": 7,
+        "Humungo": -5
+      },
+      "types": {
+        "岩石": 7,
+        "草": 7,
+        "妖精": 7
+      }
+    },
+    {
+      "id": "kiwi",
+      "nameEn": "Kiwi",
+      "nameZh": "奇异果片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/kiwi.png",
+      "tastes": {
+        "Sweet": 2,
+        "Sour": 5,
+        "Bitter": 1
+      },
+      "powers": {
+        "Egg": 4,
+        "Catch": -1,
+        "Item": 7,
+        "Humungo": -5
+      },
+      "types": {
+        "毒": 7,
+        "火": 7,
+        "龙": 7
+      }
+    },
+    {
+      "id": "klawf-stick",
+      "nameEn": "Klawf Stick",
+      "nameZh": "毛崖蟹棒",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/klawf-stick.png",
+      "tastes": {
+        "Sweet": 4,
+        "Salty": 4
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "冰": 6
+      }
+    },
+    {
+      "id": "lettuce",
+      "nameEn": "Lettuce",
+      "nameZh": "生菜",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/lettuce.png",
+      "tastes": {
+        "Sweet": 1,
+        "Bitter": 2
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "草": 6
+      }
+    },
+    {
+      "id": "noodles",
+      "nameEn": "Noodles",
+      "nameZh": "面条",
+      "pieces": 1,
+      "maxPiecesOnDish": 1,
+      "icon": "./ingredients/noodles.png",
+      "tastes": {
+        "Salty": 4
+      },
+      "powers": {
+        "Humungo": 21,
+        "Teensy": -3,
+        "Encounter": 12
+      },
+      "types": {
+        "毒": 30,
+        "地面": 30,
+        "岩石": 30,
+        "电": 30,
+        "超能": 30,
+        "冰": 30
+      }
+    },
+    {
+      "id": "onion",
+      "nameEn": "Onion",
+      "nameZh": "洋葱片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/onion.png",
+      "tastes": {
+        "Sweet": 2,
+        "Bitter": 1,
+        "Hot": 3
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "超能": 6
+      }
+    },
+    {
+      "id": "pickle",
+      "nameEn": "Pickle",
+      "nameZh": "酸黄瓜片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/pickle.png",
+      "tastes": {
+        "Sweet": 1,
+        "Sour": 4,
+        "Bitter": 2
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "格斗": 6
+      }
+    },
+    {
+      "id": "pineapple",
+      "nameEn": "Pineapple",
+      "nameZh": "凤梨片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/pineapple.png",
+      "tastes": {
+        "Sweet": 3,
+        "Sour": 5,
+        "Bitter": 1
+      },
+      "powers": {
+        "Egg": 4,
+        "Catch": -1,
+        "Item": 7,
+        "Humungo": -5
+      },
+      "types": {
+        "地面": 7,
+        "水": 7,
+        "恶": 7
+      }
+    },
+    {
+      "id": "potato-salad",
+      "nameEn": "Potato Salad",
+      "nameZh": "土豆沙拉",
+      "pieces": 1,
+      "maxPiecesOnDish": 1,
+      "icon": "./ingredients/potato-salad.png",
+      "tastes": {
+        "Sweet": 2,
+        "Salty": 3,
+        "Sour": 4,
+        "Bitter": 1
+      },
+      "powers": {
+        "Humungo": 21,
+        "Teensy": -3,
+        "Encounter": 12
+      },
+      "types": {
+        "虫": 30,
+        "幽灵": 30,
+        "钢": 30,
+        "龙": 30,
+        "恶": 30,
+        "妖精": 30
+      }
+    },
+    {
+      "id": "potato-tortilla",
+      "nameEn": "Potato Tortilla",
+      "nameZh": "烘蛋",
+      "pieces": 1,
+      "maxPiecesOnDish": 1,
+      "icon": "./ingredients/potato-tortilla.png",
+      "tastes": {
+        "Sweet": 3,
+        "Salty": 4,
+        "Sour": 1,
+        "Bitter": 3,
+        "Hot": 1
+      },
+      "powers": {
+        "Catch": 21,
+        "Raid": 12,
+        "Encounter": -3
+      },
+      "types": {
+        "格斗": 20,
+        "毒": 20,
+        "岩石": 20,
+        "幽灵": 20,
+        "火": 20,
+        "草": 20,
+        "超能": 20,
+        "龙": 20,
+        "妖精": 20
+      }
+    },
+    {
+      "id": "prosciutto",
+      "nameEn": "Prosciutto",
+      "nameZh": "生火腿",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/prosciutto.png",
+      "tastes": {
+        "Sweet": 2,
+        "Salty": 4,
+        "Sour": 1
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "飞行": 6
+      }
+    },
+    {
+      "id": "red-bell-pepper",
+      "nameEn": "Red Bell Pepper",
+      "nameZh": "红椒片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/red-bell-pepper.png",
+      "tastes": {
+        "Sweet": 1,
+        "Sour": 1,
+        "Bitter": 3
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "火": 6
+      }
+    },
+    {
+      "id": "red-onion",
+      "nameEn": "Red Onion",
+      "nameZh": "红洋葱",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/red-onion.png",
+      "tastes": {
+        "Sweet": 3,
+        "Bitter": 1
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "幽灵": 6
+      }
+    },
+    {
+      "id": "rice",
+      "nameEn": "Rice",
+      "nameZh": "米饭",
+      "pieces": 1,
+      "maxPiecesOnDish": 1,
+      "icon": "./ingredients/rice.png",
+      "tastes": {
+        "Sweet": 3,
+        "Sour": 1
+      },
+      "powers": {
+        "Humungo": 21,
+        "Teensy": -3,
+        "Encounter": 12
+      },
+      "types": {
+        "一般": 30,
+        "格斗": 30,
+        "飞行": 30,
+        "火": 30,
+        "水": 30,
+        "草": 30
+      }
+    },
+    {
+      "id": "smoked-fillet",
+      "nameEn": "Smoked Fillet",
+      "nameZh": "烟熏鱼片",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/smoked-fillet.png",
+      "tastes": {
+        "Sweet": 1,
+        "Salty": 3,
+        "Sour": 2,
+        "Bitter": 3
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "恶": 6
+      }
+    },
+    {
+      "id": "strawberry",
+      "nameEn": "Strawberry",
+      "nameZh": "草莓片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/strawberry.png",
+      "tastes": {
+        "Sweet": 4,
+        "Sour": 4
+      },
+      "powers": {
+        "Egg": 4,
+        "Catch": -1,
+        "Item": 7,
+        "Humungo": -5
+      },
+      "types": {
+        "格斗": 7,
+        "幽灵": 7,
+        "超能": 7
+      }
+    },
+    {
+      "id": "tofu",
+      "nameEn": "Tofu",
+      "nameZh": "豆腐",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/tofu.png",
+      "tastes": {
+        "Sweet": 3
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "一般": 6
+      }
+    },
+    {
+      "id": "tomato",
+      "nameEn": "Tomato",
+      "nameZh": "番茄片",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/tomato.png",
+      "tastes": {
+        "Sweet": 2,
+        "Sour": 4,
+        "Bitter": 1
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "妖精": 6
+      }
+    },
+    {
+      "id": "watercress",
+      "nameEn": "Watercress",
+      "nameZh": "豆瓣菜",
+      "pieces": 3,
+      "maxPiecesOnDish": 3,
+      "icon": "./ingredients/watercress.png",
+      "tastes": {
+        "Salty": 1,
+        "Sour": 2,
+        "Bitter": 5,
+        "Hot": 1
+      },
+      "powers": {
+        "Egg": 2,
+        "Raid": 2,
+        "Encounter": -2
+      },
+      "types": {
+        "一般": 1,
+        "格斗": 1,
+        "飞行": 1,
+        "毒": 1,
+        "地面": 1,
+        "岩石": 1,
+        "虫": 1,
+        "幽灵": 1,
+        "钢": 1
+      }
+    },
+    {
+      "id": "yellow-bell-pepper",
+      "nameEn": "Yellow Bell Pepper",
+      "nameZh": "黄椒片",
+      "pieces": 3,
+      "maxPiecesOnDish": 6,
+      "icon": "./ingredients/yellow-bell-pepper.png",
+      "tastes": {
+        "Sweet": 1,
+        "Sour": 1,
+        "Bitter": 3
+      },
+      "powers": {
+        "Catch": 4,
+        "Raid": -1,
+        "Encounter": 7
+      },
+      "types": {
+        "电": 6
+      }
+    }
+  ],
+  "condiments": [
+    {
+      "id": "butter",
+      "nameEn": "Butter",
+      "nameZh": "黄油",
+      "isHerba": false,
+      "icon": "./ingredients/butter.png",
+      "tastes": {
+        "Sweet": 12,
+        "Salty": 12
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "虫": 2,
+        "幽灵": 2
+      }
+    },
+    {
+      "id": "chili-sauce",
+      "nameEn": "Chili Sauce",
+      "nameZh": "辣酱",
+      "isHerba": false,
+      "icon": "./ingredients/chili-sauce.png",
+      "tastes": {
+        "Sweet": 8,
+        "Salty": 12,
+        "Sour": 8,
+        "Hot": 20
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "水": 2,
+        "草": 2
+      }
+    },
+    {
+      "id": "cream-cheese",
+      "nameEn": "Cream Cheese",
+      "nameZh": "奶油芝士",
+      "isHerba": false,
+      "icon": "./ingredients/cream-cheese.png",
+      "tastes": {
+        "Sweet": 12,
+        "Salty": 12,
+        "Sour": 12
+      },
+      "powers": {
+        "Egg": 5,
+        "Exp": -3,
+        "Item": 12,
+        "Teensy": -15
+      },
+      "types": {
+        "虫": 4,
+        "钢": 4,
+        "水": 4
+      }
+    },
+    {
+      "id": "curry-powder",
+      "nameEn": "Curry Powder",
+      "nameZh": "咖喱粉",
+      "isHerba": false,
+      "icon": "./ingredients/curry-powder.png",
+      "tastes": {
+        "Sweet": 4,
+        "Salty": 4,
+        "Sour": 4,
+        "Bitter": 12,
+        "Hot": 30
+      },
+      "powers": {
+        "Humungo": -3,
+        "Teensy": 21,
+        "Encounter": 12
+      },
+      "types": {
+        "虫": 2,
+        "幽灵": 2,
+        "钢": 2,
+        "火": 2,
+        "水": 2,
+        "草": 2
+      }
+    },
+    {
+      "id": "horseradish",
+      "nameEn": "Horseradish",
+      "nameZh": "辣根",
+      "isHerba": false,
+      "icon": "./ingredients/horseradish.png",
+      "tastes": {
+        "Sweet": 4,
+        "Hot": 16
+      },
+      "powers": {
+        "Humungo": -3,
+        "Teensy": 21,
+        "Encounter": 12
+      },
+      "types": {
+        "一般": 2,
+        "格斗": 2,
+        "飞行": 2,
+        "毒": 2,
+        "地面": 2,
+        "岩石": 2
+      }
+    },
+    {
+      "id": "jam",
+      "nameEn": "Jam",
+      "nameZh": "莓果酱",
+      "isHerba": false,
+      "icon": "./ingredients/jam.png",
+      "tastes": {
+        "Sweet": 16,
+        "Salty": 4,
+        "Sour": 16
+      },
+      "powers": {
+        "Egg": 5,
+        "Exp": -3,
+        "Item": 12,
+        "Teensy": -15
+      },
+      "types": {
+        "电": 4,
+        "冰": 4,
+        "恶": 4
+      }
+    },
+    {
+      "id": "ketchup",
+      "nameEn": "Ketchup",
+      "nameZh": "番茄酱",
+      "isHerba": false,
+      "icon": "./ingredients/ketchup.png",
+      "tastes": {
+        "Sweet": 8,
+        "Salty": 16,
+        "Sour": 16
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "飞行": 2,
+        "毒": 2
+      }
+    },
+    {
+      "id": "marmalade",
+      "nameEn": "Marmalade",
+      "nameZh": "橘子酱",
+      "isHerba": false,
+      "icon": "./ingredients/marmalade.png",
+      "tastes": {
+        "Sweet": 12,
+        "Salty": 4,
+        "Sour": 16,
+        "Bitter": 20
+      },
+      "powers": {
+        "Egg": 5,
+        "Exp": -3,
+        "Item": 12,
+        "Teensy": -15
+      },
+      "types": {
+        "格斗": 4,
+        "毒": 4,
+        "岩石": 4
+      }
+    },
+    {
+      "id": "mayonnaise",
+      "nameEn": "Mayonnaise",
+      "nameZh": "蛋黄酱",
+      "isHerba": false,
+      "icon": "./ingredients/mayonnaise.png",
+      "tastes": {
+        "Salty": 8,
+        "Sour": 20
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "一般": 2,
+        "格斗": 2
+      }
+    },
+    {
+      "id": "mustard",
+      "nameEn": "Mustard",
+      "nameZh": "黄芥末酱",
+      "isHerba": false,
+      "icon": "./ingredients/mustard.png",
+      "tastes": {
+        "Sweet": 4,
+        "Salty": 8,
+        "Sour": 8,
+        "Bitter": 8,
+        "Hot": 16
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "地面": 2,
+        "岩石": 2
+      }
+    },
+    {
+      "id": "olive-oil",
+      "nameEn": "Olive Oil",
+      "nameZh": "橄榄油",
+      "isHerba": false,
+      "icon": "./ingredients/olive-oil.png",
+      "tastes": {
+        "Sour": 4,
+        "Bitter": 4
+      },
+      "powers": {
+        "Egg": 5,
+        "Exp": -3,
+        "Item": 12,
+        "Teensy": -15
+      },
+      "types": {
+        "幽灵": 4,
+        "火": 4,
+        "草": 4
+      }
+    },
+    {
+      "id": "peanut-butter",
+      "nameEn": "Peanut Butter",
+      "nameZh": "花生酱",
+      "isHerba": false,
+      "icon": "./ingredients/peanut-butter.png",
+      "tastes": {
+        "Sweet": 16,
+        "Salty": 12
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "钢": 2,
+        "火": 2
+      }
+    },
+    {
+      "id": "pepper",
+      "nameEn": "Pepper",
+      "nameZh": "胡椒",
+      "isHerba": false,
+      "icon": "./ingredients/pepper.png",
+      "tastes": {
+        "Salty": 4,
+        "Bitter": 8,
+        "Hot": 16
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "冰": 2,
+        "龙": 2
+      }
+    },
+    {
+      "id": "salt",
+      "nameEn": "Salt",
+      "nameZh": "盐",
+      "isHerba": false,
+      "icon": "./ingredients/salt.png",
+      "tastes": {
+        "Salty": 20,
+        "Bitter": 4
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "电": 2,
+        "超能": 2
+      }
+    },
+    {
+      "id": "vinegar",
+      "nameEn": "Vinegar",
+      "nameZh": "醋",
+      "isHerba": false,
+      "icon": "./ingredients/vinegar.png",
+      "tastes": {
+        "Sweet": 4,
+        "Sour": 20,
+        "Bitter": 4
+      },
+      "powers": {
+        "Egg": 5,
+        "Exp": -3,
+        "Item": 12,
+        "Teensy": -15
+      },
+      "types": {
+        "超能": 4,
+        "龙": 4,
+        "妖精": 4
+      }
+    },
+    {
+      "id": "wasabi",
+      "nameEn": "Wasabi",
+      "nameZh": "芥末酱",
+      "isHerba": false,
+      "icon": "./ingredients/wasabi.png",
+      "tastes": {
+        "Sweet": 4,
+        "Salty": 4,
+        "Hot": 20
+      },
+      "powers": {
+        "Humungo": -3,
+        "Teensy": 21,
+        "Encounter": 12
+      },
+      "types": {
+        "电": 2,
+        "超能": 2,
+        "冰": 2,
+        "龙": 2,
+        "恶": 2,
+        "妖精": 2
+      }
+    },
+    {
+      "id": "whipped-cream",
+      "nameEn": "Whipped Cream",
+      "nameZh": "鲜奶油",
+      "isHerba": false,
+      "icon": "./ingredients/whipped-cream.png",
+      "tastes": {
+        "Sweet": 20
+      },
+      "powers": {
+        "Egg": 5,
+        "Exp": -3,
+        "Item": 12,
+        "Teensy": -15
+      },
+      "types": {
+        "一般": 4,
+        "飞行": 4,
+        "地面": 4
+      }
+    },
+    {
+      "id": "yogurt",
+      "nameEn": "Yogurt",
+      "nameZh": "酸奶",
+      "isHerba": false,
+      "icon": "./ingredients/yogurt.png",
+      "tastes": {
+        "Sweet": 16,
+        "Sour": 16
+      },
+      "powers": {
+        "Egg": -3,
+        "Exp": 12,
+        "Raid": 21
+      },
+      "types": {
+        "恶": 2,
+        "妖精": 2
+      }
+    },
+    {
+      "id": "bitter-herba-mystica",
+      "nameEn": "Bitter Herba Mystica",
+      "nameZh": "秘传：苦味料",
+      "isHerba": true,
+      "icon": "./ingredients/bitter-herba-mystica.png",
+      "tastes": {
+        "Bitter": 500
+      },
+      "powers": {
+        "Title": 1000
+      },
+      "types": {
+        "一般": 250,
+        "格斗": 250,
+        "飞行": 250,
+        "毒": 250,
+        "地面": 250,
+        "岩石": 250,
+        "虫": 250,
+        "幽灵": 250,
+        "钢": 250,
+        "火": 250,
+        "水": 250,
+        "草": 250,
+        "电": 250,
+        "超能": 250,
+        "冰": 250,
+        "龙": 250,
+        "恶": 250,
+        "妖精": 250
+      }
+    },
+    {
+      "id": "spicy-herba-mystica",
+      "nameEn": "Spicy Herba Mystica",
+      "nameZh": "秘传：辣味料",
+      "isHerba": true,
+      "icon": "./ingredients/spicy-herba-mystica.png",
+      "tastes": {
+        "Hot": 500
+      },
+      "powers": {
+        "Title": 1000
+      },
+      "types": {
+        "一般": 250,
+        "格斗": 250,
+        "飞行": 250,
+        "毒": 250,
+        "地面": 250,
+        "岩石": 250,
+        "虫": 250,
+        "幽灵": 250,
+        "钢": 250,
+        "火": 250,
+        "水": 250,
+        "草": 250,
+        "电": 250,
+        "超能": 250,
+        "冰": 250,
+        "龙": 250,
+        "恶": 250,
+        "妖精": 250
+      }
+    },
+    {
+      "id": "salty-herba-mystica",
+      "nameEn": "Salty Herba Mystica",
+      "nameZh": "秘传：咸味料",
+      "isHerba": true,
+      "icon": "./ingredients/salty-herba-mystica.png",
+      "tastes": {
+        "Salty": 500
+      },
+      "powers": {
+        "Title": 1000
+      },
+      "types": {
+        "一般": 250,
+        "格斗": 250,
+        "飞行": 250,
+        "毒": 250,
+        "地面": 250,
+        "岩石": 250,
+        "虫": 250,
+        "幽灵": 250,
+        "钢": 250,
+        "火": 250,
+        "水": 250,
+        "草": 250,
+        "电": 250,
+        "超能": 250,
+        "冰": 250,
+        "龙": 250,
+        "恶": 250,
+        "妖精": 250
+      }
+    },
+    {
+      "id": "sour-herba-mystica",
+      "nameEn": "Sour Herba Mystica",
+      "nameZh": "秘传：酸味料",
+      "isHerba": true,
+      "icon": "./ingredients/sour-herba-mystica.png",
+      "tastes": {
+        "Sour": 500
+      },
+      "powers": {
+        "Title": 1000
+      },
+      "types": {
+        "一般": 250,
+        "格斗": 250,
+        "飞行": 250,
+        "毒": 250,
+        "地面": 250,
+        "岩石": 250,
+        "虫": 250,
+        "幽灵": 250,
+        "钢": 250,
+        "火": 250,
+        "水": 250,
+        "草": 250,
+        "电": 250,
+        "超能": 250,
+        "冰": 250,
+        "龙": 250,
+        "恶": 250,
+        "妖精": 250
+      }
+    },
+    {
+      "id": "sweet-herba-mystica",
+      "nameEn": "Sweet Herba Mystica",
+      "nameZh": "秘传：甜味料",
+      "isHerba": true,
+      "icon": "./ingredients/sweet-herba-mystica.png",
+      "tastes": {
+        "Sweet": 500
+      },
+      "powers": {
+        "Title": 1000
+      },
+      "types": {
+        "一般": 250,
+        "格斗": 250,
+        "飞行": 250,
+        "毒": 250,
+        "地面": 250,
+        "岩石": 250,
+        "虫": 250,
+        "幽灵": 250,
+        "钢": 250,
+        "火": 250,
+        "水": 250,
+        "草": 250,
+        "电": 250,
+        "超能": 250,
+        "冰": 250,
+        "龙": 250,
+        "恶": 250,
+        "妖精": 250
+      }
+    }
+  ],
+  "officialRecipes": [
+    {
+      "number": 1,
+      "nameEn": "Jambon-Beurre",
+      "nameZh": "火腿黄油三明治",
+      "locationZh": "初始解锁",
+      "fillings": [
+        "ham"
+      ],
+      "condiments": [
+        "butter"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "地面",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "nameEn": "Bitter Jambon-Beurre",
+      "nameZh": "苦味火腿黄油三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "ham"
+      ],
+      "condiments": [
+        "butter",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "nameEn": "Sweet Jambon-Beurre",
+      "nameZh": "甜味火腿黄油三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "ham"
+      ],
+      "condiments": [
+        "butter",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "nameEn": "Salty Jambon-Beurre",
+      "nameZh": "咸味火腿黄油三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "ham"
+      ],
+      "condiments": [
+        "butter",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "虫",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "nameEn": "Sour Jambon-Beurre",
+      "nameZh": "酸味火腿黄油三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "ham"
+      ],
+      "condiments": [
+        "butter",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "nameEn": "Spicy Jambon-Beurre",
+      "nameZh": "辣味火腿黄油三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "ham"
+      ],
+      "condiments": [
+        "butter",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "nameEn": "Legendary Bitter Sandwich",
+      "nameZh": "传说苦味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "lettuce",
+        "bacon"
+      ],
+      "condiments": [
+        "bitter-herba-mystica",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "nameEn": "Legendary Salty Sandwich",
+      "nameZh": "传说咸味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "lettuce",
+        "bacon"
+      ],
+      "condiments": [
+        "salty-herba-mystica",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "nameEn": "Legendary Sweet Sandwich",
+      "nameZh": "传说甜味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "lettuce",
+        "bacon"
+      ],
+      "condiments": [
+        "sweet-herba-mystica",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "nameEn": "Legendary Sour Sandwich",
+      "nameZh": "传说酸味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "lettuce",
+        "bacon"
+      ],
+      "condiments": [
+        "sour-herba-mystica",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "nameEn": "Legendary Spicy Sandwich",
+      "nameZh": "传说辣味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "lettuce",
+        "bacon"
+      ],
+      "condiments": [
+        "spicy-herba-mystica",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "nameEn": "Jam Sandwich",
+      "nameZh": "果酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "strawberry"
+      ],
+      "condiments": [
+        "jam"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "nameEn": "Great Jam Sandwich",
+      "nameZh": "超级果酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "strawberry"
+      ],
+      "condiments": [
+        "jam",
+        "yogurt"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "nameEn": "Ultra Jam Sandwich",
+      "nameZh": "高级果酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "strawberry",
+        "pineapple"
+      ],
+      "condiments": [
+        "jam",
+        "yogurt"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "nameEn": "Master Jam Sandwich",
+      "nameZh": "大师果酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "strawberry",
+        "pineapple"
+      ],
+      "condiments": [
+        "jam",
+        "yogurt",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "格斗",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "nameEn": "Peanut Butter Sandwich",
+      "nameZh": "花生酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana"
+      ],
+      "condiments": [
+        "peanut-butter"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "电",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "nameEn": "Great Peanut Butter Sandwich",
+      "nameZh": "超级花生酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana"
+      ],
+      "condiments": [
+        "peanut-butter",
+        "butter"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "电",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "一般",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "nameEn": "Ultra Peanut Butter Sandwich",
+      "nameZh": "高级花生酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana"
+      ],
+      "condiments": [
+        "peanut-butter",
+        "butter",
+        "jam"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "nameEn": "Master Peanut Butter Sandwich",
+      "nameZh": "大师花生酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "banana"
+      ],
+      "condiments": [
+        "peanut-butter",
+        "butter",
+        "jam",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "虫",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "nameEn": "Pickle Sandwich",
+      "nameZh": "酸黄瓜三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "pickle"
+      ],
+      "condiments": [
+        "olive-oil"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "nameEn": "Great Pickle Sandwich",
+      "nameZh": "超级酸黄瓜三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "pickle",
+        "watercress"
+      ],
+      "condiments": [
+        "olive-oil"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "nameEn": "Ultra Pickle Sandwich",
+      "nameZh": "高级酸黄瓜三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "pickle",
+        "watercress",
+        "basil"
+      ],
+      "condiments": [
+        "olive-oil"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "火",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "nameEn": "Master Pickle Sandwich",
+      "nameZh": "大师酸黄瓜三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "pickle",
+        "watercress",
+        "basil"
+      ],
+      "condiments": [
+        "olive-oil",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "nameEn": "Marmalade Sandwich",
+      "nameZh": "橘子酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cheese"
+      ],
+      "condiments": [
+        "marmalade"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "岩石",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "nameEn": "Great Marmalade Sandwich",
+      "nameZh": "超级橘子酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cheese"
+      ],
+      "condiments": [
+        "marmalade",
+        "butter"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "岩石",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "nameEn": "Ultra Marmalade Sandwich",
+      "nameZh": "高级橘子酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cheese"
+      ],
+      "condiments": [
+        "marmalade",
+        "butter",
+        "cream-cheese"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "格斗",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "nameEn": "Master Marmalade Sandwich",
+      "nameZh": "大师橘子酱三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "cheese"
+      ],
+      "condiments": [
+        "marmalade",
+        "butter",
+        "cream-cheese",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "格斗",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "nameEn": "Herbed-Sausage Sandwich",
+      "nameZh": "香草香肠三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "herbed-sausage"
+      ],
+      "condiments": [
+        "ketchup"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "nameEn": "Great Herbed-Sausage Sandwich",
+      "nameZh": "超级香草香肠三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "herbed-sausage"
+      ],
+      "condiments": [
+        "ketchup",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "格斗",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "nameEn": "Ultra Herbed-Sausage Sandwich",
+      "nameZh": "高级香草香肠三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "herbed-sausage",
+        "lettuce"
+      ],
+      "condiments": [
+        "ketchup",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "nameEn": "Master Herbed-Sausage Sandwich",
+      "nameZh": "大师香草香肠三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "herbed-sausage",
+        "lettuce"
+      ],
+      "condiments": [
+        "ketchup",
+        "mustard",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "nameEn": "Curry-and-Rice-Style Sandwich",
+      "nameZh": "咖喱饭风味三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "rice"
+      ],
+      "condiments": [
+        "curry-powder",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "一般",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "格斗",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "nameEn": "Great Curry-and-Rice-Style Sandwich",
+      "nameZh": "超级咖喱饭风味三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "rice",
+        "jalapeno"
+      ],
+      "condiments": [
+        "curry-powder",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "一般",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "nameEn": "Ultra Curry-and-Rice-Style Sandwich",
+      "nameZh": "高级咖喱饭风味三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "rice",
+        "jalapeno",
+        "tomato"
+      ],
+      "condiments": [
+        "curry-powder",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "妖精",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "nameEn": "Master Curry-and-Rice-Style Sandwich",
+      "nameZh": "大师咖喱饭风味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "rice",
+        "jalapeno",
+        "tomato"
+      ],
+      "condiments": [
+        "curry-powder",
+        "mayonnaise",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "妖精",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "nameEn": "Dessert Sandwich",
+      "nameZh": "点心三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "apple",
+        "apple"
+      ],
+      "condiments": [
+        "yogurt",
+        "whipped-cream"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "飞行",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "冰",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "nameEn": "Great Dessert Sandwich",
+      "nameZh": "超级点心三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "apple",
+        "apple",
+        "kiwi"
+      ],
+      "condiments": [
+        "yogurt",
+        "whipped-cream"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "冰",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "nameEn": "Ultra Dessert Sandwich",
+      "nameZh": "高级点心三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "apple",
+        "apple",
+        "kiwi",
+        "strawberry"
+      ],
+      "condiments": [
+        "yogurt",
+        "whipped-cream"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "nameEn": "Master Dessert Sandwich",
+      "nameZh": "大师点心三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "apple",
+        "apple",
+        "kiwi",
+        "strawberry"
+      ],
+      "condiments": [
+        "yogurt",
+        "whipped-cream",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "格斗",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "nameEn": "Tropical Sandwich",
+      "nameZh": "热带三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "klawf-stick",
+        "avocado"
+      ],
+      "condiments": [
+        "marmalade"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "nameEn": "Great Tropical Sandwich",
+      "nameZh": "超级热带三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "klawf-stick",
+        "avocado",
+        "pineapple"
+      ],
+      "condiments": [
+        "marmalade"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "水",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "nameEn": "Ultra Tropical Sandwich",
+      "nameZh": "高级热带三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "klawf-stick",
+        "avocado",
+        "pineapple",
+        "jalapeno"
+      ],
+      "condiments": [
+        "marmalade"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "水",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "nameEn": "Master Tropical Sandwich",
+      "nameZh": "大师热带三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "klawf-stick",
+        "avocado",
+        "pineapple",
+        "jalapeno"
+      ],
+      "condiments": [
+        "marmalade",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "水",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "地面",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "nameEn": "Avocado Sandwich",
+      "nameZh": "牛油果三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "avocado",
+        "smoked-fillet"
+      ],
+      "condiments": [
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "龙",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "电",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "nameEn": "Great Avocado Sandwich",
+      "nameZh": "超级牛油果三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "avocado",
+        "smoked-fillet",
+        "tomato"
+      ],
+      "condiments": [
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "妖精",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "nameEn": "Ultra Avocado Sandwich",
+      "nameZh": "高级牛油果三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "avocado",
+        "smoked-fillet",
+        "tomato",
+        "lettuce"
+      ],
+      "condiments": [
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "nameEn": "Master Avocado Sandwich",
+      "nameZh": "大师牛油果三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "avocado",
+        "smoked-fillet",
+        "tomato",
+        "lettuce"
+      ],
+      "condiments": [
+        "salt",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "nameEn": "Noodle Sandwich",
+      "nameZh": "面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "noodles"
+      ],
+      "condiments": [
+        "olive-oil",
+        "ketchup"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "毒",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "岩石",
+          "level": 1
+        },
+        {
+          "power": "Humungo",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "nameEn": "Great Noodle Sandwich",
+      "nameZh": "超级面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "noodles",
+        "lettuce"
+      ],
+      "condiments": [
+        "olive-oil",
+        "ketchup"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "岩石",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "nameEn": "Ultra Noodle Sandwich",
+      "nameZh": "高级面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "noodles",
+        "lettuce",
+        "chorizo"
+      ],
+      "condiments": [
+        "olive-oil",
+        "ketchup"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "火",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "电",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "nameEn": "Master Noodle Sandwich",
+      "nameZh": "大师面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "noodles",
+        "lettuce",
+        "chorizo"
+      ],
+      "condiments": [
+        "olive-oil",
+        "ketchup",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "nameEn": "Potato Salad Sandwich",
+      "nameZh": "土豆沙拉三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "potato-salad",
+        "cucumber",
+        "red-bell-pepper"
+      ],
+      "condiments": [
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "钢",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "nameEn": "Great Potato Salad Sandwich",
+      "nameZh": "超级土豆沙拉三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "potato-salad",
+        "cucumber",
+        "red-bell-pepper",
+        "avocado"
+      ],
+      "condiments": [
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Humungo",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "nameEn": "Ultra Potato Salad Sandwich",
+      "nameZh": "高级土豆沙拉三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "potato-salad",
+        "cucumber",
+        "red-bell-pepper",
+        "avocado",
+        "red-onion"
+      ],
+      "condiments": [
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "nameEn": "Master Potato Salad Sandwich",
+      "nameZh": "大师土豆沙拉三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "potato-salad",
+        "cucumber",
+        "red-bell-pepper",
+        "avocado",
+        "red-onion"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "nameEn": "Zesty Sandwich",
+      "nameZh": "香辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "jalapeno",
+        "onion",
+        "herbed-sausage"
+      ],
+      "condiments": [
+        "chili-sauce"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "水",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "nameEn": "Great Zesty Sandwich",
+      "nameZh": "超级香辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "jalapeno",
+        "onion",
+        "herbed-sausage",
+        "green-bell-pepper"
+      ],
+      "condiments": [
+        "chili-sauce"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "水",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "nameEn": "Ultra Zesty Sandwich",
+      "nameZh": "高级香辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "jalapeno",
+        "onion",
+        "herbed-sausage",
+        "green-bell-pepper",
+        "watercress"
+      ],
+      "condiments": [
+        "chili-sauce"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "格斗",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "nameEn": "Master Zesty Sandwich",
+      "nameZh": "大师香辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "jalapeno",
+        "onion",
+        "herbed-sausage",
+        "green-bell-pepper",
+        "watercress"
+      ],
+      "condiments": [
+        "chili-sauce",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "nameEn": "Egg Sandwich",
+      "nameZh": "蛋三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "sliced-egg",
+        "cucumber"
+      ],
+      "condiments": [
+        "salt",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "飞行",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "岩石",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "nameEn": "Great Egg Sandwich",
+      "nameZh": "超级蛋三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "sliced-egg",
+        "cucumber",
+        "red-onion"
+      ],
+      "condiments": [
+        "salt",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "岩石",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "nameEn": "Ultra Egg Sandwich",
+      "nameZh": "高级蛋三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "sliced-egg",
+        "cucumber",
+        "red-onion",
+        "cheese"
+      ],
+      "condiments": [
+        "salt",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "岩石",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "nameEn": "Master Egg Sandwich",
+      "nameZh": "大师蛋三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "sliced-egg",
+        "cucumber",
+        "red-onion",
+        "cheese"
+      ],
+      "condiments": [
+        "salt",
+        "mayonnaise",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "nameEn": "Classic Bocadillo",
+      "nameZh": "基本款三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "prosciutto",
+        "cheese",
+        "potato-tortilla"
+      ],
+      "condiments": [
+        "olive-oil"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "火",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "nameEn": "Great Classic Bocadillo",
+      "nameZh": "超级基本款三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "prosciutto",
+        "cheese",
+        "potato-tortilla"
+      ],
+      "condiments": [
+        "olive-oil",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "nameEn": "Ultra Classic Bocadillo",
+      "nameZh": "高级基本款三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "prosciutto",
+        "cheese",
+        "potato-tortilla",
+        "avocado"
+      ],
+      "condiments": [
+        "olive-oil",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "火",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "nameEn": "Master Classic Bocadillo",
+      "nameZh": "大师基本款三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "prosciutto",
+        "cheese",
+        "potato-tortilla",
+        "avocado"
+      ],
+      "condiments": [
+        "olive-oil",
+        "curry-powder",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "nameEn": "Refreshing Sandwich",
+      "nameZh": "清爽三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cherry-tomatoes",
+        "avocado"
+      ],
+      "condiments": [
+        "marmalade",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "nameEn": "Great Refreshing Sandwich",
+      "nameZh": "超级清爽三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cherry-tomatoes",
+        "avocado",
+        "kiwi"
+      ],
+      "condiments": [
+        "marmalade",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "nameEn": "Ultra Refreshing Sandwich",
+      "nameZh": "高级清爽三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cherry-tomatoes",
+        "avocado",
+        "kiwi",
+        "pickle"
+      ],
+      "condiments": [
+        "marmalade",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "nameEn": "Master Refreshing Sandwich",
+      "nameZh": "大师清爽三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "cherry-tomatoes",
+        "avocado",
+        "kiwi",
+        "pickle"
+      ],
+      "condiments": [
+        "marmalade",
+        "salt",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "nameEn": "BLT Sandwich",
+      "nameZh": "培根生菜番茄三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "bacon",
+        "lettuce",
+        "tomato"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "岩石",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "妖精",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 73,
+      "nameEn": "Great BLT Sandwich",
+      "nameZh": "超级培根生菜番茄三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "bacon",
+        "lettuce",
+        "tomato",
+        "basil"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "岩石",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "妖精",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 74,
+      "nameEn": "Ultra BLT Sandwich",
+      "nameZh": "高级培根生菜番茄三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "bacon",
+        "lettuce",
+        "tomato",
+        "basil",
+        "cheese"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "妖精",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 75,
+      "nameEn": "Master BLT Sandwich",
+      "nameZh": "大师培根生菜番茄三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "bacon",
+        "lettuce",
+        "tomato",
+        "basil",
+        "cheese"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "妖精",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 76,
+      "nameEn": "Fried Fillet Sandwich",
+      "nameZh": "炸鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "fried-fillet",
+        "potato-salad"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "ketchup"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "恶",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 77,
+      "nameEn": "Great Fried Fillet Sandwich",
+      "nameZh": "超级炸鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "fried-fillet",
+        "potato-salad",
+        "lettuce"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "ketchup"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "恶",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 78,
+      "nameEn": "Ultra Fried Fillet Sandwich",
+      "nameZh": "高级炸鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "fried-fillet",
+        "potato-salad",
+        "lettuce"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "ketchup",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 79,
+      "nameEn": "Master Fried Fillet Sandwich",
+      "nameZh": "大师炸鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "fried-fillet",
+        "potato-salad",
+        "lettuce"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "ketchup",
+        "horseradish",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 80,
+      "nameEn": "Ham Sandwich",
+      "nameZh": "火腿三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "pickle",
+        "ham"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 81,
+      "nameEn": "Great Ham Sandwich",
+      "nameZh": "超级火腿三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "pickle",
+        "ham",
+        "prosciutto"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "飞行",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 82,
+      "nameEn": "Ultra Ham Sandwich",
+      "nameZh": "高级火腿三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "pickle",
+        "ham",
+        "prosciutto",
+        "jalapeno"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "妖精",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 83,
+      "nameEn": "Master Ham Sandwich",
+      "nameZh": "大师火腿三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "pickle",
+        "ham",
+        "prosciutto",
+        "jalapeno"
+      ],
+      "condiments": [
+        "mayonnaise",
+        "mustard",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "妖精",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 84,
+      "nameEn": "Cheese Sandwich",
+      "nameZh": "芝士三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cheese"
+      ],
+      "condiments": [
+        "cream-cheese",
+        "pepper",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "水",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 85,
+      "nameEn": "Great Cheese Sandwich",
+      "nameZh": "超级芝士三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cheese",
+        "avocado"
+      ],
+      "condiments": [
+        "cream-cheese",
+        "pepper",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "钢",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 86,
+      "nameEn": "Ultra Cheese Sandwich",
+      "nameZh": "高级芝士三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "cheese",
+        "avocado",
+        "basil"
+      ],
+      "condiments": [
+        "cream-cheese",
+        "pepper",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "水",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 87,
+      "nameEn": "Master Cheese Sandwich",
+      "nameZh": "大师芝士三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "cheese",
+        "avocado",
+        "basil"
+      ],
+      "condiments": [
+        "cream-cheese",
+        "pepper",
+        "salt",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "水",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 88,
+      "nameEn": "Hamburger Patty Sandwich",
+      "nameZh": "汉堡排三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "onion"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 89,
+      "nameEn": "Great Hamburger Patty Sandwich",
+      "nameZh": "超级汉堡排三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "onion"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 90,
+      "nameEn": "Ultra Hamburger Patty Sandwich",
+      "nameZh": "高级汉堡排三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "onion",
+        "watercress"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 91,
+      "nameEn": "Master Hamburger Patty Sandwich",
+      "nameZh": "大师汉堡排三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "hamburger",
+        "onion",
+        "watercress"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "horseradish",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "钢",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 92,
+      "nameEn": "Smoky Sandwich",
+      "nameZh": "烟熏鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "smoked-fillet",
+        "watercress"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "恶",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "龙",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "超能",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 93,
+      "nameEn": "Great Smoky Sandwich",
+      "nameZh": "超级烟熏鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "smoked-fillet",
+        "watercress",
+        "red-onion"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 94,
+      "nameEn": "Ultra Smoky Sandwich",
+      "nameZh": "高级烟熏鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "smoked-fillet",
+        "watercress",
+        "red-onion",
+        "basil"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 95,
+      "nameEn": "Master Smoky Sandwich",
+      "nameZh": "大师烟熏鱼片三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "smoked-fillet",
+        "watercress",
+        "red-onion",
+        "basil"
+      ],
+      "condiments": [
+        "vinegar",
+        "pepper",
+        "salt",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "超能",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "幽灵",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 96,
+      "nameEn": "Fruit Sandwich",
+      "nameZh": "水果三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana",
+        "apple",
+        "pineapple",
+        "kiwi"
+      ],
+      "condiments": [
+        "whipped-cream"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "一般",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "地面",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 97,
+      "nameEn": "Great Fruit Sandwich",
+      "nameZh": "超级水果三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana",
+        "apple",
+        "pineapple",
+        "kiwi"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "marmalade"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "毒",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 98,
+      "nameEn": "Ultra Fruit Sandwich",
+      "nameZh": "高级水果三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana",
+        "apple",
+        "pineapple",
+        "kiwi"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "marmalade",
+        "yogurt"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 99,
+      "nameEn": "Master Fruit Sandwich",
+      "nameZh": "大师水果三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "banana",
+        "apple",
+        "pineapple",
+        "kiwi"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "marmalade",
+        "yogurt",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "飞行",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 100,
+      "nameEn": "Variety Sandwich",
+      "nameZh": "什锦三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "prosciutto",
+        "cherry-tomatoes",
+        "smoked-fillet"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "飞行",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 101,
+      "nameEn": "Great Variety Sandwich",
+      "nameZh": "超级什锦三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "prosciutto",
+        "cherry-tomatoes",
+        "smoked-fillet",
+        "potato-salad"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "龙",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 102,
+      "nameEn": "Ultra Variety Sandwich",
+      "nameZh": "高级什锦三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "prosciutto",
+        "cherry-tomatoes",
+        "smoked-fillet",
+        "potato-salad",
+        "hamburger"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "钢",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "nameEn": "Master Variety Sandwich",
+      "nameZh": "大师什锦三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "prosciutto",
+        "cherry-tomatoes",
+        "smoked-fillet",
+        "potato-salad",
+        "hamburger"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 104,
+      "nameEn": "Klawf Claw Sandwich",
+      "nameZh": "毛崖蟹三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "klawf-stick",
+        "tomato",
+        "lettuce"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "妖精",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "冰",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 105,
+      "nameEn": "Great Klawf Claw Sandwich",
+      "nameZh": "超级毛崖蟹三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "klawf-stick",
+        "tomato",
+        "lettuce"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "妖精",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "冰",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 106,
+      "nameEn": "Ultra Klawf Claw Sandwich",
+      "nameZh": "高级毛崖蟹三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "klawf-stick",
+        "tomato",
+        "lettuce",
+        "yellow-bell-pepper"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "电",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 107,
+      "nameEn": "Master Klawf Claw Sandwich",
+      "nameZh": "大师毛崖蟹三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "klawf-stick",
+        "tomato",
+        "lettuce",
+        "yellow-bell-pepper"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "wasabi",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "电",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 108,
+      "nameEn": "Sweet Sandwich",
+      "nameZh": "甜品三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana",
+        "apple",
+        "cheese"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "butter"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "飞行",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "nameEn": "Great Sweet Sandwich",
+      "nameZh": "超级甜品三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana",
+        "apple",
+        "cheese"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "butter",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "飞行",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "nameEn": "Ultra Sweet Sandwich",
+      "nameZh": "高级甜品三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "banana",
+        "apple",
+        "cheese",
+        "basil"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "butter",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "飞行",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "nameEn": "Master Sweet Sandwich",
+      "nameZh": "大师甜品三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "banana",
+        "apple",
+        "cheese",
+        "basil"
+      ],
+      "condiments": [
+        "whipped-cream",
+        "butter",
+        "salt",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "格斗",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "nameEn": "Vegetable Sandwich",
+      "nameZh": "蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话",
+      "fillings": [
+        "green-bell-pepper",
+        "cherry-tomatoes",
+        "cucumber"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "vinegar"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "毒",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "水",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "nameEn": "Great Vegetable Sandwich",
+      "nameZh": "超级蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话",
+      "fillings": [
+        "green-bell-pepper",
+        "cherry-tomatoes",
+        "cucumber",
+        "red-onion"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "vinegar"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "nameEn": "Ultra Vegetable Sandwich",
+      "nameZh": "高级蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话",
+      "fillings": [
+        "green-bell-pepper",
+        "cherry-tomatoes",
+        "cucumber",
+        "red-onion",
+        "watercress"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "vinegar"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 115,
+      "nameEn": "Master Vegetable Sandwich",
+      "nameZh": "大师蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话（需持有咸秘传）",
+      "fillings": [
+        "green-bell-pepper",
+        "cherry-tomatoes",
+        "cucumber",
+        "red-onion",
+        "watercress"
+      ],
+      "condiments": [
+        "salt",
+        "olive-oil",
+        "vinegar",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "虫",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "毒",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 116,
+      "nameEn": "Hefty Sandwich",
+      "nameZh": "满腹三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "potato-tortilla",
+        "fried-fillet",
+        "prosciutto",
+        "potato-salad"
+      ],
+      "condiments": [
+        "salt",
+        "peanut-butter"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "钢",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "虫",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 117,
+      "nameEn": "Great Hefty Sandwich",
+      "nameZh": "超级满腹三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "potato-tortilla",
+        "fried-fillet",
+        "prosciutto",
+        "potato-salad",
+        "herbed-sausage"
+      ],
+      "condiments": [
+        "salt",
+        "peanut-butter"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 118,
+      "nameEn": "Ultra Hefty Sandwich",
+      "nameZh": "高级满腹三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "potato-tortilla",
+        "fried-fillet",
+        "prosciutto",
+        "potato-salad",
+        "herbed-sausage",
+        "hamburger"
+      ],
+      "condiments": [
+        "salt",
+        "peanut-butter"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 119,
+      "nameEn": "Master Hefty Sandwich",
+      "nameZh": "大师满腹三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有酸秘传）",
+      "fillings": [
+        "potato-tortilla",
+        "fried-fillet",
+        "prosciutto",
+        "potato-salad",
+        "herbed-sausage",
+        "hamburger"
+      ],
+      "condiments": [
+        "salt",
+        "peanut-butter",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 120,
+      "nameEn": "Five-Alarm Sandwich",
+      "nameZh": "成熟滋味三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "chorizo",
+        "onion",
+        "green-bell-pepper"
+      ],
+      "condiments": [
+        "mustard",
+        "chili-sauce",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "毒",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "一般",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 121,
+      "nameEn": "Great Five-Alarm Sandwich",
+      "nameZh": "超级成熟滋味三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "chorizo",
+        "onion",
+        "green-bell-pepper",
+        "basil"
+      ],
+      "condiments": [
+        "mustard",
+        "chili-sauce",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Exp",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 122,
+      "nameEn": "Ultra Five-Alarm Sandwich",
+      "nameZh": "高级成熟滋味三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "chorizo",
+        "onion",
+        "green-bell-pepper",
+        "basil",
+        "jalapeno"
+      ],
+      "condiments": [
+        "mustard",
+        "chili-sauce",
+        "pepper"
+      ],
+      "effects": [
+        {
+          "power": "Humungo",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "火",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "龙",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 123,
+      "nameEn": "Master Five-Alarm Sandwich",
+      "nameZh": "大师成熟滋味三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "chorizo",
+        "onion",
+        "green-bell-pepper",
+        "basil",
+        "jalapeno"
+      ],
+      "condiments": [
+        "mustard",
+        "chili-sauce",
+        "pepper",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 124,
+      "nameEn": "Nouveau Veggie Sandwich",
+      "nameZh": "新蔬菜三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "watercress",
+        "yellow-bell-pepper",
+        "onion",
+        "tomato"
+      ],
+      "condiments": [
+        "olive-oil",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "电",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "妖精",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "超能",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 125,
+      "nameEn": "Great Nouveau Veggie Sandwich",
+      "nameZh": "超级新蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话",
+      "fillings": [
+        "watercress",
+        "yellow-bell-pepper",
+        "onion",
+        "tomato",
+        "cucumber"
+      ],
+      "condiments": [
+        "olive-oil",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "妖精",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "超能",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 126,
+      "nameEn": "Ultra Nouveau Veggie Sandwich",
+      "nameZh": "高级新蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话",
+      "fillings": [
+        "watercress",
+        "yellow-bell-pepper",
+        "onion",
+        "tomato",
+        "cucumber"
+      ],
+      "condiments": [
+        "olive-oil",
+        "wasabi",
+        "mayonnaise"
+      ],
+      "effects": [
+        {
+          "power": "Teensy",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "妖精",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "超能",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 127,
+      "nameEn": "Master Nouveau Veggie Sandwich",
+      "nameZh": "大师新蔬菜三明治",
+      "locationZh": "小匙小径家里妈妈处对话（需持有甜秘传）",
+      "fillings": [
+        "watercress",
+        "yellow-bell-pepper",
+        "onion",
+        "tomato",
+        "cucumber"
+      ],
+      "condiments": [
+        "olive-oil",
+        "wasabi",
+        "mayonnaise",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "电",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "妖精",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "超能",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 128,
+      "nameEn": "Spicy-Sweet Sandwich",
+      "nameZh": "甜辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "tomato",
+        "kiwi",
+        "pineapple"
+      ],
+      "condiments": [
+        "butter",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "毒",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "地面",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 129,
+      "nameEn": "Great Spicy-Sweet Sandwich",
+      "nameZh": "超级甜辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "tomato",
+        "kiwi",
+        "pineapple",
+        "avocado"
+      ],
+      "condiments": [
+        "butter",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "地面",
+          "level": 1
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 130,
+      "nameEn": "Ultra Spicy-Sweet Sandwich",
+      "nameZh": "高级甜辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "tomato",
+        "kiwi",
+        "pineapple",
+        "avocado",
+        "cheese"
+      ],
+      "condiments": [
+        "butter",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Catch",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "地面",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 131,
+      "nameEn": "Master Spicy-Sweet Sandwich",
+      "nameZh": "大师甜辣三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "hamburger",
+        "tomato",
+        "kiwi",
+        "pineapple",
+        "avocado",
+        "cheese"
+      ],
+      "condiments": [
+        "butter",
+        "horseradish",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "龙",
+          "level": 2
+        },
+        {
+          "power": "Item",
+          "type": "毒",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 132,
+      "nameEn": "Decadent Sandwich",
+      "nameZh": "豪华三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress",
+        "basil"
+      ],
+      "condiments": [
+        "vinegar",
+        "olive-oil",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "冰",
+          "level": 1
+        },
+        {
+          "power": "Raid",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 133,
+      "nameEn": "Great Decadent Sandwich",
+      "nameZh": "超级豪华三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress",
+        "basil",
+        "tofu"
+      ],
+      "condiments": [
+        "vinegar",
+        "olive-oil",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 134,
+      "nameEn": "Ultra Decadent Sandwich",
+      "nameZh": "高级豪华三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress",
+        "basil",
+        "tofu",
+        "red-onion"
+      ],
+      "condiments": [
+        "vinegar",
+        "olive-oil",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "冰",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 135,
+      "nameEn": "Master Decadent Sandwich",
+      "nameZh": "大师豪华三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有辣秘传）",
+      "fillings": [
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress",
+        "basil",
+        "tofu",
+        "red-onion"
+      ],
+      "condiments": [
+        "vinegar",
+        "olive-oil",
+        "salt",
+        "spicy-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "幽灵",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "冰",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 136,
+      "nameEn": "Tofu Sandwich",
+      "nameZh": "豆腐三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "tofu",
+        "tofu",
+        "rice",
+        "lettuce",
+        "avocado"
+      ],
+      "condiments": [
+        "wasabi",
+        "salt"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 1
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 137,
+      "nameEn": "Great Tofu Sandwich",
+      "nameZh": "超级豆腐三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "tofu",
+        "tofu",
+        "rice",
+        "lettuce",
+        "avocado"
+      ],
+      "condiments": [
+        "wasabi",
+        "salt",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Raid",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 138,
+      "nameEn": "Ultra Tofu Sandwich",
+      "nameZh": "高级豆腐三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "tofu",
+        "tofu",
+        "rice",
+        "lettuce",
+        "avocado",
+        "watercress"
+      ],
+      "condiments": [
+        "wasabi",
+        "salt",
+        "horseradish"
+      ],
+      "effects": [
+        {
+          "power": "Raid",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "草",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 139,
+      "nameEn": "Master Tofu Sandwich",
+      "nameZh": "大师豆腐三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有咸秘传）",
+      "fillings": [
+        "tofu",
+        "tofu",
+        "rice",
+        "lettuce",
+        "avocado",
+        "watercress"
+      ],
+      "condiments": [
+        "wasabi",
+        "salt",
+        "horseradish",
+        "salty-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "格斗",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 140,
+      "nameEn": "Curry-and-Noodle Sandwich",
+      "nameZh": "咖喱＆面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "noodles",
+        "red-bell-pepper",
+        "bacon",
+        "yellow-bell-pepper"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "电",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "岩石",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 141,
+      "nameEn": "Great Curry-and-Noodle Sandwich",
+      "nameZh": "超级咖喱＆面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "noodles",
+        "red-bell-pepper",
+        "bacon",
+        "yellow-bell-pepper",
+        "jalapeno"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Item",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "超能",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "电",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 142,
+      "nameEn": "Ultra Curry-and-Noodle Sandwich",
+      "nameZh": "高级咖喱＆面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "noodles",
+        "red-bell-pepper",
+        "bacon",
+        "yellow-bell-pepper",
+        "jalapeno",
+        "sliced-egg"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "草",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "冰",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 143,
+      "nameEn": "Master Curry-and-Noodle Sandwich",
+      "nameZh": "大师咖喱＆面条三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有甜秘传）",
+      "fillings": [
+        "noodles",
+        "red-bell-pepper",
+        "bacon",
+        "yellow-bell-pepper",
+        "jalapeno",
+        "sliced-egg"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder",
+        "sweet-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "岩石",
+          "level": 2
+        },
+        {
+          "power": "Egg",
+          "type": null,
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 144,
+      "nameEn": "Tower Sandwich",
+      "nameZh": "巨无霸三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "noodles",
+        "potato-salad",
+        "rice"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 1
+        },
+        {
+          "power": "Encounter",
+          "type": "火",
+          "level": 1
+        },
+        {
+          "power": "Humungo",
+          "type": "幽灵",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 145,
+      "nameEn": "Great Tower Sandwich",
+      "nameZh": "超级巨无霸三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "noodles",
+        "potato-salad",
+        "rice",
+        "klawf-stick"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "幽灵",
+          "level": 1
+        },
+        {
+          "power": "Humungo",
+          "type": "冰",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 146,
+      "nameEn": "Ultra Tower Sandwich",
+      "nameZh": "高级巨无霸三明治",
+      "locationZh": "三明治店内NPC大叔处对话",
+      "fillings": [
+        "hamburger",
+        "noodles",
+        "potato-salad",
+        "rice",
+        "klawf-stick",
+        "tofu"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "一般",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 147,
+      "nameEn": "Master Tower Sandwich",
+      "nameZh": "大师巨无霸三明治",
+      "locationZh": "三明治店内NPC大叔处对话（需持有苦秘传）",
+      "fillings": [
+        "hamburger",
+        "noodles",
+        "potato-salad",
+        "rice",
+        "klawf-stick",
+        "tofu"
+      ],
+      "condiments": [
+        "olive-oil",
+        "salt",
+        "curry-powder",
+        "bitter-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "钢",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Exp",
+          "type": "格斗",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "number": 148,
+      "nameEn": "Sushi Sandwich",
+      "nameZh": "寿司风三明治",
+      "locationZh": "大锅湖寿司迷处对话",
+      "fillings": [
+        "rice",
+        "smoked-fillet",
+        "smoked-fillet",
+        "klawf-stick"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "恶",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Humungo",
+          "type": "一般",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 149,
+      "nameEn": "Great Sushi Sandwich",
+      "nameZh": "超级寿司风三明治",
+      "locationZh": "大锅湖寿司迷处对话",
+      "fillings": [
+        "rice",
+        "smoked-fillet",
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Exp",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "格斗",
+          "level": 1
+        },
+        {
+          "power": "Catch",
+          "type": "一般",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 150,
+      "nameEn": "Ultra Sushi Sandwich",
+      "nameZh": "高级寿司风三明治",
+      "locationZh": "大锅湖寿司迷处对话",
+      "fillings": [
+        "rice",
+        "smoked-fillet",
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress",
+        "klawf-stick"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar",
+        "wasabi"
+      ],
+      "effects": [
+        {
+          "power": "Encounter",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Catch",
+          "type": "一般",
+          "level": 2
+        },
+        {
+          "power": "Humungo",
+          "type": "恶",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "number": 151,
+      "nameEn": "Master Sushi Sandwich",
+      "nameZh": "大师寿司风三明治",
+      "locationZh": "大锅湖寿司迷处对话",
+      "fillings": [
+        "rice",
+        "smoked-fillet",
+        "smoked-fillet",
+        "klawf-stick",
+        "watercress",
+        "klawf-stick"
+      ],
+      "condiments": [
+        "salt",
+        "vinegar",
+        "wasabi",
+        "sour-herba-mystica"
+      ],
+      "effects": [
+        {
+          "power": "Title",
+          "type": "冰",
+          "level": 2
+        },
+        {
+          "power": "Teensy",
+          "type": "恶",
+          "level": 2
+        },
+        {
+          "power": "Encounter",
+          "type": "一般",
+          "level": 2
+        }
+      ]
+    }
+  ]
+}

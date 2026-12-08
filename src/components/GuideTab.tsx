@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   ChevronDown,
   ChevronUp,
   Compass,
   EyeOff,
+  Filter,
   Gift,
   HeartHandshake,
   Map as MapIcon,
@@ -17,14 +17,9 @@ import {
 import { GameVersion, RosterPokemon } from '../types/pokemon';
 import { analyzeTeamGapsAndRecommend } from '../engine/gapAdvisorEngine';
 import leagueClubData from '../data/league_club_30.json';
-import {
-  LETS_GO_SPEED_TIERS,
-  SHINY_PICNIC_RULES,
-  SHINY_SANDWICH_RECIPES,
-  UTILITY_BREEDING_TIPS,
-} from '../data/quick_tips_sv';
 import { InteractiveMapViewer } from './InteractiveMapViewer';
 import { PokemonAvatar } from './PokemonAvatar';
+import { SandwichStudio } from './SandwichStudio';
 import { TypeBadge } from './TypeBadge';
 
 type GuideSection = 'advisor' | 'maps' | 'league_club' | 'shiny_tips';
@@ -68,13 +63,19 @@ export const GuideTab: React.FC<GuideTabProps> = ({
   const [query, setQuery] = useState('');
   const [clubGroup, setClubGroup] = useState<ClubGroupFilter>('all');
   const [highlightedNpcId, setHighlightedNpcId] = useState<string | null>(null);
-  const [sandwichMode, setSandwichMode] = useState<'isolated' | 'outbreak'>('isolated');
-  const [showNoSaltyFallback, setShowNoSaltyFallback] = useState(false);
+  const [onlySoloCatchable, setOnlySoloCatchable] = useState(false);
 
-  // 实时读取当前「我的队伍」数组 + 顶部学院版本 + 用户自主屏蔽列表，按纯客观公式重算
+  // 实时读取当前「我的队伍」数组 + 顶部学院版本 + 用户自主屏蔽列表 + 单人可抓开关，按纯补短板客观公式重算
   const gapReport = useMemo(
-    () => analyzeTeamGapsAndRecommend(roster, gameVersion, dismissedAdvisorIds, 5),
-    [roster, gameVersion, dismissedAdvisorIds]
+    () =>
+      analyzeTeamGapsAndRecommend(
+        roster,
+        gameVersion,
+        dismissedAdvisorIds,
+        5,
+        onlySoloCatchable
+      ),
+    [roster, gameVersion, dismissedAdvisorIds, onlySoloCatchable]
   );
 
   const q = query.trim().toLowerCase();
@@ -91,15 +92,6 @@ export const GuideTab: React.FC<GuideTabProps> = ({
         .includes(q);
     });
   }, [clubGroup, q]);
-
-  const filteredSandwiches = useMemo(() => {
-    if (!q) return SHINY_SANDWICH_RECIPES;
-    return SHINY_SANDWICH_RECIPES.filter((r) =>
-      `${r.type} ${r.mainIngredient} ${r.outbreakRecipe} ${r.isolatedMinimalRecipe} ${r.isolatedNoSaltyRecipe}`
-        .toLowerCase()
-        .includes(q)
-    );
-  }, [q]);
 
   const highlightedPartnerIds = useMemo(() => {
     if (!highlightedNpcId) return new Set<string>();
@@ -134,7 +126,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                 className={`py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition ${
                   active
                     ? 'bg-[var(--academy-primary)] text-white shadow-sm'
-                    : 'bg-[#f2eee8] dark:bg-[#121524] text-slate-600 dark:text-slate-300'
+                    : 'bg-slate-100/90 dark:bg-[#121524] text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -156,9 +148,9 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                   ? '搜索地图点位/神兽/功能店（如 盖欧卡 / 改太晶 / 蜜汁苹果）...'
                   : section === 'league_club'
                     ? '搜索 30 位 NPC、秘传调味料、搭档奖章宝可梦（如 青木 / 紫竽 / 闪光）...'
-                    : '搜索刷闪属性三明治或食材（如 幽灵 / 妖精 / 龙 / 同步器）...'
+                    : '搜索刷闪属性或食材（如 幽灵 / 妖精 / 牛油果 / 豆腐）...'
               }
-              className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[#f3f0ea] dark:bg-[#111422] border border-transparent focus:border-sky-500/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
+              className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-[#111422] border border-transparent focus:border-[var(--academy-primary)]/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
             />
             {query && (
               <button
@@ -177,8 +169,8 @@ export const GuideTab: React.FC<GuideTabProps> = ({
       {section === 'advisor' && (
         <div className="space-y-3">
           {/* 顶部「当前队伍体检摘要」状态条（切换葡萄/橙子学院或增删队伍时实时更新） */}
-          <section className="rounded-xl px-3.5 py-2.5 bg-gradient-to-r from-[#fff3e8] via-white to-[#eef8ff] dark:from-[#231f42] dark:via-[#181b2e] dark:to-[#132238] border border-[var(--academy-soft-border)] dark:border-sky-500/30 text-xs leading-relaxed shadow-sm">
-            <span className="font-bold text-[var(--academy-text)] dark:text-sky-300">
+          <section className="rounded-xl px-3.5 py-2.5 bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-xs leading-relaxed shadow-sm">
+            <span className="font-bold text-[var(--academy-text)]">
               当前版本：{gapReport.academyLabel}
             </span>
             <span className="mx-1.5 text-slate-300 dark:text-slate-600">｜</span>
@@ -273,9 +265,22 @@ export const GuideTab: React.FC<GuideTabProps> = ({
             <div className="flex items-center justify-between gap-2 px-1 flex-wrap">
               <h3 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                 <span className="rotom-bar" />
-                <span>纯客观公式推荐 Top {gapReport.recommendations.length}</span>
+                <span>纯补短板客观推荐 Top {gapReport.recommendations.length}</span>
               </h3>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => setOnlySoloCatchable((v) => !v)}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition ${
+                    onlySoloCatchable
+                      ? 'bg-[var(--academy-primary)] text-white border-transparent shadow-sm'
+                      : 'bg-white/90 dark:bg-[#181b2e] text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700'
+                  }`}
+                  title="默认关闭以保持全池客观排名；开启后仅保留本版单机可捕捉的宝可梦并自动递补满 Top 5"
+                >
+                  <Filter className="w-2.5 h-2.5" />
+                  <span>仅看本版单人可抓</span>
+                </button>
                 {dismissedAdvisorIds.length > 0 && (
                   <button
                     type="button"
@@ -289,110 +294,155 @@ export const GuideTab: React.FC<GuideTabProps> = ({
               </div>
             </div>
 
-            {gapReport.recommendations.map((rec, idx) => {
-              const { candidate, types, baseStats, breakdown } = rec;
-              return (
-                <div
-                  key={candidate.id}
-                  className="rotom-card p-3.5 space-y-2 border-l-[3.5px] border-l-[var(--academy-primary)]"
-                >
-                  <div className="flex items-start gap-3">
-                    <PokemonAvatar
-                      spriteId={candidate.spriteId}
-                      nameZh={candidate.nameZh}
-                      accentType={candidate.teraType}
-                      size="md"
-                    />
-                    <div className="flex-1 min-w-0 space-y-1">
-                      <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-mono font-bold text-slate-400">
-                            0{idx + 1}
-                          </span>
-                          <span className="font-bold text-sm text-slate-900 dark:text-white">
-                            {candidate.nameZh}
-                          </span>
-                          {types.map((t) => (
-                            <TypeBadge key={t} type={t} size="xs" />
-                          ))}
-                          <TypeBadge type={candidate.teraType} isTera size="xs" />
-                        </div>
-
-                        <div className="flex items-center gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)]">
-                            综合 {breakdown.totalScore} 分
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onDismissAdvisor(candidate.id)}
-                            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition"
-                            title="将此宝可梦暂时从推荐中移除（可随时一键恢复）"
-                          >
-                            <EyeOff className="w-3 h-3" />
-                            暂不考虑
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* 评分依据透明化标签 */}
-                      <div className="flex flex-wrap gap-1 pt-0.5">
-                        <span className="px-1.5 py-[1px] rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                          {candidate.obtainTag}
-                        </span>
-                        <span className="px-1.5 py-[1px] rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                          {rec.trackLabel}
-                        </span>
-                        {breakdown.tags.map((t, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className={`px-1.5 py-[1px] rounded text-[10px] font-medium ${
-                              t.kind === 'pos'
-                                ? 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                : t.kind === 'neg'
-                                  ? 'bg-rose-500/12 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
-                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
-                            }`}
-                          >
-                            {t.label}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* 动态推荐理由 */}
-                      <div className="space-y-0.5 pt-0.5">
-                        {rec.dynamicReasons.map((reason, rIdx) => (
-                          <div
-                            key={rIdx}
-                            className="text-[11px] font-medium text-slate-700 dark:text-slate-200"
-                          >
-                            • {reason}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 完整官方种族值与实战培养方案 */}
-                  <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1 text-[11px]">
-                    <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                      种族值：HP {baseStats.hp} / 物攻 {baseStats.atk} / 物防 {baseStats.def} / 特攻 {baseStats.spa} / 特防 {baseStats.spd} / 速度 {baseStats.spe}
-                    </div>
-                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
-                      <span><strong>推荐太晶：</strong>太晶{candidate.teraType}</span>
-                      <span><strong>特性：</strong>{candidate.ability}</span>
-                      <span><strong>性格：</strong>{candidate.nature}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
-                      <span><strong>努力值：</strong>{candidate.evs}</span>
-                      <span><strong>道具：</strong>{candidate.item}</span>
-                    </div>
-                    <div className="text-slate-800 dark:text-slate-100 font-medium pt-0.5">
-                      配招：{candidate.moves.join(' · ')}
-                    </div>
-                  </div>
+            {gapReport.recommendations.length === 0 ? (
+              <div className="rotom-card p-4 text-center space-y-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {onlySoloCatchable
+                    ? '当前启用「仅看本版单人可抓」筛选下已无待补强候选，可关闭筛选查看需联机/HOME 补强项。'
+                    : '当前队伍对 18 属性与 5 项稀缺机制均已无明显短板，或剩余候选已被暂不考虑。'}
+                </p>
+                <div className="flex items-center justify-center gap-2">
+                  {onlySoloCatchable && (
+                    <button
+                      type="button"
+                      onClick={() => setOnlySoloCatchable(false)}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)]"
+                    >
+                      显示全部获取渠道
+                    </button>
+                  )}
+                  {dismissedAdvisorIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={onResetDismissedAdvisor}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                    >
+                      恢复已忽略 ({dismissedAdvisorIds.length})
+                    </button>
+                  )}
                 </div>
-              );
-            })}
+              </div>
+            ) : (
+              gapReport.recommendations.map((rec, idx) => {
+                const { candidate, obtainInfo, types, baseStats, breakdown } = rec;
+                const obtainBadgeCls =
+                  obtainInfo.tier === 'solo'
+                    ? 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border-emerald-500/30'
+                    : obtainInfo.tier === 'union_circle'
+                      ? 'bg-amber-500/15 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border-amber-500/35'
+                      : 'bg-purple-500/12 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 border-purple-500/30';
+                const obtainDotCls =
+                  obtainInfo.tier === 'solo'
+                    ? 'bg-emerald-500'
+                    : obtainInfo.tier === 'union_circle'
+                      ? 'bg-amber-500'
+                      : 'bg-purple-500';
+                return (
+                  <div
+                    key={candidate.id}
+                    className="rotom-card p-3.5 space-y-2 border-l-[3.5px] border-l-[var(--academy-primary)]"
+                  >
+                    <div className="flex items-start gap-3">
+                      <PokemonAvatar
+                        spriteId={candidate.spriteId}
+                        nameZh={candidate.nameZh}
+                        accentType={candidate.teraType}
+                        size="md"
+                      />
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-xs font-mono font-bold text-slate-400">
+                              0{idx + 1}
+                            </span>
+                            <span className="font-bold text-sm text-slate-900 dark:text-white">
+                              {candidate.nameZh}
+                            </span>
+                            {types.map((t) => (
+                              <TypeBadge key={t} type={t} size="xs" />
+                            ))}
+                            <TypeBadge type={candidate.teraType} isTera size="xs" />
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)]">
+                              综合 {breakdown.totalScore} 分
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => onDismissAdvisor(candidate.id)}
+                              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition"
+                              title="将此宝可梦暂时从推荐中移除（可随时一键恢复）"
+                            >
+                              <EyeOff className="w-3 h-3" />
+                              暂不考虑
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* 随学院版本动态变化的 3 级获取门槛徽章 + 评分依据透明化标签 */}
+                        <div className="flex flex-wrap gap-1 pt-0.5">
+                          <span
+                            className={`inline-flex items-center gap-1 px-1.5 py-[1px] rounded text-[10px] font-semibold border ${obtainBadgeCls}`}
+                          >
+                            <span className={`w-1.5 h-1.5 rounded-full ${obtainDotCls}`} />
+                            <span>{obtainInfo.label}</span>
+                          </span>
+                          <span className="px-1.5 py-[1px] rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            {rec.trackLabel}
+                          </span>
+                          {breakdown.tags.map((t, tIdx) => (
+                            <span
+                              key={tIdx}
+                              className={`px-1.5 py-[1px] rounded text-[10px] font-medium ${
+                                t.kind === 'pos'
+                                  ? 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                                  : t.kind === 'neg'
+                                    ? 'bg-rose-500/12 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                              }`}
+                            >
+                              {t.label}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* 动态推荐理由 */}
+                        <div className="space-y-0.5 pt-0.5">
+                          {rec.dynamicReasons.map((reason, rIdx) => (
+                            <div
+                              key={rIdx}
+                              className="text-[11px] font-medium text-slate-700 dark:text-slate-200"
+                            >
+                              • {reason}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 完整官方种族值与实战培养方案 */}
+                    <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1 text-[11px]">
+                      <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                        种族值：HP {baseStats.hp} / 物攻 {baseStats.atk} / 物防 {baseStats.def} / 特攻 {baseStats.spa} / 特防 {baseStats.spd} / 速度 {baseStats.spe}
+                      </div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
+                        <span><strong>推荐太晶：</strong>太晶{candidate.teraType}</span>
+                        <span><strong>特性：</strong>{candidate.ability}</span>
+                        <span><strong>性格：</strong>{candidate.nature}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
+                        <span><strong>努力值：</strong>{candidate.evs}</span>
+                        <span><strong>道具：</strong>{candidate.item}</span>
+                      </div>
+                      <div className="text-slate-800 dark:text-slate-100 font-medium pt-0.5">
+                        配招：{candidate.moves.join(' · ')}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </section>
         </div>
       )}
@@ -557,213 +607,8 @@ export const GuideTab: React.FC<GuideTabProps> = ({
         </div>
       )}
 
-      {/* ==================== 模块 4：高频刷闪 & 养成秘籍速查卡 ==================== */}
-      {section === 'shiny_tips' && (
-        <div className="space-y-3">
-          {/* 野餐刷闪铁律 */}
-          <section className="rotom-card p-3.5 space-y-2">
-            <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span className="rotom-bar" />
-              <span>野餐刷闪铁律 & 防塌方丢面包技巧</span>
-            </h3>
-            <div className="space-y-1.5">
-              {SHINY_PICNIC_RULES.map((r) => (
-                <div
-                  key={r.title}
-                  className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-0.5"
-                >
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white">
-                    {r.title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {r.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* 18 属性刷闪三明治速查表 */}
-          <section className="rotom-card p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <span className="rotom-bar" />
-                <span>18 属性刷闪三明治配方</span>
-              </h3>
-              <div className="flex items-center bg-[#f2eee8] dark:bg-[#121524] p-0.5 rounded-lg text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => setSandwichMode('isolated')}
-                  className={`px-2 py-1 rounded-md font-semibold transition ${
-                    sandwichMode === 'isolated'
-                      ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                >
-                  孤立刷闪(闪+称+遭遇)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSandwichMode('outbreak')}
-                  className={`px-2 py-1 rounded-md font-semibold transition ${
-                    sandwichMode === 'outbreak'
-                      ? 'bg-white dark:bg-[#232741] text-[var(--academy-primary)] dark:text-sky-300 shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                >
-                  大量出现(闪+称+大大)
-                </button>
-              </div>
-            </div>
-
-            {sandwichMode === 'isolated' ? (
-              <div className="space-y-2">
-                <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/50 text-[11px] text-emerald-900 dark:text-emerald-200 leading-relaxed">
-                  <strong>极简省事版（默认推荐）：</strong>仅需 <strong>1 份对应主食材 ＋ 2 颗咸秘传调味料</strong>，绝不塌盘且直出「闪耀力 Lv.3 + 称号力 Lv.3 + 遭遇力 Lv.3」。
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  {filteredSandwiches.map((rec) => (
-                    <div
-                      key={rec.type}
-                      className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
-                    >
-                      <TypeBadge type={rec.type} size="xs" />
-                      <div className="min-w-0 flex-1 text-[11px] font-medium text-slate-800 dark:text-slate-100">
-                        {rec.isolatedMinimalRecipe}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* 轻量折叠开关：无咸秘传通用版 */}
-                <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setShowNoSaltyFallback((v) => !v)}
-                    className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-50/70 dark:bg-[#141728]"
-                  >
-                    <span>无咸秘传通用版（咸秘传用完时展开查看）</span>
-                    {showNoSaltyFallback ? (
-                      <ChevronUp className="w-4 h-4 text-slate-400" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-slate-400" />
-                    )}
-                  </button>
-                  {showNoSaltyFallback && (
-                    <div className="p-2.5 space-y-2 bg-white/70 dark:bg-[#121524]">
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        通用公式：<strong>黄瓜 ×1 ＋ 腌黄瓜 ×1 ＋ 对应主食材 ×3 ＋ 任意 2 颗秘传</strong>（避开「甜＋酸」组合，一般系主食材为「豆腐」）。
-                      </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                        {filteredSandwiches.map((rec) => (
-                          <div
-                            key={`${rec.type}-nosalty`}
-                            className="p-2 rounded-lg bg-slate-50/90 dark:bg-[#161a2c] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
-                          >
-                            <TypeBadge type={rec.type} size="xs" />
-                            <div className="min-w-0 flex-1 text-[10px] text-slate-600 dark:text-slate-300 leading-snug">
-                              {rec.isolatedNoSaltyRecipe}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  大量出现配方：先用 R 键打倒 60 只再野餐，用「对应主食材 ×1 ＋ 秘传 ×2（推荐辣＋任意非甜酸）」直出闪耀力 3 + 称号力 3 + 大大力 3。
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  {filteredSandwiches.map((rec) => (
-                    <div
-                      key={rec.type}
-                      className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2"
-                    >
-                      <TypeBadge type={rec.type} size="xs" />
-                      <div className="min-w-0 flex-1 text-[11px] text-slate-700 dark:text-slate-200 leading-snug">
-                        {rec.outbreakRecipe}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-
-          {/* Let's Go 移速榜 */}
-          <section className="rotom-card p-3.5 space-y-2">
-            <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span className="rotom-bar" />
-              <span>Let&apos;s Go 清怪移速梯度榜</span>
-            </h3>
-            <div className="space-y-1.5">
-              {LETS_GO_SPEED_TIERS.map((item) => (
-                <div
-                  key={item.pokemon}
-                  className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center gap-2.5"
-                >
-                  <PokemonAvatar spriteId={item.spriteId} nameZh={item.pokemon} size="sm" />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`px-1.5 py-[1px] rounded text-[10px] font-bold ${
-                          item.tier === 'T0'
-                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                            : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
-                        }`}
-                      >
-                        {item.tier}
-                      </span>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">
-                        {item.pokemon}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                      {item.note}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* 同步器避坑与工具宠养成细节 */}
-          <section className="rotom-card p-3.5 space-y-2">
-            <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4 text-rose-500" />
-              <span>避坑提醒 & 工具宠养成细节</span>
-            </h3>
-            <div className="space-y-1.5">
-              {UTILITY_BREEDING_TIPS.map((tip) => (
-                <div
-                  key={tip.title}
-                  className={`p-2.5 rounded-xl border space-y-0.5 ${
-                    tip.tag.includes('高危')
-                      ? 'bg-rose-50/75 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-800/50'
-                      : 'bg-slate-50/90 dark:bg-[#141728] border-slate-200/70 dark:border-slate-800'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      {tip.title}
-                    </span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
-                      {tip.tag}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {tip.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
+      {/* ==================== 模块 4：18 属性刷闪菜谱 + 交互式全食力三明治生成器 ==================== */}
+      {section === 'shiny_tips' && <SandwichStudio searchQuery={query} />}
     </div>
   );
 };

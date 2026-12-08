@@ -3,28 +3,84 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* 日间默认：橙子学院 × 洛托姆暖橙图鉴风 */
-    --academy-primary: #d65630;
+  /* 默认：葡萄学院（《宝可梦 紫》）× 清爽浅薰衣草白底 */
+  :root,
+  [data-academy='violet'] {
+    --academy-primary: #6b4fe0;
+    --academy-primary-hover: #583dc7;
+    --academy-primary-deep: #482fad;
+    --academy-soft-bg: #f1edff;
+    --academy-soft-border: #d9cefb;
+    --academy-text: #4c33a8;
+    --academy-page-bg: #f6f4fb;
+    --academy-header-from: rgba(241, 236, 255, 0.96);
+    --academy-header-via: rgba(250, 248, 255, 0.96);
+    --academy-header-to: rgba(238, 247, 255, 0.94);
+    --academy-header-border: rgba(209, 197, 245, 0.9);
+    --academy-nav-bg: rgba(252, 251, 255, 0.96);
+    --academy-nav-border: #e2dbf4;
+    --rotom-cyan: #0284c7;
+    --rotom-cyan-glow: rgba(14, 165, 233, 0.22);
+    --rotom-card-border: #e3ddf2;
+  }
+
+  /* 葡萄学院 × 深色模式 */
+  .dark[data-academy='violet'],
+  .dark {
+    --academy-primary: #8273ff;
+    --academy-primary-hover: #6d5de8;
+    --academy-primary-deep: #5445c9;
+    --academy-soft-bg: #221f3d;
+    --academy-soft-border: #473f82;
+    --academy-text: #d7d0ff;
+    --academy-page-bg: #111320;
+    --academy-header-from: rgba(32, 27, 60, 0.96);
+    --academy-header-via: rgba(22, 24, 41, 0.96);
+    --academy-header-to: rgba(19, 32, 51, 0.95);
+    --academy-header-border: rgba(56, 189, 248, 0.22);
+    --academy-nav-bg: rgba(21, 23, 40, 0.96);
+    --academy-nav-border: #2b2e4a;
+    --rotom-cyan: #38bdf8;
+    --rotom-cyan-glow: rgba(56, 189, 248, 0.24);
+    --rotom-card-border: #282c45;
+  }
+
+  /* 橙子学院（《宝可梦 朱》）× 清爽浅暖橙白底 */
+  [data-academy='scarlet'] {
+    --academy-primary: #d95730;
     --academy-primary-hover: #be4824;
-    --academy-soft-bg: #fff4ec;
-    --academy-soft-border: #f1d0bc;
+    --academy-primary-deep: #a33818;
+    --academy-soft-bg: #fff3eb;
+    --academy-soft-border: #f1ceba;
     --academy-text: #9e3d1c;
+    --academy-page-bg: #f8f5f0;
+    --academy-header-from: rgba(255, 243, 232, 0.96);
+    --academy-header-via: rgba(255, 250, 245, 0.96);
+    --academy-header-to: rgba(238, 248, 255, 0.94);
+    --academy-header-border: rgba(234, 212, 194, 0.9);
+    --academy-nav-bg: rgba(255, 253, 250, 0.96);
+    --academy-nav-border: #e6ddd2;
     --rotom-cyan: #0284c7;
     --rotom-cyan-glow: rgba(14, 165, 233, 0.22);
     --rotom-card-border: #e6dfd5;
   }
 
-  .dark {
-    /* 夜间模式：葡萄学院 × 洛托姆星夜电浆风 */
-    --academy-primary: #7464f0;
-    --academy-primary-hover: #6150df;
-    --academy-soft-bg: #221f3a;
-    --academy-soft-border: #433b75;
-    --academy-text: #d2cbff;
-    --rotom-cyan: #38bdf8;
-    --rotom-cyan-glow: rgba(56, 189, 248, 0.24);
-    --rotom-card-border: #262a40;
+  /* 橙子学院 × 深色模式 */
+  .dark[data-academy='scarlet'] {
+    --academy-primary: #eb6d44;
+    --academy-primary-hover: #d85a32;
+    --academy-primary-deep: #ba4620;
+    --academy-soft-bg: #2e1d19;
+    --academy-soft-border: #63382c;
+    --academy-text: #ffcab8;
+    --academy-page-bg: #151218;
+    --academy-header-from: rgba(46, 26, 24, 0.96);
+    --academy-header-via: rgba(25, 20, 27, 0.96);
+    --academy-header-to: rgba(20, 29, 44, 0.95);
+    --academy-header-border: rgba(235, 109, 68, 0.25);
+    --academy-nav-bg: rgba(24, 20, 27, 0.96);
+    --academy-nav-border: #3a2b30;
+    --rotom-card-border: #352930;
   }
 
   html {
@@ -33,31 +89,59 @@
   }
   body {
     overscroll-behavior-y: none;
+    background-color: var(--academy-page-bg);
   }
 }
 
-/* 洛托姆手机微网格屏幕背景纹理（克制柔和不晃眼） */
+.rotom-header-surface {
+  background: linear-gradient(
+    to right,
+    var(--academy-header-from),
+    var(--academy-header-via),
+    var(--academy-header-to)
+  );
+  border-bottom: 1px solid var(--academy-header-border);
+}
+
+.rotom-nav-surface {
+  background-color: var(--academy-nav-bg);
+  border-top: 1px solid var(--academy-nav-border);
+}
+
+/* 洛托姆手机微网格屏幕背景纹理（随学院浅/深色自动切换） */
 .rotom-screen {
+  background-color: var(--academy-page-bg);
   background-image: radial-gradient(
-    rgba(148, 163, 184, 0.12) 1px,
+    rgba(107, 79, 224, 0.08) 1px,
     transparent 1px
   );
   background-size: 18px 18px;
 }
-.dark .rotom-screen {
+[data-academy='scarlet'] .rotom-screen {
   background-image: radial-gradient(
-    rgba(99, 102, 241, 0.09) 1px,
+    rgba(217, 87, 48, 0.08) 1px,
     transparent 1px
   );
-  background-size: 18px 18px;
+}
+.dark .rotom-screen {
+  background-image: radial-gradient(
+    rgba(130, 115, 255, 0.09) 1px,
+    transparent 1px
+  );
+}
+.dark[data-academy='scarlet'] .rotom-screen {
+  background-image: radial-gradient(
+    rgba(235, 109, 68, 0.08) 1px,
+    transparent 1px
+  );
 }
 
 /* 洛托姆手机顶栏斜纹扫描装饰 */
 .rotom-header-stripes {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.14) 0px,
-    rgba(255, 255, 255, 0.14) 6px,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 6px,
     transparent 6px,
     transparent 14px
   );
@@ -80,14 +164,17 @@
   border: 1px solid var(--rotom-card-border);
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 .dark .rotom-card {
   background-color: rgba(24, 27, 42, 0.96);
   border: 1px solid var(--rotom-card-border);
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.dark[data-academy='scarlet'] .rotom-card {
+  background-color: rgba(28, 22, 30, 0.96);
 }
 
 /* 洛托姆菜单栏左侧斜切指示条 */

@@ -165,30 +165,42 @@ export const TYPE_META_MAP: Record<TeraType, TypeVisualTheme> = {
 
 interface TypeIconProps {
   type: PokemonType | TeraType;
-  size?: 'xs' | 'sm' | 'md';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
 }
 
-/** 第九世代朱紫标准圆形原属性图标 */
+/** 第九世代朱紫标准圆形原属性 SVG 徽章（全彩色官方矢量图，仅星晶叠加底座底色） */
 export const TypeIcon: React.FC<TypeIconProps> = ({ type, size = 'sm' }) => {
   const meta = TYPE_META_MAP[type] ?? TYPE_META_MAP['一般'];
-  const boxCls =
+  const sizeCls =
     size === 'xs'
-      ? 'w-3.5 h-3.5 p-[2.5px]'
+      ? 'w-3.5 h-3.5'
       : size === 'sm'
-        ? 'w-4 h-4 p-[3px]'
-        : 'w-5 h-5 p-[3.5px]';
+        ? 'w-4 h-4'
+        : size === 'md'
+          ? 'w-5 h-5'
+          : 'w-6 h-6';
+
+  if (meta.slug === 'stellar') {
+    return (
+      <span
+        style={{ backgroundColor: meta.dotColor }}
+        className={`inline-flex items-center justify-center rounded-full shrink-0 p-[2.5px] shadow-[0_1px_2px_rgba(0,0,0,0.15)] ${sizeCls}`}
+      >
+        <img
+          src="./types/stellar.svg"
+          alt={type}
+          className="w-full h-full object-contain select-none"
+        />
+      </span>
+    );
+  }
 
   return (
-    <span
-      style={{ backgroundColor: meta.dotColor }}
-      className={`inline-flex items-center justify-center rounded-full shrink-0 ${boxCls}`}
-    >
-      <img
-        src={`./types/${meta.slug}.svg`}
-        alt={type}
-        className="w-full h-full object-contain brightness-0 invert select-none"
-      />
-    </span>
+    <img
+      src={`./types/${meta.slug}.svg`}
+      alt={type}
+      className={`${sizeCls} rounded-full object-contain shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.15)] select-none`}
+    />
   );
 };
 

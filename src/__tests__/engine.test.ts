@@ -16,7 +16,14 @@ import {
 import { filterNpcs, searchPokedex } from '../engine/search';
 import mapsData from '../data/maps_sv.json';
 import leagueClubData from '../data/league_club_30.json';
-import { SHINY_SANDWICH_RECIPES } from '../data/quick_tips_sv';
+import {
+  GENERATOR_POWER_OPTIONS,
+  SANDWICH_CONDIMENTS,
+  SANDWICH_FILLINGS,
+  SHINY_18_RECIPES,
+  calculateSandwichEffects,
+  queryMealPowerRecipes,
+} from '../engine/sandwichEngine';
 import {
   autoInferRosterBuild,
   searchMoves,
@@ -1061,7 +1068,7 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(searchMoves('下雪', 3).some((m) => m.name === '下雪')).toBe(true);
   });
 
-  it('Tab 4 纯客观动态补强引擎：零黑名单、客观公式透明计分、版本自动过滤与用户「暂不考虑」屏蔽生效', () => {
+  it('Tab 4 纯补短板动态引擎：压缩静态面板、硬性短板门槛、3级获取动态联动与单人可抓过滤', () => {
     expect(NEUTRAL_CANDIDATE_POOL.length).toBeGreaterThanOrEqual(45);
     // 零硬编码黑名单：超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙均公平收录在中立候选池中
     const poolNames = NEUTRAL_CANDIDATE_POOL.map((c) => c.nameZh);
@@ -1069,12 +1076,25 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
       expect(poolNames).toContain(fairName);
     }
 
-    // 1. 葡萄学院（《宝可梦 紫》）模式：过滤朱版限定、赛道自动去重、返回 1–5 只且带透明分项得分
-    const violetReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [], 5);
+    // 核对蓝莓点心大叔双版本对称门槛（固拉多/凤王/水君/拉帝欧斯 vs 盖欧卡/洛奇亚/拉帝亚斯 + 双版联机酋雷姆 + HOME限定）
+    const groudon = NEUTRAL_CANDIDATE_POOL.find((c) => c.nameZh === '固拉多')!;
+    const kyogre = NEUTRAL_CANDIDATE_POOL.find((c) => c.nameZh === '盖欧卡')!;
+    const kyurem = NEUTRAL_CANDIDATE_POOL.find((c) => c.nameZh === '酋雷姆')!;
+    const landorus = NEUTRAL_CANDIDATE_POOL.find((c) => c.nameZh === '土地云')!;
+    expect(groudon.obtainByVersion.violet.tier).toBe('union_circle');
+    expect(groudon.obtainByVersion.scarlet.tier).toBe('solo');
+    expect(kyogre.obtainByVersion.violet.tier).toBe('solo');
+    expect(kyogre.obtainByVersion.scarlet.tier).toBe('union_circle');
+    expect(kyurem.obtainByVersion.violet.tier).toBe('union_circle');
+    expect(kyurem.obtainByVersion.scarlet.tier).toBe('union_circle');
+    expect(landorus.obtainByVersion.violet.tier).toBe('home_trade');
+    expect(landorus.obtainByVersion.scarlet.tier).toBe('home_trade');
+
+    // 1. 葡萄学院（《宝可梦 紫》）模式：全池客观排序、静态面板正面上限 ≤ +16、硬性补短板门槛生效
+    const violetReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [], 5, false);
     expect(violetReport.enabledCount).toBe(29);
     expect(violetReport.academyLabel).toBe('葡萄学院（紫）');
-    expect(violetReport.recommendations.length).toBeGreaterThanOrEqual(1);
-    expect(violetReport.recommendations.length).toBeLessThanOrEqual(5);
+    expect(violetReport.recommendations.length).toBe(5);
     expect(
       violetReport.recommendations.every((r) => r.candidate.versionAvailability !== 'scarlet')
     ).toBe(true);
@@ -1083,9 +1103,13 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     const violetTracks = violetReport.recommendations.map((r) => r.trackKey);
     expect(new Set(violetTracks).size).toBe(violetTracks.length);
 
-    // 每张卡片均输出透明分项（totalScore === offenseGapScore + offenseStatScore + mechanismScore + bulkScore - typeRiskPenalty）
+    // 硬性入榜门槛 + 静态分压缩检验
     for (const rec of violetReport.recommendations) {
       const b = rec.breakdown;
+      expect(b.offenseGapScore > 0 || b.mechanismScore > 0).toBe(true);
+      expect(b.offenseStatScore).toBeLessThanOrEqual(7);
+      expect(b.bulkScore).toBeLessThanOrEqual(7);
+      expect(-b.typeRiskPenalty).toBeLessThanOrEqual(2);
       expect(b.totalScore).toBe(
         b.offenseGapScore +
           b.offenseStatScore +
@@ -1114,33 +1138,112 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
       }
     }
 
-    // 60 特攻的纯辅助月亮伊布不应以输出手混进进攻榜，吃吼霸与水君也不应靠已双修的水系重复占榜
+    // 纯辅助月亮伊布与幸福蛋不进入补强出力榜单；巨金怪因无任何短板被硬性门槛拦出
     const violetNames = violetReport.recommendations.map((r) => r.candidate.nameZh);
     expect(violetNames).not.toContain('月亮伊布');
     expect(violetNames).not.toContain('幸福蛋');
+    expect(violetNames).not.toContain('巨金怪');
 
-    // 2. 切换橙子学院（《宝可梦 朱》）模式：自动过滤紫版限定，允许朱版限定参与公平竞争
-    const scarletReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'scarlet', [], 5);
+    // 开启「仅看本版单人可抓」开关：自动滤掉需联机(固拉多)与HOME传入(土地云)并由后续候选递补满 5 位
+    const violetSoloReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [], 5, true);
+    expect(violetSoloReport.onlySoloCatchable).toBe(true);
+    expect(violetSoloReport.recommendations).toHaveLength(5);
+    expect(
+      violetSoloReport.recommendations.every((r) => r.obtainInfo.tier === 'solo')
+    ).toBe(true);
+
+    // 2. 切换橙子学院（《宝可梦 朱》）模式：过滤紫版限定，固拉多切换为本版单人点心
+    const scarletReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'scarlet', [], 5, false);
     expect(scarletReport.academyLabel).toBe('橙子学院（朱）');
     expect(
       scarletReport.recommendations.every((r) => r.candidate.versionAvailability !== 'violet')
     ).toBe(true);
+    const scarletGroudon = scarletReport.recommendations.find((r) => r.candidate.nameZh === '固拉多');
+    if (scarletGroudon) {
+      expect(scarletGroudon.obtainInfo.tier).toBe('solo');
+      expect(scarletGroudon.obtainInfo.label).toBe('本版单人点心');
+    }
 
     // 3. 用户点击「暂不考虑」可实时屏蔽任意候选并顺位递补
     const firstId = violetReport.recommendations[0].candidate.id;
-    const afterDismiss = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [firstId], 5);
+    const afterDismiss = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [firstId], 5, false);
     expect(afterDismiss.recommendations.map((r) => r.candidate.id)).not.toContain(firstId);
     expect(afterDismiss.recommendations.length).toBeGreaterThanOrEqual(1);
+  });
 
-    // 4. 校验 18 属性孤立刷闪配方：极简版「1 份主食材 + 2 咸秘传」且无幻觉食材「炸豆腐」
-    expect(SHINY_SANDWICH_RECIPES).toHaveLength(18);
-    const normalRecipe = SHINY_SANDWICH_RECIPES.find((r) => r.type === '一般')!;
-    expect(normalRecipe.mainIngredient).toBe('豆腐');
-    expect(normalRecipe.isolatedMinimalRecipe).toBe('豆腐 ×1 ＋ 咸秘传 ×2');
-    for (const r of SHINY_SANDWICH_RECIPES) {
-      expect(r.isolatedMinimalRecipe).not.toContain('炸豆腐');
-      expect(r.isolatedNoSaltyRecipe).not.toContain('炸豆腐');
-      expect(r.outbreakRecipe).not.toContain('炸豆腐');
+  it('三明治引擎与刷闪秘籍：54 套刷闪配方 + 399 项全食力组合 100% 校验无误，且 58 食材与 19 属性 SVG 全部本地化', () => {
+    // 1. 本地 PNG 食材图(58张) 与 本地 SVG 属性图(19张) 全量文件校验
+    const ingDir = path.resolve(process.cwd(), 'public/ingredients');
+    for (const item of [...SANDWICH_FILLINGS, ...SANDWICH_CONDIMENTS]) {
+      const fname = path.basename(item.icon);
+      expect(fs.existsSync(path.join(ingDir, fname)), `缺失食材图标: ${fname}`).toBe(true);
+    }
+    const typeDir = path.resolve(process.cwd(), 'public/types');
+    expect(fs.existsSync(path.join(typeDir, 'stellar.svg'))).toBe(true);
+    for (const tpSlug of [
+      'normal', 'fire', 'water', 'electric', 'grass', 'ice',
+      'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
+      'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
+    ]) {
+      expect(fs.existsSync(path.join(typeDir, `${tpSlug}.svg`)), `缺失SVG: ${tpSlug}.svg`).toBe(true);
+    }
+
+    // 2. 全 18 属性 × 3 条刷闪配方（共 54 套）严格产出指定 3 个 Lv.3 词条（零歪团战/经验/捕获）
+    expect(SHINY_18_RECIPES).toHaveLength(18);
+    const spicyOrBitterPairs = [
+      ['spicy-herba-mystica', 'spicy-herba-mystica'],
+      ['bitter-herba-mystica', 'bitter-herba-mystica'],
+      ['spicy-herba-mystica', 'bitter-herba-mystica'],
+      ['spicy-herba-mystica', 'sour-herba-mystica'],
+      ['spicy-herba-mystica', 'sweet-herba-mystica'],
+      ['bitter-herba-mystica', 'sour-herba-mystica'],
+      ['bitter-herba-mystica', 'sweet-herba-mystica'],
+    ];
+    for (const rec of SHINY_18_RECIPES) {
+      // 极简孤立版：闪3+称3+遇3
+      const isoFx = rec.isolatedMinimal.calculated.effects;
+      expect(isoFx).toHaveLength(3);
+      expect(isoFx.map((e) => e.power).sort()).toEqual(['Encounter', 'Sparkling', 'Title']);
+      expect(isoFx.every((e) => e.type === rec.type && e.level === 3)).toBe(true);
+
+      // 无咸秘传版：含辣/苦共 7 种非咸双秘传组合 100% 稳出闪3+称3+遇3
+      const noSaltyFillings = rec.isolatedNoSalty.fillings.flatMap((f) =>
+        Array<string>(f.count).fill(f.item.id)
+      );
+      for (const pair of spicyOrBitterPairs) {
+        const sim = calculateSandwichEffects({
+          fillings: noSaltyFillings,
+          condiments: pair,
+          hasBread: false,
+        });
+        expect(sim.effects.map((e) => e.power).sort()).toEqual(['Encounter', 'Sparkling', 'Title']);
+        expect(sim.effects.every((e) => e.type === rec.type && e.level === 3)).toBe(true);
+      }
+
+      // 大量出现版（已修复大大力歪团战力）：闪3+称3+大大3
+      const outFx = rec.outbreakHumungo.calculated.effects;
+      expect(outFx).toHaveLength(3);
+      expect(outFx.map((e) => e.power).sort()).toEqual(['Humungo', 'Sparkling', 'Title']);
+      expect(outFx.every((e) => e.type === rec.type && e.level === 3)).toBe(true);
+    }
+
+    // 3. 交互式生成器：全部 9 食力 × 可选等级 × 18 属性（399 种组合）100% 实算命中目标词条
+    for (const pwOpt of GENERATOR_POWER_OPTIONS) {
+      const levels = pwOpt.onlyLv3 ? ([3] as const) : ([1, 2, 3] as const);
+      const types = pwOpt.noType ? [null] : ALL_POKEMON_TYPES;
+      for (const lv of levels) {
+        for (const tp of types) {
+          const qr = queryMealPowerRecipes(pwOpt.id, lv, tp);
+          expect(qr.freeMode, `缺失自由配方: ${pwOpt.id} Lv.${lv} ${tp ?? ''}`).not.toBeNull();
+          const hit = qr.freeMode!.calculated.effects.some(
+            (e) => e.power === pwOpt.id && e.level === lv && (pwOpt.noType || e.type === tp)
+          );
+          expect(hit, `词条未命中: ${pwOpt.id} Lv.${lv} ${tp ?? ''}`).toBe(true);
+          if (lv === 3) {
+            expect(qr.officialMatches).toHaveLength(0);
+          }
+        }
+      }
     }
   });
 
