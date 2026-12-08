@@ -1,233 +1,154 @@
-import { GameVersion, PokemonType, RosterPokemon, TeraType } from '../types/pokemon';
-import { ALL_POKEMON_TYPES, getTypeEffectiveness } from './typeChart';
+import pokedexData from '../data/pokedex_sv.json';
+import {
+  BaseStats,
+  GameVersion,
+  PokedexEntry,
+  PokemonType,
+  RosterPokemon,
+  TeraType,
+} from '../types/pokemon';
+import {
+  ALL_POKEMON_TYPES,
+  getDefensiveProfile,
+  getTypeEffectiveness,
+} from './typeChart';
 import { evaluateRaidMatchup } from './raidEngine';
 import { BUILTIN_ROSTER_SPRITE_ID } from '../components/PokemonAvatar';
 
-/** 硬性排除名单（用户明确不使用，无论缺口如何绝不推荐） */
-export const EXCLUDED_CANDIDATE_NAMES = new Set([
-  '超梦',
-  '月亮伊布',
-  '电肚蛙',
-  '梦幻',
-  '杖尾鳞甲龙',
-]);
-export const EXCLUDED_CANDIDATE_SPRITE_IDS = new Set([150, 197, 939, 151, 784]);
+export type VersionAvailability = 'both' | 'violet' | 'scarlet';
 
-/** 核心功能赛道 ID（用于赛道互斥去重与实时已满足判定） */
-export type TrackId =
-  | 'grass_special'
-  | 'magic_bounce'
-  | 'non_fire_unaware'
-  | 'dark_special'
-  | 'psychic_pierce'
-  | 'ground_special'
-  | 'fighting_special'
-  | 'rain_water'
-  | 'electric_terrain'
-  | 'body_press_tank'
-  | 'status_immune'
-  | 'sun_water'
-  | 'poison_special'
-  | 'flying_physical';
+/** 客观机制标签（完全按游戏招式/特性规则判定，无主观偏置） */
+export type ObjectiveMechanismTag =
+  | 'unaware'
+  | 'anti_status_bounce'
+  | 'pierce_debuff'
+  | 'attack_boost'
+  | 'reliable_recovery';
 
-export type VersionAvailability = 'both' | 'violet_only' | 'scarlet_only';
-
-export type ObtainTag =
-  | '联盟社免费换'
-  | '紫版直抓'
-  | '朱版直抓'
-  | '全版本通用'
-  | '帕底亚灾兽'
-  | '点心大叔';
-
-export interface MechanismGapInfo {
-  id: TrackId;
+export interface ObjectiveMechanismGap {
+  id: ObjectiveMechanismTag;
   label: string;
-  detail: string;
-  isIrreplaceable: boolean;
+  teamCount: number;
 }
 
-export interface ReinforcementCandidateSpec {
+export interface NeutralCandidateSpec {
   id: string;
   spriteId: number;
   nameZh: string;
-  types: PokemonType[];
   teraType: TeraType;
   damageClass: 'physical' | 'special';
+  usesBodyPress?: boolean;
   ability: string;
   nature: string;
   evs: string;
   item: string;
   moves: string[];
-  /** 核心赛道（赛道互斥：队伍已满足该赛道即不再推荐，Top 5 同赛道最多占 1 位） */
-  trackId: TrackId;
-  /** 版本归属（用于葡萄学院=紫 / 橙子学院=朱 实时过滤） */
+  /** 版本归属：仅做客观版本过滤（葡萄=violet / 橙子=scarlet），不加任何主观分 */
   versionAvailability: VersionAvailability;
-  /** 获取途径小标签 */
-  obtainTag: ObtainTag;
-  /** 零门槛易获取微幅加权 */
-  obtainBonus: number;
-  /** 实战容错惩罚：脆皮身板（如路卡利欧） */
-  isFragile?: boolean;
-  /** 实战容错惩罚：打目标坑时易吃反克制 4 倍弱点（如三首恶龙打超能/幽灵坑 4× 弱妖精） */
-  hasFourTimesCounterWeakness?: boolean;
-  /** 可覆盖的高难机制 */
-  mechanisms: TrackId[];
-  /** 基础战术简介 */
-  corePitch: string;
+  /** 纯展示用获取途径标签（不参与加分！） */
+  obtainTag: string;
+  /** 客观机制标签列表 */
+  mechanismTags: ObjectiveMechanismTag[];
+}
+
+export interface ScoreBreakdown {
+  offenseGapScore: number;
+  mechanismScore: number;
+  bulkScore: number;
+  typeRiskPenalty: number;
+  totalScore: number;
+  bulkIndex: number;
+  quadWeakTypes: PokemonType[];
+  doubleWeakTypes: PokemonType[];
+  /** 简短客观加减分标签，供用户直接检验算法 */
+  tags: { label: string; delta: number; kind: 'pos' | 'neg' | 'neutral' }[];
 }
 
 export interface DynamicReinforcementItem {
-  candidate: ReinforcementCandidateSpec;
-  gainScore: number;
+  candidate: NeutralCandidateSpec;
+  types: PokemonType[];
+  baseStats: BaseStats;
+  trackKey: string;
   trackLabel: string;
+  breakdown: ScoreBreakdown;
   dynamicReasons: string[];
-  filledEffectiveZeroTypes: PokemonType[];
-  filledThinTypes: PokemonType[];
-  filledMechanismLabels: string[];
 }
 
 export interface GapAnalysisReport {
   gameVersion: GameVersion;
   academyLabel: string;
   enabledCount: number;
+  /** 物特双端皆 0 覆盖属性 */
+  bothZeroTypes: PokemonType[];
+  /** 物理端 0 覆盖属性 */
   physicalZeroTypes: PokemonType[];
-  /** 有效特攻 0 覆盖（已排除「已有不怕威吓的物防结算扑击手」兜底的一般系等伪缺口） */
+  /** 特攻端 0 覆盖属性 */
   specialZeroTypes: PokemonType[];
-  /** 已被物防扑击手覆盖、不计为特攻缺口的属性 */
-  bodyPressCoveredSpecialTypes: PokemonType[];
-  physicalThinTypes: PokemonType[];
-  specialThinTypes: PokemonType[];
-  mechanismGaps: MechanismGapInfo[];
-  /** 顶部体检摘要优先缺口标签列表 */
+  /** 已有扑击/防降攻特性主力兜底（另一端缺口权重自动折半）的属性 */
+  mitigatedTypes: PokemonType[];
+  /** 5 项纯客观机制覆盖计数 */
+  mechanismStatus: ObjectiveMechanismGap[];
+  /** 顶部体检摘要缺口列表 */
   priorityGapLabels: string[];
   recommendations: DynamicReinforcementItem[];
 }
 
-const TRACK_META: Record<
-  TrackId,
-  { label: string; detail: string; isIrreplaceable: boolean }
-> = {
-  grass_special: {
-    label: '草系特攻',
-    detail: '克制高物防地/水/岩太晶坑，规避威吓与接触惩罚',
-    isIrreplaceable: true,
-  },
-  magic_bounce: {
-    label: '魔法镜反异常',
-    detail: '直接反弹蘑菇孢子、哈欠、挑衅、撒娇与诡计等变化干扰',
-    isIrreplaceable: true,
-  },
-  non_fire_unaware: {
-    label: '非火系纯朴',
-    detail: '无视 Boss 强化且不弱水/地/岩，补足火系纯朴的属性盲区',
-    isIrreplaceable: true,
-  },
-  dark_special: {
-    label: '恶系特攻',
-    detail: '攻克高物防超能/幽灵坑，补齐恶系远程特攻输出位',
-    isIrreplaceable: true,
-  },
-  psychic_pierce: {
-    label: '超能破盾',
-    detail: '琉光冲激穿盾稳定降 2 级特防（连钢太晶都吃）+ 辅助力量爆发',
-    isIrreplaceable: true,
-  },
-  ground_special: {
-    label: '地面特攻',
-    detail: '攻克高物防电/钢/毒/火坑的稀缺地面特攻大核',
-    isIrreplaceable: true,
-  },
-  fighting_special: {
-    label: '格斗特攻',
-    detail: '仅当队伍缺少物防扑击手时作为一般/恶/钢坑特攻备选',
-    isIrreplaceable: false,
-  },
-  rain_water: {
-    label: '降雨水特攻',
-    detail: '自动降雨提供水招 ×1.5 并压制火伤',
-    isIrreplaceable: true,
-  },
-  electric_terrain: {
-    label: '电气场地防睡',
-    detail: '出场防睡眠并触发夸克充能与电招倍率',
-    isIrreplaceable: true,
-  },
-  body_press_tank: {
-    label: '物防扑击铁壁',
-    detail: '按物防结算，无视威吓与欺诈的物理铁壁',
-    isIrreplaceable: true,
-  },
-  status_immune: {
-    label: '全异常免疫特攻',
-    detail: '免疫催眠、鬼火、挑衅等一切变化招干扰',
-    isIrreplaceable: true,
-  },
-  sun_water: {
-    label: '晴天水蒸气对策',
-    detail: '大晴天下水蒸气威力反增 ×1.5，专克晴天火 Boss',
-    isIrreplaceable: false,
-  },
-  poison_special: {
-    label: '毒系穿盾特攻',
-    detail: '高特攻酸液炸弹穿盾降特防输出',
-    isIrreplaceable: false,
-  },
-  flying_physical: {
-    label: '飞行太晶主力',
-    detail: '补强草/格斗/虫坑的飞行太晶物攻覆盖',
-    isIrreplaceable: false,
-  },
+const MECHANISM_LABEL_MAP: Record<ObjectiveMechanismTag, string> = {
+  unaware: '纯朴无视强化',
+  anti_status_bounce: '魔法镜/黄金之躯反变化',
+  pierce_debuff: '穿盾降防/降攻',
+  attack_boost: '边打边强化',
+  reliable_recovery: '自带稳定回复',
 };
 
+const POKEDEX_BY_SPRITE = new Map<number, PokedexEntry>();
+for (const entry of pokedexData as PokedexEntry[]) {
+  if (!POKEDEX_BY_SPRITE.has(entry.spriteId)) {
+    POKEDEX_BY_SPRITE.set(entry.spriteId, entry);
+  }
+}
+
 /**
- * 内置高适配实战候选池（按版本归属 + 获取途径 + 赛道标签建模；严格不含超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙）
+ * 覆盖全 18 属性的中立太晶坑强宠候选池（共 52 只）
+ * - 零硬编码黑名单（超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙一律公平参与客观评分）
+ * - 零人工特权加分：属性与六维种族值直接读取官方 pokedex_sv.json
  */
-export const REINFORCEMENT_CANDIDATE_POOL: ReinforcementCandidateSpec[] = [
-  // ==================== 草系特攻赛道 ====================
+export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
+  // ---------- 草系（物/特） ----------
   {
     id: 'cand-hydrapple',
     spriteId: 1019,
     nameZh: '蜜集大蛇',
-    types: ['草', '龙'],
     teraType: '草',
     damageClass: 'special',
-    ability: '再生力 / 甘露之蜜',
+    ability: '再生力',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['终极吸取', '诡计', '糖浆炸弹 / 能量球', '自我再生'],
-    trackId: 'grass_special',
+    moves: ['终极吸取', '诡计', '糖浆炸弹', '自我再生'],
     versionAvailability: 'both',
     obtainTag: '联盟社免费换',
-    obtainBonus: 8,
-    mechanisms: ['grass_special'],
-    corePitch: '乌栗联盟社免费交换啃果虫进化（搭档奖章）！106 HP + 110 物防 + 120 特攻，草系特攻单刷极稳，4× 抗水/草/电，完克高物防地/水/岩坑。',
+    mechanismTags: ['reliable_recovery'],
   },
   {
     id: 'cand-serperior',
     spriteId: 497,
     nameZh: '君主蛇',
-    types: ['草'],
     teraType: '草',
     damageClass: 'special',
     ability: '唱反调（梦特）',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['飞叶风暴', '终极吸取', '胃液 / 挑衅', '青草场地 / 大蛇瞪眼'],
-    trackId: 'grass_special',
+    moves: ['飞叶风暴', '终极吸取', '胃液', '青草场地'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    obtainBonus: 4,
-    mechanisms: ['grass_special'],
-    corePitch: '蓝莓极地区全版本直抓！唱反调飞叶风暴边打边 +2 特攻不浪费强化回合，天然免孢子，专治高物防水/地/岩坑。',
+    mechanismTags: ['attack_boost', 'reliable_recovery'],
   },
   {
     id: 'cand-sinistcha',
     spriteId: 1013,
     nameZh: '来悲粗茶',
-    types: ['草', '幽灵'],
     teraType: '草',
     damageClass: 'special',
     ability: '耐热（梦特）',
@@ -235,100 +156,442 @@ export const REINFORCEMENT_CANDIDATE_POOL: ReinforcementCandidateSpec[] = [
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
     moves: ['刷刷茶炮', '诡计', '反射壁', '力量吸取'],
-    trackId: 'grass_special',
     versionAvailability: 'both',
     obtainTag: '联盟社免费换',
-    obtainBonus: 6,
-    mechanisms: ['grass_special'],
-    corePitch: '丹瑜联盟社免费交换斯魔茶进化！106 物防 + 刷刷茶炮吸血兼烧伤压物攻，耐热削弱火伤。',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-venusaur',
+    spriteId: 3,
+    nameZh: '妙蛙花',
+    teraType: '草',
+    damageClass: 'special',
+    ability: '叶绿素',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['终极吸取', '酸液炸弹', '生长', '光合作用'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-rillaboom',
+    spriteId: 812,
+    nameZh: '轰擂金刚猩',
+    teraType: '草',
+    damageClass: 'physical',
+    ability: '青草制造者（梦特）',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['鼓击', '剑舞', '木槌', '挑衅'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-wo-chien',
+    spriteId: 1001,
+    nameZh: '古简蜗',
+    teraType: '草',
+    damageClass: 'special',
+    ability: '灾祸之简',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['终极吸取', '大声咆哮', '花粉团', '反射壁'],
+    versionAvailability: 'both',
+    obtainTag: '帕底亚灾兽',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
 
-  // ==================== 魔法镜反异常赛道 ====================
+  // ---------- 电系（物/特） ----------
+  {
+    id: 'cand-bellibolt',
+    spriteId: 939,
+    nameZh: '电肚蛙',
+    teraType: '电',
+    damageClass: 'special',
+    ability: '电力转换',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '节拍器 / 贝壳之铃',
+    moves: ['抛物面充电', '酸液炸弹', '泼冷水', '电气场地'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-raging-bolt',
+    spriteId: 1021,
+    nameZh: '猛雷鼓',
+    teraType: '电',
+    damageClass: 'special',
+    ability: '古代活性',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['迅雷', '冥想', '大声咆哮', '十万伏特'],
+    versionAvailability: 'scarlet',
+    obtainTag: '朱版限定',
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-miraidon',
+    spriteId: 1008,
+    nameZh: '密勒顿',
+    teraType: '电',
+    damageClass: 'special',
+    ability: '强子引擎',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['闪电猛冲', '抛物面充电', '金属音', '龙之波动'],
+    versionAvailability: 'violet',
+    obtainTag: '紫版直抓',
+    mechanismTags: ['reliable_recovery'],
+  },
+
+  // ---------- 地面系（物/特） ----------
+  {
+    id: 'cand-clodsire',
+    spriteId: 980,
+    nameZh: '土王',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '纯朴（梦特）',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['地震', '诅咒', '自我再生', '酸液炸弹'],
+    versionAvailability: 'both',
+    obtainTag: '联盟社免费换',
+    mechanismTags: ['unaware', 'pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-quagsire',
+    spriteId: 195,
+    nameZh: '沼王',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '纯朴（梦特）',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['地震', '诅咒', '自我再生', '泼冷水'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['unaware', 'pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-sandy-shocks',
+    spriteId: 989,
+    nameZh: '沙铁皮',
+    teraType: '地面',
+    damageClass: 'special',
+    ability: '古代活性',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['大地之力', '金属音', '电气场地', '抛物面充电'],
+    versionAvailability: 'scarlet',
+    obtainTag: '朱版直抓',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-gastrodon',
+    spriteId: 423,
+    nameZh: '海兔兽',
+    teraType: '地面',
+    damageClass: 'special',
+    ability: '引水',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['大地之力', '自我再生', '清除之烟', '泼冷水'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-ting-lu',
+    spriteId: 1003,
+    nameZh: '古鼎鹿',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '灾祸之鼎',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['地震', '大声咆哮', '健美', '睡觉'],
+    versionAvailability: 'both',
+    obtainTag: '帕底亚灾兽',
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-great-tusk',
+    spriteId: 984,
+    nameZh: '雄伟牙',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '古代活性',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['突飞猛扑', '健美', '地震', '吸收拳'],
+    versionAvailability: 'scarlet',
+    obtainTag: '朱版直抓',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-iron-treads',
+    spriteId: 990,
+    nameZh: '铁辙迹',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '夸克充能',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['地震', '铁壁', '扑击', '电气场地'],
+    versionAvailability: 'violet',
+    obtainTag: '紫版直抓',
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-mudsdale',
+    spriteId: 750,
+    nameZh: '重泥挽马',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '持久力',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['十万马力', '铁壁', '扑击', '睡觉'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-groudon',
+    spriteId: 383,
+    nameZh: '固拉多',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '日照',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['断崖之剑', '健美', '剑舞', '火焰拳'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-swampert',
+    spriteId: 260,
+    nameZh: '巨沼怪',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '激流',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['地震', '健美', '水流裂破', '哈欠'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-landorus',
+    spriteId: 645,
+    nameZh: '土地云',
+    teraType: '地面',
+    damageClass: 'special',
+    ability: '强行（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['大地之力', '冥想', '污泥炸弹', '挑衅'],
+    versionAvailability: 'both',
+    obtainTag: 'HOME 传输入库',
+    mechanismTags: [],
+  },
+
+  // ---------- 妖精 / 超能 / 魔法镜 ----------
   {
     id: 'cand-hatterene',
     spriteId: 858,
     nameZh: '布莉姆温',
-    types: ['超能', '妖精'],
     teraType: '妖精',
     damageClass: 'special',
     ability: '魔法镜（梦特）',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['冥想', '吸取之吻', '精神冲击 / 精神强念', '魔法火焰'],
-    trackId: 'magic_bounce',
+    moves: ['冥想', '吸取之吻', '精神强念', '魔法火焰'],
     versionAvailability: 'both',
     obtainTag: '联盟社免费换',
-    obtainBonus: 8,
-    mechanisms: ['magic_bounce'],
-    corePitch: '萨瓦罗联盟社免费交换提布莉姆进化（搭档奖章）！魔法镜原样反弹 Boss 蘑菇孢子、哈欠、挑衅与撒娇，136 特攻吸取之吻续航拉满。',
+    mechanismTags: ['anti_status_bounce', 'reliable_recovery'],
   },
-
-  // ==================== 非火系纯朴防强化赛道 ====================
   {
-    id: 'cand-clodsire',
-    spriteId: 980,
-    nameZh: '土王',
-    types: ['毒', '地面'],
-    teraType: '地面',
-    damageClass: 'physical',
+    id: 'cand-clefable',
+    spriteId: 36,
+    nameZh: '皮可西',
+    teraType: '妖精',
+    damageClass: 'special',
     ability: '纯朴（梦特）',
-    nature: '固执（+物攻 -特攻）',
-    evs: 'HP 252 / 物攻 252 / 特防 4',
-    item: '贝壳之铃 / 吃剩的东西',
-    moves: ['地震', '诅咒', '自我再生', '毒击 / 酸液炸弹'],
-    trackId: 'non_fire_unaware',
-    versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
-    obtainBonus: 8,
-    mechanisms: ['non_fire_unaware'],
-    corePitch: '辛俐联盟社免费交换帕底亚乌波进化（搭档奖章）！130 HP + 100 特防 + 非火系纯朴防强化，补齐骨纹巨声鳄怕水/地/岩的纯朴盲区。',
-  },
-  {
-    id: 'cand-dondozo',
-    spriteId: 977,
-    nameZh: '吃吼霸',
-    types: ['水'],
-    teraType: '水',
-    damageClass: 'physical',
-    ability: '纯朴',
-    nature: '固执（+物攻 -特攻）',
-    evs: 'HP 252 / 物攻 252 / 物防 4',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['水流裂破', '诅咒', '泼冷水 / 睡觉', '雪崩'],
-    trackId: 'non_fire_unaware',
+    moves: ['月亮之力', '冥想', '月光', '生命水滴'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    obtainBonus: 4,
-    mechanisms: ['non_fire_unaware'],
-    corePitch: '大锅湖全版本直抓！150 HP + 115 物防非火系纯朴重盾，专治火/岩/地物理强化 Boss。',
+    mechanismTags: ['unaware', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-primarina',
+    spriteId: 730,
+    nameZh: '西狮海壬',
+    teraType: '妖精',
+    damageClass: 'special',
+    ability: '湿润之声（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['月亮之力', '吸取之吻', '冥想', '生命水滴'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-espathra',
+    spriteId: 956,
+    nameZh: '超能艳鸵',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '加速（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['琉光冲激', '辅助力量', '冥想', '羽栖'],
+    versionAvailability: 'both',
+    obtainTag: '联盟社免费换',
+    mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-mewtwo',
+    spriteId: 150,
+    nameZh: '超梦',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '压迫感',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['精神击破', '冥想', '自我再生', '波导弹'],
+    versionAvailability: 'both',
+    obtainTag: '活动 / HOME',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-mew',
+    spriteId: 151,
+    nameZh: '梦幻',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '同步',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['酸液炸弹', '诡计', '辅助力量', '生命水滴'],
+    versionAvailability: 'both',
+    obtainTag: '活动 / HOME',
+    mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-slowbro',
+    spriteId: 80,
+    nameZh: '呆壳兽',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '迟钝',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['铁壁', '诡计', '辅助力量', '偷懒'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['attack_boost', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-latias',
+    spriteId: 380,
+    nameZh: '拉帝亚斯',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '飘浮',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['薄雾球', '冥想', '辅助力量', '自我再生'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: ['attack_boost', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-latios',
+    spriteId: 381,
+    nameZh: '拉帝欧斯',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '飘浮',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['洁净光芒', '冥想', '自我再生', '龙之波动'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: ['reliable_recovery'],
   },
 
-  // ==================== 恶系特攻赛道（优先古玉鱼，三首恶龙仅朱版且受4×弱妖精惩罚） ====================
+  // ---------- 恶 / 幽灵系（物/特） ----------
+  {
+    id: 'cand-umbreon',
+    spriteId: 197,
+    nameZh: '月亮伊布',
+    teraType: '恶',
+    damageClass: 'special',
+    ability: '精神力（梦特）',
+    nature: '大胆（+物防 -物攻）',
+    evs: 'HP 252 / 物防 252 / 特防 4',
+    item: '光之黏土 / 吃剩的东西',
+    moves: ['大声咆哮', '假哭', '挑衅', '月光'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
   {
     id: 'cand-chi-yu',
     spriteId: 1004,
     nameZh: '古玉鱼',
-    types: ['恶', '火'],
     teraType: '恶',
     damageClass: 'special',
     ability: '灾祸之玉',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['恶之波动', '诡计', '大声咆哮', '喷射火焰 / 挑衅'],
-    trackId: 'dark_special',
+    moves: ['恶之波动', '诡计', '大声咆哮', '喷射火焰'],
     versionAvailability: 'both',
     obtainTag: '帕底亚灾兽',
-    obtainBonus: 4,
-    mechanisms: ['dark_special'],
-    corePitch: '火难祠堂拔 8 蓝桩即可捕捉！恶/火双属性妖精仅 1× 等倍（绝不吃 4× 妖精反杀），灾祸之玉自带全场特防 -25% 增伤光环，135 特攻恶波完克高物防超能/幽灵坑。',
+    mechanismTags: ['pierce_debuff'],
   },
   {
     id: 'cand-hydreigon',
     spriteId: 635,
     nameZh: '三首恶龙',
-    types: ['恶', '龙'],
     teraType: '恶',
     damageClass: 'special',
     ability: '飘浮',
@@ -336,83 +599,77 @@ export const REINFORCEMENT_CANDIDATE_POOL: ReinforcementCandidateSpec[] = [
     evs: 'HP 252 / 特攻 252 / 特防 4',
     item: '贝壳之铃',
     moves: ['恶之波动', '诡计', '大声咆哮', '挑衅'],
-    trackId: 'dark_special',
-    versionAvailability: 'scarlet_only',
+    versionAvailability: 'scarlet',
     obtainTag: '朱版直抓',
-    obtainBonus: 2,
-    hasFourTimesCounterWeakness: true,
-    mechanisms: ['dark_special'],
-    corePitch: '朱版限定飘浮恶系特攻手；但恶/龙 4× 弱妖精，打带妖精补盲的超能/幽灵坑极易暴毙，优先级低于古玉鱼。',
+    mechanismTags: ['pierce_debuff'],
   },
-
-  // ==================== 超能穿盾破防赛道 ====================
   {
-    id: 'cand-espathra',
-    spriteId: 956,
-    nameZh: '超能艳鸵',
-    types: ['超能'],
-    teraType: '超能',
+    id: 'cand-darkrai',
+    spriteId: 491,
+    nameZh: '达克莱伊',
+    teraType: '恶',
     damageClass: 'special',
-    ability: '加速（梦特）',
+    ability: '梦魇',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['琉光冲激', '辅助力量', '冥想', '羽栖 / 反射壁'],
-    trackId: 'psychic_pierce',
+    moves: ['恶之波动', '诡计', '大声咆哮', '吸取拳'],
     versionAvailability: 'both',
-    obtainTag: '联盟社免费换',
-    obtainBonus: 8,
-    mechanisms: ['psychic_pierce'],
-    corePitch: '莉普联盟社免费交换飘飘雏进化（搭档奖章）！专属技「琉光冲激」无视太晶盾 100% 降 2 级特防（连钢太晶都生效），配合加速叠满辅助力量单刷格斗/毒及通用高特防 6★ 坑极神！',
+    obtainTag: '活动 / HOME',
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-chien-pao',
+    spriteId: 1002,
+    nameZh: '古剑豹',
+    teraType: '冰',
+    damageClass: 'physical',
+    ability: '灾祸之剑',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['冰柱坠击', '剑舞', '咬碎', '自我再生'],
+    versionAvailability: 'both',
+    obtainTag: '帕底亚灾兽',
+    mechanismTags: ['reliable_recovery'],
   },
 
-  // ==================== 地面特攻赛道（朱版沙铁皮 vs 通用/点心大叔） ====================
+  // ---------- 格斗 / 扑击 / 龙系 ----------
   {
-    id: 'cand-sandy-shocks',
-    spriteId: 989,
-    nameZh: '沙铁皮',
-    types: ['电', '地面'],
-    teraType: '地面',
-    damageClass: 'special',
-    ability: '古代活性',
-    nature: '内敛（+特攻 -物攻）',
-    evs: 'HP 252 / 特攻 252 / 特防 4',
+    id: 'cand-kommo-o',
+    spriteId: 784,
+    nameZh: '杖尾鳞甲龙',
+    teraType: '格斗',
+    damageClass: 'physical',
+    usesBodyPress: true,
+    ability: '防弹',
+    nature: '淘气（+物防 -特攻）',
+    evs: 'HP 252 / 物防 252 / HP 4',
     item: '贝壳之铃',
-    moves: ['大地之力', '金属音', '重力 / 电气场地', '抛物面充电'],
-    trackId: 'ground_special',
-    versionAvailability: 'scarlet_only',
+    moves: ['扑击', '铁壁', '魂舞烈音爆', '吸收拳'],
+    versionAvailability: 'both',
+    obtainTag: '北上乡直抓',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-koraidon',
+    spriteId: 1007,
+    nameZh: '故勒顿',
+    teraType: '格斗',
+    damageClass: 'physical',
+    ability: '绯红脉动',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['碰撞冲击', '吸收拳', '剑舞', '广域破坏'],
+    versionAvailability: 'scarlet',
     obtainTag: '朱版直抓',
-    obtainBonus: 4,
-    mechanisms: ['ground_special', 'electric_terrain'],
-    corePitch: '朱版第零区直抓！稀缺地面特攻大核，免疫电系且带金属音破盾，填补高物防电/钢/毒坑特攻缺口。',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
-  {
-    id: 'cand-gastrodon',
-    spriteId: 423,
-    nameZh: '海兔兽',
-    types: ['水', '地面'],
-    teraType: '地面',
-    damageClass: 'special',
-    ability: '引水',
-    nature: '内敛（+特攻 -物攻）',
-    evs: 'HP 252 / 特攻 252 / 物防 4',
-    item: '贝壳之铃',
-    moves: ['大地之力', '自我再生', '清除之烟', '热水 / 泥巴射击'],
-    trackId: 'ground_special',
-    versionAvailability: 'both',
-    obtainTag: '全版本通用',
-    obtainBonus: 4,
-    hasFourTimesCounterWeakness: true,
-    mechanisms: ['ground_special'],
-    corePitch: '全版本通用引水免疫水与电的地面特攻盾（注意 4× 弱草），清除之烟 + 自我再生偏稳健消耗。',
-  },
-
-  // ==================== 格斗特攻赛道（脆皮惩罚：仅在缺扑击手时触发） ====================
   {
     id: 'cand-lucario',
     spriteId: 448,
     nameZh: '路卡利欧',
-    types: ['格斗', '钢'],
     teraType: '格斗',
     damageClass: 'special',
     ability: '精神力',
@@ -420,79 +677,61 @@ export const REINFORCEMENT_CANDIDATE_POOL: ReinforcementCandidateSpec[] = [
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
     moves: ['波导弹', '诡计', '金属音', '治愈波动'],
-    trackId: 'fighting_special',
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    obtainBonus: 2,
-    isFragile: true,
-    mechanisms: ['fighting_special'],
-    corePitch: '格斗特攻备选；但 70/70/70 耐久偏脆，若队内已有铝钢桥龙/钢铠鸦等扑击铁壁则无需培养。',
+    mechanismTags: [],
   },
-
-  // ==================== 版本限定与核心主力动态回补池（删除主力后实时触发） ====================
   {
-    id: 'cand-iron-moth',
-    spriteId: 994,
-    nameZh: '铁毒蛾',
-    types: ['火', '毒'],
-    teraType: '毒',
+    id: 'cand-keldeo',
+    spriteId: 647,
+    nameZh: '凯路迪欧',
+    teraType: '格斗',
     damageClass: 'special',
-    ability: '夸克充能',
+    ability: '正义之心',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['酸液炸弹', '污泥波', '烈焰舞', '晨光 / 电气场地'],
-    trackId: 'poison_special',
-    versionAvailability: 'violet_only',
-    obtainTag: '紫版直抓',
-    obtainBonus: 4,
-    hasFourTimesCounterWeakness: true,
-    mechanisms: ['poison_special', 'electric_terrain'],
-    corePitch: '紫版第零区直抓！140 超高特攻 + 酸液炸弹穿盾 + 烈焰舞边打边加特攻（注意 4× 弱地面）。',
+    moves: ['神秘之剑', '冥想', '波导弹', '冲浪'],
+    versionAvailability: 'both',
+    obtainTag: 'HOME 传输入库',
+    mechanismTags: [],
   },
   {
-    id: 'cand-koraidon',
-    spriteId: 1007,
-    nameZh: '故勒顿',
-    types: ['格斗', '龙'],
-    teraType: '格斗',
+    id: 'cand-kyurem',
+    spriteId: 646,
+    nameZh: '酋雷姆',
+    teraType: '冰',
+    damageClass: 'special',
+    ability: '压迫感',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['冰冻光束', '下雪', '龙之波动', '广域破坏'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: ['pierce_debuff'],
+  },
+
+  // ---------- 水 / 冰系 ----------
+  {
+    id: 'cand-dondozo',
+    spriteId: 977,
+    nameZh: '吃吼霸',
+    teraType: '水',
     damageClass: 'physical',
-    ability: '绯红脉动',
+    ability: '纯朴',
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['碰撞冲击', '吸收拳', '剑舞', '刺耳声'],
-    trackId: 'body_press_tank',
-    versionAvailability: 'scarlet_only',
-    obtainTag: '朱版直抓',
-    obtainBonus: 6,
-    mechanisms: [],
-    corePitch: '朱版封面神兽！开局大晴天物攻 ×1.33，碰撞冲击打克制再 ×1.33，格斗物理核爆核心。',
-  },
-  {
-    id: 'cand-great-tusk',
-    spriteId: 984,
-    nameZh: '雄伟牙',
-    types: ['地面', '格斗'],
-    teraType: '地面',
-    damageClass: 'physical',
-    ability: '古代活性',
-    nature: '固执（+物攻 -特攻）',
-    evs: 'HP 252 / 物攻 252 / 物防 4',
-    item: '贝壳之铃',
-    moves: ['突飞猛扑 / 地震', '健美', '吸取拳 / 扑击', '大晴天'],
-    trackId: 'body_press_tank',
-    versionAvailability: 'scarlet_only',
-    obtainTag: '朱版直抓',
-    obtainBonus: 4,
-    mechanisms: ['body_press_tank'],
-    corePitch: '朱版第零区直抓！115 HP + 131 物攻 + 131 物防地面格斗重装坦克。',
+    moves: ['水流裂破', '诅咒', '泼冷水', '睡觉'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['unaware', 'pierce_debuff'],
   },
   {
     id: 'cand-walking-wake',
     spriteId: 1009,
     nameZh: '波荡水',
-    types: ['水', '龙'],
     teraType: '水',
     damageClass: 'special',
     ability: '古代活性',
@@ -500,108 +739,208 @@ export const REINFORCEMENT_CANDIDATE_POOL: ReinforcementCandidateSpec[] = [
     evs: 'HP 252 / 特攻 252 / 特防 4',
     item: '贝壳之铃',
     moves: ['水蒸气', '大晴天', '大声咆哮', '龙之波动'],
-    trackId: 'sun_water',
-    versionAvailability: 'scarlet_only',
-    obtainTag: '朱版直抓',
-    obtainBonus: 2,
-    mechanisms: ['sun_water'],
-    corePitch: '朱版限定活动悖谬水龙，水蒸气在大晴天下反增威力 ×1.5，专克晴天火 Boss。',
+    versionAvailability: 'scarlet',
+    obtainTag: '朱版活动',
+    mechanismTags: ['pierce_debuff'],
   },
   {
-    id: 'cand-kyogre',
-    spriteId: 382,
-    nameZh: '盖欧卡',
-    types: ['水'],
+    id: 'cand-suicune',
+    spriteId: 245,
+    nameZh: '水君',
     teraType: '水',
     damageClass: 'special',
-    ability: '降雨',
+    ability: '压迫感',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['冥想', '喷水', '冲浪', '水流环'],
-    trackId: 'rain_water',
+    moves: ['热水', '冥想', '大声咆哮', '水流环'],
     versionAvailability: 'both',
     obtainTag: '点心大叔',
-    obtainBonus: 4,
-    mechanisms: ['rain_water'],
-    corePitch: '点心大叔（紫版单人蓝乐活直出）！降雨自带水招 ×1.5 并压制火伤，火/地/岩坑顶级水系特攻大核。',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
   },
   {
-    id: 'cand-miraidon',
-    spriteId: 1008,
-    nameZh: '密勒顿',
-    types: ['电', '龙'],
-    teraType: '电',
+    id: 'cand-iron-bundle',
+    spriteId: 991,
+    nameZh: '铁包袱',
+    teraType: '冰',
     damageClass: 'special',
-    ability: '强子引擎',
+    ability: '夸克充能',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['金属音', '闪电猛冲', '抛物面充电', '龙之波动'],
-    trackId: 'electric_terrain',
-    versionAvailability: 'violet_only',
+    moves: ['冷冻干燥', '泼冷水', '下雪', '冰冻光束'],
+    versionAvailability: 'violet',
     obtainTag: '紫版直抓',
-    obtainBonus: 6,
-    mechanisms: ['electric_terrain'],
-    corePitch: '紫版封面神兽！强子引擎出场铺电气场地防睡眠并拉高电招爆发。',
+    mechanismTags: ['pierce_debuff'],
+  },
+
+  // ---------- 火 / 毒 / 钢 / 岩石 / 飞行 / 一般 ----------
+  {
+    id: 'cand-iron-moth',
+    spriteId: 994,
+    nameZh: '铁毒蛾',
+    teraType: '毒',
+    damageClass: 'special',
+    ability: '夸克充能',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['酸液炸弹', '污泥波', '烈焰舞', '晨光'],
+    versionAvailability: 'violet',
+    obtainTag: '紫版直抓',
+    mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
   },
   {
-    id: 'cand-gholdengo',
-    spriteId: 1000,
-    nameZh: '赛富豪',
-    types: ['钢', '幽灵'],
+    id: 'cand-heatran',
+    spriteId: 485,
+    nameZh: '席多蓝恩',
     teraType: '钢',
     damageClass: 'special',
-    ability: '黄金之躯',
+    ability: '引火',
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['诡计', '金属音', '淘金潮', '暗影球'],
-    trackId: 'status_immune',
+    moves: ['加农光炮', '金属音', '熔岩风暴', '挑衅'],
     versionAvailability: 'both',
-    obtainTag: '全版本通用',
-    obtainBonus: 4,
-    mechanisms: ['status_immune'],
-    corePitch: '全版本 999 硬币进化！黄金之躯免疫催眠/鬼火/挑衅，钢/幽灵双端稳态特攻核心。',
+    obtainTag: 'HOME 传输入库',
+    mechanismTags: [],
   },
   {
-    id: 'cand-corviknight',
-    spriteId: 823,
-    nameZh: '钢铠鸦',
-    types: ['飞行', '钢'],
-    teraType: '格斗',
+    id: 'cand-metagross',
+    spriteId: 376,
+    nameZh: '巨金怪',
+    teraType: '钢',
     damageClass: 'physical',
-    ability: '镜甲（梦特）',
-    nature: '淘气（+物防 -特攻）',
-    evs: 'HP 252 / 物防 252 / HP 4',
+    ability: '恒净之躯',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['扑击', '铁壁', '挑衅 / 刺耳声', '羽栖'],
-    trackId: 'body_press_tank',
+    moves: ['彗星拳', '磨爪', '铁壁', '扑击'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    obtainBonus: 4,
-    mechanisms: ['body_press_tank'],
-    corePitch: '全版本直抓！镜甲反弹降能力 + 铁壁扑击无视欺诈与威吓。',
+    mechanismTags: ['attack_boost'],
+  },
+  {
+    id: 'cand-garganacl',
+    spriteId: 934,
+    nameZh: '盐石巨灵',
+    teraType: '岩石',
+    damageClass: 'physical',
+    usesBodyPress: true,
+    ability: '洁净之盐',
+    nature: '淘气（+物防 -特攻）',
+    evs: 'HP 252 / 物防 252 / 特防 4',
+    item: '吃剩的东西 / 贝壳之铃',
+    moves: ['铁壁', '扑击', '盐腌', '自我再生'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['anti_status_bounce', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-volcarona',
+    spriteId: 637,
+    nameZh: '火神蛾',
+    teraType: '虫',
+    damageClass: 'special',
+    ability: '火焰之躯',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['虫鸣', '蝶舞', '虫之抵抗', '晨光'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-lugia',
+    spriteId: 249,
+    nameZh: '洛奇亚',
+    teraType: '飞行',
+    damageClass: 'special',
+    ability: '多重鳞片（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['气旋攻击', '冥想', '自我再生', '羽栖'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: ['reliable_recovery'],
   },
   {
     id: 'cand-dragonite',
     spriteId: 149,
     nameZh: '快龙',
-    types: ['龙', '飞行'],
     teraType: '飞行',
     damageClass: 'physical',
     ability: '多重鳞片（梦特）',
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['龙之舞', '燕返 / 暴风', '羽栖', '广域破坏'],
-    trackId: 'flying_physical',
+    moves: ['龙之舞', '燕返', '广域破坏', '羽栖'],
     versionAvailability: 'both',
     obtainTag: '全版本通用',
-    obtainBonus: 4,
-    hasFourTimesCounterWeakness: true,
-    mechanisms: ['flying_physical'],
-    corePitch: '多重鳞片满血减伤 50%，可作为草/格斗/虫坑飞行太晶备选（注意 4× 弱冰）。',
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-ho-oh',
+    spriteId: 250,
+    nameZh: '凤王',
+    teraType: '火',
+    damageClass: 'physical',
+    ability: '再生力（梦特）',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['神圣之火', '自我再生', '神鸟猛击', '蓄能焰袭'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: ['attack_boost', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-blissey',
+    spriteId: 242,
+    nameZh: '幸福蛋',
+    teraType: '一般',
+    damageClass: 'special',
+    ability: '天恩',
+    nature: '温和（+特防 -物攻）',
+    evs: 'HP 252 / 特防 252 / 物防 4',
+    item: '光之黏土',
+    moves: ['生命水滴', '光墙', '生蛋', '帮助'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['reliable_recovery'],
+  },
+  // 核心主力回补条目（仅当用户将对应主力从队伍删除/停用时才会进入候选）
+  {
+    id: 'cand-kyogre',
+    spriteId: 382,
+    nameZh: '盖欧卡',
+    teraType: '水',
+    damageClass: 'special',
+    ability: '降雨',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['喷水', '冲浪', '冥想', '水流环'],
+    versionAvailability: 'both',
+    obtainTag: '点心大叔',
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-gholdengo',
+    spriteId: 1000,
+    nameZh: '赛富豪',
+    teraType: '钢',
+    damageClass: 'special',
+    ability: '黄金之躯',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['淘金潮', '暗影球', '诡计', '金属音'],
+    versionAvailability: 'both',
+    obtainTag: '全版本通用',
+    mechanismTags: ['anti_status_bounce'],
   },
 ];
 
@@ -612,137 +951,81 @@ function normalizeNameForDedup(name: string): string {
     .trim();
 }
 
-/**
- * 判断当前启用的「我的队伍」是否已经满足某个核心功能赛道
- * （只要队内已有成员满足该赛道，整条赛道立刻标为已满足，不再推荐同赛道其他候选！）
- */
-function detectSatisfiedTracks(enabledRoster: RosterPokemon[]): Set<TrackId> {
-  const satisfied = new Set<TrackId>();
+/** 扫描当前启用队伍在 5 项客观机制标签上的真实覆盖数量 */
+function countRosterMechanisms(
+  enabledRoster: RosterPokemon[]
+): Record<ObjectiveMechanismTag, number> {
+  const counts: Record<ObjectiveMechanismTag, number> = {
+    unaware: 0,
+    anti_status_bounce: 0,
+    pierce_debuff: 0,
+    attack_boost: 0,
+    reliable_recovery: 0,
+  };
 
-  if (
-    enabledRoster.some((p) => p.damageClass === 'special' && p.teraType === '草')
-  ) {
-    satisfied.add('grass_special');
-  }
-  if (enabledRoster.some((p) => p.ability.includes('魔法镜'))) {
-    satisfied.add('magic_bounce');
-  }
-  if (
-    enabledRoster.some(
-      (p) => p.ability.includes('纯朴') && !p.types.includes('火')
-    )
-  ) {
-    satisfied.add('non_fire_unaware');
-  }
-  if (
-    enabledRoster.some(
-      (p) =>
-        p.damageClass === 'special' &&
-        (p.teraType === '恶' || p.teraType === '幽灵')
-    )
-  ) {
-    satisfied.add('dark_special');
-  }
-  if (
-    enabledRoster.some((p) =>
-      p.moves.some((m) => m.includes('琉光冲激') || m.includes('流光冲激'))
-    )
-  ) {
-    satisfied.add('psychic_pierce');
-  }
-  if (
-    enabledRoster.some(
-      (p) => p.damageClass === 'special' && p.teraType === '地面'
-    )
-  ) {
-    satisfied.add('ground_special');
-  }
-  if (
-    enabledRoster.some(
-      (p) => p.damageClass === 'special' && p.teraType === '格斗'
-    )
-  ) {
-    satisfied.add('fighting_special');
-  }
-  if (
-    enabledRoster.some(
-      (p) =>
-        p.ability.includes('降雨') ||
-        (p.damageClass === 'special' && p.teraType === '水')
-    )
-  ) {
-    satisfied.add('rain_water');
-  }
-  if (
-    enabledRoster.some(
-      (p) =>
-        p.ability.includes('强子引擎') ||
-        p.ability.includes('电气制造者') ||
-        p.moves.some((m) => m.includes('电气场地'))
-    )
-  ) {
-    satisfied.add('electric_terrain');
-  }
-  if (
-    enabledRoster.some(
-      (p) => p.role === 'body_press_tank' || Boolean(p.usesBodyPress)
-    )
-  ) {
-    satisfied.add('body_press_tank');
-  }
-  if (
-    enabledRoster.some(
-      (p) =>
-        p.ability.includes('黄金之躯') ||
-        p.ability.includes('清净之盐') ||
-        p.ability.includes('洁净之盐')
-    )
-  ) {
-    satisfied.add('status_immune');
-  }
-  if (
-    enabledRoster.some((p) => p.moves.some((m) => m.includes('水蒸气')))
-  ) {
-    satisfied.add('sun_water');
-  }
-  if (
-    enabledRoster.some(
-      (p) => p.damageClass === 'special' && p.teraType === '毒'
-    )
-  ) {
-    satisfied.add('poison_special');
-  }
-  if (
-    enabledRoster.some(
-      (p) => p.damageClass === 'physical' && p.teraType === '飞行'
-    )
-  ) {
-    satisfied.add('flying_physical');
+  for (const p of enabledRoster) {
+    const ab = p.ability;
+    const mvStr = p.moves.join(' ');
+
+    if (ab.includes('纯朴')) counts.unaware++;
+    if (
+      ab.includes('魔法镜') ||
+      ab.includes('黄金之躯') ||
+      ab.includes('洁净之盐') ||
+      ab.includes('清净之盐')
+    ) {
+      counts.anti_status_bounce++;
+    }
+    if (
+      /酸液炸弹|琉光冲激|流光冲激|苹果酸|火焰鞭|泼冷水|广域破坏|大声咆哮|虫之抵抗|猛扑|灵魂冲击/.test(
+        mvStr
+      )
+    ) {
+      counts.pierce_debuff++;
+    }
+    if (
+      /闪焰高歌|愤怒之拳|烈焰舞|辅助力量|蓄能焰袭/.test(mvStr) ||
+      (ab.includes('唱反调') && mvStr.includes('飞叶风暴'))
+    ) {
+      counts.attack_boost++;
+    }
+    if (
+      /自我再生|羽栖|偷懒|月光|晨光|光合作用|吸取之吻|终极吸取|吸收拳|悔念剑|抛物面充电|生命水滴|刷刷茶炮|力量吸取|水流环|生蛋|木角/.test(
+        mvStr
+      )
+    ) {
+      counts.reliable_recovery++;
+    }
   }
 
-  return satisfied;
+  return counts;
 }
 
 /**
- * 实时读取当前网页「我的队伍」数组 + 当前学院版本（葡萄学院=紫 / 橙子学院=朱），
- * 按「三层加减分模型（+50 不可替代机制 / +25 有效物特互补 / -30 脆皮与4×弱点）+ 赛道互斥去重」
- * 动态推荐 Top 1–5 只最值得补强的实用宝可梦。
+ * 纯客观动态补强推荐引擎（零黑名单、零人工特权分）：
+ * 总分 = 进攻缺口分 + 机制覆盖分 + 耐久底线分 - 属性风险惩罚
  */
 export function analyzeTeamGapsAndRecommend(
   currentRoster: RosterPokemon[],
   gameVersion: GameVersion = 'violet',
+  dismissedIds: string[] = [],
   maxRecommendations = 5
 ): GapAnalysisReport {
   const enabledRoster = currentRoster.filter((p) => p.enabled);
+  const dismissedSet = new Set(dismissedIds);
   const academyLabel =
     gameVersion === 'violet' ? '葡萄学院（紫）' : '橙子学院（朱）';
 
-  // 1. 实时扫描 18 属性物/特覆盖，并智能剔除「已有不怕威吓的物防结算扑击手」兜底的伪特攻缺口
+  // 1. 客观扫描当前启用队伍对 18 种太晶属性的物/特覆盖深度与防降攻/扑击兜底状态
+  const bothZeroTypes: PokemonType[] = [];
   const physicalZeroTypes: PokemonType[] = [];
   const specialZeroTypes: PokemonType[] = [];
-  const bodyPressCoveredSpecialTypes: PokemonType[] = [];
-  const physicalThinTypes: PokemonType[] = [];
-  const specialThinTypes: PokemonType[] = [];
+  const mitigatedTypes: PokemonType[] = [];
+
+  const typeCoverage = new Map<
+    PokemonType,
+    { phys: number; spec: number; hasAntiDropOrBodyPress: boolean }
+  >();
 
   for (const tt of ALL_POKEMON_TYPES) {
     const res = evaluateRaidMatchup(enabledRoster, {
@@ -758,53 +1041,48 @@ export function analyzeTeamGapsAndRecommend(
     const specGreens = res.greenList.filter(
       (x) => x.pokemon.damageClass === 'special'
     );
-    const hasIntimidateProofBodyPress = physGreens.some(
-      (x) =>
-        x.pokemon.role === 'body_press_tank' || Boolean(x.pokemon.usesBodyPress)
-    );
+    const hasAntiDropOrBodyPress = res.greenList.some((x) => {
+      const ab = x.pokemon.ability;
+      return (
+        x.pokemon.role === 'body_press_tank' ||
+        Boolean(x.pokemon.usesBodyPress) ||
+        ab.includes('不服输') ||
+        ab.includes('镜甲') ||
+        ab.includes('纯朴') ||
+        ab.includes('唱反调')
+      );
+    });
 
+    typeCoverage.set(tt, {
+      phys: physGreens.length,
+      spec: specGreens.length,
+      hasAntiDropOrBodyPress,
+    });
+
+    if (physGreens.length === 0 && specGreens.length === 0) {
+      bothZeroTypes.push(tt);
+    }
     if (physGreens.length === 0) physicalZeroTypes.push(tt);
-    else if (physGreens.length === 1) physicalThinTypes.push(tt);
-
-    if (specGreens.length === 0) {
-      // 若该属性已有铝钢桥龙/钢铠鸦等不怕威吓的物防扑击手，不再把「特攻 0 覆盖」算作有效缺口（避免误推脆皮路卡利欧）
-      if (hasIntimidateProofBodyPress) {
-        bodyPressCoveredSpecialTypes.push(tt);
-      } else {
-        specialZeroTypes.push(tt);
-      }
-    } else if (specGreens.length === 1) {
-      specialThinTypes.push(tt);
+    if (specGreens.length === 0) specialZeroTypes.push(tt);
+    if (
+      hasAntiDropOrBodyPress &&
+      (physGreens.length === 0 || specGreens.length === 0)
+    ) {
+      mitigatedTypes.push(tt);
     }
   }
 
-  // 2. 实时判定哪些核心机制赛道尚未被当前队伍满足
-  const satisfiedTracks = detectSatisfiedTracks(enabledRoster);
-  const coreCheckOrder: TrackId[] = [
-    'grass_special',
-    'magic_bounce',
-    'non_fire_unaware',
-    'dark_special',
-    'psychic_pierce',
-    'ground_special',
-    'rain_water',
-    'electric_terrain',
-    'body_press_tank',
-    'status_immune',
-  ];
+  // 2. 客观扫描 5 项机制覆盖数
+  const mechCounts = countRosterMechanisms(enabledRoster);
+  const mechanismStatus: ObjectiveMechanismGap[] = (
+    Object.keys(MECHANISM_LABEL_MAP) as ObjectiveMechanismTag[]
+  ).map((id) => ({
+    id,
+    label: MECHANISM_LABEL_MAP[id],
+    teamCount: mechCounts[id],
+  }));
 
-  const mechanismGaps: MechanismGapInfo[] = [];
-  for (const tid of coreCheckOrder) {
-    if (!satisfiedTracks.has(tid)) {
-      // 若处于紫版模式且地面特攻无高稳度紫版直抓非4×弱点选手，依然记录但排序由候选实力动态决定
-      mechanismGaps.push({
-        id: tid,
-        ...TRACK_META[tid],
-      });
-    }
-  }
-
-  // 3. 过滤已在启用队伍中的成员（按 spriteId + 标准化中文名去重）
+  // 3. 构建当前队伍去重集合（按 spriteId 与标准化名称）
   const existingSpriteIds = new Set<number>();
   const existingNormNames = new Set<string>();
   for (const p of enabledRoster) {
@@ -813,162 +1091,296 @@ export function analyzeTeamGapsAndRecommend(
     existingNormNames.add(normalizeNameForDedup(p.nameZh));
   }
 
-  // 4. 三层加减分模型实时打分
+  // 4. 对全候选池执行纯客观公式评分
   const scored: DynamicReinforcementItem[] = [];
 
-  for (const cand of REINFORCEMENT_CANDIDATE_POOL) {
-    // 4.1 黑名单硬排除
+  for (const cand of NEUTRAL_CANDIDATE_POOL) {
+    // 4.1 用户自主点击「暂不考虑」的屏蔽列表
+    if (dismissedSet.has(cand.id)) continue;
+
+    // 4.2 客观版本过滤（仅过滤对立版本限定，不针对特定名字写特判）
+    if (gameVersion === 'violet' && cand.versionAvailability === 'scarlet') {
+      continue;
+    }
+    if (gameVersion === 'scarlet' && cand.versionAvailability === 'violet') {
+      continue;
+    }
+
+    // 4.3 排除当前已在启用队伍中的成员
     const normCandName = normalizeNameForDedup(cand.nameZh);
-    if (
-      EXCLUDED_CANDIDATE_SPRITE_IDS.has(cand.spriteId) ||
-      EXCLUDED_CANDIDATE_NAMES.has(cand.nameZh) ||
-      EXCLUDED_CANDIDATE_NAMES.has(normCandName)
-    ) {
-      continue;
-    }
-
-    // 4.2 版本限定实时过滤（葡萄学院=紫过滤朱限定；橙子学院=朱过滤紫限定）
-    if (gameVersion === 'violet' && cand.versionAvailability === 'scarlet_only') {
-      continue;
-    }
-    if (gameVersion === 'scarlet' && cand.versionAvailability === 'violet_only') {
-      continue;
-    }
-
-    // 4.3 已有成员去重 & 赛道已满足过滤（如队里已练蜜集大蛇，则整个草系特攻赛道全部跳过！）
     if (
       existingSpriteIds.has(cand.spriteId) ||
       existingNormNames.has(normCandName)
     ) {
       continue;
     }
-    if (satisfiedTracks.has(cand.trackId)) {
-      continue;
-    }
 
-    const zeroPool =
-      cand.damageClass === 'special' ? specialZeroTypes : physicalZeroTypes;
-    const thinPool =
-      cand.damageClass === 'special' ? specialThinTypes : physicalThinTypes;
+    const dex = POKEDEX_BY_SPRITE.get(cand.spriteId);
+    if (!dex) continue;
 
-    const filledEffectiveZeroTypes: PokemonType[] = [];
-    const filledThinTypes: PokemonType[] = [];
+    const cleanAb = cand.ability.split(/[（(/]/)[0].trim();
+    const tags: ScoreBreakdown['tags'] = [];
+    const dynamicReasons: string[] = [];
+
+    // -------- (1) 有效进攻缺口分 --------
+    let offenseGapScore = 0;
+    const hitBothZero: PokemonType[] = [];
+    const hitSingleZeroFull: PokemonType[] = [];
+    const hitSingleZeroHalved: PokemonType[] = [];
+    const hitThin: PokemonType[] = [];
 
     for (const targetTera of ALL_POKEMON_TYPES) {
       const offMult = getTypeEffectiveness(cand.teraType, [targetTera]);
       if (offMult < 2) continue;
-      const defMult = getTypeEffectiveness(targetTera, cand.types, {
-        defenderAbilities: [cand.ability.split(/[（(/]/)[0].trim()],
+      const defMult = getTypeEffectiveness(targetTera, dex.types, {
+        defenderAbilities: [cleanAb],
       });
       if (defMult >= 2) continue;
 
-      if (zeroPool.includes(targetTera)) filledEffectiveZeroTypes.push(targetTera);
-      else if (thinPool.includes(targetTera)) filledThinTypes.push(targetTera);
+      const cov = typeCoverage.get(targetTera)!;
+      const mySideCount = cand.damageClass === 'special' ? cov.spec : cov.phys;
+      const otherSideCount = cand.damageClass === 'special' ? cov.phys : cov.spec;
+
+      if (mySideCount === 0 && otherSideCount === 0) {
+        offenseGapScore += 44;
+        hitBothZero.push(targetTera);
+      } else if (mySideCount === 0) {
+        if (cov.hasAntiDropOrBodyPress) {
+          offenseGapScore += 12; // 已有扑击或防降攻打手兜底，缺口权重折半
+          hitSingleZeroHalved.push(targetTera);
+        } else {
+          offenseGapScore += 24;
+          hitSingleZeroFull.push(targetTera);
+        }
+      } else if (mySideCount === 1) {
+        offenseGapScore += cov.hasAntiDropOrBodyPress ? 5 : 10;
+        hitThin.push(targetTera);
+      } else {
+        offenseGapScore += 2;
+      }
     }
 
-    const unfilledMechs = cand.mechanisms.filter((m) => !satisfiedTracks.has(m));
-    const irreplaceableHits = unfilledMechs.filter(
-      (m) => TRACK_META[m].isIrreplaceable
-    );
-
-    let gainScore = cand.obtainBonus;
-
-    // 第一层：高权重 (+50 分) — 6★ 不可替代机制缺口
-    if (irreplaceableHits.length > 0) {
-      gainScore += 50 + (irreplaceableHits.length - 1) * 15;
-    } else if (unfilledMechs.length > 0) {
-      gainScore += 18;
+    if (offenseGapScore > 0) {
+      tags.push({
+        label: `进攻缺口 +${offenseGapScore}`,
+        delta: offenseGapScore,
+        kind: 'pos',
+      });
     }
-
-    // 第二层：中权重 (+25 分) — 有效物特互补（已剔除扑击手兜底的伪缺口）
-    if (filledEffectiveZeroTypes.length > 0) {
-      gainScore += 25 + Math.min(2, filledEffectiveZeroTypes.length - 1) * 8;
-    } else if (filledThinTypes.length > 0) {
-      gainScore += Math.min(18, filledThinTypes.length * 6);
-    }
-
-    // 第三层：实战容错扣分 (-30 分) — 脆皮身板 & 对位 4 倍弱点惩罚
-    if (cand.isFragile) {
-      gainScore -= 30;
-    }
-    if (cand.hasFourTimesCounterWeakness) {
-      gainScore -= 30;
-    }
-
-    // 生成精准对应当前队伍缺口的动态理由
-    const dynamicReasons: string[] = [];
-    const clsLabel = cand.damageClass === 'special' ? '特攻' : '物攻/物防';
-    const filledMechanismLabels = unfilledMechs.map((m) => TRACK_META[m].label);
-
-    if (irreplaceableHits.length > 0) {
+    const clsText = cand.damageClass === 'special' ? '特攻' : '物攻/扑击';
+    if (hitBothZero.length > 0) {
       dynamicReasons.push(
-        `填补 6★ 不可替代机制缺口：${irreplaceableHits
-          .map((m) => TRACK_META[m].label)
-          .join(' + ')}`
+        `填补「${hitBothZero.join('/')}」物特双端 0 覆盖缺口`
       );
     }
-    if (filledEffectiveZeroTypes.length > 0) {
+    if (hitSingleZeroFull.length > 0) {
       dynamicReasons.push(
-        `有效物特互补：补齐「${filledEffectiveZeroTypes.join(' / ')}」太晶坑${clsLabel}盲区`
-      );
-    } else if (filledThinTypes.length > 0) {
-      dynamicReasons.push(
-        `深化「${filledThinTypes.slice(0, 3).join(' / ')}」太晶坑${clsLabel}轮换厚度`
+        `补齐「${hitSingleZeroFull.join('/')}」${clsText}端 0 覆盖`
       );
     }
-    if (cand.obtainTag === '联盟社免费换') {
-      dynamicReasons.push('零门槛获取：蓝莓联盟社免费交换自带搭档奖章');
+    if (hitSingleZeroHalved.length > 0) {
+      dynamicReasons.push(
+        `补足「${hitSingleZeroHalved.join('/')}」${clsText}互补（已有扑击/防降攻主力，权重折半）`
+      );
     }
+    if (hitBothZero.length === 0 && hitSingleZeroFull.length === 0 && hitThin.length > 0) {
+      dynamicReasons.push(
+        `加深「${hitThin.slice(0, 3).join('/')}」${clsText}轮换厚度`
+      );
+    }
+
+    // -------- (2) 纯机制标签缺口分 --------
+    let mechanismScore = 0;
+    const scarceMechLabels: string[] = [];
+    for (const mTag of cand.mechanismTags) {
+      const cnt = mechCounts[mTag];
+      if (cnt === 0) {
+        mechanismScore += 32;
+        scarceMechLabels.push(`${MECHANISM_LABEL_MAP[mTag]}(队内0只)`);
+      } else if (cnt === 1) {
+        mechanismScore += 18;
+        scarceMechLabels.push(`${MECHANISM_LABEL_MAP[mTag]}(队内仅1只)`);
+      } else if (cnt === 2) {
+        mechanismScore += 8;
+        scarceMechLabels.push(`${MECHANISM_LABEL_MAP[mTag]}(队内2只)`);
+      }
+    }
+    if (mechanismScore > 0) {
+      tags.push({
+        label: `机制覆盖 +${mechanismScore}`,
+        delta: mechanismScore,
+        kind: 'pos',
+      });
+      dynamicReasons.push(`补强稀缺机制：${scarceMechLabels.join('、')}`);
+    }
+
+    // -------- (3) 客观耐久底线分：HP × (物防 + 特防) --------
+    const bulkIndex = dex.baseStats.hp * (dex.baseStats.def + dex.baseStats.spd);
+    let bulkScore = 0;
+    if (bulkIndex >= 20000) {
+      bulkScore = 14;
+      tags.push({
+        label: `高坦度 +14 (${bulkIndex})`,
+        delta: 14,
+        kind: 'pos',
+      });
+    } else if (bulkIndex >= 16000) {
+      bulkScore = 8;
+      tags.push({
+        label: `耐久稳健 +8 (${bulkIndex})`,
+        delta: 8,
+        kind: 'pos',
+      });
+    } else if (bulkIndex >= 13000) {
+      bulkScore = 2;
+      tags.push({
+        label: `耐久达标 +2 (${bulkIndex})`,
+        delta: 2,
+        kind: 'neutral',
+      });
+    } else if (bulkIndex >= 10500) {
+      bulkScore = -12;
+      tags.push({
+        label: `身板偏脆 -12 (${bulkIndex})`,
+        delta: -12,
+        kind: 'neg',
+      });
+    } else {
+      bulkScore = -24;
+      tags.push({
+        label: `耐久偏低 -24 (${bulkIndex})`,
+        delta: -24,
+        kind: 'neg',
+      });
+    }
+
+    // -------- (4) 客观属性风险惩罚（通过 18×18 表自动计算） --------
+    const defProfile = getDefensiveProfile(dex.types, [cleanAb]);
+    const quadWeakTypes: PokemonType[] = [];
+    const doubleWeakTypes: PokemonType[] = [];
+    for (const atkT of ALL_POKEMON_TYPES) {
+      const m = defProfile[atkT];
+      if (m >= 4) quadWeakTypes.push(atkT);
+      else if (m >= 2) doubleWeakTypes.push(atkT);
+    }
+
+    let typeRiskPenalty = 0;
+    if (quadWeakTypes.length > 0) {
+      typeRiskPenalty += quadWeakTypes.length * 18;
+      tags.push({
+        label: `4×弱${quadWeakTypes.join('/')} -${quadWeakTypes.length * 18}`,
+        delta: -(quadWeakTypes.length * 18),
+        kind: 'neg',
+      });
+    }
+    if (doubleWeakTypes.length >= 5) {
+      const extraWeakPen = (doubleWeakTypes.length - 4) * 6;
+      typeRiskPenalty += extraWeakPen;
+      tags.push({
+        label: `弱点偏多(${doubleWeakTypes.length}个) -${extraWeakPen}`,
+        delta: -extraWeakPen,
+        kind: 'neg',
+      });
+    } else if (quadWeakTypes.length === 0 && doubleWeakTypes.length <= 2) {
+      // 抗性优良无 4× 弱点且 2× 弱点 ≤ 2 个，负惩罚为奖励
+      typeRiskPenalty -= 6;
+      tags.push({
+        label: `抗性优良 +6`,
+        delta: 6,
+        kind: 'pos',
+      });
+    }
+
+    const totalScore =
+      offenseGapScore + mechanismScore + bulkScore - typeRiskPenalty;
+
     if (dynamicReasons.length === 0) {
-      dynamicReasons.push(cand.corePitch);
+      dynamicReasons.push(
+        `综合坦度 ${bulkIndex}，可作为太晶${cand.teraType}（${clsText}）稳健轮换位`
+      );
     }
+
+    const trackKey = `${cand.teraType}-${cand.damageClass}`;
+    const trackLabel = `太晶${cand.teraType}·${
+      cand.damageClass === 'special' ? '特攻' : cand.usesBodyPress ? '扑击' : '物攻'
+    }`;
 
     scored.push({
       candidate: cand,
-      gainScore,
-      trackLabel: TRACK_META[cand.trackId].label,
+      types: dex.types,
+      baseStats: dex.baseStats,
+      trackKey,
+      trackLabel,
+      breakdown: {
+        offenseGapScore,
+        mechanismScore,
+        bulkScore,
+        typeRiskPenalty,
+        totalScore,
+        bulkIndex,
+        quadWeakTypes,
+        doubleWeakTypes,
+        tags,
+      },
       dynamicReasons,
-      filledEffectiveZeroTypes,
-      filledThinTypes,
-      filledMechanismLabels,
     });
   }
 
+  // 纯按客观总分降序排列，同分按坦度与图鉴号稳定排序
   scored.sort(
     (a, b) =>
-      b.gainScore - a.gainScore ||
-      b.candidate.obtainBonus - a.candidate.obtainBonus
+      b.breakdown.totalScore - a.breakdown.totalScore ||
+      b.breakdown.bulkIndex - a.breakdown.bulkIndex ||
+      a.candidate.spriteId - b.candidate.spriteId
   );
 
-  // 赛道互斥去重：Top 5 中每条核心赛道最多占 1 个名额，且过滤掉实战容错扣分后明显负价值的脆皮项（保底至少 1 只）
+  // 赛道自动去重：同一「太晶属性 + 物/特」赛道最多只展示得分最高的 1 只
   const picked: DynamicReinforcementItem[] = [];
-  const usedTracks = new Set<TrackId>();
-
+  const usedTracks = new Set<string>();
   for (const item of scored) {
     if (picked.length >= maxRecommendations) break;
-    if (usedTracks.has(item.candidate.trackId)) continue;
-    if (item.gainScore < 20 && picked.length >= 1) continue;
+    if (usedTracks.has(item.trackKey)) continue;
     picked.push(item);
-    usedTracks.add(item.candidate.trackId);
+    usedTracks.add(item.trackKey);
   }
 
   if (picked.length === 0 && scored.length > 0) {
     picked.push(scored[0]);
   }
 
-  const priorityGapLabels = picked.slice(0, 4).map((p) => p.trackLabel);
+  // 动态构建顶部「当前队伍体检摘要」优先缺口标签
+  const priorityGapLabels: string[] = [];
+  if (bothZeroTypes.length > 0) {
+    priorityGapLabels.push(`双端0覆盖(${bothZeroTypes.join('/')})`);
+  }
+  const unmitigatedSpecZero = specialZeroTypes.filter(
+    (t) => !mitigatedTypes.includes(t)
+  );
+  if (unmitigatedSpecZero.length > 0) {
+    priorityGapLabels.push(`特攻缺口(${unmitigatedSpecZero.join('/')})`);
+  }
+  const unmitigatedPhysZero = physicalZeroTypes.filter(
+    (t) => !mitigatedTypes.includes(t)
+  );
+  if (unmitigatedPhysZero.length > 0) {
+    priorityGapLabels.push(`物攻缺口(${unmitigatedPhysZero.join('/')})`);
+  }
+  for (const ms of mechanismStatus) {
+    if (ms.teamCount <= 1) {
+      priorityGapLabels.push(`${ms.label}(${ms.teamCount}只)`);
+    }
+  }
 
   return {
     gameVersion,
     academyLabel,
     enabledCount: enabledRoster.length,
+    bothZeroTypes,
     physicalZeroTypes,
     specialZeroTypes,
-    bodyPressCoveredSpecialTypes,
-    physicalThinTypes,
-    specialThinTypes,
-    mechanismGaps,
-    priorityGapLabels,
+    mitigatedTypes,
+    mechanismStatus,
+    priorityGapLabels: priorityGapLabels.slice(0, 4),
     recommendations: picked.slice(0, Math.max(1, Math.min(5, maxRecommendations))),
   };
 }

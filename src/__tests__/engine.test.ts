@@ -10,7 +10,7 @@ import { DEFAULT_ROSTER } from '../data/roster_default';
 import { evaluateRaidMatchup } from '../engine/raidEngine';
 import { recommendNpcSquad } from '../engine/npcEngine';
 import {
-  EXCLUDED_CANDIDATE_NAMES,
+  NEUTRAL_CANDIDATE_POOL,
   analyzeTeamGapsAndRecommend,
 } from '../engine/gapAdvisorEngine';
 import { filterNpcs, searchPokedex } from '../engine/search';
@@ -1061,73 +1061,54 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(searchMoves('下雪', 3).some((m) => m.name === '下雪')).toBe(true);
   });
 
-  it('Tab 4 动态补强引擎支持葡萄(紫)/橙子(朱)版本联动、三层权重、赛道互斥去重与黑名单排除', () => {
-    // 1. 葡萄学院（《宝可梦 紫》）模式：严禁出现朱版限定（三首恶龙/沙铁皮/故勒顿等）与脆皮路卡利欧
-    const violetReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', 5);
+  it('Tab 4 纯客观动态补强引擎：零黑名单、客观公式透明计分、版本自动过滤与用户「暂不考虑」屏蔽生效', () => {
+    expect(NEUTRAL_CANDIDATE_POOL.length).toBeGreaterThanOrEqual(45);
+    // 零硬编码黑名单：超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙均公平收录在中立候选池中
+    const poolNames = NEUTRAL_CANDIDATE_POOL.map((c) => c.nameZh);
+    for (const fairName of ['超梦', '月亮伊布', '电肚蛙', '梦幻', '杖尾鳞甲龙']) {
+      expect(poolNames).toContain(fairName);
+    }
+
+    // 1. 葡萄学院（《宝可梦 紫》）模式：过滤朱版限定、赛道自动去重、返回 1–5 只且带透明分项得分
+    const violetReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [], 5);
     expect(violetReport.enabledCount).toBe(29);
     expect(violetReport.academyLabel).toBe('葡萄学院（紫）');
     expect(violetReport.recommendations.length).toBeGreaterThanOrEqual(1);
     expect(violetReport.recommendations.length).toBeLessThanOrEqual(5);
-
-    const violetNames = violetReport.recommendations.map((r) => r.candidate.nameZh);
-    expect(violetNames).not.toContain('三首恶龙');
-    expect(violetNames).not.toContain('沙铁皮');
-    expect(violetNames).not.toContain('路卡利欧');
-    expect(violetNames).not.toContain('故勒顿');
-    // 29 人有铝钢桥龙 + 闪光钢铠鸦，一般系不再作为有效特攻缺口
-    expect(violetReport.specialZeroTypes).not.toContain('一般');
-    expect(violetReport.bodyPressCoveredSpecialTypes).toContain('一般');
-    // 葡萄学院优先推荐联盟社免费换/灾兽高适配成员（蜜集大蛇、布莉姆温、土王、古玉鱼、超能艳鸵）
-    expect(violetNames).toContain('蜜集大蛇');
-    expect(violetNames).toContain('布莉姆温');
-    expect(violetNames).toContain('土王');
-    expect(violetNames).toContain('古玉鱼');
-    expect(violetNames).toContain('超能艳鸵');
-    // 赛道互斥：每个赛道在 Top 5 中最多占 1 位
-    const violetTracks = violetReport.recommendations.map((r) => r.candidate.trackId);
-    expect(new Set(violetTracks).size).toBe(violetTracks.length);
-
-    for (const rec of violetReport.recommendations) {
-      expect(EXCLUDED_CANDIDATE_NAMES.has(rec.candidate.nameZh)).toBe(false);
-      expect(rec.dynamicReasons.length).toBeGreaterThan(0);
-    }
-
-    // 2. 切换橙子学院（《宝可梦 朱》）模式：允许推荐朱版限定（如沙铁皮），同时过滤紫版限定
-    const scarletReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'scarlet', 5);
-    expect(scarletReport.academyLabel).toBe('橙子学院（朱）');
-    const scarletNames = scarletReport.recommendations.map((r) => r.candidate.nameZh);
-    expect(scarletNames).toContain('沙铁皮');
-    expect(scarletNames).not.toEqual(violetNames);
     expect(
-      scarletReport.recommendations.every(
-        (r) => r.candidate.versionAvailability !== 'violet_only'
-      )
+      violetReport.recommendations.every((r) => r.candidate.versionAvailability !== 'scarlet')
     ).toBe(true);
 
-    // 3. 赛道已满足互斥验证：只要队内练了「蜜集大蛇」，整条草系特攻赛道标为已满足，不再推荐「君主蛇」或「来悲粗茶」
-    const withHydrapple: RosterPokemon[] = [
-      ...DEFAULT_ROSTER,
-      {
-        ...DEFAULT_ROSTER[0],
-        id: 'custom-hydrapple',
-        spriteId: 1019,
-        nameZh: '蜜集大蛇',
-        role: 'special_attacker',
-        damageClass: 'special',
-        types: ['草', '龙'],
-        teraType: '草',
-        ability: '再生力',
-        moves: ['终极吸取', '诡计', '糖浆炸弹', '自我再生'],
-        coverageTypes: ['草'],
-      },
-    ];
-    const reportWithHydra = analyzeTeamGapsAndRecommend(withHydrapple, 'violet', 5);
-    const afterHydraNames = reportWithHydra.recommendations.map((r) => r.candidate.nameZh);
-    expect(afterHydraNames).not.toContain('蜜集大蛇');
-    expect(afterHydraNames).not.toContain('君主蛇');
-    expect(afterHydraNames).not.toContain('来悲粗茶');
+    // 赛道自动去重
+    const violetTracks = violetReport.recommendations.map((r) => r.trackKey);
+    expect(new Set(violetTracks).size).toBe(violetTracks.length);
 
-    // 4. 校验 18 属性孤立刷闪配方：极简版「1 份主食材 + 2 咸秘传」且已彻底删除幻觉食材「炸豆腐」
+    // 每张卡片均输出透明分项（totalScore === offenseGapScore + mechanismScore + bulkScore - typeRiskPenalty）
+    for (const rec of violetReport.recommendations) {
+      const b = rec.breakdown;
+      expect(b.totalScore).toBe(
+        b.offenseGapScore + b.mechanismScore + b.bulkScore - b.typeRiskPenalty
+      );
+      expect(b.bulkIndex).toBe(
+        rec.baseStats.hp * (rec.baseStats.def + rec.baseStats.spd)
+      );
+      expect(b.tags.length).toBeGreaterThan(0);
+    }
+
+    // 2. 切换橙子学院（《宝可梦 朱》）模式：自动过滤紫版限定，允许朱版限定参与公平竞争
+    const scarletReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'scarlet', [], 5);
+    expect(scarletReport.academyLabel).toBe('橙子学院（朱）');
+    expect(
+      scarletReport.recommendations.every((r) => r.candidate.versionAvailability !== 'violet')
+    ).toBe(true);
+
+    // 3. 用户点击「暂不考虑」可实时屏蔽任意候选并顺位递补
+    const firstId = violetReport.recommendations[0].candidate.id;
+    const afterDismiss = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [firstId], 5);
+    expect(afterDismiss.recommendations.map((r) => r.candidate.id)).not.toContain(firstId);
+    expect(afterDismiss.recommendations.length).toBeGreaterThanOrEqual(1);
+
+    // 4. 校验 18 属性孤立刷闪配方：极简版「1 份主食材 + 2 咸秘传」且无幻觉食材「炸豆腐」
     expect(SHINY_SANDWICH_RECIPES).toHaveLength(18);
     const normalRecipe = SHINY_SANDWICH_RECIPES.find((r) => r.type === '一般')!;
     expect(normalRecipe.mainIngredient).toBe('豆腐');

@@ -5,6 +5,7 @@ import { DEFAULT_ROSTER } from '../data/roster_default';
 const ROSTER_STORAGE_KEY_V2 = 'pokemon_sv_violet_team_v2';
 const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const THEME_STORAGE_KEY = 'pokemon_sv_violet_theme_v2';
+const ADVISOR_DISMISSED_KEY = 'pokemon_sv_advisor_dismissed_v1';
 const ROSTER_SCHEMA_VERSION = 7;
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
   { version: 3, ids: ['archaludon', 'kyogre'] },
@@ -137,6 +138,38 @@ export function useAppStore() {
   });
 
   const gameVersion: GameVersion = darkMode ? 'violet' : 'scarlet';
+
+  const [dismissedAdvisorIds, setDismissedAdvisorIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(ADVISOR_DISMISSED_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.filter((x) => typeof x === 'string');
+      }
+    } catch {
+      // Ignore
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        ADVISOR_DISMISSED_KEY,
+        JSON.stringify(dismissedAdvisorIds)
+      );
+    } catch {
+      // Ignore
+    }
+  }, [dismissedAdvisorIds]);
+
+  const dismissAdvisorCandidate = useCallback((id: string) => {
+    setDismissedAdvisorIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }, []);
+
+  const resetDismissedAdvisor = useCallback(() => {
+    setDismissedAdvisorIds([]);
+  }, []);
 
   useEffect(() => {
     try {
@@ -273,6 +306,9 @@ export function useAppStore() {
     darkMode,
     gameVersion,
     setDarkMode,
+    dismissedAdvisorIds,
+    dismissAdvisorCandidate,
+    resetDismissedAdvisor,
     togglePokemonEnabled,
     setOgerponMaskMode,
     updatePokemon,

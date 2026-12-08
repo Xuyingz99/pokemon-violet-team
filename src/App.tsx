@@ -55,6 +55,9 @@ export const App: React.FC = () => {
     darkMode,
     gameVersion,
     setDarkMode,
+    dismissedAdvisorIds,
+    dismissAdvisorCandidate,
+    resetDismissedAdvisor,
     togglePokemonEnabled,
     setOgerponMaskMode,
     updatePokemon,
@@ -146,7 +149,13 @@ export const App: React.FC = () => {
           />
         )}
         {activeTab === 'guide' && (
-          <GuideTab roster={roster} gameVersion={gameVersion} />
+          <GuideTab
+            roster={roster}
+            gameVersion={gameVersion}
+            dismissedAdvisorIds={dismissedAdvisorIds}
+            onDismissAdvisor={dismissAdvisorCandidate}
+            onResetDismissedAdvisor={resetDismissedAdvisor}
+          />
         )}
       </main>
 
