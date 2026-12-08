@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Layers, Swords } from 'lucide-react';
+import { BookOpen, Compass, Layers, Swords } from 'lucide-react';
 import pokedexData from './data/pokedex_sv.json';
 import npcsData from './data/npcs_sv.json';
 import { NpcTrainer, PokedexEntry } from './types/pokemon';
@@ -7,8 +7,9 @@ import { useAppStore } from './store/useAppStore';
 import { RaidTab } from './components/RaidTab';
 import { NpcTab } from './components/NpcTab';
 import { RosterTab } from './components/RosterTab';
+import { GuideTab } from './components/GuideTab';
 
-type ActiveTab = 'raid' | 'npc' | 'roster';
+type ActiveTab = 'raid' | 'npc' | 'roster' | 'guide';
 
 const pokedex = pokedexData as PokedexEntry[];
 const npcs = npcsData as NpcTrainer[];
@@ -143,14 +144,15 @@ export const App: React.FC = () => {
             onExportJson={exportRosterJson}
           />
         )}
+        {activeTab === 'guide' && <GuideTab roster={roster} />}
       </main>
 
-      {/* 底部洛托姆应用坞三栏导航 */}
+      {/* 底部洛托姆应用坞四栏导航 */}
       <nav
         className="fixed bottom-0 left-0 right-0 z-30 bg-[#fffdfa]/95 dark:bg-[#151728]/95 backdrop-blur-md border-t border-[#e6ddd2] dark:border-[#282b44]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="max-w-lg mx-auto grid grid-cols-3 h-14 px-2">
+        <div className="max-w-lg mx-auto grid grid-cols-4 h-14 px-1">
           {[
             { id: 'raid' as const, label: '太晶团体战', Icon: Compass },
             { id: 'npc' as const, label: 'NPC对战', Icon: Swords },
@@ -159,6 +161,7 @@ export const App: React.FC = () => {
               label: `我的队伍(${activeCount})`,
               Icon: Layers,
             },
+            { id: 'guide' as const, label: '快速攻略', Icon: BookOpen },
           ].map(({ id, label, Icon }) => {
             const active = activeTab === id;
             return (

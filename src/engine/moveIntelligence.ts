@@ -77,6 +77,8 @@ const MOVE_SYNONYM_MAP: Record<string, string> = {
   疾风迅雷: '迅雷',
   反复无常光束: '随性光束',
   电击双冲: '电光双击',
+  磷火: '鬼火',
+  吸取拳: '吸收拳',
 };
 
 /**

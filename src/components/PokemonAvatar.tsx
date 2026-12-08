@@ -21,6 +21,8 @@ export const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
   corviknight: 823,
   baxcalibur: 998,
   archaludon: 1018,
+  'scizor-shiny': 212,
+  'kingambit-shiny': 983,
   gholdengo: 1000,
   armarouge: 936,
   miraidon: 1008,
@@ -54,6 +56,8 @@ SPRITE_ID_BY_NAME.set('三只一家鼠', 10257);
 SPRITE_ID_BY_NAME.set('闪光钢铠鸦', 823);
 SPRITE_ID_BY_NAME.set('伽勒尔呆呆王', 10172);
 SPRITE_ID_BY_NAME.set('洗翠黏美龙', 10242);
+SPRITE_ID_BY_NAME.set('闪光巨钳螳螂', 212);
+SPRITE_ID_BY_NAME.set('闪光仆刀将军', 983);
 
 interface PokemonAvatarProps {
   rosterId?: string;
@@ -84,7 +88,9 @@ export const PokemonAvatar: React.FC<PokemonAvatarProps> = ({
   const effectiveShiny =
     isShiny ||
     rosterId === 'azumarill-fairy' ||
-    rosterId === 'corviknight';
+    rosterId === 'corviknight' ||
+    rosterId === 'scizor-shiny' ||
+    rosterId === 'kingambit-shiny';
 
   useEffect(() => {
     setImgFailed(false);

@@ -127,13 +127,17 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
           m.includes('泼冷水') ||
           m.includes('广域破坏') ||
           m.includes('大声咆哮') ||
-          m.includes('虫之抵抗')
+          m.includes('虫之抵抗') ||
+          m.includes('猛扑') ||
+          m.includes('灵魂冲击')
       )
     ) ||
     movesStr.includes('泼冷水') ||
     movesStr.includes('广域破坏') ||
     movesStr.includes('大声咆哮') ||
-    movesStr.includes('虫之抵抗');
+    movesStr.includes('虫之抵抗') ||
+    movesStr.includes('猛扑') ||
+    movesStr.includes('灵魂冲击');
 
   const hasStatusDefDrop =
     movesStr.includes('金属音') ||
@@ -199,6 +203,7 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     movesStr.includes('暗冥强击') ||
     movesStr.includes('千变万花') ||
     movesStr.includes('冰息');
+  const hasFocusEnergy = movesStr.includes('聚气');
 
   const hasPsyshock =
     movesStr.includes('精神冲击') ||
@@ -232,6 +237,7 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     hasSleepCounter,
     isMultiHitContact,
     hasAlwaysCrit,
+    hasFocusEnergy,
     hasPsyshock,
     hasHydroSteam,
     clearsWeatherTerrainOnTera,
@@ -319,7 +325,7 @@ export function evaluateRaidMatchup(
 
   if (bossAntiDropMatches.length > 0) {
     globalTrapBanners.push(
-      `反降能力特性：${bossEntry?.nameZh}可能为「${bossAntiDropMatches.join('/')}」，严禁使用酸液炸弹、金属音、刺耳声、假哭、泼冷水、广域破坏等降能力招式。`
+      `反降能力特性：${bossEntry?.nameZh}可能为「${bossAntiDropMatches.join('/')}」，严禁使用酸液炸弹、金属音、刺耳声、假哭、泼冷水、广域破坏、猛扑、大声咆哮等降能力招式。`
     );
   }
   if (bossHasContrary) {
@@ -697,7 +703,7 @@ export function evaluateRaidMatchup(
       if (traits.hasAnyBossStatDrop) {
         score -= 28;
         trapAlerts.push(
-          `严禁降能力招：Boss具「${label}」，切勿使用酸液炸弹/金属音/刺耳声/假哭/泼冷水/广域破坏。`
+          `严禁降能力招：Boss具「${label}」，切勿使用酸液炸弹/金属音/刺耳声/假哭/泼冷水/广域破坏/猛扑/大声咆哮。`
         );
       }
       if (traits.usesSelfBuff && !traits.hasPierceDefDrop) {
@@ -773,6 +779,28 @@ export function evaluateRaidMatchup(
         score += 4;
         reasons.push('纯朴防强化');
       }
+    }
+
+    // 恶/钢不服输单刷核心（闪光仆刀将军等）：免疫超能/抗幽灵且不弱妖精
+    if (
+      pokemon.types.includes('恶') &&
+      pokemon.types.includes('钢') &&
+      traits.cleanAbility === '不服输' &&
+      primaryTeraAtkMult >= 2
+    ) {
+      score += 8;
+      reasons.unshift('不服输反强化 · 不弱妖精');
+    }
+
+    // 技师太晶虫（巨钳螳螂-虫）：90威力虫咬偷树果 + 猛扑穿盾降攻
+    if (
+      pokemon.teraType === '虫' &&
+      traits.cleanAbility === '技术高手' &&
+      pokemon.moves.some((m) => m.includes('虫咬')) &&
+      primaryTeraAtkMult >= 2
+    ) {
+      score += 6;
+      reasons.push('技师虫咬90威力偷树果');
     }
 
     // 厄诡椪换戴面具提示标签
@@ -973,6 +1001,9 @@ export function evaluateRaidMatchup(
       } else if (traits.hasAlwaysCrit || traits.hasContraryBoost) {
         score += 18;
         reasons.push('必暴击/唱反调无视降攻');
+      } else if (traits.hasFocusEnergy) {
+        score += 14;
+        reasons.push('聚气暴击防威吓');
       } else if (traits.role === 'special_attacker') {
         score += 10;
         reasons.push('特攻无视威吓/广域破坏');

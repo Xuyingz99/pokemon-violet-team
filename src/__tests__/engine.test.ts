@@ -9,7 +9,13 @@ import {
 import { DEFAULT_ROSTER } from '../data/roster_default';
 import { evaluateRaidMatchup } from '../engine/raidEngine';
 import { recommendNpcSquad } from '../engine/npcEngine';
+import {
+  EXCLUDED_CANDIDATE_NAMES,
+  analyzeTeamGapsAndRecommend,
+} from '../engine/gapAdvisorEngine';
 import { filterNpcs, searchPokedex } from '../engine/search';
+import mapsData from '../data/maps_sv.json';
+import leagueClubData from '../data/league_club_30.json';
 import {
   autoInferRosterBuild,
   searchMoves,
@@ -109,16 +115,16 @@ describe('1. 18×18 属性相克矩阵全量验证与易错双属性测试', () 
   });
 });
 
-describe('2. 现役 27 只国家队纯净名册与自定义扩展性测试', () => {
-  it('默认内置 27 只现役主力（物攻/物防 14 只 + 特攻 13 只），含盖欧卡、铝钢桥龙、仙子伊布与骨纹巨声鳄，严禁混入超梦或月亮伊布', () => {
-    expect(DEFAULT_ROSTER).toHaveLength(27);
+describe('2. 现役 29 只国家队纯净名册与自定义扩展性测试', () => {
+  it('默认内置 29 只现役主力（物攻/物防 16 只 + 特攻 13 只），含双巨钳螳螂分工与闪光仆刀将军，严禁混入超梦或月亮伊布', () => {
+    expect(DEFAULT_ROSTER).toHaveLength(29);
     expect(DEFAULT_ROSTER.every((p) => p.enabled && !p.isReserveTemplate)).toBe(true);
 
     const physicalAndDef = DEFAULT_ROSTER.filter(
       (p) => p.role === 'physical_attacker' || p.role === 'body_press_tank'
     );
     const special = DEFAULT_ROSTER.filter((p) => p.role === 'special_attacker');
-    expect(physicalAndDef).toHaveLength(14);
+    expect(physicalAndDef).toHaveLength(16);
     expect(special).toHaveLength(13);
 
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
@@ -126,9 +132,22 @@ describe('2. 现役 27 只国家队纯净名册与自定义扩展性测试', () 
     expect(allNames).toContain('铝钢桥龙');
     expect(allNames).toContain('仙子伊布');
     expect(allNames).toContain('骨纹巨声鳄');
+    expect(allNames).toContain('闪光巨钳螳螂');
+    expect(allNames).toContain('巨钳螳螂');
+    expect(allNames).toContain('闪光仆刀将军');
     expect(allNames).not.toContain('超梦');
     expect(allNames).not.toContain('月亮伊布');
     expect(allNames).not.toContain('波荡水');
+
+    const bugScizor = DEFAULT_ROSTER.find((p) => p.id === 'scizor')!;
+    const steelScizor = DEFAULT_ROSTER.find((p) => p.id === 'scizor-shiny')!;
+    const kingambit = DEFAULT_ROSTER.find((p) => p.id === 'kingambit-shiny')!;
+    expect(bugScizor.teraType).toBe('虫');
+    expect(bugScizor.moves).toContain('猛扑');
+    expect(steelScizor.teraType).toBe('钢');
+    expect(steelScizor.isShiny).toBe(true);
+    expect(kingambit.teraType).toBe('恶');
+    expect(kingambit.isShiny).toBe(true);
   });
 
   it('盖欧卡/铝钢桥龙/仙子伊布/骨纹巨声鳄在各自克制太晶坑均精准进入推荐并附专属标签', () => {
@@ -218,6 +237,25 @@ describe('2. 现役 27 只国家队纯净名册与自定义扩展性测试', () 
     expect(skelGhost).toBeDefined();
     expect(skelGhost.washedWeaknesses).toContain('幽灵');
     expect(skelGhost.reasons).toContain('闪焰高歌叠特攻后暗影球输出');
+
+    // 闪光仆刀将军在超能/幽灵坑稳居绿榜且不弱妖精；虫太晶巨钳螳螂在超能坑正确识别猛扑穿盾降攻
+    expect(ghostRaid.greenList.map((x) => x.pokemon.id)).toContain('kingambit-shiny');
+    expect(psychicRaid.greenList.map((x) => x.pokemon.id)).toContain('kingambit-shiny');
+    expect(psychicRaid.greenList.map((x) => x.pokemon.id)).toContain('scizor');
+    const bugScizorRec = psychicRaid.greenList.find((x) => x.pokemon.id === 'scizor')!;
+    expect(bugScizorRec.reasons).toContain('穿盾降攻减伤');
+
+    // 闪光巨钳螳螂在冰/岩石/妖精坑进入钢太晶绿榜
+    for (const teraType of ['冰', '岩石', '妖精'] as const) {
+      const r = evaluateRaidMatchup(DEFAULT_ROSTER, {
+        teraType,
+        bossEntry: null,
+        manualBaseTypes: [],
+        starLevel: '6star',
+        playMode: 'solo',
+      });
+      expect(r.greenList.map((x) => x.pokemon.id)).toContain('scizor-shiny');
+    }
   });
 
   it('自定义新增专职辅助或特殊输出手无需改引擎即可自动适配', () => {
@@ -874,7 +912,7 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(scizorDex.hiddenAbility).toBe('轻金属');
     expect(gholdDex.hiddenAbility).toBeUndefined();
 
-    // 默认队伍 27 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
+    // 默认队伍 29 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
     for (const member of DEFAULT_ROSTER) {
       const matched = findDexEntryForMember(member, pokedex);
       expect(matched, `${member.nameZh} 未能解析本命图鉴条目`).not.toBeNull();
@@ -1016,5 +1054,78 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     const arven = npcs.find((n) => n.id === 'sc-arven')!;
     const arvenSquad = recommendNpcSquad(DEFAULT_ROSTER, arven);
     expect(arvenSquad.pitfalls.some((p) => p.includes('菌丝之力') && p.includes('陆地水母'))).toBe(true);
+
+    expect(searchMoves('鬼火', 3).some((m) => m.name === '鬼火')).toBe(true);
+    expect(searchMoves('吸收拳', 3).some((m) => m.name === '吸收拳')).toBe(true);
+    expect(searchMoves('下雪', 3).some((m) => m.name === '下雪')).toBe(true);
+  });
+
+  it('Tab 4 动态补强引擎实时响应队伍增删改，严格排除现有成员与黑名单 5 只', () => {
+    const report29 = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 5);
+    expect(report29.enabledCount).toBe(29);
+    expect(report29.recommendations.length).toBeGreaterThanOrEqual(1);
+    expect(report29.recommendations.length).toBeLessThanOrEqual(5);
+
+    for (const rec of report29.recommendations) {
+      expect(EXCLUDED_CANDIDATE_NAMES.has(rec.candidate.nameZh)).toBe(false);
+      expect(rec.dynamicReasons.length).toBeGreaterThan(0);
+    }
+
+    const withoutKyogre = DEFAULT_ROSTER.filter((p) => p.id !== 'kyogre');
+    const reportNoKyogre = analyzeTeamGapsAndRecommend(withoutKyogre, 5);
+    expect(reportNoKyogre.enabledCount).toBe(28);
+    expect(reportNoKyogre.specialZeroTypes).toContain('火');
+
+    const withSerperior: RosterPokemon[] = [
+      ...DEFAULT_ROSTER,
+      {
+        ...DEFAULT_ROSTER[0],
+        id: 'custom-serperior',
+        spriteId: 497,
+        nameZh: '君主蛇',
+        role: 'special_attacker',
+        damageClass: 'special',
+        types: ['草'],
+        teraType: '草',
+        ability: '唱反调',
+        moves: ['飞叶风暴', '终极吸取', '胃液', '青草场地'],
+        coverageTypes: ['草'],
+      },
+    ];
+    const reportWithSerp = analyzeTeamGapsAndRecommend(withSerperior, 5);
+    expect(
+      reportWithSerp.recommendations.some((r) => r.candidate.nameZh === '君主蛇')
+    ).toBe(false);
+  });
+
+  it('Tab 4 本地高清地图、25 神兽坐标、36 灾兽点位与 30 位蓝莓联盟社数据完整且立绘存在', () => {
+    const mapsDir = path.resolve(process.cwd(), 'public/maps');
+    expect(fs.existsSync(path.join(mapsDir, 'paldea.webp'))).toBe(true);
+    expect(fs.existsSync(path.join(mapsDir, 'kitakami.webp'))).toBe(true);
+    expect(fs.existsSync(path.join(mapsDir, 'terarium.webp'))).toBe(true);
+
+    expect(mapsData.snacksworth).toHaveLength(25);
+    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'violet_solo')).toHaveLength(13);
+    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'violet_group')).toHaveLength(12);
+    expect(mapsData.ruinStakes).toHaveLength(36);
+    expect(mapsData.ruinStakes.filter((r) => r.isShrine)).toHaveLength(4);
+
+    expect(leagueClubData).toHaveLength(30);
+    const lacey = leagueClubData.find((c) => c.nameZh === '紫竽')!;
+    const amarys = leagueClubData.find((c) => c.nameZh === '纳莉')!;
+    const cyrano = leagueClubData.find((c) => c.nameZh === '席蓝')!;
+    expect(lacey.role).toContain('妖精');
+    expect(amarys.role).toContain('钢');
+    expect(cyrano.tradePokemon).toContain('闪光斑斑马');
+
+    const dexDir = path.resolve(process.cwd(), 'public/sprites/dex');
+    const shinyDir = path.resolve(process.cwd(), 'public/sprites/dex-shiny');
+    for (const npc of leagueClubData) {
+      const folder = npc.tradeIsShiny ? shinyDir : dexDir;
+      expect(
+        fs.existsSync(path.join(folder, `${npc.tradeSpriteId}.webp`)),
+        `${npc.nameZh} 交换宝可梦立绘 ${npc.tradeSpriteId}.webp 缺失`
+      ).toBe(true);
+    }
   });
 });
