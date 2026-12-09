@@ -1,9 +1,20 @@
-const CACHE_NAME = 'pokemon-sv-assistant-v6';
+const CACHE_NAME = 'pokemon-sv-assistant-v7';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg']))
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache.addAll([
+          './',
+          './index.html',
+          './manifest.webmanifest',
+          './icon.svg',
+          './icon-180.png',
+          './icon-512.png',
+        ])
+      )
   );
 });
 

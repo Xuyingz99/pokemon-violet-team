@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookMarked,
   CheckCircle2,
@@ -24,6 +24,16 @@ import { TypeBadge, TypeIcon } from './TypeBadge';
 
 interface SandwichStudioProps {
   searchQuery?: string;
+  initialShinyTrack?: 'isolated' | 'outbreak';
+  initialPower?: GeneratorPowerId;
+  initialLevel?: 1 | 2 | 3;
+  initialType?: PokemonType;
+  onStateChange?: (state: {
+    shinyTrack: 'isolated' | 'outbreak';
+    power: GeneratorPowerId;
+    lv: 1 | 2 | 3;
+    stype: PokemonType;
+  }) => void;
 }
 
 /** 本地静态食材 / 调味料图标芯片（零外部链接，微信端 100% 不裂图） */
@@ -71,18 +81,37 @@ const FormulaChipsRow: React.FC<{
 
 export const SandwichStudio: React.FC<SandwichStudioProps> = ({
   searchQuery = '',
+  initialShinyTrack,
+  initialPower,
+  initialLevel,
+  initialType,
+  onStateChange,
 }) => {
   const [shinyTrack, setShinyTrack] = useState<'isolated' | 'outbreak'>(
-    'isolated'
+    initialShinyTrack ?? 'isolated'
   );
   const [showNoSaltyFallback, setShowNoSaltyFallback] = useState(false);
   const [showCompactReminder, setShowCompactReminder] = useState(false);
 
   // 交互式全食力三明治生成器状态
-  const [selectedPower, setSelectedPower] =
-    useState<GeneratorPowerId>('Encounter');
-  const [selectedLevel, setSelectedLevel] = useState<1 | 2 | 3>(2);
-  const [selectedType, setSelectedType] = useState<PokemonType>('超能');
+  const [selectedPower, setSelectedPower] = useState<GeneratorPowerId>(
+    initialPower ?? 'Encounter'
+  );
+  const [selectedLevel, setSelectedLevel] = useState<1 | 2 | 3>(
+    initialLevel ?? 2
+  );
+  const [selectedType, setSelectedType] = useState<PokemonType>(
+    initialType ?? '超能'
+  );
+
+  useEffect(() => {
+    onStateChange?.({
+      shinyTrack,
+      power: selectedPower,
+      lv: selectedLevel,
+      stype: selectedType,
+    });
+  }, [shinyTrack, selectedPower, selectedLevel, selectedType, onStateChange]);
 
   const q = searchQuery.trim();
 

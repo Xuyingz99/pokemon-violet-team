@@ -299,11 +299,11 @@ export const RaidTab: React.FC<RaidTabProps> = ({
               ))}
             </div>
 
-            <div className="p-2.5 rounded-lg bg-white dark:bg-[#1d222d] border border-slate-200/80 dark:border-slate-700/70 text-slate-700 dark:text-slate-300">
-              <div className="font-semibold text-slate-900 dark:text-slate-100 mb-0.5">
-                出招节奏
-              </div>
-              <p className="leading-relaxed">{pokemon.raidRotation}</p>
+            <div className="px-2.5 py-2 rounded-lg bg-white dark:bg-[#1d222d] border border-slate-200/80 dark:border-slate-700/70 text-slate-700 dark:text-slate-300 leading-snug">
+              <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                出招节奏：
+              </strong>
+              <span>{item.autoRotation}</span>
             </div>
 
             <div className="text-slate-500 dark:text-slate-400">

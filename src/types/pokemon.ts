@@ -188,6 +188,8 @@ export interface RaidRecommendationItem {
   /** 橙榜强打保命提示（如前3回合注意保命，开太晶后可洗掉某弱点） */
   survivalBanner?: string;
   abilityNullifyWarning?: string;
+  /** 由 raidEngine 根据配招/道具/特性与当前 Boss 机制实时推导的 1 行出招节奏 */
+  autoRotation: string;
   shieldAdvice: string;
   maxIncomingMultiplier: number;
   postTeraMaxIncomingMultiplier: number;

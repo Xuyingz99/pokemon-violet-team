@@ -11,15 +11,24 @@ import {
   Plus,
   RotateCcw,
   Search,
+  Share2,
   Sparkles,
   TrendingUp,
   X,
 } from 'lucide-react';
-import { GameVersion, RosterPokemon } from '../types/pokemon';
+import { GameVersion, PokemonType, RosterPokemon } from '../types/pokemon';
 import {
   DynamicReinforcementItem,
   analyzeTeamGapsAndRecommend,
 } from '../engine/gapAdvisorEngine';
+import {
+  DlcRegionId,
+  GuideDeepLinkState,
+  MapTopicId,
+  RuinGroupId,
+  buildGuideShareQuery,
+} from '../engine/deepLink';
+import { GeneratorPowerId } from '../engine/sandwichEngine';
 import { scoreSmartMatch } from '../engine/search';
 import leagueClubData from '../data/league_club_30.json';
 import { InteractiveMapViewer } from './InteractiveMapViewer';
@@ -54,6 +63,7 @@ interface GuideTabProps {
   roster: RosterPokemon[];
   gameVersion: GameVersion;
   dismissedAdvisorIds: string[];
+  initialRoute?: GuideDeepLinkState;
   onDismissAdvisor: (id: string) => void;
   onResetDismissedAdvisor: () => void;
   onAddAdvisorCandidate: (rec: DynamicReinforcementItem) => void;
@@ -63,28 +73,81 @@ export const GuideTab: React.FC<GuideTabProps> = ({
   roster,
   gameVersion,
   dismissedAdvisorIds,
+  initialRoute,
   onDismissAdvisor,
   onResetDismissedAdvisor,
   onAddAdvisorCandidate,
 }) => {
-  const [section, setSection] = useState<GuideSection>('advisor');
+  const startSection: GuideSection = initialRoute?.sec ?? 'advisor';
+  const [section, setSection] = useState<GuideSection>(startSection);
   const [visitedSections, setVisitedSections] = useState<Set<GuideSection>>(
-    () => new Set<GuideSection>(['advisor'])
+    () => new Set<GuideSection>([startSection])
   );
   const [sectionQueries, setSectionQueries] = useState<{
     maps: string;
     league_club: string;
     shiny_tips: string;
-  }>({
-    maps: '',
-    league_club: '',
-    shiny_tips: '',
-  });
-  const [clubGroup, setClubGroup] = useState<ClubGroupFilter>('all');
+  }>(() => ({
+    maps: startSection === 'maps' ? initialRoute?.q ?? '' : '',
+    league_club: startSection === 'league_club' ? initialRoute?.q ?? '' : '',
+    shiny_tips: startSection === 'shiny_tips' ? initialRoute?.q ?? '' : '',
+  }));
+  const [clubGroup, setClubGroup] = useState<ClubGroupFilter>(
+    initialRoute?.clubGroup ?? 'all'
+  );
   const [highlightedNpcId, setHighlightedNpcId] = useState<string | null>(null);
-  const [onlySoloCatchable, setOnlySoloCatchable] = useState(false);
+  const [onlySoloCatchable, setOnlySoloCatchable] = useState(
+    Boolean(initialRoute?.solo)
+  );
   const [showGapDetails, setShowGapDetails] = useState(false);
   const [advisorToast, setAdvisorToast] = useState<string | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const [mapShareState, setMapShareState] = useState<{
+    map: MapTopicId;
+    dlc: DlcRegionId;
+    ruin?: RuinGroupId;
+  }>({
+    map: initialRoute?.map ?? 'paldea_fly',
+    dlc: initialRoute?.dlc ?? 'kitakami',
+    ruin: initialRoute?.ruin,
+  });
+
+  const [sandwichShareState, setSandwichShareState] = useState<{
+    shinyTrack: 'isolated' | 'outbreak';
+    power: GeneratorPowerId;
+    lv: 1 | 2 | 3;
+    stype: PokemonType;
+  }>({
+    shinyTrack: initialRoute?.shinyTrack ?? 'isolated',
+    power: initialRoute?.power ?? 'Encounter',
+    lv: initialRoute?.lv ?? 2,
+    stype: initialRoute?.stype ?? '超能',
+  });
+
+  const handleCopyGuideLink = async () => {
+    const queryStr = buildGuideShareQuery({
+      sec: section,
+      solo: onlySoloCatchable,
+      map: mapShareState.map,
+      dlc: mapShareState.dlc,
+      ruin: mapShareState.ruin,
+      clubGroup,
+      shinyTrack: sandwichShareState.shinyTrack,
+      power: sandwichShareState.power,
+      lv: sandwichShareState.lv,
+      stype: sandwichShareState.stype,
+      q: section === 'advisor' ? undefined : sectionQueries[section],
+    });
+    const url = `${window.location.origin}${window.location.pathname}${queryStr}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 1800);
+    } catch {
+      // Ignore clipboard fallback
+    }
+  };
 
   const activeQuery = section === 'advisor' ? '' : sectionQueries[section];
   const setActiveQuery = (nextVal: string) => {
@@ -197,30 +260,45 @@ export const GuideTab: React.FC<GuideTabProps> = ({
         </div>
 
         {section !== 'advisor' && (
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={activeQuery}
-              onChange={(e) => setActiveQuery(e.target.value)}
-              placeholder={
-                section === 'maps'
-                  ? '搜索地图点位/瞭望塔/十景/神兽（如 改太晶 / 蜜汁苹果 / 固拉多 / 瞭望塔）...'
-                  : section === 'league_club'
-                    ? '搜索 30 位 NPC、甜秘传、特性膏药、交换宝可梦（如 青木 / 甜秘传 / 紫竽）...'
-                    : '搜索刷闪属性、食材或秘传（如 幽灵 / 酪梨 / 豆腐 / 甜秘传）...'
-              }
-              className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-[#111422] border border-transparent focus:border-[var(--academy-primary)]/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
-            />
-            {activeQuery && (
-              <button
-                type="button"
-                onClick={() => setActiveQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+          <div className="flex items-center gap-1.5">
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={activeQuery}
+                onChange={(e) => setActiveQuery(e.target.value)}
+                placeholder={
+                  section === 'maps'
+                    ? '搜索地图点位/瞭望塔/十景/神兽（如 改太晶 / 蜜汁苹果 / 固拉多）...'
+                    : section === 'league_club'
+                      ? '搜索 30 位 NPC、甜秘传、特性膏药、交换宠（如 青木 / 甜秘传）...'
+                      : '搜索刷闪属性、食材或秘传（如 幽灵 / 酪梨 / 豆腐）...'
+                }
+                className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-[#111422] border border-transparent focus:border-[var(--academy-primary)]/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
+              />
+              {activeQuery && (
+                <button
+                  type="button"
+                  onClick={() => setActiveQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyGuideLink}
+              title="复制当前攻略子页直达链接"
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-medium bg-slate-100/85 dark:bg-[#111422] text-slate-600 dark:text-slate-300 hover:text-[var(--academy-text)] shrink-0 transition"
+            >
+              {linkCopied ? (
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
+              <span>{linkCopied ? '已复制' : '分享'}</span>
+            </button>
           </div>
         )}
       </section>
@@ -341,6 +419,19 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                   <Filter className="w-2.5 h-2.5" />
                   <span>仅看本版单人可抓</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={handleCopyGuideLink}
+                  title="复制动态补强页直达链接"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 dark:bg-[#181b2e] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:text-[var(--academy-text)]"
+                >
+                  {linkCopied ? (
+                    <Check className="w-2.5 h-2.5 text-emerald-600" />
+                  ) : (
+                    <Share2 className="w-2.5 h-2.5" />
+                  )}
+                  <span>{linkCopied ? '已复制' : '分享'}</span>
+                </button>
                 {dismissedAdvisorIds.length > 0 && (
                   <button
                     type="button"
@@ -371,7 +462,20 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                       显示全部获取渠道
                     </button>
                   )}
-                  {dismissedAdvisorIds.length > 0 && (
+                  <button
+                  type="button"
+                  onClick={handleCopyGuideLink}
+                  title="复制动态补强页直达链接"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 dark:bg-[#181b2e] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:text-[var(--academy-text)]"
+                >
+                  {linkCopied ? (
+                    <Check className="w-2.5 h-2.5 text-emerald-600" />
+                  ) : (
+                    <Share2 className="w-2.5 h-2.5" />
+                  )}
+                  <span>{linkCopied ? '已复制' : '分享'}</span>
+                </button>
+                {dismissedAdvisorIds.length > 0 && (
                     <button
                       type="button"
                       onClick={onResetDismissedAdvisor}
@@ -534,6 +638,10 @@ export const GuideTab: React.FC<GuideTabProps> = ({
           <InteractiveMapViewer
             searchQuery={sectionQueries.maps}
             gameVersion={gameVersion}
+            initialTopic={initialRoute?.map}
+            initialDlcRegion={initialRoute?.dlc}
+            initialRuinGroup={initialRoute?.ruin}
+            onStateChange={setMapShareState}
           />
         </div>
       )}
@@ -700,7 +808,14 @@ export const GuideTab: React.FC<GuideTabProps> = ({
       {/* ==================== 模块 4：18 属性刷闪菜谱 + 交互式全食力三明治生成器 ==================== */}
       {visitedSections.has('shiny_tips') && (
         <div className={section === 'shiny_tips' ? 'block' : 'hidden'}>
-          <SandwichStudio searchQuery={sectionQueries.shiny_tips} />
+          <SandwichStudio
+            searchQuery={sectionQueries.shiny_tips}
+            initialShinyTrack={initialRoute?.shinyTrack}
+            initialPower={initialRoute?.power}
+            initialLevel={initialRoute?.lv}
+            initialType={initialRoute?.stype}
+            onStateChange={setSandwichShareState}
+          />
         </div>
       )}
     </div>

@@ -296,6 +296,32 @@ export function useAppStore() {
     setRosterSource('custom');
   }, [roster, rosterSource]);
 
+  /** 批量追加队员（保存撤回快照，供头像网格快选「追加到当前队伍」使用） */
+  const appendRosterBatch = useCallback(
+    (additions: RosterPokemon[]) => {
+      if (additions.length === 0) return;
+      setUndoSnapshot({ roster, rosterSource });
+      if (roster.length === 0) {
+        setRosterSource('custom');
+      }
+      setRoster((prev) => [
+        ...prev,
+        ...additions.map((p, idx) => ({ ...p, order: prev.length + idx + 1 })),
+      ]);
+    },
+    [roster, rosterSource]
+  );
+
+  /** 整队替换（保存撤回快照，供短口令码导入及头像快选「替换新建队伍」使用） */
+  const replaceRosterBatch = useCallback(
+    (nextRoster: RosterPokemon[], nextSource: RosterSource = 'custom') => {
+      setUndoSnapshot({ roster, rosterSource });
+      setRoster(nextRoster.map((p, idx) => ({ ...p, order: idx + 1 })));
+      setRosterSource(nextSource);
+    },
+    [roster, rosterSource]
+  );
+
   /** 清除本机所有修改缓存，一键带入/还原作者 30 只国家队 */
   const resetRoster = useCallback(() => {
     setUndoSnapshot({ roster, rosterSource });
@@ -395,6 +421,8 @@ export function useAppStore() {
     clearAllRoster,
     resetRoster,
     undoRosterReplace,
+    appendRosterBatch,
+    replaceRosterBatch,
     importRosterJson,
     exportRosterJson,
   };

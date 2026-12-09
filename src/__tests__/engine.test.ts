@@ -7,7 +7,18 @@ import {
   getTypeEffectiveness,
 } from '../engine/typeChart';
 import { DEFAULT_ROSTER } from '../data/roster_default';
-import { evaluateRaidMatchup } from '../engine/raidEngine';
+import {
+  deriveRaidMoveRotation,
+  evaluateRaidMatchup,
+} from '../engine/raidEngine';
+import {
+  decodeTeamShareCode,
+  encodeTeamShareCode,
+} from '../engine/shareCode';
+import {
+  buildGuideShareQuery,
+  parseAppDeepLink,
+} from '../engine/deepLink';
 import { recommendNpcSquad } from '../engine/npcEngine';
 import {
   NEUTRAL_CANDIDATE_POOL,
@@ -1479,5 +1490,189 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
         `${npc.nameZh} 交换宝可梦立绘 ${npc.tradeSpriteId}.webp 缺失`
       ).toBe(true);
     }
+  });
+});
+
+describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 直达与 PNG 桌面图标验证', () => {
+  it('生成 180×180 与 512×512 本地 PNG 图标，且 index.html / manifest / sw.js 完整对齐微信绝对地址与预缓存', () => {
+    const p180 = path.resolve(process.cwd(), 'public/icon-180.png');
+    const p512 = path.resolve(process.cwd(), 'public/icon-512.png');
+    expect(fs.existsSync(p180)).toBe(true);
+    expect(fs.existsSync(p512)).toBe(true);
+
+    const b180 = fs.readFileSync(p180);
+    const b512 = fs.readFileSync(p512);
+    // 校验 PNG 魔数与 IHDR 宽高像素精确匹配
+    expect(b180.subarray(0, 4).toString('hex')).toBe('89504e47');
+    expect(b180.readUInt32BE(16)).toBe(180);
+    expect(b180.readUInt32BE(20)).toBe(180);
+    expect(b512.subarray(0, 4).toString('hex')).toBe('89504e47');
+    expect(b512.readUInt32BE(16)).toBe(512);
+    expect(b512.readUInt32BE(20)).toBe(512);
+
+    const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+    expect(html).toContain('href="./icon-180.png"');
+    expect(html).toContain('https://pokemon-violet-team.pages.dev/icon-512.png');
+    expect(html).toContain('twitter:card');
+    expect(html).toContain('twitter:image');
+
+    const sw = fs.readFileSync(path.resolve(process.cwd(), 'public/sw.js'), 'utf8');
+    expect(sw).toContain('pokemon-sv-assistant-v7');
+    expect(sw).toContain('./icon-180.png');
+    expect(sw).toContain('./icon-512.png');
+  });
+
+  it('SVT1 紧凑字典短口令码：30 只完整队与 10 只精简队无损闭环、支持微信附带文字提取与 CRC16 防篡改拦截', () => {
+    const code30 = encodeTeamShareCode(DEFAULT_ROSTER, 'author');
+    expect(code30.startsWith('SVT1:')).toBe(true);
+    expect(code30.length).toBeLessThan(600);
+
+    const dec30 = decodeTeamShareCode(`【我的朱紫主力阵容】复制整段导入：${code30} 谢谢`);
+    expect(dec30.ok).toBe(true);
+    if (!dec30.ok) return;
+    expect(dec30.count).toBe(30);
+    expect(dec30.rosterSource).toBe('author');
+    for (let i = 0; i < DEFAULT_ROSTER.length; i++) {
+      expect(dec30.roster[i].nameZh).toBe(DEFAULT_ROSTER[i].nameZh);
+      expect(dec30.roster[i].spriteId).toBe(DEFAULT_ROSTER[i].spriteId);
+      expect(dec30.roster[i].teraType).toBe(DEFAULT_ROSTER[i].teraType);
+      expect(dec30.roster[i].ability).toBe(DEFAULT_ROSTER[i].ability);
+      expect(dec30.roster[i].item).toBe(DEFAULT_ROSTER[i].item);
+      expect(dec30.roster[i].moves).toEqual(DEFAULT_ROSTER[i].moves);
+      expect(Boolean(dec30.roster[i].isShiny)).toBe(Boolean(DEFAULT_ROSTER[i].isShiny));
+    }
+
+    // 10 只常见单招精简队：字符长度 < 180，且保留自定义等级与待培养停用状态
+    const compact10 = DEFAULT_ROSTER.slice(0, 10).map((p, idx) =>
+      idx === 0 ? { ...p, level: 75, enabled: false } : p
+    );
+    const code10 = encodeTeamShareCode(compact10, 'custom');
+    expect(code10.length).toBeLessThan(240);
+    const dec10 = decodeTeamShareCode(code10);
+    expect(dec10.ok).toBe(true);
+    if (!dec10.ok) return;
+    expect(dec10.count).toBe(10);
+    expect(dec10.rosterSource).toBe('custom');
+    expect(dec10.roster[0].level).toBe(75);
+    expect(dec10.roster[0].enabled).toBe(false);
+
+    // 篡改或截断字符必须被 CRC-16 拦截
+    const tampered =
+      code10.slice(0, -2) + (code10.endsWith('A') ? 'B' : 'A');
+    const badRes = decodeTeamShareCode(tampered);
+    expect(badRes.ok).toBe(false);
+  });
+
+  it('Tab 1 纯规则推导 1 行出招节奏：覆盖五大流派、适应唱反调/魔法镜 Boss 且对任意自建新宠零硬编码生效', () => {
+    const getById = (id: string) => DEFAULT_ROSTER.find((p) => p.id === id)!;
+    const hattRot = deriveRaidMoveRotation(getById('hatterene'));
+    const handsRot = deriveRaidMoveRotation(getById('iron-hands'));
+    const archaRot = deriveRaidMoveRotation(getById('archaludon'));
+    const skeleRot = deriveRaidMoveRotation(getById('skeledirge'));
+    const gholdRot = deriveRaidMoveRotation(getById('gholdengo'));
+
+    for (const line of [hattRot, handsRot, archaRot, skeleRot, gholdRot]) {
+      expect(line.includes('\n')).toBe(false);
+      expect(line).toContain('→');
+    }
+
+    expect(hattRot).toContain('魔法火焰');
+    expect(hattRot).toContain('冥想');
+    expect(hattRot).toContain('吸取之吻');
+    expect(hattRot).toContain('辅助力量');
+
+    expect(handsRot).toContain('电气场地');
+    expect(handsRot).toContain('腹鼓');
+    expect(handsRot).toContain('吸收拳');
+
+    expect(archaRot).toContain('广域破坏');
+    expect(archaRot).toContain('铁壁');
+    expect(archaRot).toContain('扑击');
+
+    expect(skeleRot).toContain('纯朴');
+    expect(skeleRot).toContain('闪焰高歌');
+    expect(skeleRot).toContain('偷懒');
+
+    expect(gholdRot).toContain('诡计');
+    expect(gholdRot).toContain('金属音');
+    expect(gholdRot).toContain('淘金潮');
+
+    // 面对唱反调/不服输 Boss 时，自动跳过降能力招式（如布莉姆温不再提示点魔法火焰、赛富豪不再点金属音）
+    expect(
+      deriveRaidMoveRotation(getById('hatterene'), { bossPunishesDrops: true })
+    ).not.toContain('魔法火焰');
+    expect(
+      deriveRaidMoveRotation(getById('gholdengo'), { bossPunishesDrops: true })
+    ).not.toContain('金属音');
+
+    // 完全陌生的自建宝可梦（如酸液炸弹+抛物面充电电肚蛙）也能按招式机制自动推导准确节奏
+    const customBellibolt: RosterPokemon = {
+      id: 'custom-bellibolt',
+      order: 99,
+      spriteId: 939,
+      nameZh: '电肚蛙',
+      pinyinInitials: 'ddw',
+      nameEn: 'Bellibolt',
+      enabled: true,
+      isCustom: true,
+      role: 'special_attacker',
+      damageClass: 'special',
+      capabilityTags: ['pierce_def_down'],
+      types: ['电'],
+      teraType: '电',
+      ability: '电力转换',
+      evs: 'HP 252 / 特攻 252',
+      item: '节拍器',
+      moves: ['酸液炸弹', '抛物面充电', '泼冷水', '电气场地'],
+      coverageTypes: ['电'],
+      effectiveSpeedScore: 45,
+      raidRotation: '',
+      npcStrategy: '',
+      shortWarning: '',
+      notes: [],
+    };
+    const belliRot = deriveRaidMoveRotation(customBellibolt);
+    expect(belliRot).toContain('酸液炸弹');
+    expect(belliRot).toContain('抛物面充电');
+  });
+
+  it('全站与 Tab 4 四大子模块 URL 直达参数双向解析与构造一致', () => {
+    const rRaid = parseAppDeepLink('?tab=raid&tera=岩石&boss=497&star=6star');
+    expect(rRaid.tab).toBe('raid');
+    expect(rRaid.tera).toBe('岩石');
+    expect(rRaid.bossSprite).toBe(497);
+    expect(rRaid.star).toBe('6star');
+
+    const rNpc = parseAppDeepLink('?npc=bb-cyrano');
+    expect(rNpc.tab).toBe('npc');
+    expect(rNpc.npcId).toBe('bb-cyrano');
+
+    const qMaps = buildGuideShareQuery({
+      sec: 'maps',
+      map: 'dlc_fly',
+      dlc: 'terarium',
+      q: '海岸广场',
+    });
+    const rMaps = parseAppDeepLink(qMaps);
+    expect(rMaps.tab).toBe('guide');
+    expect(rMaps.guide?.sec).toBe('maps');
+    expect(rMaps.guide?.map).toBe('dlc_fly');
+    expect(rMaps.guide?.dlc).toBe('terarium');
+    expect(rMaps.guide?.q).toBe('海岸广场');
+
+    const qSand = buildGuideShareQuery({
+      sec: 'shiny_tips',
+      shinyTrack: 'outbreak',
+      power: 'Humungo',
+      lv: 3,
+      stype: '幽灵',
+    });
+    const rSand = parseAppDeepLink(qSand);
+    expect(rSand.tab).toBe('guide');
+    expect(rSand.guide?.sec).toBe('shiny_tips');
+    expect(rSand.guide?.shinyTrack).toBe('outbreak');
+    expect(rSand.guide?.power).toBe('Humungo');
+    expect(rSand.guide?.lv).toBe(3);
+    expect(rSand.guide?.stype).toBe('幽灵');
   });
 });

@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Maximize2,
   Minimize2,
@@ -84,6 +84,14 @@ const RUIN_GROUP_META: { id: RuinGroup; label: string; color: string; bg: string
 interface InteractiveMapViewerProps {
   searchQuery?: string;
   gameVersion?: GameVersion;
+  initialTopic?: MapTopic;
+  initialDlcRegion?: DlcSubRegion;
+  initialRuinGroup?: RuinGroup;
+  onStateChange?: (state: {
+    map: MapTopic;
+    dlc: DlcSubRegion;
+    ruin?: RuinGroup;
+  }) => void;
 }
 
 interface DisplayPin {
@@ -105,16 +113,29 @@ interface DisplayPin {
 export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
   searchQuery = '',
   gameVersion = 'violet',
+  initialTopic,
+  initialDlcRegion,
+  initialRuinGroup,
+  onStateChange,
 }) => {
-  const [topic, setTopic] = useState<MapTopic>('paldea_fly');
-  const [dlcRegion, setDlcRegion] = useState<DlcSubRegion>('kitakami');
+  const [topic, setTopic] = useState<MapTopic>(initialTopic ?? 'paldea_fly');
+  const [dlcRegion, setDlcRegion] = useState<DlcSubRegion>(
+    initialDlcRegion ?? 'kitakami'
+  );
   const [snackFilter, setSnackFilter] = useState<SnackFilter>('all');
-  const [activeRuinGroups, setActiveRuinGroups] = useState<RuinGroup[]>([
-    'wochien',
-    'chienpao',
-    'tinglu',
-    'chiyu',
-  ]);
+  const [activeRuinGroups, setActiveRuinGroups] = useState<RuinGroup[]>(() =>
+    initialRuinGroup
+      ? [initialRuinGroup]
+      : ['wochien', 'chienpao', 'tinglu', 'chiyu']
+  );
+
+  useEffect(() => {
+    onStateChange?.({
+      map: topic,
+      dlc: dlcRegion,
+      ruin: activeRuinGroups.length === 1 ? activeRuinGroups[0] : undefined,
+    });
+  }, [topic, dlcRegion, activeRuinGroups, onStateChange]);
   const [showMinorFlyPins, setShowMinorFlyPins] = useState(true);
   const [selectedPinId, setSelectedPinId] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);

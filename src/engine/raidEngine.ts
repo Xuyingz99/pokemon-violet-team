@@ -21,6 +21,7 @@ import {
   isEvUnallocated,
 } from './levelCalc';
 import { getRosterBaseStats } from './rosterStats';
+import { resolveMoveTokens } from './moveIntelligence';
 
 const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '黄金之躯',
@@ -268,6 +269,363 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     clearsWeatherTerrainOnTera,
     isPrankster,
   };
+}
+
+export interface RaidRotationContext {
+  teraType?: PokemonType;
+  bossPunishesDrops?: boolean;
+  bossHasUnaware?: boolean;
+  bossHasMagicBounceOrGold?: boolean;
+  usingOffTeraMove?: boolean;
+  bestOffTeraType?: PokemonType | null;
+}
+
+/**
+ * 纯规则自动推导 1 行太晶坑出招节奏（严禁按宝可梦名字/ID 硬编码，100% 由配招、道具、特性与 Boss 机制实时合成）
+ */
+export function deriveRaidMoveRotation(
+  pokemon: RosterPokemon,
+  ctx: RaidRotationContext = {}
+): string {
+  const traits = extractMemberTraits(pokemon);
+  const resolved = pokemon.moves.flatMap(resolveMoveTokens);
+  const moveNames = resolved.map((m) => m.name);
+  const rawJoined = pokemon.moves.join(' ');
+  const hasMv = (name: string) =>
+    moveNames.includes(name) || rawJoined.includes(name);
+  const pickFirst = (candidates: string[]) =>
+    candidates.find((c) => hasMv(c)) ?? null;
+
+  const primaryItem = pokemon.item.split(/[/（(]/)[0].trim();
+  const isMetronome = primaryItem === '节拍器';
+  const isShellBell = primaryItem === '贝壳之铃';
+  const teraLabel =
+    pokemon.teraType === '星晶' ? '星晶太晶' : `太晶${pokemon.teraType}`;
+
+  const terrainMove = pickFirst([
+    '电气场地',
+    '薄雾场地',
+    '青草场地',
+    '精神场地',
+  ]);
+  const weatherMove = pickFirst(['求雨', '大晴天', '下雪']);
+
+  const rawPierceDef = pickFirst([
+    '酸液炸弹',
+    '琉光冲激',
+    '流光冲激',
+    '苹果酸',
+    '火焰鞭',
+  ]);
+  const pierceDef =
+    rawPierceDef &&
+    !ctx.bossPunishesDrops &&
+    !(rawPierceDef === '酸液炸弹' && ctx.teraType === '钢')
+      ? rawPierceDef
+      : null;
+
+  const rawPierceSpa = pickFirst([
+    '魔法火焰',
+    '大声咆哮',
+    '虫之抵抗',
+    '灵魂冲击',
+  ]);
+  const pierceSpa =
+    rawPierceSpa && !ctx.bossPunishesDrops ? rawPierceSpa : null;
+
+  const rawPierceAtk = pickFirst(['广域破坏', '泼冷水', '猛扑']);
+  const pierceAtk =
+    rawPierceAtk && !ctx.bossPunishesDrops ? rawPierceAtk : null;
+
+  const rawStatusDefDrop = pickFirst(['金属音', '刺耳声', '假哭']);
+  const statusDefDrop =
+    rawStatusDefDrop &&
+    !ctx.bossPunishesDrops &&
+    !ctx.bossHasMagicBounceOrGold
+      ? rawStatusDefDrop
+      : null;
+
+  const statusBurn =
+    hasMv('鬼火') && !ctx.bossHasMagicBounceOrGold ? '鬼火' : null;
+  const bellyDrum = hasMv('腹鼓') && !ctx.bossHasUnaware ? '腹鼓' : null;
+  const defSetup = pickFirst(['铁壁', '溶化', '棉花防守']);
+  const rawAtkSetup = pickFirst([
+    '冥想',
+    '剑舞',
+    '诡计',
+    '健美',
+    '蝶舞',
+    '龙之舞',
+    '大扫除',
+    '萤火',
+  ]);
+  const atkSetup = rawAtkSetup && !ctx.bossHasUnaware ? rawAtkSetup : null;
+  const hasFocusEnergy = hasMv('聚气');
+
+  const chargeBoostMove = pickFirst(['闪焰高歌', '增强拳']);
+  const contraryMove =
+    traits.cleanAbility === '唱反调'
+      ? pickFirst(['飞叶风暴', '过热', '流星群', '精神突进', '蛮力'])
+      : null;
+  const scaleAttack = chargeBoostMove ?? contraryMove;
+
+  const storedPower = pickFirst(['辅助力量', '嚣张']);
+  const drainMove = pickFirst([
+    '吸取之吻',
+    '吸收拳',
+    '悔念剑',
+    '抛物面充电',
+    '木角',
+    '终极吸取',
+    '吸取',
+  ]);
+  const healStatus = pickFirst([
+    '偷懒',
+    '羽栖',
+    '自我再生',
+    '月光',
+    '晨光',
+    '光合作用',
+    '生命水滴',
+    '水流环',
+  ]);
+
+  // 解析有效属性（妖精皮肤将一般系攻击转为妖精；棘藤棒随面具太晶变属性）
+  const getEffectiveMoveType = (mvName: string, rawType: string): string => {
+    if (mvName === '棘藤棒' && pokemon.teraType !== '星晶') {
+      return pokemon.teraType;
+    }
+    if (traits.cleanAbility === '妖精皮肤' && rawType === '一般') {
+      return '妖精';
+    }
+    return rawType;
+  };
+
+  // 按机制计算招式等效实战威力（计入多段连击、技术高手≤60威力×1.5、妖精皮肤×1.2，零物种硬编码）
+  const MULTI_HIT_EFF_BP: Record<string, number> = {
+    鼠数儿: 200,
+    迅子利刃: 100,
+    水流连打: 75,
+  };
+  const getEffectiveBp = (mvName: string, rawBp: number, rawType: string): number => {
+    if (MULTI_HIT_EFF_BP[mvName]) return MULTI_HIT_EFF_BP[mvName];
+    let bp = rawBp;
+    if (traits.cleanAbility === '技术高手' && rawBp <= 60) bp *= 1.5;
+    if (traits.cleanAbility === '妖精皮肤' && rawType === '一般') bp *= 1.2;
+    return bp;
+  };
+
+  const damagingMoves = resolved.filter(
+    (m) => m.cat !== 'status' && getEffectiveBp(m.name, m.bp, m.type) >= 50
+  );
+  if (hasMv('太晶星晶爆发')) {
+    damagingMoves.unshift({
+      name: '太晶星晶爆发',
+      py: 'tjxjbf',
+      type: '星晶',
+      cat: pokemon.damageClass,
+      bp: 100,
+    });
+  }
+
+  const targetMoveType =
+    ctx.usingOffTeraMove && ctx.bestOffTeraType
+      ? ctx.bestOffTeraType
+      : pokemon.teraType;
+
+  const sortByEffBp = (a: (typeof damagingMoves)[number], b: (typeof damagingMoves)[number]) =>
+    getEffectiveBp(b.name, b.bp, b.type) - getEffectiveBp(a.name, a.bp, a.type);
+
+  const matchingAttacks = damagingMoves
+    .filter(
+      (m) => getEffectiveMoveType(m.name, m.type) === targetMoveType
+    )
+    .sort(sortByEffBp);
+
+  const drainMatchesTera =
+    drainMove &&
+    resolved.some(
+      (m) =>
+        m.name === drainMove &&
+        getEffectiveMoveType(m.name, m.type) === targetMoveType
+    );
+
+  let mainAtk =
+    (isMetronome && drainMatchesTera ? drainMove : null) ??
+    matchingAttacks[0]?.name ??
+    [...damagingMoves].sort(sortByEffBp)[0]?.name ??
+    '主攻招';
+
+  if (pokemon.teraType === '星晶' && hasMv('太晶星晶爆发')) {
+    mainAtk = '太晶星晶爆发';
+  }
+
+  const secondaryAtk =
+    damagingMoves.find(
+      (m) =>
+        m.name !== mainAtk &&
+        m.name !== '酸液炸弹' &&
+        !['魔法火焰', '大声咆哮', '广域破坏', '泼冷水'].includes(m.name)
+    )?.name ?? null;
+
+  // 0. 专职辅助流
+  if (traits.role === 'dedicated_support') {
+    const wall = pickFirst(['反射壁', '光墙', '极光幕', '薄雾场地']);
+    const assist =
+      statusDefDrop ??
+      pierceAtk ??
+      pierceSpa ??
+      pickFirst(['帮助', '挑衅']) ??
+      '变化招';
+    const heal = pickFirst(['生命水滴', '花粉团', '治愈波动']) ?? '啦啦应援';
+    return `${wall ? `开局${wall}减伤 → ` : ''}${assist}辅佐队友破盾 → 残血用${heal}保排`;
+  }
+
+  // 1. 铁壁 + 扑击（物防结算坦克流）
+  if (traits.role === 'body_press_tank' && hasMv('扑击')) {
+    const opener = pierceAtk
+      ? `${pierceAtk}降攻攒珠${traits.cleanAbility === '持久力' ? '(挨打叠持久力)' : ''}`
+      : statusDefDrop
+        ? `开盾前${statusDefDrop}破防`
+        : hasMv('挑衅')
+          ? '开局挑衅防变化'
+          : '先手挨打/攒珠';
+    const sustainTail = isShellBell
+      ? '配贝壳之铃续航'
+      : healStatus
+        ? `（残血${healStatus}）`
+        : '强推';
+    return `${opener} → ${defSetup ?? '铁壁'}拉满物防 → 开${teraLabel}扑击${sustainTail}`;
+  }
+
+  // 2. 腹鼓满攻爆发流
+  if (bellyDrum) {
+    let pre = '';
+    if (terrainMove === '电气场地' && traits.cleanAbility === '夸克充能') {
+      pre = '电气场地防睡开夸克 → ';
+    } else if (weatherMove) {
+      pre = `${weatherMove}铺场 → `;
+    } else if (pierceAtk) {
+      pre = `高压先${pierceAtk}稳血 → `;
+    }
+    const hitAction = drainMatchesTera
+      ? `连点${drainMove}回满血攒珠，开${teraLabel}站撸`
+      : `${mainAtk}${isShellBell ? '配贝壳之铃回血' : ''}攒珠，开${teraLabel}爆发`;
+    return `${pre}腹鼓满攻 → ${hitAction}`;
+  }
+
+  // 3. 边打边强化流（闪焰高歌 / 增强拳 / 唱反调自降招）
+  if (scaleAttack) {
+    const abPrefix =
+      traits.cleanAbility === '纯朴' ? '纯朴无视敌强化，' : '';
+    const mitigation =
+      statusBurn && pierceSpa
+        ? `${statusBurn}/${pierceSpa}压攻 → `
+        : pierceSpa || pierceAtk
+          ? `${pierceSpa ?? pierceAtk}降攻 → `
+          : statusBurn
+            ? `${statusBurn}减物攻 → `
+            : '';
+    const healNote = healStatus
+      ? `（残血${healStatus}兜底）`
+      : isShellBell
+        ? '配贝壳之铃续航'
+        : '';
+    if (ctx.usingOffTeraMove && mainAtk !== scaleAttack) {
+      return `${abPrefix}${mitigation}连点${scaleAttack}攒珠叠攻 → 切${mainAtk}克制输出${healNote}`;
+    }
+    return `${abPrefix}${mitigation}连点${scaleAttack}叠攻攒珠 → 开${teraLabel}持续贯通${healNote}`;
+  }
+
+  // 4. 穿盾降防速攒珠流（酸液炸弹 / 琉光冲激等）
+  if (pierceDef) {
+    const midSetup = atkSetup ? ` → ${atkSetup}提伤` : '';
+    const healTail =
+      healStatus && !isShellBell
+        ? `（残血${healStatus}）`
+        : isShellBell
+          ? '配贝壳之铃续航'
+          : '';
+    return `连喷${pierceDef}穿盾降防攒满3珠${midSetup} → 开${teraLabel}${mainAtk}爆发${healTail}`;
+  }
+
+  // 5. 强化 + 节拍器吸血连击 / 辅助力量叠层流
+  if (atkSetup && (isMetronome || storedPower)) {
+    const preMitigate = pierceSpa
+      ? `${pierceSpa}降特攻攒珠 → `
+      : pierceAtk
+        ? `${pierceAtk}降物攻攒珠 → `
+        : statusDefDrop
+          ? `开盾前${statusDefDrop}破防 → `
+          : '';
+    if (isMetronome && drainMatchesTera) {
+      const spTail = storedPower ? `（满层可切${storedPower}爆发）` : '';
+      return `${preMitigate}${atkSetup}强化 → 开${teraLabel}连点${drainMove}叠节拍器续航${spTail}`;
+    }
+    if (storedPower && targetMoveType === '超能') {
+      return `${preMitigate}${atkSetup}叠满能力 → 攒珠开${teraLabel}${storedPower}高威力爆发`;
+    }
+    return `${preMitigate}${atkSetup}强化 → 开${teraLabel}${mainAtk}${isMetronome ? '叠节拍器输出' : '爆发'}${storedPower ? `（满层切${storedPower}）` : ''}`;
+  }
+
+  // 6. 挨打叠层愤怒之拳流
+  if (hasMv('愤怒之拳') && targetMoveType === '幽灵') {
+    const setupPart = statusDefDrop
+      ? `开局${statusDefDrop}${atkSetup ? `或${atkSetup}` : ''}`
+      : atkSetup
+        ? `开局${atkSetup}强化`
+        : '开局稳血';
+    const drainNote = drainMove ? `（残血${drainMove}回血）` : '';
+    return `${setupPart} → 挨打叠高愤怒之拳威力${drainNote} → 开${teraLabel}愤怒之拳贯通`;
+  }
+
+  // 7. 常规强化 / 破防主攻流（含淘金潮自降特攻、血月冷却、喷水控血、星晶爆发等招式特性）
+  let firstStep = '直伤攒满太晶珠';
+  if (atkSetup && statusDefDrop) {
+    firstStep = `开盾前${atkSetup}+${statusDefDrop}破防`;
+  } else if (atkSetup && pierceSpa) {
+    firstStep = `${pierceSpa}降特攻攒珠 → ${atkSetup}强化`;
+  } else if (atkSetup && pierceAtk) {
+    firstStep = `${pierceAtk}降物攻攒珠 → ${atkSetup}强化`;
+  } else if (atkSetup && hasFocusEnergy) {
+    firstStep = `${atkSetup}强化(遇威吓补聚气)`;
+  } else if (atkSetup) {
+    firstStep = `${atkSetup}强化`;
+  } else if (statusDefDrop) {
+    firstStep = `开盾前${statusDefDrop}破防`;
+  } else if (pierceSpa) {
+    firstStep = `${pierceSpa}压特攻攒珠`;
+  } else if (pierceAtk) {
+    firstStep = `${pierceAtk}压物攻攒珠`;
+  }
+
+  if (mainAtk === '淘金潮') {
+    const orbStep = secondaryAtk ? ` → ${secondaryAtk}攒珠` : '';
+    return `${firstStep}${orbStep} → 开${teraLabel}淘金潮爆发（自降特攻后补${atkSetup ?? '强化'}）`;
+  }
+  if (mainAtk === '血月') {
+    const filler = secondaryAtk ?? '副招';
+    return `${firstStep} → ${filler}攒珠 → 开${teraLabel}血月爆发（冷却穿插${filler}${healStatus ? `/${healStatus}` : ''}）`;
+  }
+  if (mainAtk === '喷水') {
+    const lowHpAlt = hasMv('冲浪') ? '（低血切冲浪）' : '';
+    return `${firstStep}${healStatus === '水流环' ? '+水流环稳血' : ''} → 开${teraLabel}满血喷水爆发${lowHpAlt}`;
+  }
+  if (pokemon.teraType === '星晶') {
+    const orbFiller = secondaryAtk ?? '副招';
+    return `${firstStep} → ${orbFiller}攒满3珠 → 开星晶太晶连打${mainAtk}破盾`;
+  }
+
+  const sustainTail =
+    drainMove && drainMove !== mainAtk
+      ? `（低血穿插${drainMove}）`
+      : drainMatchesTera
+        ? '吸血续航'
+        : isShellBell
+          ? '配贝壳之铃续航'
+          : '';
+  const chargePrefix = firstStep.includes('攒') ? '' : '攒珠';
+  return `${firstStep} → ${chargePrefix}开${teraLabel}${mainAtk}${sustainTail || '输出'}`;
 }
 
 export function evaluateRaidMatchup(
@@ -1164,6 +1522,15 @@ export function evaluateRaidMatchup(
       abilityNullifyWarning = `Boss 清我方强化后的下一回合「${traits.cleanAbility}」会短暂失效 1 次，建议该回合用啦啦应援或守住过渡（或携带「特性护具」永久免疫清特性）。`;
     }
 
+    const autoRotation = deriveRaidMoveRotation(pokemon, {
+      teraType,
+      bossPunishesDrops,
+      bossHasUnaware,
+      bossHasMagicBounceOrGold: bossHasMagicBounce || bossHasGoodAsGold,
+      usingOffTeraMove,
+      bestOffTeraType: bestNonStellarType,
+    });
+
     const baseItem: Omit<RaidRecommendationItem, 'tier' | 'stars'> = {
       pokemon,
       score,
@@ -1172,6 +1539,7 @@ export function evaluateRaidMatchup(
       trapAlerts,
       cautionNotes,
       abilityNullifyWarning,
+      autoRotation,
       shieldAdvice,
       maxIncomingMultiplier: maxIncoming,
       postTeraMaxIncomingMultiplier: postTeraMaxIncoming,

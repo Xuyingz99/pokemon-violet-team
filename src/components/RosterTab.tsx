@@ -14,6 +14,7 @@ import {
   Undo2,
   Upload,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   CapabilityTag,
@@ -39,15 +40,24 @@ import {
 import { OGERPON_MASKS, materializeOgerponMask } from '../data/ogerpon_masks';
 import { TypeBadge } from './TypeBadge';
 import { BUILTIN_ROSTER_SPRITE_ID, PokemonAvatar } from './PokemonAvatar';
+import { QuickTeamBuilderModal } from './QuickTeamBuilderModal';
+import {
+  decodeTeamShareCode,
+  encodeTeamShareCode,
+} from '../engine/shareCode';
+import type { RosterSource } from '../store/useAppStore';
 
 interface RosterTabProps {
   roster: RosterPokemon[];
+  rosterSource?: RosterSource;
   pokedex: PokedexEntry[];
   canUndoRosterReplace?: boolean;
   onToggleEnabled: (id: string) => void;
   onChangeOgerponMask: (mode: OgerponMaskMode) => void;
   onUpdatePokemon: (updated: RosterPokemon) => void;
   onAddCustom: (newPoke: RosterPokemon) => void;
+  onAppendBatch: (additions: RosterPokemon[]) => void;
+  onReplaceBatch: (nextRoster: RosterPokemon[], nextSource?: RosterSource) => void;
   onDeletePokemon: (id: string) => void;
   onClearCustom: () => void;
   onClearDisabled: () => void;
@@ -147,12 +157,15 @@ const OGERPON_MASK_BUTTONS: { mode: OgerponMaskMode; label: string; dot: string 
 
 export const RosterTab: React.FC<RosterTabProps> = ({
   roster,
+  rosterSource = 'custom',
   pokedex,
   canUndoRosterReplace = false,
   onToggleEnabled,
   onChangeOgerponMask,
   onUpdatePokemon,
   onAddCustom,
+  onAppendBatch,
+  onReplaceBatch,
   onDeletePokemon,
   onClearCustom,
   onClearDisabled,
@@ -169,7 +182,10 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   const [customNoteInput, setCustomNoteInput] = useState('');
   const [isAddingNew, setIsAddingNew] = useState(false);
   const [showPlanModal, setShowPlanModal] = useState(false);
+  const [showQuickPickModal, setShowQuickPickModal] = useState(false);
   const [showBackupModal, setShowBackupModal] = useState(false);
+  const [backupTab, setBackupTab] = useState<'code' | 'json'>('code');
+  const [shareCodeInput, setShareCodeInput] = useState('');
   const [showCleanupModal, setShowCleanupModal] = useState(false);
   const [backupText, setBackupText] = useState('');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -238,6 +254,16 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       );
     });
   }, [roster, filter, rosterSearch]);
+
+  const currentShareCode = useMemo(
+    () => encodeTeamShareCode(roster, rosterSource),
+    [roster, rosterSource]
+  );
+
+  const shareCodePreview = useMemo(() => {
+    if (!shareCodeInput.trim()) return null;
+    return decodeTeamShareCode(shareCodeInput);
+  }, [shareCodeInput]);
 
   const dexMatches = useMemo(
     () => searchPokedex(pokedex, dexLookupQuery, 6),
@@ -782,6 +808,25 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               <button
                 type="button"
                 onClick={() => {
+                  setShowPlanModal(false);
+                  setShowQuickPickModal(true);
+                }}
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60"
+              >
+                <div>
+                  <div className="font-semibold text-slate-800 dark:text-slate-100">
+                    ⚡ 勾选头像 10 秒快选建队
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    点击头像快速追加新怪或从零组建标准队伍
+                  </div>
+                </div>
+                <Zap className="w-4 h-4 text-[var(--academy-primary)] shrink-0" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
                   if (roster.length === 0 || window.confirm('清空当前列表，从零自建您的专属队伍？')) {
                     onClearAll();
                     setShowPlanModal(false);
@@ -805,16 +850,18 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                 onClick={() => {
                   setShowPlanModal(false);
                   setBackupText(onExportJson());
+                  setShareCodeInput('');
+                  setBackupTab('code');
                   setShowBackupModal(true);
                 }}
                 className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60"
               >
                 <div>
                   <div className="font-semibold text-slate-800 dark:text-slate-100">
-                    💾 导入 / 导出备份（JSON）
+                    💾 短口令码 / JSON 备份与导入
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    复制、下载或导入他人的队伍配置文件
+                    一行短口令码微信分享，或导出完整 JSON 文件
                   </div>
                 </div>
                 <Download className="w-4 h-4 text-slate-400 shrink-0" />
@@ -1418,12 +1465,23 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         </div>
       )}
 
-      {/* 备份 / 恢复弹窗 */}
+      {/* 头像网格 10 秒快选建队弹窗 */}
+      <QuickTeamBuilderModal
+        open={showQuickPickModal}
+        currentRoster={roster}
+        pokedex={pokedex}
+        onClose={() => setShowQuickPickModal(false)}
+        onAppendBatch={onAppendBatch}
+        onReplaceBatch={(list) => onReplaceBatch(list, 'custom')}
+        onNotify={showToast}
+      />
+
+      {/* 短口令码 / JSON 备份与导入弹窗 */}
       {showBackupModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div className="w-full max-w-md rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#191d26] p-4 space-y-3 shadow-xl border border-slate-200/80 dark:border-slate-800">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-              <h3 className="font-bold text-sm">备份与恢复</h3>
+              <h3 className="font-bold text-sm">短口令码 & 备份导入</h3>
               <button
                 type="button"
                 onClick={() => setShowBackupModal(false)}
@@ -1433,66 +1491,189 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              微信内可直接点击「复制 JSON」存入收藏笔记；换手机或清缓存后粘贴回来点击「恢复数据」即可。
-            </p>
-
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-[#11141d] p-0.5 rounded-xl text-xs">
               <button
                 type="button"
-                onClick={handleCopyJson}
-                className="py-2 px-3 rounded-xl text-xs font-medium bg-[#5c50b6] text-white inline-flex items-center justify-center gap-1.5"
+                onClick={() => setBackupTab('code')}
+                className={`py-1.5 rounded-lg font-semibold transition ${
+                  backupTab === 'code'
+                    ? 'bg-white dark:bg-[#222738] text-[var(--academy-text)] shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
               >
-                <Copy className="w-3.5 h-3.5" />
-                复制 JSON
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadJson}
-                className="py-2 px-3 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 inline-flex items-center justify-center gap-1.5"
-              >
-                <Download className="w-3.5 h-3.5" />
-                下载文件
-              </button>
-            </div>
-
-            <textarea
-              rows={6}
-              value={backupText}
-              onChange={(e) => setBackupText(e.target.value)}
-              placeholder="在此粘贴备份的 JSON 文本..."
-              className="w-full p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-[#12151c] border border-slate-200 dark:border-slate-700 focus:outline-none"
-            />
-
-            <div className="grid grid-cols-2 gap-2">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".json,application/json"
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="py-2.5 px-3 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 inline-flex items-center justify-center gap-1.5"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                从文件导入
+                短口令码（推荐）
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  const res = onImportJson(backupText);
-                  showToast(res.message);
-                  if (res.ok) setShowBackupModal(false);
+                  setBackupText(onExportJson());
+                  setBackupTab('json');
                 }}
-                className="py-2.5 px-3 rounded-xl text-xs font-medium bg-emerald-600 text-white inline-flex items-center justify-center gap-1.5"
+                className={`py-1.5 rounded-lg font-semibold transition ${
+                  backupTab === 'json'
+                    ? 'bg-white dark:bg-[#222738] text-[var(--academy-text)] shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
               >
-                <Check className="w-3.5 h-3.5" />
-                恢复数据
+                完整 JSON（兜底）
               </button>
             </div>
+
+            {backupTab === 'code' ? (
+              <div className="space-y-3 text-xs">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#12151f] border border-slate-200/80 dark:border-slate-800 space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-slate-700 dark:text-slate-200">
+                      当前队伍短口令码（{roster.length} 只 · {currentShareCode.length} 字符）
+                    </span>
+                  </div>
+                  <div className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#191d28] border border-slate-200/70 dark:border-slate-700/70 font-mono text-[11px] text-slate-600 dark:text-slate-300 truncate select-all">
+                    {currentShareCode}
+                  </div>
+                  <button
+                    type="button"
+                    disabled={roster.length === 0}
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(currentShareCode);
+                        showToast(
+                          `已复制短口令码（${currentShareCode.length} 字符，可直接发微信）`
+                        );
+                      } catch {
+                        showToast('请长按上方口令码全选复制');
+                      }
+                    }}
+                    className="w-full py-2 px-3 rounded-xl font-semibold bg-[var(--academy-primary)] text-white inline-flex items-center justify-center gap-1.5 disabled:opacity-45"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    一键复制短口令码
+                  </button>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="font-semibold text-slate-700 dark:text-slate-200 block text-[11px]">
+                    粘贴短口令码导入（自动预校验并支持撤回）
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={shareCodeInput}
+                    onChange={(e) => setShareCodeInput(e.target.value)}
+                    placeholder="在此粘贴 SVT1: 开头的队伍短口令码..."
+                    className="w-full p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-[#12151c] border border-slate-200 dark:border-slate-700 focus:outline-none"
+                  />
+
+                  {shareCodePreview && (
+                    <div
+                      className={`p-2.5 rounded-xl border text-[11px] leading-relaxed ${
+                        shareCodePreview.ok
+                          ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200'
+                          : 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-200'
+                      }`}
+                    >
+                      {shareCodePreview.ok ? (
+                        <div>
+                          <strong>校验通过：</strong>即将导入{' '}
+                          <strong>{shareCodePreview.count}</strong> 只宝可梦
+                          {shareCodePreview.previewNames.length > 0
+                            ? `（${shareCodePreview.previewNames.slice(0, 5).join('、')}${
+                                shareCodePreview.previewNames.length > 5 ? ' 等' : ''
+                              }）`
+                            : ''}
+                        </div>
+                      ) : (
+                        <div>{shareCodePreview.message}</div>
+                      )}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    disabled={!shareCodePreview || !shareCodePreview.ok}
+                    onClick={() => {
+                      if (!shareCodePreview || !shareCodePreview.ok) return;
+                      onReplaceBatch(
+                        shareCodePreview.roster,
+                        shareCodePreview.rosterSource
+                      );
+                      setShowBackupModal(false);
+                      setShareCodeInput('');
+                      showToast(
+                        `已通过短口令码导入 ${shareCodePreview.count} 只宝可梦（支持撤回）`
+                      );
+                    }}
+                    className="w-full py-2.5 px-3 rounded-xl font-semibold bg-emerald-600 text-white inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    {shareCodePreview && shareCodePreview.ok
+                      ? `确认导入 ${shareCodePreview.count} 只宝可梦`
+                      : '粘贴有效口令码后可导入'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  完整 JSON 包含全部自定义备注细节，适合本地文件存档兜底。
+                </p>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyJson}
+                    className="py-2 px-3 rounded-xl text-xs font-medium bg-[#5c50b6] text-white inline-flex items-center justify-center gap-1.5"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    复制 JSON
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadJson}
+                    className="py-2 px-3 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 inline-flex items-center justify-center gap-1.5"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    下载文件
+                  </button>
+                </div>
+
+                <textarea
+                  rows={5}
+                  value={backupText}
+                  onChange={(e) => setBackupText(e.target.value)}
+                  placeholder="在此粘贴备份的 JSON 文本..."
+                  className="w-full p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-[#12151c] border border-slate-200 dark:border-slate-700 focus:outline-none"
+                />
+
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="py-2.5 px-3 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 inline-flex items-center justify-center gap-1.5"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    从文件导入
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const res = onImportJson(backupText);
+                      showToast(res.message);
+                      if (res.ok) setShowBackupModal(false);
+                    }}
+                    className="py-2.5 px-3 rounded-xl text-xs font-medium bg-emerald-600 text-white inline-flex items-center justify-center gap-1.5"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    恢复 JSON
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
