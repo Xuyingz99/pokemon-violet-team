@@ -1253,6 +1253,45 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     const afterDismiss = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [firstId], 5, false);
     expect(afterDismiss.recommendations.map((r) => r.candidate.id)).not.toContain(firstId);
     expect(afterDismiss.recommendations.length).toBeGreaterThanOrEqual(1);
+
+    // 4. 全生态 78 项候选池：外部玩家清空默认队或导入残阵时，可动态推荐铁臂膀/玛力露丽/弃世猴/赛富豪等核心基石且同物种不重复上榜
+    expect(NEUTRAL_CANDIDATE_POOL).toHaveLength(78);
+    const allPoolNames = NEUTRAL_CANDIDATE_POOL.map((c) => c.nameZh);
+    for (const coreMeta of [
+      '铁臂膀',
+      '弃世猴',
+      '玛力露丽（太晶妖精）',
+      '玛力露丽（太晶水）',
+      '苍炎刃鬼',
+      '红莲铠骑',
+      '骨纹巨声鳄',
+      '仙子伊布',
+      '铝钢桥龙',
+    ]) {
+      expect(allPoolNames).toContain(coreMeta);
+    }
+
+    // 全部 78 项候选均能在图鉴中解析且存在本地立绘
+    const dexSpriteSet = new Set(pokedex.map((d) => d.spriteId));
+    for (const cand of NEUTRAL_CANDIDATE_POOL) {
+      expect(dexSpriteSet.has(cand.spriteId), `${cand.nameZh} 图鉴 spriteId 缺失`).toBe(true);
+    }
+
+    // 纯新手空队伍 vs 仅导入 1 只火主残阵：动态推荐结果随队伍实时变化，且 Top 5 无重复物种
+    const emptyViolet = analyzeTeamGapsAndRecommend([], 'violet', [], 5, true);
+    expect(emptyViolet.enabledCount).toBe(0);
+    expect(emptyViolet.recommendations).toHaveLength(5);
+    expect(new Set(emptyViolet.recommendations.map((r) => r.candidate.spriteId)).size).toBe(5);
+    expect(
+      emptyViolet.recommendations.every((r) => r.candidate.versionAvailability !== 'scarlet')
+    ).toBe(true);
+
+    const onlyFireStarter = DEFAULT_ROSTER.filter((p) => p.id === 'skeledirge');
+    const starterViolet = analyzeTeamGapsAndRecommend(onlyFireStarter, 'violet', [], 5, true);
+    expect(starterViolet.recommendations.map((r) => r.candidate.nameZh)).not.toContain('骨纹巨声鳄');
+    expect(starterViolet.recommendations.map((r) => r.candidate.id)).not.toEqual(
+      violetReport.recommendations.map((r) => r.candidate.id)
+    );
   });
 
   it('三明治引擎与刷闪秘籍：54 套刷闪配方 + 399 项全食力组合 100% 校验无误，且 58 食材与 19 属性 SVG 全部本地化', () => {

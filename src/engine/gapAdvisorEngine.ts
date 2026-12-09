@@ -126,7 +126,9 @@ const obBoth = (
 });
 
 const OB_SOLO_COMMON = obBoth('solo', '本版单人直抓');
+const OB_SOLO_STARTER = obBoth('solo', '初始御三家 / 交换');
 const OB_SOLO_KITAKAMI = obBoth('solo', '北上乡单人直抓');
+const OB_SOLO_SNACK_BOTH = obBoth('solo', '本版单人点心');
 const OB_SOLO_RUIN = obBoth('solo', '帕底亚灾兽');
 const OB_SOLO_LEAGUE_CLUB = obBoth('solo', '联盟社免费换');
 const OB_SOLO_VIOLET_ONLY: Record<GameVersion, ObtainInfo> = {
@@ -153,10 +155,10 @@ const OB_EVENT_SCARLET_ONLY: Record<GameVersion, ObtainInfo> = {
 };
 
 /**
- * 覆盖全 18 属性的中立太晶坑强宠候选池（54 只）
+ * 覆盖全 18 属性的全生态中立太晶坑强宠候选池（78 项配置，涵盖平民开荒核心与高难补强位）
  * - 零硬编码黑名单（超梦、月亮伊布、电肚蛙、梦幻、杖尾鳞甲龙一律公平参与客观评分）
  * - 零人工特权加分：属性与六维种族值直接读取官方 pokedex_sv.json
- * - 严格区分 role='attacker'（进攻输出）与 role='support'（纯辅助不吃进攻缺口分）
+ * - 面向全量玩家通用：当其他玩家清空默认队或导入自定义阵容时，铁臂膀/弃世猴/玛力露丽/苍炎刃鬼等基石主力均可动态参与补强推荐；已在现役队伍中的宝可梦自动去重剔除
  */
 export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
   // ---------- 草系（物/特） ----------
@@ -1008,7 +1010,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['reliable_recovery'],
   },
-  // 核心主力回补条目（仅当用户将对应主力从队伍删除/停用时才会进入候选）
+  // 核心主力回补条目（当任意玩家清空默认队、导入自定义残阵或停用对应主力时，自动纳入客观补强评估；已在队内时自动去重）
   {
     id: 'cand-kyogre',
     spriteId: 382,
@@ -1041,13 +1043,411 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['anti_status_bounce'],
   },
+  {
+    id: 'cand-iron-hands',
+    spriteId: 992,
+    nameZh: '铁臂膀',
+    role: 'attacker',
+    teraType: '格斗',
+    damageClass: 'physical',
+    ability: '夸克充能',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 特防 4',
+    item: '节拍器 / 驱劲能量 / 贝壳之铃',
+    moves: ['腹鼓', '吸收拳', '雷电拳', '电气场地'],
+    versionAvailability: 'violet',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-annihilape',
+    spriteId: 979,
+    nameZh: '弃世猴',
+    role: 'attacker',
+    teraType: '幽灵',
+    damageClass: 'physical',
+    ability: '不服输（梦特）',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['愤怒之拳', '吸收拳', '健美', '刺耳声'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-azumarill-fairy',
+    spriteId: 184,
+    nameZh: '玛力露丽（太晶妖精）',
+    role: 'attacker',
+    teraType: '妖精',
+    damageClass: 'physical',
+    ability: '大力士',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['腹鼓', '嬉闹', '水流裂破', '薄雾场地'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-azumarill-water',
+    spriteId: 184,
+    nameZh: '玛力露丽（太晶水）',
+    role: 'attacker',
+    teraType: '水',
+    damageClass: 'physical',
+    ability: '大力士',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['腹鼓', '水流裂破', '求雨', '泼冷水'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-ceruledge',
+    spriteId: 937,
+    nameZh: '苍炎刃鬼',
+    role: 'attacker',
+    teraType: '火',
+    damageClass: 'physical',
+    ability: '引火',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 特防 4',
+    item: '节拍器 / 贝壳之铃',
+    moves: ['剑舞', '悔念剑', '暗影爪', '清除之烟'],
+    versionAvailability: 'violet',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-armarouge',
+    spriteId: 936,
+    nameZh: '红莲铠骑',
+    role: 'attacker',
+    teraType: '火',
+    damageClass: 'special',
+    ability: '引火',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['酸液炸弹', '冥想', '铠农炮', '喷射火焰'],
+    versionAvailability: 'scarlet',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-skeledirge',
+    spriteId: 911,
+    nameZh: '骨纹巨声鳄',
+    role: 'attacker',
+    teraType: '火',
+    damageClass: 'special',
+    ability: '纯朴（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['闪焰高歌', '偷懒', '鬼火', '暗影球'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_STARTER,
+    mechanismTags: ['unaware', 'attack_boost', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-sylveon',
+    spriteId: 700,
+    nameZh: '仙子伊布',
+    role: 'attacker',
+    teraType: '妖精',
+    damageClass: 'special',
+    ability: '妖精皮肤（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['巨声', '吸取之吻', '冥想', '假哭'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-flutter-mane',
+    spriteId: 987,
+    nameZh: '振翼发',
+    role: 'attacker',
+    teraType: '妖精',
+    damageClass: 'special',
+    ability: '古代活性',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['冥想', '假哭', '吸取之吻', '月亮之力'],
+    versionAvailability: 'scarlet',
+    obtainByVersion: OB_SOLO_SCARLET_ONLY,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-archaludon',
+    spriteId: 1018,
+    nameZh: '铝钢桥龙',
+    role: 'attacker',
+    teraType: '格斗',
+    damageClass: 'physical',
+    usesBodyPress: true,
+    ability: '持久力',
+    nature: '大胆（+物防 -物攻）',
+    evs: 'HP 252 / 物防 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['扑击', '铁壁', '广域破坏', '金属音'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_LEAGUE_CLUB,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-corviknight',
+    spriteId: 823,
+    nameZh: '钢铠鸦',
+    role: 'attacker',
+    teraType: '格斗',
+    damageClass: 'physical',
+    usesBodyPress: true,
+    ability: '镜甲（梦特）',
+    nature: '淘气（+物防 -特攻）',
+    evs: 'HP 252 / 物防 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['扑击', '铁壁', '刺耳声', '羽栖'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-kingambit',
+    spriteId: 983,
+    nameZh: '仆刀将军',
+    role: 'attacker',
+    teraType: '恶',
+    damageClass: 'physical',
+    ability: '不服输',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['仆刀', '剑舞', '大声咆哮', '铁头'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-urshifu-single',
+    spriteId: 892,
+    nameZh: '一击流武道熊师',
+    role: 'attacker',
+    teraType: '恶',
+    damageClass: 'physical',
+    ability: '无形拳',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['剑舞', '暗冥强击', '吸收拳', '挑衅'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_SNACK_BOTH,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-scizor-steel',
+    spriteId: 212,
+    nameZh: '巨钳螳螂（太晶钢）',
+    role: 'attacker',
+    teraType: '钢',
+    damageClass: 'physical',
+    ability: '技术高手',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['子弹拳', '铁头', '剑舞', '聚气'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-scizor-bug',
+    spriteId: 212,
+    nameZh: '巨钳螳螂（太晶虫）',
+    role: 'attacker',
+    teraType: '虫',
+    damageClass: 'physical',
+    ability: '技术高手',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['猛扑', '虫咬', '剑舞', '铁壁'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-ogerpon-teal',
+    spriteId: 1017,
+    nameZh: '厄诡椪',
+    role: 'attacker',
+    teraType: '草',
+    damageClass: 'physical',
+    ability: '不服输',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃 / 四面具可换',
+    moves: ['剑舞', '棘藤棒', '木角', '聚气'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_KITAKAMI,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-garchomp',
+    spriteId: 445,
+    nameZh: '烈咬陆鲨',
+    role: 'attacker',
+    teraType: '地面',
+    damageClass: 'physical',
+    ability: '粗糙皮肤（梦特）',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['剑舞', '地震', '龙爪', '广域破坏'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-baxcalibur',
+    spriteId: 998,
+    nameZh: '戟脊龙',
+    role: 'attacker',
+    teraType: '冰',
+    damageClass: 'physical',
+    ability: '热交换',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['剑舞', '冰柱坠击', '下雪', '广域破坏'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-kleavor',
+    spriteId: 900,
+    nameZh: '劈斧螳螂',
+    role: 'attacker',
+    teraType: '岩石',
+    damageClass: 'physical',
+    ability: '锋锐',
+    nature: '固执（+物攻 -特攻）',
+    evs: 'HP 252 / 物攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['剑舞', '岩斧', '十字剪', '聚气'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-iron-crown',
+    spriteId: 1023,
+    nameZh: '铁头壳',
+    role: 'attacker',
+    teraType: '超能',
+    damageClass: 'special',
+    ability: '夸克充能',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['冥想', '金属音', '精神强念', '迅子利刃'],
+    versionAvailability: 'violet',
+    obtainByVersion: OB_SOLO_VIOLET_ONLY,
+    mechanismTags: [],
+  },
+  {
+    id: 'cand-slowking-galar',
+    spriteId: 10172,
+    nameZh: '伽勒尔呆呆王',
+    role: 'attacker',
+    teraType: '毒',
+    damageClass: 'special',
+    ability: '再生力（梦特）',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['酸液炸弹', '诡计', '污泥炸弹', '精神强念'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_COMMON,
+    mechanismTags: ['pierce_debuff'],
+  },
+  {
+    id: 'cand-pecharunt',
+    spriteId: 1025,
+    nameZh: '桃歹郎',
+    role: 'attacker',
+    teraType: '毒',
+    damageClass: 'special',
+    ability: '毒傀儡',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['酸液炸弹', '诡计', '邪毒锁链', '自我再生'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_KITAKAMI,
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
+  {
+    id: 'cand-ursaluna-bloodmoon',
+    spriteId: 10272,
+    nameZh: '赫月月月熊',
+    role: 'attacker',
+    teraType: '一般',
+    damageClass: 'special',
+    ability: '心眼',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 特防 4',
+    item: '贝壳之铃',
+    moves: ['冥想', '血月', '大地之力', '月光'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_SOLO_KITAKAMI,
+    mechanismTags: ['reliable_recovery'],
+  },
+  {
+    id: 'cand-goodra-hisui',
+    spriteId: 10242,
+    nameZh: '洗翠黏美龙',
+    role: 'attacker',
+    teraType: '龙',
+    damageClass: 'special',
+    ability: '硬壳盔甲',
+    nature: '内敛（+特攻 -物攻）',
+    evs: 'HP 252 / 特攻 252 / 物防 4',
+    item: '贝壳之铃',
+    moves: ['酸液炸弹', '龙之波动', '生命水滴', '铁壁'],
+    versionAvailability: 'both',
+    obtainByVersion: OB_HOME_BOTH,
+    mechanismTags: ['pierce_debuff', 'reliable_recovery'],
+  },
 ];
 
 function normalizeNameForDedup(name: string): string {
-  return name
-    .replace(/^闪光|^最强|^一击流|^连击流|^三只|^伽勒尔|^洗翠|^赫月/, '')
+  const trimmed = name.trim();
+  if (trimmed === '水露露') return '玛力露丽';
+  const regionTag = /伽勒尔/.test(trimmed)
+    ? '伽勒尔'
+    : /洗翠/.test(trimmed)
+      ? '洗翠'
+      : /赫月/.test(trimmed)
+        ? '赫月'
+        : /阿罗拉/.test(trimmed)
+          ? '阿罗拉'
+          : '';
+  const base = trimmed
+    .replace(/^闪光|^最强|^一击流|^连击流|^三只|^伽勒尔|^洗翠|^赫月|^阿罗拉/, '')
     .replace(/[（(].*?[）)]/g, '')
     .trim();
+  return `${regionTag}${base}`;
 }
 
 /**
@@ -1093,7 +1493,8 @@ export function computeEffectiveOffenseStat(
     !cand.usesBodyPress &&
     (cleanAb === '大力士' || cleanAb === '瑜伽之力')
   ) {
-    mult = 1.6;
+    // Lv.100 31个体 252努力 +性格下：真实物攻翻倍等价种族值 = 2 * Base + 49.5（例如玛力露丽 50 种族值 -> 等效 149 种族值）
+    return Math.round(2 * rawStat + 49.5);
   } else if (cleanAb === '唱反调' && mvStr.includes('飞叶风暴')) {
     mult = 1.45;
   } else if (cleanAb === '电力转换' && cand.teraType === '电') {
@@ -1104,6 +1505,8 @@ export function computeEffectiveOffenseStat(
     cleanAb === '强行' ||
     cleanAb === '强子引擎' ||
     cleanAb === '绯红脉动' ||
+    cleanAb === '锋锐' ||
+    cleanAb === '技术高手' ||
     (cleanAb === '古代活性' &&
       (mvStr.includes('大晴天') || cand.item.includes('驱劲能量'))) ||
     (cleanAb === '夸克充能' &&
@@ -1112,7 +1515,8 @@ export function computeEffectiveOffenseStat(
     mult = 1.18;
   } else if (
     (cleanAb === '降雨' && cand.teraType === '水') ||
-    (cleanAb === '日照' && cand.teraType === '火')
+    (cleanAb === '日照' && cand.teraType === '火') ||
+    cleanAb === '妖精皮肤'
   ) {
     mult = 1.15;
   }
@@ -1559,13 +1963,15 @@ export function analyzeTeamGapsAndRecommend(
       a.candidate.spriteId - b.candidate.spriteId
   );
 
-  // 双重去重：1) 同赛道（太晶+物/特）最多占 1 位；2) 同一核心稀缺机制（队内 ≤1 只）最多占 1 位
+  // 三重去重：1) 同一图鉴物种（如双配置玛力露丽/巨钳螳螂）最多占 1 位；2) 同赛道（太晶+物/特）最多占 1 位；3) 同一核心稀缺机制（队内 ≤1 只）最多占 1 位
   const picked: DynamicReinforcementItem[] = [];
+  const usedSprites = new Set<number>();
   const usedTracks = new Set<string>();
   const usedScarceMechs = new Set<ObjectiveMechanismTag>();
 
   for (const item of scored) {
     if (picked.length >= maxRecommendations) break;
+    if (usedSprites.has(item.candidate.spriteId)) continue;
     if (usedTracks.has(item.trackKey)) continue;
 
     const itemScarceMechs = item.candidate.mechanismTags.filter((m) =>
@@ -1576,6 +1982,7 @@ export function analyzeTeamGapsAndRecommend(
     }
 
     picked.push(item);
+    usedSprites.add(item.candidate.spriteId);
     usedTracks.add(item.trackKey);
     for (const sm of itemScarceMechs) usedScarceMechs.add(sm);
   }
