@@ -136,6 +136,7 @@ describe('2. 现役 30 只国家队纯净名册与自定义扩展性测试', () 
     expect(special).toHaveLength(14);
 
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
+    expect(DEFAULT_ROSTER.every((p) => typeof p.spriteId === 'number')).toBe(true);
     expect(allNames).toContain('盖欧卡');
     expect(allNames).toContain('铝钢桥龙');
     expect(allNames).toContain('仙子伊布');
@@ -1053,11 +1054,11 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(rymeIds).not.toContain('ursaluna-bloodmoon');
     expect(rymeSquad.leads.map((m) => m.pokemon.id)).not.toContain('terapagos');
 
-    // 特别讲师寇沙（草系单打）：伽勒尔呆呆王(毒/超能)6/6全克制+不触发孢子+不弱王牌结实树才怪岩石招排第1，火系苍炎刃鬼紧随其后排第一轮转位
+    // 特别讲师寇沙（草系单打）：火/幽灵苍炎刃鬼(0.5×抗草+0×免疫斗笠菇格斗)首发破局，伽勒尔呆呆王紧随其后稳居第一轮转位
     const brassiusCoach = npcs.find((n) => n.id === 'sc-brassius')!;
     const brassiusSquad = recommendNpcSquad(DEFAULT_ROSTER, brassiusCoach);
-    expect(brassiusSquad.leads[0].pokemon.id).toBe('slowking-galar');
-    expect(brassiusSquad.backline[0].pokemon.types).toContain('火');
+    expect(brassiusSquad.leads[0].pokemon.id).toBe('ceruledge');
+    expect(brassiusSquad.backline[0].pokemon.id).toBe('slowking-galar');
 
     // 太乐巴戈斯严格降为兜底解法：不进入任何 NPC 的首发，也不占据单属性太晶坑绿榜
     for (const trainer of npcs) {
@@ -1117,6 +1118,45 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(cyranoSquad.pitfalls.some((p) => p.includes('气球') && p.includes('雷电斑马'))).toBe(true);
     expect(cyranoSquad.pitfalls.some((p) => p.includes('踩影') && p.includes('哥德小姐'))).toBe(true);
     expect(cyranoSquad.pitfalls.some((p) => p.includes('唱反调') && p.includes('君主蛇'))).toBe(true);
+    expect(cyranoSquad.pitfalls.some((p) => p.includes('顺风/控速'))).toBe(true);
+    // 高危机制置顶（前3条必含顺风/反降能力/踩影等高危提醒，不被气球/食草基础标签挤掉）
+    expect(
+      cyranoSquad.pitfalls.slice(0, 3).some((p) => p.includes('顺风/控速') || p.includes('反降能力'))
+    ).toBe(true);
+    // 席蓝双打前排对位与反向对策列表校验
+    expect(cyranoSquad.enemyCounters).toHaveLength(cyrano.team.length);
+    const cyranoLeadTargets = new Set(cyranoSquad.leads.flatMap((l) => l.targetNames));
+    expect(cyranoLeadTargets.has('雷电斑马') && cyranoLeadTargets.has('秃鹰娜')).toBe(true);
+
+    // 赤松双打不再把最强烈咬陆鲨踢出编队，也不会混入 0 压制挂件
+    const crispin = npcs.find((n) => n.id === 'bb-crispin')!;
+    const crispinSquad = recommendNpcSquad(DEFAULT_ROSTER, crispin);
+    const crispinAll = [...crispinSquad.leads, ...crispinSquad.backline];
+    expect(crispinAll.every((m) => m.targetNames.length > 0)).toBe(true);
+    expect(crispinAll.some((m) => m.pokemon.id === 'garchomp')).toBe(true);
+
+    // Tab 1 全局六维耐久 & 开太晶破格失效校准：
+    // 1. 太晶岩石君主蛇(唱反调)：先制+0.25×抗草的闪光巨钳螳螂稳居铁臂膀之上
+    const serpBoss = pokedex.find((p) => p.nameZh === '君主蛇')!;
+    const serpRaid = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '岩石',
+      bossEntry: serpBoss,
+      manualBaseTypes: [],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    expect(serpRaid.topRecommendations[0].pokemon.id).toBe('scizor-shiny');
+
+    // 2. 太晶草水晶灯火灵(引火)：厄诡椪(火灶)开太晶后破格失效会撞引火，严禁混入绿榜
+    const chandelureBoss = pokedex.find((p) => p.nameZh === '水晶灯火灵')!;
+    const chandRaid = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '草',
+      bossEntry: chandelureBoss,
+      manualBaseTypes: [],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    expect(chandRaid.greenList.map((r) => r.pokemon.id)).not.toContain('ogerpon-hearthflame');
 
     const geeta = npcs.find((n) => n.id === 'sc-geeta')!;
     const geetaSquad = recommendNpcSquad(DEFAULT_ROSTER, geeta);

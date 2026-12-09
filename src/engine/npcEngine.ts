@@ -18,6 +18,12 @@ import {
   isEvUnallocated,
 } from './levelCalc';
 import {
+  getAntiDropClashingMoves,
+  getNpcBaseStats,
+  getRosterBaseStats,
+  hasPriorityAttack,
+} from './rosterStats';
+import {
   expandRosterForEvaluation,
   isOgerponVariantId,
 } from '../data/ogerpon_masks';
@@ -53,8 +59,15 @@ function scoreVsNpcTarget(
   battleFormat: 'doubles' | 'singles',
   enemyHasIntimidate: boolean,
   enemyHasTrickRoom: boolean
-): { score: number; hitsSuperEffective: boolean; resistTarget: boolean } {
+): {
+  score: number;
+  hitsSuperEffective: boolean;
+  resistTarget: boolean;
+  antiDropWarning?: string;
+} {
   const traits = extractMemberTraits(attacker);
+  const myStats = getRosterBaseStats(attacker);
+  const targetStats = getNpcBaseStats(target);
   const targetEffectiveTypes: PokemonType[] =
     target.isTeraAce && target.teraType ? [target.teraType] : target.types;
 
@@ -117,6 +130,27 @@ function scoreVsNpcTarget(
     if (m > worstInc) worstInc = m;
   }
 
+  // 检查开太晶后抗性是否丢失（如 草/水 厄诡椪开太晶水面对草系由 1× 变 2× 弱草）
+  let postTeraWorstInc = worstInc;
+  if (attacker.teraType !== '星晶') {
+    let ptMax = 0;
+    for (const tType of target.types) {
+      const m = getTypeEffectiveness(tType, [attacker.teraType as PokemonType], {
+        defenderAbilities: [traits.cleanAbility],
+      });
+      if (m > ptMax) ptMax = m;
+    }
+    if (target.isTeraAce && target.teraType) {
+      const m = getTypeEffectiveness(
+        target.teraType,
+        [attacker.teraType as PokemonType],
+        { defenderAbilities: [traits.cleanAbility] }
+      );
+      if (m > ptMax) ptMax = m;
+    }
+    postTeraWorstInc = ptMax;
+  }
+
   let score = 0;
   if (bestPrimaryOff >= 4) score += 40;
   else if (bestPrimaryOff >= 2) score += 28;
@@ -127,9 +161,63 @@ function scoreVsNpcTarget(
 
   // 防御抗性/免疫加分与进攻压制挂钩：无克制招的纯免伤站场不能反超真正的 2× 克制输出手
   if (worstInc === 0) score += bestOff >= 2 ? 16 : 6;
+  else if (worstInc <= 0.25) score += bestOff >= 2 ? 14 : 5;
   else if (worstInc <= 0.5) score += bestOff >= 2 ? 10 : 4;
   else if (worstInc >= 4) score -= 28;
   else if (worstInc >= 2) score -= 14;
+
+  // 若主力原本平吃(1×)甚至抗住，但开本命太晶打王牌后反而露出 2× 弱点，扣减站场分
+  if (worstInc <= 1 && postTeraWorstInc >= 2 && bestPrimaryOff >= 2) {
+    score -= target.isTeraAce ? 14 : 9;
+  }
+
+  // 结合图鉴真实六维面板，校验特攻/物攻滚雪球风险（如 50速/68特防铁臂膀硬吃 唱反调君主蛇 飞叶风暴极易暴毙）
+  const isTargetContrary =
+    target.ability === '唱反调' ||
+    target.ability === '好胜' ||
+    target.ability === '不服输';
+  const targetIsSpecialThreat =
+    (target.ability === '唱反调' && target.types.includes('草')) ||
+    (targetStats ? targetStats.spa >= targetStats.atk + 15 : false);
+  const targetIsPhysicalThreat =
+    (target.ability === '唱反调' && target.types.includes('恶')) ||
+    (targetStats ? targetStats.atk >= targetStats.spa + 15 : false);
+
+  if (myStats && targetStats) {
+    const mySpe = computeRealBattleSpeed(attacker);
+    const estTargetSpe =
+      Math.floor(((2 * targetStats.spe + 25) * target.level) / 100) + 5;
+    const targetFaster = !hasPriorityAttack(attacker) && estTargetSpe > mySpe;
+
+    if (targetIsSpecialThreat && (targetStats.spa >= 95 || target.ability === '唱反调')) {
+      if (myStats.spd < 75 && worstInc >= 1 && (targetFaster || traits.hasBellyDrum)) {
+        score -= traits.hasBellyDrum ? 24 : 12;
+      }
+    }
+    if (targetIsPhysicalThreat && targetStats.atk >= 105) {
+      if (myStats.def < 70 && worstInc >= 1 && (targetFaster || traits.hasBellyDrum)) {
+        score -= traits.hasBellyDrum ? 20 : 12;
+      }
+    }
+  }
+
+  // 针对「唱反调 / 好胜 / 不服输」目标：惩罚降能力主力招式并输出防翻车警示
+  let antiDropWarning: string | undefined;
+  if (isTargetContrary) {
+    const { attackDrops, statusDrops } = getAntiDropClashingMoves(attacker);
+    if (attackDrops.length > 0) {
+      // 主打招式附带必降能力（如猛扑/魔法火焰/大声咆哮），会反向触发对手强化
+      score -= 22;
+      if (bestOff >= 2) {
+        antiDropWarning = `对「${target.nameZh}(${target.ability})」严禁点 ${attackDrops.join('/')}，避免帮其强化`;
+      }
+    } else if (statusDrops.length > 0) {
+      score -= 6;
+      if (bestOff >= 2) {
+        antiDropWarning = `对「${target.nameZh}(${target.ability})」勿点 ${statusDrops.join('/')}`;
+      }
+    }
+  }
 
   // 针对首发毒满地（晶光花）：优先特攻手一击秒杀，避免物理攻击触发满地毒菱
   if (target.ability === '毒满地') {
@@ -137,9 +225,13 @@ function scoreVsNpcTarget(
     else if (traits.role === 'physical_attacker') score -= 8;
   }
 
-  // 针对踩影（哥德小姐）：幽灵系完全不受踩影锁场限制
-  if (target.ability === '踩影' && attacker.types.includes('幽灵')) {
-    score += 12;
+  // 针对踩影（哥德小姐）：幽灵系完全不受踩影锁场限制；低特防/弱超能物理手被锁场易白给
+  if (target.ability === '踩影') {
+    if (attacker.types.includes('幽灵')) {
+      score += 12;
+    } else if (worstInc >= 2 && bestOff < 2) {
+      score -= 14;
+    }
   }
 
   // 针对破格对手（如双斧战龙/巨锻匠/龙头地鼠）：若我方原本靠特性免疫其本系，需扣回虚高免伤分
@@ -155,9 +247,7 @@ function scoreVsNpcTarget(
     }
   }
 
-  if (target.isTeraAce) {
-    score *= 1.35;
-  }
+  // 注意：王牌加权仅在外层 weight (×1.30 / ×1.25) 统计 1 次，避免 1.35×1.3 双重叠乘挤压多目标队员
 
   // 引入第九世代等级与努力值伤害/承伤公式修正
   const lvEval = evaluateNpcLevelDelta(attacker, target.level);
@@ -227,6 +317,7 @@ function scoreVsNpcTarget(
     score,
     hitsSuperEffective: bestOff >= 2,
     resistTarget: worstInc <= 0.5,
+    antiDropWarning,
   };
 }
 
@@ -242,6 +333,11 @@ export function recommendNpcSquad(
   const trickRoomSetters = trainer.team.filter(
     (p) =>
       p.hazardTags?.includes('戏法空间') || Boolean(p.note?.includes('戏法空间'))
+  );
+  const tailwindSpeedHolders = trainer.team.filter(
+    (p) =>
+      !trickRoomSetters.includes(p) &&
+      (p.hazardTags?.includes('空间/控速') || Boolean(p.note?.includes('顺风')))
   );
   const intimidators = trainer.team.filter(
     (p) => p.hazardTags?.includes('威吓') || p.ability === '威吓'
@@ -315,11 +411,18 @@ export function recommendNpcSquad(
   const myceliumHolders = trainer.team.filter((p) => p.ability === '菌丝之力');
 
   const hasTrickRoom = trickRoomSetters.length > 0;
+  const hasTailwind = tailwindSpeedHolders.length > 0;
   const hasIntimidate = intimidators.length > 0;
 
+  // 高危机制置顶优先展示，避免在双打长列表被基础属性提示挤掉
   if (hasTrickRoom) {
     pitfalls.push(
-      `戏法空间预警：敌方「${trickRoomSetters.map((p) => p.nameZh).join('、')}」会开戏法空间，开启后我方高速（一家鼠/密勒顿/振翼发）会变最后出手，请第 1 回合集火秒杀空间手或先手挑衅。`
+      `戏法空间预警：敌方「${trickRoomSetters.map((p) => p.nameZh).join('、')}」会开戏法空间，开启后高速单位最后出手，请第 1 回合集火秒杀或先手挑衅。`
+    );
+  }
+  if (hasTailwind) {
+    pitfalls.push(
+      `顺风/控速预警：敌方「${tailwindSpeedHolders.map((p) => p.nameZh).join('、')}」具顺风或降速控场，建议优先集火或派先制招（子弹拳/神速/水流喷射）抢先手。`
     );
   }
 
@@ -407,6 +510,7 @@ export function recommendNpcSquad(
     const hitTargets: string[] = [];
     const hitIndices: number[] = [];
     const perTargetScores: number[] = [];
+    const antiDropWarnings: string[] = [];
 
     trainer.team.forEach((enemy, idx) => {
       const weight =
@@ -436,6 +540,9 @@ export function recommendNpcSquad(
       if (res.hitsSuperEffective || (traits.isMultiHitContact && res.score >= 25)) {
         hitTargets.push(enemy.isTeraAce ? `${enemy.nameZh}(王牌)` : enemy.nameZh);
         hitIndices.push(idx);
+      }
+      if (res.antiDropWarning && !antiDropWarnings.includes(res.antiDropWarning)) {
+        antiDropWarnings.push(res.antiDropWarning);
       }
     });
 
@@ -499,21 +606,25 @@ export function recommendNpcSquad(
       totalScore += 6;
     }
 
+    const hasPriority = hasPriorityAttack(member) && priorityBlockers.length === 0;
     if (format === 'doubles') {
       if (!hasTrickRoom) {
-        if (realSpe >= fastBenchmark) totalScore += 24;
-        else if (realSpe >= midBenchmark) totalScore += 12;
+        if (realSpe >= fastBenchmark) totalScore += 20;
+        else if (hasPriority) totalScore += 18;
+        else if (realSpe >= midBenchmark) totalScore += 10;
       } else if (realSpe <= slowBenchmark) {
         totalScore += 10;
       }
 
-      if (member.hasSafeDoublesSpread) totalScore += 26;
-      if (traits.hasElectricTerrain) totalScore += 20;
+      if (member.hasSafeDoublesSpread) totalScore += 12;
+      if (traits.hasElectricTerrain) totalScore += 18;
       if (traits.cleanAbility === '无形拳') totalScore += 12;
     } else {
       if (member.item.includes('贝壳之铃')) totalScore += 8;
       if (realSpe >= fastBenchmark) {
         totalScore += 12;
+      } else if (hasPriority && !priorityBlockers.length) {
+        totalScore += 10;
       }
     }
 
@@ -524,6 +635,13 @@ export function recommendNpcSquad(
       !traits.isMultiHitContact
     ) {
       totalScore -= 55;
+    } else if (
+      trainer.team.length >= 5 &&
+      hitTargets.length === 1 &&
+      traits.role !== 'dedicated_support'
+    ) {
+      // 大阵容对战中仅克制 1 只的专精位略降权，防止同质挂件扎堆挤占全能打手
+      totalScore -= 14;
     } else if (
       hitTargets.length >= Math.max(2, Math.ceil(trainer.team.length * 0.75))
     ) {
@@ -543,6 +661,7 @@ export function recommendNpcSquad(
       hitTargets,
       hitIndices,
       perTargetScores,
+      antiDropWarnings,
     };
   });
 
@@ -569,25 +688,31 @@ export function recommendNpcSquad(
 
   while (selected6.length < 6 && remainingPool.length > 0) {
     let pickIdx = 0;
-    if (selected6.length > 0 && coveredEnemyIndices.size < trainer.team.length) {
+    if (selected6.length > 0) {
       let bestCombined = -Infinity;
       for (let i = 0; i < remainingPool.length; i++) {
         const cand = remainingPool[i];
         let coverageBonus = 0;
-        if (cand.pokemon.teraType !== '星晶') {
+        if (
+          coveredEnemyIndices.size < trainer.team.length &&
+          cand.pokemon.teraType !== '星晶'
+        ) {
           for (const enemyIdx of cand.hitIndices) {
             if (!coveredEnemyIndices.has(enemyIdx)) {
               const targetScore = cand.perTargetScores[enemyIdx] ?? 0;
               const isAce = Boolean(trainer.team[enemyIdx]?.isTeraAce);
               if (targetScore >= 5) {
-                coverageBonus += isAce ? 68 : 54;
+                coverageBonus += isAce ? 62 : 54;
               } else if (targetScore > -10) {
-                coverageBonus += isAce ? 34 : 26;
+                coverageBonus += isAce ? 32 : 26;
               }
             }
           }
         }
-        const combined = cand.totalScore + coverageBonus;
+        // 全队已覆盖后，后续补位按克制广度适度加权，避免单目标挂件扎堆
+        const breadthBonus =
+          trainer.team.length >= 5 ? Math.min(3, cand.hitIndices.length) * 6 : 0;
+        const combined = cand.totalScore + coverageBonus + breadthBonus;
         if (combined > bestCombined) {
           bestCombined = combined;
           pickIdx = i;
@@ -638,6 +763,7 @@ export function recommendNpcSquad(
   }
 
   if (format === 'doubles' && selected6.length >= 2) {
+    // 1. 双打地震安全搭档兜底（绝不覆盖地震手自身，且仅当池中飞行/飘浮队友具备克制收益时才调入）
     for (let i = 0; i < selected6.length; i++) {
       const spreadTypes = getFriendlySpreadTypes(selected6[i].pokemon);
       if (spreadTypes.includes('地面')) {
@@ -648,35 +774,82 @@ export function recommendNpcSquad(
           const immuneFromPool = uniqueCandidates.find(
             (c) =>
               !selected6.some((s) => s.pokemon.id === c.pokemon.id) &&
-              isAllyImmuneToSpread(c.pokemon, '地面')
+              isAllyImmuneToSpread(c.pokemon, '地面') &&
+              c.hitIndices.length > 0 &&
+              c.totalScore > -20
           );
           if (immuneFromPool) {
-            if (i <= 1) {
-              selected6[i === 0 ? 1 : 0] = immuneFromPool;
-            } else {
-              selected6[5] = immuneFromPool;
-            }
+            // 严禁覆盖 i 自身！优先替换末尾其他槽位
+            const replaceIdx =
+              i <= 1
+                ? i === 0
+                  ? 1
+                  : 0
+                : selected6.length - 1 === i
+                  ? selected6.length - 2
+                  : selected6.length - 1;
+            selected6[replaceIdx] = immuneFromPool;
           }
-        } else if (i === 0 && immuneIn6Idx > 1) {
-          const temp = selected6[1];
-          selected6[1] = selected6[immuneIn6Idx];
-          selected6[immuneIn6Idx] = temp;
         }
       }
     }
 
-    if (
-      extractMemberTraits(selected6[0].pokemon).hasElectricTerrain &&
-      !getFriendlySpreadTypes(selected6[0].pokemon).includes('地面')
-    ) {
-      const quarkIdx = selected6.findIndex(
-        (c, idx) => idx > 1 && c.pokemon.ability.includes('夸克充能')
-      );
-      if (quarkIdx > 1 && selected6[quarkIdx].totalScore >= selected6[1].totalScore - 18) {
-        const temp = selected6[1];
-        selected6[1] = selected6[quarkIdx];
-        selected6[quarkIdx] = temp;
+    // 2. 双打前排对位双首发优选：综合敌方前排(team[0]+team[1])克制/生存与双打协同，避免靠后排王牌刷分却在前排毫无压制
+    if (trainer.team.length >= 2) {
+      const scoreFrontMatch = (cand: (typeof selected6)[number]) =>
+        (cand.perTargetScores[0] ?? 0) + (cand.perTargetScores[1] ?? 0);
+
+      let bestPair: [number, number] = [0, 1];
+      let bestPairRank = -Infinity;
+
+      for (let a = 0; a < selected6.length; a++) {
+        for (let b = a + 1; b < selected6.length; b++) {
+          const ca = selected6[a];
+          const cb = selected6[b];
+          const frontCovered0 = ca.hitIndices.includes(0) || cb.hitIndices.includes(0);
+          const frontCovered1 = ca.hitIndices.includes(1) || cb.hitIndices.includes(1);
+          const spreadA = getFriendlySpreadTypes(ca.pokemon);
+          const spreadB = getFriendlySpreadTypes(cb.pokemon);
+
+          let synergy = 0;
+          if (spreadA.includes('地面')) {
+            synergy += isAllyImmuneToSpread(cb.pokemon, '地面') ? 16 : -28;
+          }
+          if (spreadB.includes('地面')) {
+            synergy += isAllyImmuneToSpread(ca.pokemon, '地面') ? 16 : -28;
+          }
+          if (
+            (extractMemberTraits(ca.pokemon).hasElectricTerrain &&
+              cb.pokemon.ability.includes('夸克充能')) ||
+            (extractMemberTraits(cb.pokemon).hasElectricTerrain &&
+              ca.pokemon.ability.includes('夸克充能'))
+          ) {
+            synergy += 16;
+          }
+
+          const rank =
+            (scoreFrontMatch(ca) + scoreFrontMatch(cb)) * 1.45 +
+            (ca.totalScore + cb.totalScore) * 0.45 +
+            (frontCovered0 ? 28 : 0) +
+            (frontCovered1 ? 28 : 0) +
+            synergy;
+
+          if (rank > bestPairRank) {
+            bestPairRank = rank;
+            bestPair = [a, b];
+          }
+        }
       }
+
+      const [idxA, idxB] = bestPair;
+      const pairItems = [selected6[idxA], selected6[idxB]].sort(
+        (x, y) =>
+          scoreFrontMatch(y) +
+          y.totalScore * 0.3 -
+          (scoreFrontMatch(x) + x.totalScore * 0.3)
+      );
+      const restItems = selected6.filter((_, i) => i !== idxA && i !== idxB);
+      selected6.splice(0, selected6.length, ...pairItems, ...restItems);
     }
 
     const lead0 = selected6[0]?.pokemon;
@@ -762,7 +935,14 @@ export function recommendNpcSquad(
         if (partner && !isAllyImmuneToSpread(partner, st)) {
           warnings.push(`搭档${partner.nameZh}不免${st}，勿盲点${mvName}`);
         } else if (st === '地面') {
-          warnings.push('地震仅限与闪光钢铠鸦等飞行/飘浮队友同场时使用');
+          const eqImmune = selected6
+            .filter((c) => c.pokemon.id !== p.id && isAllyImmuneToSpread(c.pokemon, '地面'))
+            .map((c) => c.pokemon.nameZh);
+          warnings.push(
+            eqImmune.length > 0
+              ? `地震仅限与「${eqImmune.join('/')}」同场时使用`
+              : '双打地震会误伤队友，请改点单体招'
+          );
         }
       }
     }
@@ -785,6 +965,10 @@ export function recommendNpcSquad(
       warnings.push(
         `首回合集火敌方空间手「${trickRoomSetters.map((s) => s.nameZh).join('/')}」`
       );
+    }
+
+    for (const adw of cand.antiDropWarnings) {
+      warnings.push(adw);
     }
 
     const maxEnemyLv = Math.max(...trainer.team.map((e) => e.level));
@@ -830,10 +1014,28 @@ export function recommendNpcSquad(
             : '。'
         }`;
 
+  const enemyCounters: string[][] = trainer.team.map((_, idx) =>
+    selected6
+      .filter((c) => c.hitIndices.includes(idx))
+      .map((c) => c.pokemon.nameZh)
+  );
+
+  // 按危险度对避坑提示分级排序：高危战场机制优先在前，基础属性/免伤提醒排后
+  const pitfallPriority = (msg: string): number => {
+    if (msg.startsWith('戏法空间') || msg.startsWith('顺风/控速')) return 1;
+    if (msg.startsWith('反降能力') || msg.startsWith('踩影锁场')) return 2;
+    if (msg.startsWith('双打地震') || msg.startsWith('双打误伤') || msg.startsWith('威吓预警')) return 3;
+    if (msg.startsWith('持久力') || msg.startsWith('接触反伤') || msg.startsWith('毒满地') || msg.startsWith('菌丝之力')) return 4;
+    if (msg.startsWith('禁先制招') || msg.startsWith('无弱点对策')) return 5;
+    return 9;
+  };
+  pitfalls.sort((a, b) => pitfallPriority(a) - pitfallPriority(b));
+
   return {
     leads,
     backline,
     pitfalls,
     tacticalSummary,
+    enemyCounters,
   };
 }

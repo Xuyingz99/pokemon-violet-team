@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
+  Check,
   ChevronDown,
   ChevronUp,
   Crosshair,
   Search,
+  Share2,
   Users,
   X,
 } from 'lucide-react';
@@ -23,6 +25,7 @@ import { PokemonAvatar } from './PokemonAvatar';
 interface NpcTabProps {
   roster: RosterPokemon[];
   npcs: NpcTrainer[];
+  initialNpcId?: string | null;
 }
 
 type CategoryTabId = 'all' | 'blueberry' | NpcCategory;
@@ -45,15 +48,32 @@ function getSubGroup(t: NpcTrainer): string | undefined {
   return undefined;
 }
 
-export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
-  const [category, setCategory] = useState<CategoryTabId>('special_coach');
+export const NpcTab: React.FC<NpcTabProps> = ({
+  roster,
+  npcs,
+  initialNpcId,
+}) => {
+  const initialTrainer = initialNpcId
+    ? npcs.find((n) => n.id === initialNpcId)
+    : undefined;
+  const initialCategory: CategoryTabId = initialTrainer
+    ? initialTrainer.category === 'bb_core' || initialTrainer.category === 'bb_elite4'
+      ? 'blueberry'
+      : initialTrainer.category
+    : 'special_coach';
+
+  const [category, setCategory] = useState<CategoryTabId>(initialCategory);
   const [subGroupFilter, setSubGroupFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState<string>('sc-katy');
+  const [selectedId, setSelectedId] = useState<string>(
+    initialTrainer?.id ?? 'sc-katy'
+  );
   const [formatOverride, setFormatOverride] = useState<'doubles' | 'singles' | null>(
     null
   );
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
+  const [showAllPitfalls, setShowAllPitfalls] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const categoryAll = useMemo(
     () => filterNpcs(npcs, category, ''),
@@ -407,6 +427,28 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                 >
                   {effectiveFormat === 'doubles' ? '双打规则' : '单打规则'}
                 </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const url = `${window.location.origin}${window.location.pathname}?tab=npc&npc=${encodeURIComponent(activeTrainer.id)}`;
+                    try {
+                      await navigator.clipboard.writeText(url);
+                      setLinkCopied(true);
+                      setTimeout(() => setLinkCopied(false), 1800);
+                    } catch {
+                      // Ignore clipboard fallback
+                    }
+                  }}
+                  title="复制该训练家对策直达链接"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:text-[var(--academy-text)]"
+                >
+                  {linkCopied ? (
+                    <Check className="w-3 h-3 text-emerald-600" />
+                  ) : (
+                    <Share2 className="w-3 h-3" />
+                  )}
+                  <span>{linkCopied ? '已复制' : '分享'}</span>
+                </button>
               </div>
             </div>
             <p className="relative z-10 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1.5 border-t border-[#f0dfd1]/80 dark:border-slate-800">
@@ -414,19 +456,34 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             </p>
           </section>
 
-          {/* 全局对战注意事项清单 */}
+          {/* 全局对战注意事项清单（默认展示高危前 3 条，其余一键展开） */}
           {squad.pitfalls.length > 0 && (
             <section className="rounded-xl border border-amber-200/85 dark:border-amber-800/55 bg-amber-50/60 dark:bg-amber-950/25 p-3 space-y-1.5">
-              <h3 className="text-xs font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                <span>敌方关键机制与避坑提示</span>
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                  <span>敌方关键机制与避坑提示</span>
+                </h3>
+                {squad.pitfalls.length > 3 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllPitfalls((v) => !v)}
+                    className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 underline underline-offset-2 shrink-0"
+                  >
+                    {showAllPitfalls
+                      ? '收起'
+                      : `展开全部(${squad.pitfalls.length})`}
+                  </button>
+                )}
+              </div>
               <ul className="space-y-1 text-xs text-amber-900/90 dark:text-amber-200/90">
-                {squad.pitfalls.map((p, idx) => (
-                  <li key={idx} className="leading-relaxed">
-                    • {p}
-                  </li>
-                ))}
+                {(showAllPitfalls ? squad.pitfalls : squad.pitfalls.slice(0, 3)).map(
+                  (p, idx) => (
+                    <li key={idx} className="leading-relaxed">
+                      • {p}
+                    </li>
+                  )
+                )}
               </ul>
             </section>
           )}
@@ -517,6 +574,13 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
                         ))}
                       </div>
                     )}
+
+                    {squad.enemyCounters?.[idx] &&
+                      squad.enemyCounters[idx].length > 0 && (
+                        <div className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                          对策：{squad.enemyCounters[idx].join(' / ')}
+                        </div>
+                      )}
 
                     {enemy.note && (
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">

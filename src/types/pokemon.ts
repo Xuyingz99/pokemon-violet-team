@@ -279,4 +279,6 @@ export interface NpcSquadRecommendation {
   backline: NpcSquadMemberRec[];
   pitfalls: string[];
   tacticalSummary: string;
+  /** 按 trainer.team 下标一一对应的我方压制队员名列表 */
+  enemyCounters?: string[][];
 }

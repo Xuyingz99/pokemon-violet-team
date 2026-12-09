@@ -1,14 +1,17 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   Check,
+  ChevronDown,
   Copy,
   Download,
   Edit3,
   Plus,
   RotateCcw,
+  Search,
   SlidersHorizontal,
   Sparkles,
   Trash2,
+  Undo2,
   Upload,
   X,
 } from 'lucide-react';
@@ -22,7 +25,7 @@ import {
   TeraType,
 } from '../types/pokemon';
 import { ALL_POKEMON_TYPES } from '../engine/typeChart';
-import { searchPokedex } from '../engine/search';
+import { searchPokedex, scoreSmartMatch } from '../engine/search';
 import {
   autoInferRosterBuild,
   searchMoves,
@@ -40,6 +43,7 @@ import { BUILTIN_ROSTER_SPRITE_ID, PokemonAvatar } from './PokemonAvatar';
 interface RosterTabProps {
   roster: RosterPokemon[];
   pokedex: PokedexEntry[];
+  canUndoRosterReplace?: boolean;
   onToggleEnabled: (id: string) => void;
   onChangeOgerponMask: (mode: OgerponMaskMode) => void;
   onUpdatePokemon: (updated: RosterPokemon) => void;
@@ -49,6 +53,7 @@ interface RosterTabProps {
   onClearDisabled: () => void;
   onClearAll: () => void;
   onReset: () => void;
+  onUndoRosterReplace?: () => void;
   onImportJson: (jsonStr: string) => { ok: boolean; message: string };
   onExportJson: () => string;
 }
@@ -143,6 +148,7 @@ const OGERPON_MASK_BUTTONS: { mode: OgerponMaskMode; label: string; dot: string 
 export const RosterTab: React.FC<RosterTabProps> = ({
   roster,
   pokedex,
+  canUndoRosterReplace = false,
   onToggleEnabled,
   onChangeOgerponMask,
   onUpdatePokemon,
@@ -152,13 +158,17 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   onClearDisabled,
   onClearAll,
   onReset,
+  onUndoRosterReplace,
   onImportJson,
   onExportJson,
 }) => {
   const [filter, setFilter] = useState<'all' | 'physical' | 'special' | 'support'>('all');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [rosterSearch, setRosterSearch] = useState('');
   const [editingPoke, setEditingPoke] = useState<RosterPokemon | null>(null);
   const [customNoteInput, setCustomNoteInput] = useState('');
   const [isAddingNew, setIsAddingNew] = useState(false);
+  const [showPlanModal, setShowPlanModal] = useState(false);
   const [showBackupModal, setShowBackupModal] = useState(false);
   const [showCleanupModal, setShowCleanupModal] = useState(false);
   const [backupText, setBackupText] = useState('');
@@ -203,14 +213,31 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   }, [editingPoke, customNoteInput, matchedDexEntry]);
 
   const filteredList = useMemo(() => {
+    const q = rosterSearch.trim();
     return roster.filter((p) => {
-      if (filter === 'support') return p.role === 'dedicated_support';
-      if (filter === 'physical')
-        return p.role === 'physical_attacker' || p.role === 'body_press_tank';
-      if (filter === 'special') return p.role === 'special_attacker';
-      return true;
+      if (filter === 'support' && p.role !== 'dedicated_support') return false;
+      if (
+        filter === 'physical' &&
+        p.role !== 'physical_attacker' &&
+        p.role !== 'body_press_tank'
+      ) {
+        return false;
+      }
+      if (filter === 'special' && p.role !== 'special_attacker') return false;
+      if (!q) return true;
+      return (
+        scoreSmartMatch(
+          [
+            { text: p.nameZh, weight: 100, pinyin: p.pinyinInitials },
+            { text: p.teraType, weight: 80 },
+            { text: p.ability, weight: 70 },
+            { text: p.moves.join(' '), weight: 60 },
+          ],
+          q
+        ) > 0
+      );
     });
-  }, [roster, filter]);
+  }, [roster, filter, rosterSearch]);
 
   const dexMatches = useMemo(
     () => searchPokedex(pokedex, dexLookupQuery, 6),
@@ -389,15 +416,10 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       {/* 顶部操作栏 */}
       <section className="rotom-card p-3.5 space-y-2.5">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span className="rotom-bar" />
-              <span>我的队伍（启用 {enabledCount} / 共 {roster.length} 只）</span>
-            </h2>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              支持普通与闪光双立绘切换，自动识别角色与道具加成
-            </p>
-          </div>
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span className="rotom-bar" />
+            <span>我的队伍（启用 {enabledCount} / 共 {roster.length} 只）</span>
+          </h2>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -409,49 +431,100 @@ export const RosterTab: React.FC<RosterTabProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => {
-                setBackupText(onExportJson());
-                setShowBackupModal(true);
-              }}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#f3efe9] dark:bg-slate-800 text-slate-700 dark:text-slate-200"
-            >
-              <Download className="w-3.5 h-3.5" />
-              备份
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowCleanupModal(true)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#f3efe9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400"
-              title="数据清理与重置"
+              onClick={() => setShowPlanModal(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#f3efe9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#e9e3d8] dark:hover:bg-slate-700/80 transition"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              清理
+              <span>队伍方案</span>
+              <ChevronDown className="w-3 h-3 opacity-70" />
             </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {[
-            { id: 'all', label: `全部(${roster.length})` },
-            { id: 'physical', label: `物理 / 扑击(${physicalCount})` },
-            { id: 'special', label: `特攻(${specialCount})` },
-            { id: 'support', label: supportCount > 0 ? `辅助(${supportCount})` : '辅助' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id as typeof filter)}
-              className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition ${
-                filter === tab.id
-                  ? 'bg-[var(--academy-primary)] text-white'
-                  : 'bg-[#f3efe9] dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'all', label: `全部(${roster.length})` },
+              { id: 'physical', label: `物理/扑击(${physicalCount})` },
+              { id: 'special', label: `特攻(${specialCount})` },
+              { id: 'support', label: supportCount > 0 ? `辅助(${supportCount})` : '辅助' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id as typeof filter)}
+                className={`px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                  filter === tab.id
+                    ? 'bg-[var(--academy-primary)] text-white'
+                    : 'bg-[#f3efe9] dark:bg-[#12151c] text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (searchOpen) {
+                setRosterSearch('');
+              }
+              setSearchOpen(!searchOpen);
+            }}
+            aria-label="队内查找"
+            className={`p-1.5 rounded-full shrink-0 transition ${
+              searchOpen || rosterSearch
+                ? 'bg-[var(--academy-soft-bg)] text-[var(--academy-text)]'
+                : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
+            }`}
+            title="快速搜索队员"
+          >
+            <Search className="w-3.5 h-3.5" />
+          </button>
         </div>
+
+        {searchOpen && (
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={rosterSearch}
+              onChange={(e) => setRosterSearch(e.target.value)}
+              placeholder="搜队内成员、太晶属性或招式（如 赛富豪 / jzs / 酸液炸弹）..."
+              autoFocus
+              className="w-full pl-8 pr-8 py-1.5 rounded-xl text-xs bg-[#f3f0ea] dark:bg-[#111422] border border-transparent focus:border-[var(--academy-primary)]/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
+            />
+            {rosterSearch && (
+              <button
+                type="button"
+                onClick={() => setRosterSearch('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        )}
       </section>
+
+      {canUndoRosterReplace && onUndoRosterReplace && (
+        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-xs">
+          <span className="text-[var(--academy-text)] font-medium">
+            已切换当前队伍列表
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              onUndoRosterReplace();
+              showToast('已撤回上一版队伍');
+            }}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold bg-white/90 dark:bg-slate-800 text-[var(--academy-text)] border border-[var(--academy-soft-border)]"
+          >
+            <Undo2 className="w-3 h-3" />
+            撤回上一步
+          </button>
+        </div>
+      )}
 
       {roster.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#191d26]/60 p-8 text-center space-y-3">
@@ -521,6 +594,11 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                       <span className="px-1.5 py-[1px] rounded text-[10px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300">
                         Lv.{displayPoke.level ?? 100}
                       </span>
+                      {!rawPoke.enabled && (
+                        <span className="px-1.5 py-[1px] rounded text-[10px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                          待培养
+                        </span>
+                      )}
                       {isOgerpon && maskMode === 'auto' ? (
                         <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60">
                           四面具智能切换
@@ -664,6 +742,108 @@ export const RosterTab: React.FC<RosterTabProps> = ({
           );
         })}
       </section>
+
+      {/* 队伍方案小窗（收纳载入作者队 / 空白自建 / 导入导出备份 / 清理） */}
+      {showPlanModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="w-full max-w-md rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#191d26] p-4 space-y-2.5 shadow-xl border border-slate-200/80 dark:border-slate-800">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+              <h3 className="font-bold text-sm">队伍方案</h3>
+              <button
+                type="button"
+                onClick={() => setShowPlanModal(false)}
+                className="p-1 text-slate-400"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  onReset();
+                  setShowPlanModal(false);
+                  showToast('已载入作者 30 人国家队');
+                }}
+                className="w-full p-3 rounded-xl border border-[var(--academy-soft-border)] bg-[var(--academy-soft-bg)] text-left flex items-center justify-between hover:opacity-95"
+              >
+                <div>
+                  <div className="font-semibold text-[var(--academy-text)]">
+                    ⭐ 载入作者国家队（30 只）
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    一键带入完整满配国家队（支持撤回上一步）
+                  </div>
+                </div>
+                <RotateCcw className="w-4 h-4 text-[var(--academy-primary)] shrink-0" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (roster.length === 0 || window.confirm('清空当前列表，从零自建您的专属队伍？')) {
+                    onClearAll();
+                    setShowPlanModal(false);
+                    showToast('已清空列表，可点「新增」或去 Tab 4 点「＋入队」');
+                  }
+                }}
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60"
+              >
+                <div>
+                  <div className="font-semibold text-slate-800 dark:text-slate-100">
+                    🌱 空白开始，自己录入
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    清空当前列表并独立隔离，后续版本更新不会覆盖
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPlanModal(false);
+                  setBackupText(onExportJson());
+                  setShowBackupModal(true);
+                }}
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60"
+              >
+                <div>
+                  <div className="font-semibold text-slate-800 dark:text-slate-100">
+                    💾 导入 / 导出备份（JSON）
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    复制、下载或导入他人的队伍配置文件
+                  </div>
+                </div>
+                <Download className="w-4 h-4 text-slate-400 shrink-0" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPlanModal(false);
+                  setShowCleanupModal(true);
+                }}
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60"
+              >
+                <div>
+                  <div className="font-semibold text-slate-800 dark:text-slate-100">
+                    🧹 清理队员（移除自建 / 停用队员）
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    快速清理待培养停用或临时添加的队员
+                  </div>
+                </div>
+                <span className="font-mono text-[11px] text-slate-400">
+                  {disabledCount > 0 ? `${disabledCount} 停用` : `${customCount} 自建`}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 数据清理与重置弹窗 */}
       {showCleanupModal && (

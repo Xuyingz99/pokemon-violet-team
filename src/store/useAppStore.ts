@@ -7,7 +7,8 @@ const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const ACADEMY_STORAGE_KEY = 'pokemon_sv_academy_v3';
 const DARK_MODE_STORAGE_KEY = 'pokemon_sv_dark_mode_v3';
 const ADVISOR_DISMISSED_KEY = 'pokemon_sv_advisor_dismissed_v1';
-const ROSTER_SCHEMA_VERSION = 8;
+const ROSTER_SCHEMA_VERSION = 9;
+export type RosterSource = 'author' | 'custom';
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
   { version: 3, ids: ['archaludon', 'kyogre'] },
   { version: 4, ids: ['sylveon'] },
@@ -43,7 +44,10 @@ function normalizeRosterItem(
   };
 }
 
-function loadInitialRoster(): RosterPokemon[] {
+function loadInitialState(): {
+  roster: RosterPokemon[];
+  rosterSource: RosterSource;
+} {
   try {
     // 1. 优先读取 V2 精确持久化结构（支持用户删除任意默认成员或清空列表）
     const rawV2 = localStorage.getItem(ROSTER_STORAGE_KEY_V2);
@@ -57,10 +61,20 @@ function loadInitialRoster(): RosterPokemon[] {
             normalizeRosterItem(item, defMap.get(item.id))
           );
 
-        // 按版本号增量迁移：为未清空列表的老用户自动补入新版本新增的预设主力
+        const inferredSource: RosterSource =
+          parsed.rosterSource === 'custom' || parsed.rosterSource === 'author'
+            ? parsed.rosterSource
+            : normalized.length === 0
+              ? 'custom'
+              : 'author';
+
+        // 仅当队伍来源为「作者国家队」且未清空时，才按版本号增量补入新增作者主力（不打扰自建队伍玩家）
         const savedVersion = parsed.version ?? 2;
-        if (savedVersion < ROSTER_SCHEMA_VERSION && normalized.length > 0) {
-          // v6/v7 特殊迁移：若老用户尚未拥有闪光巨钳螳螂，且原巨钳螳螂仍为旧版钢太晶，则平滑升级为虫太晶巨钳螳螂（钢太晶由闪光巨钳螳螂接管）
+        if (
+          inferredSource === 'author' &&
+          savedVersion < ROSTER_SCHEMA_VERSION &&
+          normalized.length > 0
+        ) {
           if (savedVersion < 7) {
             const defBugScizor = defMap.get('scizor');
             const hasShinyScizor = normalized.some((p: RosterPokemon) => p.id === 'scizor-shiny');
@@ -100,7 +114,7 @@ function loadInitialRoster(): RosterPokemon[] {
           normalized.sort((a: RosterPokemon, b: RosterPokemon) => (a.order ?? 99) - (b.order ?? 99));
         }
 
-        return normalized;
+        return { roster: normalized, rosterSource: inferredSource };
       }
     }
 
@@ -116,17 +130,25 @@ function loadInitialRoster(): RosterPokemon[] {
             normalizeRosterItem(item, defMap.get(item.id))
           );
         localStorage.removeItem(LEGACY_ROSTER_KEY_V1);
-        return migrated;
+        return { roster: migrated, rosterSource: 'author' };
       }
     }
   } catch {
     // Ignore storage read errors
   }
-  return DEFAULT_ROSTER;
+  return { roster: DEFAULT_ROSTER, rosterSource: 'author' };
 }
 
 export function useAppStore() {
-  const [roster, setRoster] = useState<RosterPokemon[]>(loadInitialRoster);
+  const [initialState] = useState(loadInitialState);
+  const [roster, setRoster] = useState<RosterPokemon[]>(initialState.roster);
+  const [rosterSource, setRosterSource] = useState<RosterSource>(
+    initialState.rosterSource
+  );
+  const [undoSnapshot, setUndoSnapshot] = useState<{
+    roster: RosterPokemon[];
+    rosterSource: RosterSource;
+  } | null>(null);
 
   // 默认选中「葡萄学院（《宝可梦 紫》）」，与深浅色模式彻底解耦、独立持久化
   const [gameVersion, setGameVersion] = useState<GameVersion>(() => {
@@ -187,12 +209,16 @@ export function useAppStore() {
     try {
       localStorage.setItem(
         ROSTER_STORAGE_KEY_V2,
-        JSON.stringify({ version: ROSTER_SCHEMA_VERSION, roster })
+        JSON.stringify({
+          version: ROSTER_SCHEMA_VERSION,
+          rosterSource,
+          roster,
+        })
       );
     } catch {
       // Ignore quota errors
     }
-  }, [roster]);
+  }, [roster, rosterSource]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -242,7 +268,10 @@ export function useAppStore() {
   }, []);
 
   const addCustomPokemon = useCallback((newPoke: RosterPokemon) => {
-    setRoster((prev) => [...prev, newPoke]);
+    setRoster((prev) => {
+      if (prev.length === 0) setRosterSource('custom');
+      return [...prev, newPoke];
+    });
   }, []);
 
   /** 支持删除任意队员（含内置队员与自建队员） */
@@ -260,21 +289,33 @@ export function useAppStore() {
     setRoster((prev) => prev.filter((p) => p.enabled));
   }, []);
 
-  /** 清空全部队伍列表（方便玩家从零自建精简队伍） */
+  /** 清空全部队伍列表（保存上一步快照以便撤销，并切为 custom 隔离后续更新） */
   const clearAllRoster = useCallback(() => {
+    setUndoSnapshot({ roster, rosterSource });
     setRoster([]);
-  }, []);
+    setRosterSource('custom');
+  }, [roster, rosterSource]);
 
-  /** 清除本机所有修改缓存，恢复出厂 30 只初始队伍 */
+  /** 清除本机所有修改缓存，一键带入/还原作者 30 只国家队 */
   const resetRoster = useCallback(() => {
+    setUndoSnapshot({ roster, rosterSource });
     setRoster(DEFAULT_ROSTER);
+    setRosterSource('author');
     try {
       localStorage.removeItem(ROSTER_STORAGE_KEY_V2);
       localStorage.removeItem(LEGACY_ROSTER_KEY_V1);
     } catch {
       // Ignore
     }
-  }, []);
+  }, [roster, rosterSource]);
+
+  /** 撤销上一次「载入/清空/导入」整队替换 */
+  const undoRosterReplace = useCallback(() => {
+    if (!undoSnapshot) return;
+    setRoster(undoSnapshot.roster);
+    setRosterSource(undoSnapshot.rosterSource);
+    setUndoSnapshot(null);
+  }, [undoSnapshot]);
 
   const importRosterJson = useCallback(
     (jsonStr: string): { ok: boolean; message: string } => {
@@ -303,7 +344,11 @@ export function useAppStore() {
           .map((item: RosterPokemon) =>
             normalizeRosterItem(item, defMap.get(item.id))
           );
+        const importedSource: RosterSource =
+          parsed?.rosterSource === 'author' ? 'author' : 'custom';
+        setUndoSnapshot({ roster, rosterSource });
         setRoster(normalized);
+        setRosterSource(importedSource);
         return { ok: true, message: `已恢复 ${normalized.length} 只队伍数据` };
       } catch (e) {
         return {
@@ -312,7 +357,7 @@ export function useAppStore() {
         };
       }
     },
-    []
+    [roster, rosterSource]
   );
 
   const exportRosterJson = useCallback((): string => {
@@ -320,16 +365,19 @@ export function useAppStore() {
       {
         app: '宝可梦 紫 · 我的队伍备份',
         version: 2,
+        rosterSource,
         exportedAt: new Date().toISOString(),
         roster,
       },
       null,
       2
     );
-  }, [roster]);
+  }, [roster, rosterSource]);
 
   return {
     roster,
+    rosterSource,
+    canUndoRosterReplace: undoSnapshot !== null,
     darkMode,
     gameVersion,
     setDarkMode,
@@ -346,6 +394,7 @@ export function useAppStore() {
     clearDisabledOnly,
     clearAllRoster,
     resetRoster,
+    undoRosterReplace,
     importRosterJson,
     exportRosterJson,
   };

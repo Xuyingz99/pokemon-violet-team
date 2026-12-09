@@ -20,6 +20,7 @@ import {
   evaluateRaidLevelAndEv,
   isEvUnallocated,
 } from './levelCalc';
+import { getRosterBaseStats } from './rosterStats';
 
 const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '黄金之躯',
@@ -560,9 +561,12 @@ export function evaluateRaidMatchup(
     }
 
     const hasMoldBreaker = traits.cleanAbility === '破格';
+    // 厄诡椪(火灶)开火太晶后会变为「面影辉映」，失去破格无视引火/厚脂肪的效果
+    const effectiveMoldBreakerPostTera =
+      hasMoldBreaker && !isOgerponVariantId(pokemon.id);
 
     if (
-      !hasMoldBreaker &&
+      !effectiveMoldBreakerPostTera &&
       pokemon.teraType !== '星晶' &&
       guaranteedImmuneTypes.has(pokemon.teraType as PokemonType) &&
       traits.role !== 'dedicated_support'
@@ -589,7 +593,7 @@ export function evaluateRaidMatchup(
         ? (pokemon.teraType as PokemonType)
         : bestNonStellarType;
     if (
-      !hasMoldBreaker &&
+      !effectiveMoldBreakerPostTera &&
       mainCheckType &&
       !guaranteedImmuneTypes.has(mainCheckType) &&
       possibleImmuneAbilityByType.has(mainCheckType) &&
@@ -598,12 +602,14 @@ export function evaluateRaidMatchup(
       hasPossibleImmunityTrap = true;
       const immAbs = possibleImmuneAbilityByType.get(mainCheckType) ?? [];
       trapAlerts.push(
-        `假克制风险：${bossEntry?.nameZh}可能携带「${immAbs.join('/')}」特性，${mainCheckType}系招式存在 0× 无效并给 Boss 回血/强化风险。`
+        hasMoldBreaker && isOgerponVariantId(pokemon.id)
+          ? `太晶后破格失效：厄诡椪开太晶会变为面影辉映，若${bossEntry?.nameZh}为「${immAbs.join('/')}」，${mainCheckType}系招式将变为 0× 无效。`
+          : `假克制风险：${bossEntry?.nameZh}可能携带「${immAbs.join('/')}」特性，${mainCheckType}系招式存在 0× 无效并给 Boss 回血/强化风险。`
       );
     }
 
     let halfDamagePenalty = 0;
-    if (!hasMoldBreaker && bossHalfDmgMatches.length > 0 && mainCheckType) {
+    if (!effectiveMoldBreakerPostTera && bossHalfDmgMatches.length > 0 && mainCheckType) {
       if (
         (mainCheckType === '火' || mainCheckType === '冰') &&
         bossAbilities.includes('厚脂肪')
@@ -1079,6 +1085,14 @@ export function evaluateRaidMatchup(
       }
     }
 
+    const myStats = getRosterBaseStats(pokemon);
+    // 唱反调 Boss（如君主蛇飞叶风暴）越打特攻越高，等同高特攻压制
+    const bossContrarySpecialThreat =
+      bossHasContrary &&
+      bossEntry &&
+      (bossEntry.types.includes('草') || bossEntry.baseStats.spa >= bossEntry.baseStats.atk);
+    const effectiveHighSpa = hasHighSpa || Boolean(bossContrarySpecialThreat);
+
     if (hasHighAtk) {
       if (traits.role === 'body_press_tank' || pokemon.moves.some((m) => m.includes('铁壁'))) {
         score += 16;
@@ -1086,13 +1100,16 @@ export function evaluateRaidMatchup(
       } else if (pokemon.moves.some((m) => m.includes('下雪')) && pokemon.types.includes('冰')) {
         score += 12;
         reasons.push('下雪冰系物防×1.5');
-      } else if (pokemon.nameZh === '振翼发') {
+      } else if (myStats && myStats.def <= 65 && postTeraMaxIncoming >= 1) {
         score -= 22;
-        cautionNotes.push('物防仅55，面对高物攻Boss易被重创，慎上');
+        cautionNotes.push(`物防仅${myStats.def}，面对高物攻Boss易被重创，慎上`);
+      } else if (myStats && myStats.def <= 75 && traits.hasBellyDrum && postTeraMaxIncoming >= 1) {
+        score -= 14;
+        cautionNotes.push(`物防仅${myStats.def}且未抗住本系，慎点腹鼓自扣半血`);
       }
     }
 
-    if (hasHighSpa) {
+    if (effectiveHighSpa) {
       if (
         traits.role === 'special_attacker' &&
         pokemon.moves.some((m) => m.includes('冥想') || m.includes('生命水滴'))
@@ -1108,6 +1125,17 @@ export function evaluateRaidMatchup(
             ? '魔法火焰穿盾降敌特攻'
             : '穿盾降敌特攻压制'
         );
+      }
+      if (myStats && myStats.spd <= 70 && postTeraMaxIncoming >= 1) {
+        // 如铁臂膀(SpD 68)、铝钢桥龙(SpD 65)在开太晶后仍未抗住高特攻/唱反调Boss时大幅扣分
+        score -= traits.hasBellyDrum ? 24 : 14;
+        cautionNotes.push(
+          traits.hasBellyDrum
+            ? `特防仅${myStats.spd}且未抗住特攻本系，面对高特攻/唱反调慎开腹鼓`
+            : `特防偏低(${myStats.spd})，面对高特攻压制掉血较快`
+        );
+      } else if (myStats && myStats.spd >= 90 && postTeraMaxIncoming <= 0.5) {
+        score += 8;
       }
     }
 

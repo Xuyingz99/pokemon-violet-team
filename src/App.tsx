@@ -1,8 +1,17 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Compass, Layers, Moon, Sun, Swords } from 'lucide-react';
 import pokedexData from './data/pokedex_sv.json';
 import npcsData from './data/npcs_sv.json';
-import { NpcTrainer, PokedexEntry } from './types/pokemon';
+import {
+  NpcTrainer,
+  PokedexEntry,
+  PokemonType,
+  RaidStarLevel,
+  RosterPokemon,
+} from './types/pokemon';
+import { ALL_POKEMON_TYPES } from './engine/typeChart';
+import { autoInferRosterBuild } from './engine/moveIntelligence';
+import { DynamicReinforcementItem } from './engine/gapAdvisorEngine';
 import { useAppStore } from './store/useAppStore';
 import { RaidTab } from './components/RaidTab';
 import { NpcTab } from './components/NpcTab';
@@ -13,6 +22,47 @@ type ActiveTab = 'raid' | 'npc' | 'roster' | 'guide';
 
 const pokedex = pokedexData as PokedexEntry[];
 const npcs = npcsData as NpcTrainer[];
+
+interface DeepLinkRoute {
+  tab: ActiveTab;
+  tera?: PokemonType;
+  bossSprite?: number;
+  star?: RaidStarLevel;
+  npcId?: string;
+}
+
+function parseInitialDeepLink(): DeepLinkRoute {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rawTab = params.get('tab');
+    const npcId = params.get('npc') ?? undefined;
+    const rawTera = params.get('tera') as PokemonType | null;
+    const rawBoss = params.get('boss');
+    const rawStar = params.get('star');
+
+    const tab: ActiveTab =
+      rawTab === 'npc' || rawTab === 'roster' || rawTab === 'guide'
+        ? rawTab
+        : npcId
+          ? 'npc'
+          : 'raid';
+
+    const tera =
+      rawTera && (ALL_POKEMON_TYPES as string[]).includes(rawTera)
+        ? rawTera
+        : undefined;
+    const bossNum = rawBoss ? Number(rawBoss) : NaN;
+    const bossSprite = Number.isFinite(bossNum) && bossNum > 0 ? bossNum : undefined;
+    const star: RaidStarLevel | undefined =
+      rawStar === '6star' || rawStar === '5star' || rawStar === '34star'
+        ? rawStar
+        : undefined;
+
+    return { tab, tera, bossSprite, star, npcId };
+  } catch {
+    return { tab: 'raid' };
+  }
+}
 
 /** 洛托姆手机微型标志图标（随当前学院配色自适应，独立于深浅色模式） */
 const RotomPhoneEmblem: React.FC = () => (
@@ -55,9 +105,10 @@ const RotomPhoneEmblem: React.FC = () => (
 );
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('raid');
+  const [deepLink] = useState<DeepLinkRoute>(parseInitialDeepLink);
+  const [activeTab, setActiveTab] = useState<ActiveTab>(deepLink.tab);
   const [visitedTabs, setVisitedTabs] = useState<Set<ActiveTab>>(
-    () => new Set<ActiveTab>(['raid'])
+    () => new Set<ActiveTab>([deepLink.tab])
   );
   const tabScrollRef = useRef<Record<ActiveTab, number>>({
     raid: 0,
@@ -65,6 +116,21 @@ export const App: React.FC = () => {
     roster: 0,
     guide: 0,
   });
+
+  // 消费直达分享参数后立即还原干净 URL，避免刷新页面卡死在分享状态
+  useEffect(() => {
+    if (window.location.search) {
+      try {
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + window.location.hash
+        );
+      } catch {
+        // Ignore history restrictions
+      }
+    }
+  }, []);
 
   const handleSelectTab = (nextTab: ActiveTab) => {
     if (nextTab === activeTab) return;
@@ -85,6 +151,7 @@ export const App: React.FC = () => {
   };
   const {
     roster,
+    canUndoRosterReplace,
     darkMode,
     gameVersion,
     setDarkMode,
@@ -101,9 +168,55 @@ export const App: React.FC = () => {
     clearDisabledOnly,
     clearAllRoster,
     resetRoster,
+    undoRosterReplace,
     importRosterJson,
     exportRosterJson,
   } = useAppStore();
+
+  const handleAddAdvisorCandidate = (rec: DynamicReinforcementItem) => {
+    const { candidate, types } = rec;
+    const dexEntry =
+      pokedex.find((p) => p.spriteId === candidate.spriteId) ?? null;
+    const baseName = candidate.nameZh.replace(/（.*?）$/g, '');
+    const draft: RosterPokemon = {
+      id: `advisor-${candidate.id}-${Date.now()}`,
+      order: roster.length + 1,
+      level: 100,
+      spriteId: candidate.spriteId,
+      nameZh: baseName,
+      pinyinInitials: dexEntry?.pinyinInitials ?? '',
+      nameEn: dexEntry?.nameEn ?? candidate.id,
+      enabled: false,
+      isCustom: true,
+      role: candidate.usesBodyPress
+        ? 'body_press_tank'
+        : candidate.damageClass === 'special'
+          ? 'special_attacker'
+          : 'physical_attacker',
+      damageClass: candidate.damageClass,
+      usesBodyPress: candidate.usesBodyPress,
+      capabilityTags: [],
+      types,
+      teraType: candidate.teraType,
+      ability: candidate.ability,
+      nature: candidate.nature,
+      evs: candidate.evs,
+      item: candidate.item,
+      moves: [...candidate.moves],
+      coverageTypes: [candidate.teraType],
+      effectiveSpeedScore: rec.baseStats.spe,
+      raidRotation: `${candidate.moves.join(' → ')}`,
+      npcStrategy: rec.dynamicReasons[0] ?? '根据属性克制联防上场',
+      shortWarning: '',
+      notes: [rec.obtainInfo.label],
+    };
+    const inferred = autoInferRosterBuild(draft, dexEntry);
+    addCustomPokemon({
+      ...inferred,
+      enabled: false,
+      isCustom: true,
+    });
+  };
 
   const activeCount = roster.filter((p) => p.enabled).length;
 
@@ -186,12 +299,22 @@ export const App: React.FC = () => {
       <main className="flex-1 w-full max-w-lg mx-auto px-3.5 pt-3.5 pb-20">
         {visitedTabs.has('raid') && (
           <div className={activeTab === 'raid' ? 'block' : 'hidden'}>
-            <RaidTab roster={roster} pokedex={pokedex} />
+            <RaidTab
+              roster={roster}
+              pokedex={pokedex}
+              initialTera={deepLink.tera}
+              initialBossSprite={deepLink.bossSprite}
+              initialStar={deepLink.star}
+            />
           </div>
         )}
         {visitedTabs.has('npc') && (
           <div className={activeTab === 'npc' ? 'block' : 'hidden'}>
-            <NpcTab roster={roster} npcs={npcs} />
+            <NpcTab
+              roster={roster}
+              npcs={npcs}
+              initialNpcId={deepLink.npcId}
+            />
           </div>
         )}
         {visitedTabs.has('roster') && (
@@ -199,6 +322,7 @@ export const App: React.FC = () => {
             <RosterTab
               roster={roster}
               pokedex={pokedex}
+              canUndoRosterReplace={canUndoRosterReplace}
               onToggleEnabled={togglePokemonEnabled}
               onChangeOgerponMask={setOgerponMaskMode}
               onUpdatePokemon={updatePokemon}
@@ -208,6 +332,7 @@ export const App: React.FC = () => {
               onClearDisabled={clearDisabledOnly}
               onClearAll={clearAllRoster}
               onReset={resetRoster}
+              onUndoRosterReplace={undoRosterReplace}
               onImportJson={importRosterJson}
               onExportJson={exportRosterJson}
             />
@@ -221,6 +346,7 @@ export const App: React.FC = () => {
               dismissedAdvisorIds={dismissedAdvisorIds}
               onDismissAdvisor={dismissAdvisorCandidate}
               onResetDismissedAdvisor={resetDismissedAdvisor}
+              onAddAdvisorCandidate={handleAddAdvisorCandidate}
             />
           </div>
         )}

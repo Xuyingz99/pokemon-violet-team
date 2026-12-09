@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
+  Check,
   ChevronDown,
   ChevronUp,
   Info,
   Search,
+  Share2,
   ShieldAlert,
   Star,
   X,
@@ -27,6 +29,9 @@ import { PokemonAvatar } from './PokemonAvatar';
 interface RaidTabProps {
   roster: RosterPokemon[];
   pokedex: PokedexEntry[];
+  initialTera?: PokemonType | null;
+  initialBossSprite?: number | null;
+  initialStar?: RaidStarLevel | null;
 }
 
 const ROLE_LABELS: Record<RosterRole, string> = {
@@ -36,12 +41,26 @@ const ROLE_LABELS: Record<RosterRole, string> = {
   dedicated_support: '辅助',
 };
 
-export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
-  const [teraType, setTeraType] = useState<PokemonType>('格斗');
-  const [starLevel, setStarLevel] = useState<RaidStarLevel>('6star');
+export const RaidTab: React.FC<RaidTabProps> = ({
+  roster,
+  pokedex,
+  initialTera,
+  initialBossSprite,
+  initialStar,
+}) => {
+  const [teraType, setTeraType] = useState<PokemonType>(
+    initialTera ?? '格斗'
+  );
+  const [starLevel, setStarLevel] = useState<RaidStarLevel>(
+    initialStar ?? '6star'
+  );
   const [playMode, setPlayMode] = useState<RaidPlayMode>('solo');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedBoss, setSelectedBoss] = useState<PokedexEntry | null>(null);
+  const [selectedBoss, setSelectedBoss] = useState<PokedexEntry | null>(() =>
+    initialBossSprite
+      ? pokedex.find((p) => p.spriteId === initialBossSprite) ?? null
+      : null
+  );
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [manualBaseTypes, setManualBaseTypes] = useState<PokemonType[]>([]);
   const [showManualTypePicker, setShowManualTypePicker] = useState(false);
@@ -49,6 +68,8 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
   const [showMoreSafe, setShowMoreSafe] = useState(false);
   const [showAllRed, setShowAllRed] = useState(false);
   const [showEnvTips, setShowEnvTips] = useState(false);
+  const [showAllBanners, setShowAllBanners] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const suggestions = useMemo(
     () => searchPokedex(pokedex, searchQuery, 10),
@@ -612,28 +633,72 @@ export const RaidTab: React.FC<RaidTabProps> = ({ roster, pokedex }) => {
         )}
       </section>
 
-      {/* Boss 机制预警横幅（仅在检出反制特性或高危技能时显示） */}
+      {/* Boss 机制预警横幅（仅在检出反制特性或高危技能时合并展示在 1 张紧凑提示卡内） */}
       {result.globalTrapBanners.length > 0 && (
         <section className="rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 p-3 space-y-1">
-          {result.globalTrapBanners.map((banner, i) => (
-            <div
-              key={i}
-              className="flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200 leading-relaxed"
-            >
-              <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-              <span>{banner}</span>
-            </div>
-          ))}
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200">
+              <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>坑点与机制提示</span>
+            </span>
+            {result.globalTrapBanners.length > 2 && (
+              <button
+                type="button"
+                onClick={() => setShowAllBanners((v) => !v)}
+                className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 underline underline-offset-2 shrink-0"
+              >
+                {showAllBanners
+                  ? '收起'
+                  : `展开全部(${result.globalTrapBanners.length})`}
+              </button>
+            )}
+          </div>
+          <ul className="space-y-0.5 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+            {(showAllBanners
+              ? result.globalTrapBanners
+              : result.globalTrapBanners.slice(0, 2)
+            ).map((banner, i) => (
+              <li key={i}>• {banner}</li>
+            ))}
+          </ul>
         </section>
       )}
 
       {/* 推荐出战列表 */}
       <section className="space-y-2">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-            <span className="rotom-bar" />
-            <span>推荐打手 · {result.bossDefenseHint}</span>
+        <div className="flex items-center justify-between gap-2 px-1">
+          <h2 className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 min-w-0">
+            <span className="rotom-bar shrink-0" />
+            <span className="truncate">推荐打手 · {result.bossDefenseHint}</span>
           </h2>
+          <button
+            type="button"
+            onClick={async () => {
+              const params = new URLSearchParams({
+                tab: 'raid',
+                tera: teraType,
+                star: starLevel,
+              });
+              if (selectedBoss) params.set('boss', String(selectedBoss.spriteId));
+              const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+              try {
+                await navigator.clipboard.writeText(url);
+                setLinkCopied(true);
+                setTimeout(() => setLinkCopied(false), 1800);
+              } catch {
+                // Ignore
+              }
+            }}
+            title="复制当前太晶坑对策直达链接"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:text-[var(--academy-text)] shrink-0"
+          >
+            {linkCopied ? (
+              <Check className="w-3 h-3 text-emerald-600" />
+            ) : (
+              <Share2 className="w-3 h-3" />
+            )}
+            <span>{linkCopied ? '已复制' : '分享'}</span>
+          </button>
         </div>
 
         <div className="space-y-2">

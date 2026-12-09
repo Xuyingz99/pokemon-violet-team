@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Check,
   ChevronDown,
   ChevronUp,
-  Compass,
   EyeOff,
   Filter,
   Gift,
   HeartHandshake,
   Map as MapIcon,
+  Plus,
   RotateCcw,
   Search,
   Sparkles,
@@ -15,7 +16,10 @@ import {
   X,
 } from 'lucide-react';
 import { GameVersion, RosterPokemon } from '../types/pokemon';
-import { analyzeTeamGapsAndRecommend } from '../engine/gapAdvisorEngine';
+import {
+  DynamicReinforcementItem,
+  analyzeTeamGapsAndRecommend,
+} from '../engine/gapAdvisorEngine';
 import { scoreSmartMatch } from '../engine/search';
 import leagueClubData from '../data/league_club_30.json';
 import { InteractiveMapViewer } from './InteractiveMapViewer';
@@ -52,6 +56,7 @@ interface GuideTabProps {
   dismissedAdvisorIds: string[];
   onDismissAdvisor: (id: string) => void;
   onResetDismissedAdvisor: () => void;
+  onAddAdvisorCandidate: (rec: DynamicReinforcementItem) => void;
 }
 
 export const GuideTab: React.FC<GuideTabProps> = ({
@@ -60,6 +65,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({
   dismissedAdvisorIds,
   onDismissAdvisor,
   onResetDismissedAdvisor,
+  onAddAdvisorCandidate,
 }) => {
   const [section, setSection] = useState<GuideSection>('advisor');
   const [visitedSections, setVisitedSections] = useState<Set<GuideSection>>(
@@ -77,6 +83,8 @@ export const GuideTab: React.FC<GuideTabProps> = ({
   const [clubGroup, setClubGroup] = useState<ClubGroupFilter>('all');
   const [highlightedNpcId, setHighlightedNpcId] = useState<string | null>(null);
   const [onlySoloCatchable, setOnlySoloCatchable] = useState(false);
+  const [showGapDetails, setShowGapDetails] = useState(false);
+  const [advisorToast, setAdvisorToast] = useState<string | null>(null);
 
   const activeQuery = section === 'advisor' ? '' : sectionQueries[section];
   const setActiveQuery = (nextVal: string) => {
@@ -154,15 +162,14 @@ export const GuideTab: React.FC<GuideTabProps> = ({
 
   return (
     <div className="space-y-3 pb-6">
-      {/* 顶部快速攻略子模块导航 + 全局搜索 */}
-      <section className="rotom-card p-3.5 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-            <span className="rotom-bar" />
-            <span>快速攻略 · 地图 · 联盟社 · 动态补强</span>
-          </h2>
+      {advisorToast && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--academy-primary)] text-white text-xs font-medium shadow-md">
+          {advisorToast}
         </div>
+      )}
 
+      {/* 顶部快速攻略子模块导航 + 搜索 */}
+      <section className="rotom-card p-3 space-y-2.5">
         <div className="grid grid-cols-4 gap-1.5">
           {[
             { id: 'advisor' as const, label: '动态补强', Icon: TrendingUp },
@@ -221,96 +228,96 @@ export const GuideTab: React.FC<GuideTabProps> = ({
       {/* ==================== 模块 1：队伍实时动态补强推荐引擎（保活切换不重置） ==================== */}
       {visitedSections.has('advisor') && (
         <div className={section === 'advisor' ? 'space-y-3' : 'hidden space-y-3'}>
-          {/* 顶部「当前队伍体检摘要」状态条（切换葡萄/橙子学院或增删队伍时实时更新） */}
-          <section className="rounded-xl px-3.5 py-2.5 bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-xs leading-relaxed shadow-sm">
-            <span className="font-bold text-[var(--academy-text)]">
-              当前版本：{gapReport.academyLabel}
-            </span>
-            <span className="mx-1.5 text-slate-300 dark:text-slate-600">｜</span>
-            <span className="text-slate-700 dark:text-slate-200">
-              优先补强缺口：
-              <strong className="font-semibold text-slate-900 dark:text-white">
-                {gapReport.priorityGapLabels.length > 0
-                  ? gapReport.priorityGapLabels.join(' · ')
-                  : '核心赛道已全部齐备'}
-              </strong>
-            </span>
-          </section>
-
-          {/* 实时缺口雷达面板（纯客观统计） */}
-          <section className="rotom-card p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-[var(--academy-primary)]" />
-                <span>客观规则实时诊断（现役启用 {gapReport.enabledCount} 只）</span>
+          {/* 合并后的极简队伍体检摘要卡（18属性与机制明细默认折叠收起） */}
+          <section className="rotom-card p-3 space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="text-xs leading-relaxed">
+                <span className="font-bold text-[var(--academy-text)]">
+                  {gapReport.academyLabel}
+                </span>
+                <span className="mx-1.5 text-slate-300 dark:text-slate-600">｜</span>
+                <span className="text-slate-600 dark:text-slate-300">
+                  现役 {gapReport.enabledCount} 只 · 补强缺口：
+                  <strong className="font-semibold text-slate-900 dark:text-white">
+                    {gapReport.priorityGapLabels.length > 0
+                      ? gapReport.priorityGapLabels.join(' · ')
+                      : '核心赛道齐备'}
+                  </strong>
+                </span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium">
-                {gameVersion === 'violet'
-                  ? '已过滤朱版限定 · 零黑名单'
-                  : '已过滤紫版限定 · 零黑名单'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-              <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1">
-                <div className="font-semibold text-slate-700 dark:text-slate-200">
-                  物攻 / 防御结算 0 覆盖
-                </div>
-                {gapReport.physicalZeroTypes.length === 0 ? (
-                  <p className="text-emerald-600 dark:text-emerald-400">
-                    全 18 属性已完整覆盖！
-                  </p>
+              <button
+                type="button"
+                onClick={() => setShowGapDetails((v) => !v)}
+                className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[var(--academy-text)] shrink-0 px-1.5 py-0.5 rounded bg-[var(--academy-soft-bg)]"
+              >
+                <span>{showGapDetails ? '收起' : '明细'}</span>
+                {showGapDetails ? (
+                  <ChevronUp className="w-3 h-3" />
                 ) : (
-                  <div className="flex flex-wrap gap-1">
-                    {gapReport.physicalZeroTypes.map((t) => (
-                      <TypeBadge key={t} type={t} size="xs" />
-                    ))}
-                  </div>
+                  <ChevronDown className="w-3 h-3" />
                 )}
-              </div>
+              </button>
+            </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1">
-                <div className="font-semibold text-slate-700 dark:text-slate-200">
-                  特攻端 0 覆盖
+            {showGapDetails && (
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                    <div className="font-semibold text-slate-700 dark:text-slate-200">
+                      物攻 / 扑击 0 覆盖
+                    </div>
+                    {gapReport.physicalZeroTypes.length === 0 ? (
+                      <p className="text-emerald-600 dark:text-emerald-400">
+                        全 18 属性已完整覆盖！
+                      </p>
+                    ) : (
+                      <div className="flex flex-wrap gap-1">
+                        {gapReport.physicalZeroTypes.map((t) => (
+                          <TypeBadge key={t} type={t} size="xs" />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                    <div className="font-semibold text-slate-700 dark:text-slate-200">
+                      特攻端 0 覆盖
+                    </div>
+                    {gapReport.specialZeroTypes.length === 0 ? (
+                      <p className="text-emerald-600 dark:text-emerald-400">
+                        全 18 属性已完整覆盖！
+                      </p>
+                    ) : (
+                      <div className="flex flex-wrap gap-1">
+                        {gapReport.specialZeroTypes.map((t) => (
+                          <TypeBadge key={t} type={t} size="xs" />
+                        ))}
+                      </div>
+                    )}
+                    {gapReport.mitigatedTypes.length > 0 && (
+                      <p className="text-[10px] text-slate-400 dark:text-slate-500">
+                        注：{gapReport.mitigatedTypes.join('/')} 已有扑击或防降攻打手，权重自动折半
+                      </p>
+                    )}
+                  </div>
                 </div>
-                {gapReport.specialZeroTypes.length === 0 ? (
-                  <p className="text-emerald-600 dark:text-emerald-400">
-                    全 18 属性已完整覆盖！
-                  </p>
-                ) : (
-                  <div className="flex flex-wrap gap-1">
-                    {gapReport.specialZeroTypes.map((t) => (
-                      <TypeBadge key={t} type={t} size="xs" />
-                    ))}
-                  </div>
-                )}
-                {gapReport.mitigatedTypes.length > 0 && (
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500">
-                    注：{gapReport.mitigatedTypes.join('/')} 已有扑击或防降攻打手，另一端缺口权重自动折半
-                  </p>
-                )}
-              </div>
-            </div>
 
-            <div className="space-y-1">
-              <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                5 项客观机制现役覆盖数：
+                <div className="flex flex-wrap gap-1">
+                  {gapReport.mechanismStatus.map((ms) => (
+                    <span
+                      key={ms.id}
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-medium border ${
+                        ms.teamCount <= 1
+                          ? 'bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/50'
+                          : 'bg-slate-100/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700'
+                      }`}
+                    >
+                      {ms.label}：{ms.teamCount}只
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1">
-                {gapReport.mechanismStatus.map((ms) => (
-                  <span
-                    key={ms.id}
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-medium border ${
-                      ms.teamCount <= 1
-                        ? 'bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/50'
-                        : 'bg-slate-100/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-700'
-                    }`}
-                  >
-                    {ms.label}：{ms.teamCount}只
-                  </span>
-                ))}
-              </div>
-            </div>
+            )}
           </section>
 
           {/* 动态 Top 1-5 推荐卡片 */}
@@ -377,7 +384,13 @@ export const GuideTab: React.FC<GuideTabProps> = ({
               </div>
             ) : (
               gapReport.recommendations.map((rec, idx) => {
-                const { candidate, obtainInfo, types, baseStats, breakdown } = rec;
+                const { candidate, obtainInfo, types, breakdown } = rec;
+                const candCleanName = candidate.nameZh.replace(/（.*?）$/g, '');
+                const existingInRoster = roster.find(
+                  (r) =>
+                    (r.spriteId && r.spriteId === candidate.spriteId && r.teraType === candidate.teraType) ||
+                    r.nameZh.replace(/^闪光|^最强/, '') === candCleanName
+                );
                 const obtainBadgeCls =
                   obtainInfo.tier === 'solo'
                     ? 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border-emerald-500/30'
@@ -393,9 +406,9 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                 return (
                   <div
                     key={candidate.id}
-                    className="rotom-card p-3.5 space-y-2 border-l-[3.5px] border-l-[var(--academy-primary)]"
+                    className="rotom-card p-3 space-y-2 border-l-[3.5px] border-l-[var(--academy-primary)]"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-2.5">
                       <PokemonAvatar
                         spriteId={candidate.spriteId}
                         nameZh={candidate.nameZh}
@@ -417,20 +430,9 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                             <TypeBadge type={candidate.teraType} isTera size="xs" />
                           </div>
 
-                          <div className="flex items-center gap-1.5">
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)]">
-                              综合 {breakdown.totalScore} 分
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => onDismissAdvisor(candidate.id)}
-                              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition"
-                              title="将此宝可梦暂时从推荐中移除（可随时一键恢复）"
-                            >
-                              <EyeOff className="w-3 h-3" />
-                              暂不考虑
-                            </button>
-                          </div>
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--academy-soft-bg)] text-[var(--academy-text)] border border-[var(--academy-soft-border)] shrink-0">
+                            综合 {breakdown.totalScore} 分
+                          </span>
                         </div>
 
                         {/* 随学院版本动态变化的 3 级获取门槛徽章 + 评分依据透明化标签 */}
@@ -460,12 +462,12 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                           ))}
                         </div>
 
-                        {/* 动态推荐理由 */}
-                        <div className="space-y-0.5 pt-0.5">
-                          {rec.dynamicReasons.map((reason, rIdx) => (
+                        {/* 精简推荐理由（最多保留 2 条关键原因，不与标签重复啰嗦） */}
+                        <div className="space-y-0.5">
+                          {rec.dynamicReasons.slice(0, 2).map((reason, rIdx) => (
                             <div
                               key={rIdx}
-                              className="text-[11px] font-medium text-slate-700 dark:text-slate-200"
+                              className="text-[11px] text-slate-600 dark:text-slate-300"
                             >
                               • {reason}
                             </div>
@@ -474,22 +476,48 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                       </div>
                     </div>
 
-                    {/* 完整官方种族值与实战培养方案 */}
-                    <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1 text-[11px]">
-                      <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                        种族值：HP {baseStats.hp} / 物攻 {baseStats.atk} / 物防 {baseStats.def} / 特攻 {baseStats.spa} / 特防 {baseStats.spd} / 速度 {baseStats.spe}
+                    {/* 紧凑两行培养方案 + 底部操作栏（＋入队默认待培养 / 暂不考虑） */}
+                    <div className="px-2.5 py-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1.5 text-[11px]">
+                      <div className="text-slate-600 dark:text-slate-300">
+                        {candidate.ability} · {candidate.nature} · {candidate.evs} · {candidate.item}
                       </div>
-                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
-                        <span><strong>推荐太晶：</strong>太晶{candidate.teraType}</span>
-                        <span><strong>特性：</strong>{candidate.ability}</span>
-                        <span><strong>性格：</strong>{candidate.nature}</span>
-                      </div>
-                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
-                        <span><strong>努力值：</strong>{candidate.evs}</span>
-                        <span><strong>道具：</strong>{candidate.item}</span>
-                      </div>
-                      <div className="text-slate-800 dark:text-slate-100 font-medium pt-0.5">
-                        配招：{candidate.moves.join(' · ')}
+                      <div className="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+                        <span className="font-medium text-slate-800 dark:text-slate-100">
+                          配招：{candidate.moves.join(' · ')}
+                        </span>
+                        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                          {existingInRoster ? (
+                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                              <Check className="w-3 h-3" />
+                              {existingInRoster.enabled ? '已在队' : '已在队(待培养)'}
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onAddAdvisorCandidate(rec);
+                                setAdvisorToast(
+                                  `已将「${candidate.nameZh}」加入我的队伍（待培养）`
+                                );
+                                setTimeout(() => setAdvisorToast(null), 2600);
+                              }}
+                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--academy-primary)] text-white hover:opacity-90 active:scale-95 transition"
+                              title="加入我的队伍（默认关闭停用、标为待培养，练好后再去队伍页开启）"
+                            >
+                              <Plus className="w-3 h-3" />
+                              入队
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onDismissAdvisor(candidate.id)}
+                            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-slate-200/75 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition"
+                            title="将此宝可梦暂时从推荐中移除（可随时一键恢复）"
+                          >
+                            <EyeOff className="w-3 h-3" />
+                            暂不考虑
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -513,17 +541,6 @@ export const GuideTab: React.FC<GuideTabProps> = ({
       {/* ==================== 模块 3：蓝莓联盟社 30 位 NPC 互动奖励与彩蛋 ==================== */}
       {visitedSections.has('league_club') && (
         <div className={section === 'league_club' ? 'space-y-2.5' : 'hidden space-y-2.5'}>
-          {/* 席蓝特例 & 规则提示横幅 */}
-          <section className="rounded-xl border border-amber-200/80 dark:border-amber-800/50 bg-amber-50/60 dark:bg-amber-950/25 p-3 text-xs text-amber-900 dark:text-amber-200 space-y-1">
-            <div className="font-semibold">
-              联盟社互动通用规则（30 位全员带「搭档奖章」交换）
-            </div>
-            <p className="text-[11px] leading-relaxed">
-              普通教员：第 1 次打赢送专属礼物 → 第 2 次+对战给「金珠×3 或 营养饮料×2」→ 第 3 次纯对话免费交换搭档奖章宝可梦。
-              <strong> 席蓝校长特例</strong>：累计完成 10 次交换后花费 10 BP 邀请，第 1 次打赢直接送「彗星碎片×3」并立刻免费交换<strong>闪光斑斑马</strong>！
-            </p>
-          </section>
-
           {/* 分组筛选 */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {[

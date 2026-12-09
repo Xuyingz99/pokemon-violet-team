@@ -5,6 +5,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'annihilape',
     order: 1,
+    spriteId: 979,
     nameZh: '弃世猴',
     pinyinInitials: 'qsh',
     nameEn: 'Annihilape',
@@ -66,6 +67,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'kleavor',
     order: 3,
+    spriteId: 900,
     nameZh: '劈斧螳螂',
     pinyinInitials: 'pftl',
     nameEn: 'Kleavor',
@@ -122,6 +124,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'azumarill-water',
     order: 5,
+    spriteId: 184,
     nameZh: '水露露',
     pinyinInitials: 'sll',
     nameEn: 'Azumarill-Water',
@@ -150,6 +153,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'ceruledge',
     order: 6,
+    spriteId: 937,
     nameZh: '苍炎刃鬼',
     pinyinInitials: 'cyrg',
     nameEn: 'Ceruledge',
@@ -177,6 +181,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'garchomp',
     order: 7,
+    spriteId: 445,
     nameZh: '最强烈咬陆鲨',
     pinyinInitials: 'zqlyls',
     nameEn: 'Garchomp',
@@ -206,6 +211,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'iron-hands',
     order: 8,
+    spriteId: 992,
     nameZh: '铁臂膀',
     pinyinInitials: 'tbb',
     nameEn: 'Iron Hands',
@@ -233,6 +239,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'ogerpon-teal',
     order: 9,
+    spriteId: 1017,
     ogerponMaskMode: 'auto',
     nameZh: '厄诡椪',
     pinyinInitials: 'egp',
@@ -261,6 +268,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'urshifu-single',
     order: 10,
+    spriteId: 892,
     nameZh: '一击流武道熊师',
     pinyinInitials: 'yjlwdxs',
     nameEn: 'Urshifu-Single Strike',
@@ -289,6 +297,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'maushold-three',
     order: 11,
+    spriteId: 10257,
     nameZh: '三只一家鼠',
     pinyinInitials: 'szyjs',
     nameEn: 'Maushold-Family of Three',
@@ -351,6 +360,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'baxcalibur',
     order: 13,
+    spriteId: 998,
     nameZh: '戟脊龙',
     pinyinInitials: 'jjl',
     nameEn: 'Baxcalibur',
@@ -481,6 +491,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'gholdengo',
     order: 17,
+    spriteId: 1000,
     nameZh: '赛富豪',
     pinyinInitials: 'sfh',
     nameEn: 'Gholdengo',
@@ -510,6 +521,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'armarouge',
     order: 18,
+    spriteId: 936,
     nameZh: '红莲铠骑',
     pinyinInitials: 'hlkq',
     nameEn: 'Armarouge',
@@ -538,6 +550,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'miraidon',
     order: 19,
+    spriteId: 1008,
     nameZh: '密勒顿',
     pinyinInitials: 'mld',
     nameEn: 'Miraidon',
@@ -567,6 +580,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'iron-crown',
     order: 20,
+    spriteId: 1023,
     nameZh: '铁头壳',
     pinyinInitials: 'ttk',
     nameEn: 'Iron Crown',
@@ -596,6 +610,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'slowking-galar',
     order: 21,
+    spriteId: 10172,
     nameZh: '伽勒尔呆呆王',
     pinyinInitials: 'gleddw',
     nameEn: 'Slowking-Galar',
@@ -623,6 +638,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'ursaluna-bloodmoon',
     order: 22,
+    spriteId: 10272,
     nameZh: '赫月月月熊',
     pinyinInitials: 'hyyyx',
     nameEn: 'Ursaluna-Bloodmoon',
@@ -651,6 +667,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'goodra-hisui',
     order: 23,
+    spriteId: 10242,
     nameZh: '洗翠黏美龙',
     pinyinInitials: 'xcnml',
     nameEn: 'Goodra-Hisui',
@@ -679,6 +696,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'terapagos',
     order: 24,
+    spriteId: 10276,
     nameZh: '太乐巴戈斯',
     pinyinInitials: 'tlbgs',
     nameEn: 'Terapagos',
@@ -707,6 +725,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'pecharunt',
     order: 25,
+    spriteId: 1025,
     nameZh: '桃歹郎',
     pinyinInitials: 'tdl',
     nameEn: 'Pecharunt',
@@ -734,6 +753,7 @@ export const DEFAULT_ROSTER: RosterPokemon[] = [
   {
     id: 'flutter-mane',
     order: 26,
+    spriteId: 987,
     nameZh: '振翼发',
     pinyinInitials: 'zyf',
     nameEn: 'Flutter Mane',
