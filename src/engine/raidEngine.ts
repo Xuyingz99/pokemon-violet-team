@@ -41,6 +41,7 @@ const NULLIFY_SENSITIVE_ABILITIES = new Set([
   '水泡',
   '妖精皮肤',
   '纯朴',
+  '魔法镜',
 ]);
 
 const ABILITY_IMMUNE_TYPE_MAP: Record<string, PokemonType> = {
@@ -129,7 +130,8 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
           m.includes('大声咆哮') ||
           m.includes('虫之抵抗') ||
           m.includes('猛扑') ||
-          m.includes('灵魂冲击')
+          m.includes('灵魂冲击') ||
+          m.includes('魔法火焰')
       )
     ) ||
     movesStr.includes('泼冷水') ||
@@ -137,7 +139,25 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     movesStr.includes('大声咆哮') ||
     movesStr.includes('虫之抵抗') ||
     movesStr.includes('猛扑') ||
+    movesStr.includes('灵魂冲击') ||
+    movesStr.includes('魔法火焰');
+
+  const hasPierceSpaDrop =
+    movesStr.includes('魔法火焰') ||
+    movesStr.includes('大声咆哮') ||
+    movesStr.includes('虫之抵抗') ||
     movesStr.includes('灵魂冲击');
+
+  const hasMagicBounce = cleanAbility === '魔法镜';
+  const hasStoredPowerCombo =
+    (movesStr.includes('辅助力量') || movesStr.includes('嚣张')) && usesSelfBuff;
+  const hasDrainSustain =
+    movesStr.includes('吸取之吻') ||
+    movesStr.includes('悔念剑') ||
+    movesStr.includes('吸收拳') ||
+    movesStr.includes('抛物面充电') ||
+    movesStr.includes('终极吸取') ||
+    movesStr.includes('木角');
 
   const hasStatusDefDrop =
     movesStr.includes('金属音') ||
@@ -229,6 +249,10 @@ export function extractMemberTraits(pokemon: RosterPokemon) {
     hasStatusDefDrop,
     hasPureStatusMoveOnBoss,
     hasAnyBossStatDrop,
+    hasPierceSpaDrop,
+    hasMagicBounce,
+    hasStoredPowerCombo,
+    hasDrainSustain,
     isBurnImmune,
     isStatusImmune,
     isPowderImmune,
@@ -830,6 +854,28 @@ export function evaluateRaidMatchup(
       cautionNotes.push(w);
     }
 
+    // 魔法镜反变化：反弹 Boss 催眠/挑衅/鬼火/假哭等一切变化招，单刷极稳
+    if (traits.hasMagicBounce) {
+      score += 8;
+      if (!hasSleep && !hasWillOWisp) {
+        reasons.push('魔法镜反弹变化干扰');
+      }
+    }
+
+    // 冥想/强化 + 辅助力量爆发体系
+    if (traits.hasStoredPowerCombo && bestOffensiveMult >= 1 && !bossHasUnaware && !hasClearSmog) {
+      score += 6;
+      reasons.push('冥想+辅助力量叠层爆发');
+    }
+
+    // 自带高额吸血续航招（如吸取之吻 75% 吸血），6★ 站场极稳（未带贝壳之铃/节拍器时单独高亮标签）
+    if (traits.hasDrainSustain && starLevel === '6star' && !pokemon.item.includes('贝壳之铃')) {
+      score += 4;
+      if (!pokemon.item.includes('节拍器') && pokemon.moves.some((m) => m.includes('吸取之吻'))) {
+        reasons.push('吸取之吻高额吸血续航');
+      }
+    }
+
     if (bossHasMagicBounce || bossHasGoodAsGold) {
       const bounceLabel = bossHasMagicBounce ? '魔法镜反弹' : '黄金之躯免疫';
       if (traits.hasPureStatusMoveOnBoss) {
@@ -918,7 +964,10 @@ export function evaluateRaidMatchup(
     }
 
     if (hasSleep) {
-      if (traits.isStatusImmune || traits.hasElectricTerrain) {
+      if (traits.hasMagicBounce) {
+        score += 26;
+        reasons.splice(Math.min(1, reasons.length), 0, '魔法镜反弹催眠/哈欠/孢子');
+      } else if (traits.isStatusImmune || traits.hasElectricTerrain) {
         score += 26;
         reasons.push(
           traits.hasElectricTerrain ? '电场地防一切地面睡眠' : '特性免疫催眠'
@@ -979,7 +1028,10 @@ export function evaluateRaidMatchup(
     }
 
     if (hasWillOWisp) {
-      if (traits.isBurnImmune) {
+      if (traits.hasMagicBounce && !pokemon.types.includes('火')) {
+        score += 18;
+        reasons.splice(Math.min(1, reasons.length), 0, '魔法镜反弹鬼火');
+      } else if (traits.isBurnImmune) {
         score += 18;
         reasons.push('免疫鬼火烧伤');
       } else if (traits.role === 'special_attacker') {
@@ -1040,12 +1092,23 @@ export function evaluateRaidMatchup(
       }
     }
 
-    if (
-      hasHighSpa &&
-      traits.role === 'special_attacker' &&
-      pokemon.moves.some((m) => m.includes('冥想') || m.includes('生命水滴'))
-    ) {
-      score += 10;
+    if (hasHighSpa) {
+      if (
+        traits.role === 'special_attacker' &&
+        pokemon.moves.some((m) => m.includes('冥想') || m.includes('生命水滴'))
+      ) {
+        score += 10;
+      }
+      if (traits.hasPierceSpaDrop && !bossPunishesDrops) {
+        score += 10;
+        reasons.splice(
+          Math.min(1, reasons.length),
+          0,
+          pokemon.moves.some((m) => m.includes('魔法火焰'))
+            ? '魔法火焰穿盾降敌特攻'
+            : '穿盾降敌特攻压制'
+        );
+      }
     }
 
     if (starLevel !== '6star' && traits.isMultiHitContact && redReasons.length === 0) {
@@ -1076,7 +1139,7 @@ export function evaluateRaidMatchup(
     const baseItem: Omit<RaidRecommendationItem, 'tier' | 'stars'> = {
       pokemon,
       score,
-      reasons: reasons.slice(0, 4),
+      reasons: reasons.slice(0, 5),
       redReasons,
       trapAlerts,
       cautionNotes,

@@ -456,18 +456,18 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       {roster.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#191d26]/60 p-8 text-center space-y-3">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            当前队伍列表已清空，可点击上方「新增」录入您的宝可梦，或一键恢复初始 29 只队伍。
+            当前队伍列表已清空，可点击上方「新增」录入您的宝可梦，或一键恢复初始 30 只队伍。
           </p>
           <button
             type="button"
             onClick={() => {
               onReset();
-              showToast('已恢复初始 29 只默认队伍');
+              showToast('已恢复初始 30 只默认队伍');
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#5c50b6] text-white"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            恢复初始 29 只队伍
+            恢复初始 30 只队伍
           </button>
         </div>
       )}
@@ -747,17 +747,17 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  if (window.confirm('确认恢复初始 29 只默认队伍吗？')) {
+                  if (window.confirm('确认恢复初始 30 只默认队伍吗？')) {
                     onReset();
                     setShowCleanupModal(false);
-                    showToast('已恢复初始 29 只默认队伍');
+                    showToast('已恢复初始 30 只默认队伍');
                   }
                 }}
                 className="w-full p-3 rounded-xl border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-50/50 dark:bg-indigo-950/30 text-left flex items-center justify-between hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
               >
                 <div>
                   <div className="font-semibold text-[#4c41a3] dark:text-indigo-300">
-                    恢复初始 29 只默认队伍
+                    恢复初始 30 只默认队伍
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">
                     清除本机改动，还原初始预设配置

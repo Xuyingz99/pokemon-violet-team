@@ -9,12 +9,15 @@ import {
   Sparkles,
   Navigation,
 } from 'lucide-react';
+import { GameVersion } from '../types/pokemon';
+import { scoreSmartMatch } from '../engine/search';
 import mapsData from '../data/maps_sv.json';
 import { PokemonAvatar } from './PokemonAvatar';
 
 type MapTopic = 'paldea_fly' | 'dlc_fly' | 'snacksworth' | 'ruin_stakes';
 type DlcSubRegion = 'kitakami' | 'terarium';
-type SnackFilter = 'all' | 'violet_solo' | 'violet_group';
+type SnackUnlockMode = 'both_solo' | 'violet_solo' | 'scarlet_solo' | 'both_group';
+type SnackFilter = 'all' | 'version_solo' | 'version_group';
 type RuinGroup = 'wochien' | 'chienpao' | 'tinglu' | 'chiyu';
 
 interface FlyPin {
@@ -25,6 +28,7 @@ interface FlyPin {
   kind: 'hub' | 'town' | 'pc' | 'fly';
   tag: string;
   desc: string;
+  pinyinInitials?: string;
 }
 
 interface SnackPin {
@@ -33,9 +37,10 @@ interface SnackPin {
   spriteId: number;
   x: number;
   y: number;
-  unlockMode: 'violet_solo' | 'violet_group';
+  unlockMode: SnackUnlockMode;
   location: string;
   note: string;
+  pinyinInitials?: string;
 }
 
 interface RuinPin {
@@ -49,6 +54,7 @@ interface RuinPin {
   x: number;
   y: number;
   desc: string;
+  pinyinInitials?: string;
 }
 
 interface AreaZeroLevel {
@@ -77,6 +83,7 @@ const RUIN_GROUP_META: { id: RuinGroup; label: string; color: string; bg: string
 
 interface InteractiveMapViewerProps {
   searchQuery?: string;
+  gameVersion?: GameVersion;
 }
 
 interface DisplayPin {
@@ -86,6 +93,8 @@ interface DisplayPin {
   label: string;
   shortLabel?: string;
   badgeText: string;
+  shortBadge?: string;
+  isVersionSolo?: boolean;
   desc: string;
   color: string;
   emphasis: boolean;
@@ -95,6 +104,7 @@ interface DisplayPin {
 
 export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
   searchQuery = '',
+  gameVersion = 'violet',
 }) => {
   const [topic, setTopic] = useState<MapTopic>('paldea_fly');
   const [dlcRegion, setDlcRegion] = useState<DlcSubRegion>('kitakami');
@@ -168,81 +178,173 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
   }, [topic, dlcRegion]);
 
   const pins: DisplayPin[] = useMemo(() => {
+    const scoreFly = (p: FlyPin) => {
+      const pyParts = (p.pinyinInitials ?? '').split(',');
+      return scoreSmartMatch(
+        [
+          { text: p.name, weight: 100, pinyin: pyParts[0] },
+          { text: p.tag, weight: 80, pinyin: pyParts[1] },
+          { text: p.desc, weight: 55 },
+        ],
+        q
+      );
+    };
+
     if (topic === 'paldea_fly') {
-      return DATA.paldeaFly
-        .filter((p) => (showMinorFlyPins ? true : p.kind === 'hub' || p.kind === 'town'))
-        .filter((p) => !q || `${p.name} ${p.tag} ${p.desc}`.toLowerCase().includes(q))
-        .map((p) => ({
-          id: p.id,
-          x: p.x,
-          y: p.y,
-          label: p.name,
-          shortLabel: p.kind === 'hub' ? p.name.split('（')[0] : undefined,
-          badgeText: p.tag,
-          desc: p.desc,
-          color:
-            p.kind === 'hub'
-              ? '#e11d48'
-              : p.kind === 'town'
-                ? '#0284c7'
-                : p.kind === 'pc'
-                  ? '#10b981'
-                  : '#64748b',
-          emphasis: p.kind === 'hub' || p.kind === 'town',
-        }));
+      const matched = DATA.paldeaFly
+        .filter((p) => Boolean(q) || showMinorFlyPins || p.kind === 'hub' || p.kind === 'town')
+        .map((p) => ({ p, score: q ? scoreFly(p) : 1 }))
+        .filter((item) => item.score > 0);
+      if (q) matched.sort((a, b) => b.score - a.score);
+      return matched.map(({ p }) => ({
+        id: p.id,
+        x: p.x,
+        y: p.y,
+        label: p.name,
+        shortLabel:
+          p.kind === 'hub' || p.kind === 'town' || p.kind === 'fly'
+            ? p.name.split('（')[0]
+            : p.name.split(' ')[0],
+        badgeText: p.tag,
+        desc: p.desc,
+        color:
+          p.kind === 'hub'
+            ? '#e11d48'
+            : p.kind === 'town'
+              ? '#0284c7'
+              : p.kind === 'pc'
+                ? '#10b981'
+                : '#ea580c',
+        emphasis: p.kind === 'hub' || p.kind === 'town',
+      }));
     }
 
     if (topic === 'dlc_fly') {
       const src = dlcRegion === 'kitakami' ? DATA.kitakamiFly : DATA.terariumFly;
-      return src
-        .filter((p) => !q || `${p.name} ${p.tag} ${p.desc}`.toLowerCase().includes(q))
-        .map((p) => ({
-          id: p.id,
-          x: p.x,
-          y: p.y,
-          label: p.name,
-          shortLabel: p.name.split('（')[0],
-          badgeText: p.tag,
-          desc: p.desc,
-          color: p.kind === 'hub' ? '#e11d48' : '#0284c7',
-          emphasis: p.kind === 'hub',
-        }));
+      const matched = src
+        .map((p) => ({ p, score: q ? scoreFly(p) : 1 }))
+        .filter((item) => item.score > 0);
+      if (q) matched.sort((a, b) => b.score - a.score);
+      return matched.map(({ p }) => ({
+        id: p.id,
+        x: p.x,
+        y: p.y,
+        label: p.name,
+        shortLabel: p.name.split('（')[0],
+        badgeText: p.tag,
+        desc: p.desc,
+        color: p.kind === 'hub' ? '#e11d48' : '#0284c7',
+        emphasis: p.kind === 'hub',
+      }));
     }
 
     if (topic === 'snacksworth') {
-      return DATA.snacksworth
-        .filter((p) => snackFilter === 'all' || p.unlockMode === snackFilter)
-        .filter((p) => !q || `${p.name} ${p.location} ${p.note}`.toLowerCase().includes(q))
-        .map((p) => ({
+      const soloColor = gameVersion === 'violet' ? '#7c3aed' : '#d95730';
+      const groupColor = '#0284c7';
+      const isVersionSolo = (mode: SnackUnlockMode) =>
+        mode === 'both_solo' ||
+        (gameVersion === 'violet' && mode === 'violet_solo') ||
+        (gameVersion === 'scarlet' && mode === 'scarlet_solo');
+
+      const matched = DATA.snacksworth
+        .filter((p) => {
+          const solo = isVersionSolo(p.unlockMode);
+          if (snackFilter === 'version_solo') return solo;
+          if (snackFilter === 'version_group') return !solo;
+          return true;
+        })
+        .map((p) => {
+          const pyParts = (p.pinyinInitials ?? '').split(',');
+          const score = q
+            ? scoreSmartMatch(
+                [
+                  { text: p.name, weight: 110, pinyin: pyParts[0] },
+                  { text: p.location, weight: 75, pinyin: pyParts[1] },
+                  { text: p.note, weight: 55 },
+                ],
+                q
+              )
+            : 1;
+          return { p, score };
+        })
+        .filter((x) => x.score > 0);
+
+      if (q) matched.sort((a, b) => b.score - a.score);
+
+      return matched.map(({ p }) => {
+        const solo = isVersionSolo(p.unlockMode);
+        const badgeText =
+          p.unlockMode === 'both_solo'
+            ? '双版单人解锁'
+            : p.unlockMode === 'both_group'
+              ? '双版均需集友圈联机'
+              : solo
+                ? gameVersion === 'violet'
+                  ? '《紫》单人解锁'
+                  : '《朱》单人解锁'
+                : gameVersion === 'violet'
+                  ? '需集友圈联机（朱版单人）'
+                  : '需集友圈联机（紫版单人）';
+        const shortBadge =
+          p.unlockMode === 'both_solo'
+            ? '双版·单人'
+            : p.unlockMode === 'both_group'
+              ? '双版·联机'
+              : solo
+                ? gameVersion === 'violet'
+                  ? '紫·单人'
+                  : '朱·单人'
+                : '需联机';
+        return {
           id: p.id,
           x: p.x,
           y: p.y,
           label: p.name,
           shortLabel: p.name,
-          badgeText: p.unlockMode === 'violet_solo' ? '《紫》单人解锁' : '需集友圈联机',
+          badgeText,
+          shortBadge,
+          isVersionSolo: solo,
           desc: `${p.location} · ${p.note}`,
-          color: p.unlockMode === 'violet_solo' ? '#7c3aed' : '#ea580c',
+          color: solo ? soloColor : groupColor,
           emphasis: true,
           spriteId: p.spriteId,
           extraMeta: p.location,
-        }));
+        };
+      });
     }
 
-    return DATA.ruinStakes
+    const matchedRuin = DATA.ruinStakes
       .filter((p) => activeRuinGroups.includes(p.group))
-      .filter((p) => !q || `${p.name} ${p.groupTitle} ${p.desc}`.toLowerCase().includes(q))
-      .map((p) => ({
-        id: p.id,
-        x: p.x,
-        y: p.y,
-        label: p.name,
-        shortLabel: p.isShrine ? p.name.split('（')[0] : `${p.index}`,
-        badgeText: p.isShrine ? '灾兽祠堂' : p.groupTitle.split(' · ')[0],
-        desc: p.desc,
-        color: p.color,
-        emphasis: p.isShrine,
-      }));
-  }, [topic, dlcRegion, snackFilter, activeRuinGroups, showMinorFlyPins, q]);
+      .map((p) => {
+        const pyParts = (p.pinyinInitials ?? '').split(',');
+        const score = q
+          ? scoreSmartMatch(
+              [
+                { text: p.name, weight: 100, pinyin: pyParts[0] },
+                { text: p.groupTitle, weight: 80, pinyin: pyParts[1] },
+                { text: p.desc, weight: 50 },
+              ],
+              q
+            )
+          : 1;
+        return { p, score };
+      })
+      .filter((x) => x.score > 0);
+
+    if (q) matchedRuin.sort((a, b) => b.score - a.score);
+
+    return matchedRuin.map(({ p }) => ({
+      id: p.id,
+      x: p.x,
+      y: p.y,
+      label: p.name,
+      shortLabel: p.isShrine ? p.name.split('（')[0] : `${p.index}`,
+      badgeText: p.isShrine ? '灾兽祠堂' : p.groupTitle.split(' · ')[0],
+      desc: p.desc,
+      color: p.color,
+      emphasis: p.isShrine,
+    }));
+  }, [topic, dlcRegion, snackFilter, activeRuinGroups, showMinorFlyPins, q, gameVersion]);
 
   const selectedPin = useMemo(
     () => pins.find((p) => p.id === selectedPinId) ?? null,
@@ -446,32 +548,31 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
                     {pin.shortLabel}
                   </text>
                 )}
-                {(pin.shortLabel && (pin.emphasis || scale >= 1.6)) && (
-                  <g pointerEvents="none">
-                    <rect
-                      x={cx - Math.min(72, pin.shortLabel.length * 10 + 10) / 2}
-                      y={cy - r - 20}
-                      width={Math.min(115, pin.shortLabel.length * 12 + 12)}
-                      height={17}
-                      rx={4}
-                      fill="rgba(15,23,42,0.82)"
-                    />
-                    <text
-                      x={
-                        cx -
-                        Math.min(72, pin.shortLabel.length * 10 + 10) / 2 +
-                        Math.min(115, pin.shortLabel.length * 12 + 12) / 2
-                      }
-                      y={cy - r - 8}
-                      textAnchor="middle"
-                      fontSize={11}
-                      fontWeight={600}
-                      fill="#ffffff"
-                    >
-                      {pin.shortLabel}
-                    </text>
-                  </g>
-                )}
+                {(pin.shortLabel && (pin.emphasis || scale >= 1.6)) && (() => {
+                  const lblW = Math.min(132, pin.shortLabel.length * 11 + 12);
+                  return (
+                    <g pointerEvents="none">
+                      <rect
+                        x={cx - lblW / 2}
+                        y={cy - r - 20}
+                        width={lblW}
+                        height={17}
+                        rx={4}
+                        fill="rgba(15,23,42,0.84)"
+                      />
+                      <text
+                        x={cx}
+                        y={cy - r - 8}
+                        textAnchor="middle"
+                        fontSize={10.5}
+                        fontWeight={600}
+                        fill="#ffffff"
+                      >
+                        {pin.shortLabel}
+                      </text>
+                    </g>
+                  );
+                })()}
               </g>
             );
           })}
@@ -525,13 +626,17 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               宝可梦中心
             </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-orange-600" />
+              瞭望塔/十景/灯塔
+            </span>
           </div>
           <button
             type="button"
             onClick={() => setShowMinorFlyPins((v) => !v)}
             className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium shrink-0"
           >
-            {showMinorFlyPins ? '仅看主要城镇' : '显示全 68 飞行点'}
+            {showMinorFlyPins ? '仅看主要城镇' : `显示全 ${DATA.paldeaFly.length} 飞行点`}
           </button>
         </div>
       )}
@@ -572,30 +677,51 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
       )}
 
       {topic === 'snacksworth' && (
-        <div className="flex items-center gap-1.5">
-          {[
-            { id: 'all' as const, label: '全部 25 只' },
-            { id: 'violet_solo' as const, label: '《紫》单人解锁 (13)' },
-            { id: 'violet_group' as const, label: '需集友圈联机 (12)' },
-          ].map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => {
-                setSnackFilter(f.id);
-                setSelectedPinId(null);
-              }}
-              className={`flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-semibold border transition ${
-                snackFilter === f.id
-                  ? f.id === 'violet_group'
-                    ? 'bg-orange-600 text-white border-transparent'
-                    : 'bg-violet-600 text-white border-transparent'
-                  : 'bg-slate-50 dark:bg-[#141728] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5">
+            {[
+              { id: 'all' as const, label: '全部 25 只' },
+              {
+                id: 'version_solo' as const,
+                label:
+                  gameVersion === 'violet'
+                    ? '《紫》单人解锁 (13)'
+                    : '《朱》单人解锁 (13)',
+              },
+              { id: 'version_group' as const, label: '需集友圈联机 (12)' },
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => {
+                  setSnackFilter(f.id);
+                  setSelectedPinId(null);
+                }}
+                className={`flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                  snackFilter === f.id
+                    ? f.id === 'version_group'
+                      ? 'bg-sky-600 text-white border-transparent'
+                      : 'bg-[var(--academy-primary)] text-white border-transparent'
+                    : 'bg-slate-50 dark:bg-[#141728] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 px-0.5">
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: gameVersion === 'violet' ? '#7c3aed' : '#d95730' }}
+              />
+              <span>{gameVersion === 'violet' ? '葡萄学院（《紫》单人点心）' : '橙子学院（《朱》单人点心）'}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-sky-600" />
+              <span>蓝色标点：需集友圈联机</span>
+            </span>
+          </div>
         </div>
       )}
 
@@ -679,35 +805,54 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
       {topic === 'paldea_fly' && (
         <div className="space-y-2">
           <div className="rotom-card p-3 space-y-1.5">
-            <div className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-[var(--academy-primary)]" />
-              <span>帕底亚核心功能店直达（点击定位）</span>
+            <div className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between gap-1.5">
+              <span className="flex items-center gap-1.5">
+                <Navigation className="w-3.5 h-3.5 text-[var(--academy-primary)]" />
+                <span>
+                  {q
+                    ? `匹配到 ${pins.length} 个帕底亚传送点（点击定位）`
+                    : showMinorFlyPins
+                      ? `帕底亚全 ${pins.length} 处具名传送点（点击定位）`
+                      : '帕底亚核心功能店直达（点击定位）'}
+                </span>
+              </span>
             </div>
-            <div className="grid grid-cols-1 gap-1.5">
-              {pins
-                .filter((p) => p.color === '#e11d48')
-                .map((hub) => (
-                  <button
-                    key={hub.id}
-                    type="button"
-                    onClick={() => focusPinOnMap(hub)}
-                    className="p-2 rounded-lg text-left bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/60 transition"
-                  >
-                    <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center justify-between">
-                      <span>{hub.label}</span>
-                      <span className="text-[10px] text-sky-600 dark:text-sky-400">定位</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                      {hub.desc}
-                    </p>
-                  </button>
-                ))}
-            </div>
+            {pins.length === 0 ? (
+              <div className="text-[11px] text-slate-400 py-2 text-center">
+                未找到匹配的帕底亚地点，试试「瞭望塔 / 十景 / 改太晶 / 穴扎镇 / 王冠」。
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-1.5">
+                {pins
+                  .filter((p) => Boolean(q) || showMinorFlyPins || p.color === '#e11d48')
+                  .map((hub) => (
+                    <button
+                      key={hub.id}
+                      type="button"
+                      onClick={() => focusPinOnMap(hub)}
+                      className="p-2 rounded-lg text-left bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/60 transition"
+                    >
+                      <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center justify-between gap-2">
+                        <span className="truncate">{hub.label}</span>
+                        <span className="text-[10px] px-1.5 py-[0.5px] rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
+                          {hub.badgeText} · 定位
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                        {hub.desc}
+                      </p>
+                    </button>
+                  ))}
+              </div>
+            )}
           </div>
 
           <div className="rotom-card p-3 space-y-1.5">
-            <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-              第零区（帕底亚大坑）1～4 观测站垂直分层索引
+            <div className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between">
+              <span>第零区（帕底亚大坑）1～4 观测站垂直分层索引</span>
+              <span className="text-[10px] font-medium text-[var(--academy-text)]">
+                {gameVersion === 'violet' ? '葡萄学院 · 紫版未来种' : '橙子学院 · 朱版古代种'}
+              </span>
             </div>
             <div className="space-y-1">
               {DATA.areaZeroLevels.map((lv) => (
@@ -732,26 +877,40 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
       {topic === 'dlc_fly' && (
         <div className="rotom-card p-3 space-y-1.5">
           <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-            {dlcRegion === 'kitakami' ? '北上乡核心地标与传送点（点击定位）' : '蓝莓学园核心枢纽与广场（点击定位）'}
+            {dlcRegion === 'kitakami'
+              ? `北上乡全部 ${pins.length} 个飞行点与地标（点击定位）`
+              : `蓝莓学园全部 ${pins.length} 个广场与休息区（点击定位）`}
           </div>
-          <div className="grid grid-cols-1 gap-1.5">
-            {pins
-              .filter((p) => p.emphasis)
-              .map((hub) => (
+          {pins.length === 0 ? (
+            <div className="text-[11px] text-slate-400 py-2 text-center">
+              当前区域未匹配到地点，可切换「北上乡 / 蓝莓学园」或换关键词。
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-1.5">
+              {pins.map((hub) => (
                 <button
                   key={hub.id}
                   type="button"
                   onClick={() => focusPinOnMap(hub)}
                   className="p-2 rounded-lg text-left bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/60 transition"
                 >
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center justify-between">
-                    <span>{hub.label}</span>
-                    <span className="text-[10px] text-rose-600 dark:text-rose-400">{hub.badgeText}</span>
+                  <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center justify-between gap-2">
+                    <span className="truncate">{hub.label}</span>
+                    <span
+                      className={`text-[10px] shrink-0 ${
+                        hub.emphasis
+                          ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                          : 'text-sky-600 dark:text-sky-400'
+                      }`}
+                    >
+                      {hub.badgeText} · 定位
+                    </span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{hub.desc}</p>
                 </button>
               ))}
-          </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -785,12 +944,12 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
                     </span>
                     <span
                       className={`px-1.5 py-[0.5px] rounded text-[9px] font-semibold shrink-0 ${
-                        p.badgeText.includes('单人')
-                          ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
-                          : 'bg-orange-500/15 text-orange-700 dark:text-orange-300'
+                        p.isVersionSolo
+                          ? 'bg-[var(--academy-soft-bg)] text-[var(--academy-text)]'
+                          : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
                       }`}
                     >
-                      {p.badgeText.includes('单人') ? '紫·单人' : '需联机'}
+                      {p.shortBadge ?? p.badgeText}
                     </span>
                   </div>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">

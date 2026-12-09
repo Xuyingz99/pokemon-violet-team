@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { GameVersion, RosterPokemon } from '../types/pokemon';
 import { analyzeTeamGapsAndRecommend } from '../engine/gapAdvisorEngine';
+import { scoreSmartMatch } from '../engine/search';
 import leagueClubData from '../data/league_club_30.json';
 import { InteractiveMapViewer } from './InteractiveMapViewer';
 import { PokemonAvatar } from './PokemonAvatar';
@@ -39,6 +40,7 @@ interface LeagueClubNpcEntry {
   tradeIsShiny?: boolean;
   easterEggPartners: string[];
   note: string;
+  pinyinInitials?: string;
 }
 
 const LEAGUE_CLUB_NPCS = leagueClubData as LeagueClubNpcEntry[];
@@ -60,10 +62,38 @@ export const GuideTab: React.FC<GuideTabProps> = ({
   onResetDismissedAdvisor,
 }) => {
   const [section, setSection] = useState<GuideSection>('advisor');
-  const [query, setQuery] = useState('');
+  const [visitedSections, setVisitedSections] = useState<Set<GuideSection>>(
+    () => new Set<GuideSection>(['advisor'])
+  );
+  const [sectionQueries, setSectionQueries] = useState<{
+    maps: string;
+    league_club: string;
+    shiny_tips: string;
+  }>({
+    maps: '',
+    league_club: '',
+    shiny_tips: '',
+  });
   const [clubGroup, setClubGroup] = useState<ClubGroupFilter>('all');
   const [highlightedNpcId, setHighlightedNpcId] = useState<string | null>(null);
   const [onlySoloCatchable, setOnlySoloCatchable] = useState(false);
+
+  const activeQuery = section === 'advisor' ? '' : sectionQueries[section];
+  const setActiveQuery = (nextVal: string) => {
+    if (section === 'advisor') return;
+    setSectionQueries((prev) => ({ ...prev, [section]: nextVal }));
+  };
+
+  const handleSelectSection = (nextSec: GuideSection) => {
+    if (nextSec === section) return;
+    setVisitedSections((prev) => {
+      if (prev.has(nextSec)) return prev;
+      const next = new Set(prev);
+      next.add(nextSec);
+      return next;
+    });
+    setSection(nextSec);
+  };
 
   // 实时读取当前「我的队伍」数组 + 顶部学院版本 + 用户自主屏蔽列表 + 单人可抓开关，按纯补短板客观公式重算
   const gapReport = useMemo(
@@ -78,20 +108,43 @@ export const GuideTab: React.FC<GuideTabProps> = ({
     [roster, gameVersion, dismissedAdvisorIds, onlySoloCatchable]
   );
 
-  const q = query.trim().toLowerCase();
+  const clubQuery = sectionQueries.league_club.trim();
 
   const filteredClubNpcs = useMemo(() => {
-    return LEAGUE_CLUB_NPCS.filter((npc) => {
-      if (clubGroup !== 'all' && npc.group !== clubGroup) return false;
-      if (!q) return true;
+    // 有搜索词时自动穿透当前分组限制，并在 30 人中按权重精确排序，确保名字/礼物/交换宠直出首位
+    if (!clubQuery) {
+      return LEAGUE_CLUB_NPCS.filter(
+        (npc) => clubGroup === 'all' || npc.group === clubGroup
+      );
+    }
+
+    const scored: { npc: LeagueClubNpcEntry; score: number }[] = [];
+    for (const npc of LEAGUE_CLUB_NPCS) {
+      const pyParts = (npc.pinyinInitials ?? '').split(',');
       const partnerNames = npc.easterEggPartners
         .map((pid) => CLUB_BY_ID.get(pid)?.nameZh ?? '')
         .join(' ');
-      return `${npc.nameZh} ${npc.role} ${npc.firstWinGift} ${npc.tradePokemon} ${npc.note} ${partnerNames}`
-        .toLowerCase()
-        .includes(q);
-    });
-  }, [clubGroup, q]);
+      const score = scoreSmartMatch(
+        [
+          { text: npc.nameZh, weight: 120, pinyin: pyParts[0] },
+          { text: npc.firstWinGift, weight: 100, pinyin: pyParts[1] },
+          { text: npc.tradePokemon, weight: 95, pinyin: pyParts[2] },
+          { text: npc.role, weight: 75, pinyin: pyParts[3] },
+          {
+            text: `${npc.groupLabel} ${npc.unlockCondition} ${npc.repeatReward}`,
+            weight: 65,
+          },
+          { text: npc.note, weight: 50 },
+          { text: partnerNames, weight: 25 },
+        ],
+        clubQuery
+      );
+      if (score > 0) scored.push({ npc, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map((s) => s.npc);
+  }, [clubGroup, clubQuery]);
 
   const highlightedPartnerIds = useMemo(() => {
     if (!highlightedNpcId) return new Set<string>();
@@ -122,7 +175,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({
               <button
                 key={id}
                 type="button"
-                onClick={() => setSection(id)}
+                onClick={() => handleSelectSection(id)}
                 className={`py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition ${
                   active
                     ? 'bg-[var(--academy-primary)] text-white shadow-sm'
@@ -141,21 +194,21 @@ export const GuideTab: React.FC<GuideTabProps> = ({
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              value={activeQuery}
+              onChange={(e) => setActiveQuery(e.target.value)}
               placeholder={
                 section === 'maps'
-                  ? '搜索地图点位/神兽/功能店（如 盖欧卡 / 改太晶 / 蜜汁苹果）...'
+                  ? '搜索地图点位/瞭望塔/十景/神兽（如 改太晶 / 蜜汁苹果 / 固拉多 / 瞭望塔）...'
                   : section === 'league_club'
-                    ? '搜索 30 位 NPC、秘传调味料、搭档奖章宝可梦（如 青木 / 紫竽 / 闪光）...'
-                    : '搜索刷闪属性或食材（如 幽灵 / 妖精 / 牛油果 / 豆腐）...'
+                    ? '搜索 30 位 NPC、甜秘传、特性膏药、交换宝可梦（如 青木 / 甜秘传 / 紫竽）...'
+                    : '搜索刷闪属性、食材或秘传（如 幽灵 / 酪梨 / 豆腐 / 甜秘传）...'
               }
               className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-[#111422] border border-transparent focus:border-[var(--academy-primary)]/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
             />
-            {query && (
+            {activeQuery && (
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => setActiveQuery('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
               >
                 <X className="w-4 h-4" />
@@ -165,9 +218,9 @@ export const GuideTab: React.FC<GuideTabProps> = ({
         )}
       </section>
 
-      {/* ==================== 模块 1：队伍实时动态补强推荐引擎 ==================== */}
-      {section === 'advisor' && (
-        <div className="space-y-3">
+      {/* ==================== 模块 1：队伍实时动态补强推荐引擎（保活切换不重置） ==================== */}
+      {visitedSections.has('advisor') && (
+        <div className={section === 'advisor' ? 'space-y-3' : 'hidden space-y-3'}>
           {/* 顶部「当前队伍体检摘要」状态条（切换葡萄/橙子学院或增删队伍时实时更新） */}
           <section className="rounded-xl px-3.5 py-2.5 bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-xs leading-relaxed shadow-sm">
             <span className="font-bold text-[var(--academy-text)]">
@@ -447,12 +500,19 @@ export const GuideTab: React.FC<GuideTabProps> = ({
         </div>
       )}
 
-      {/* ==================== 模块 2：视觉化高清交互地图指引 ==================== */}
-      {section === 'maps' && <InteractiveMapViewer searchQuery={query} />}
+      {/* ==================== 模块 2：视觉化高清交互地图指引（保活切换不重置） ==================== */}
+      {visitedSections.has('maps') && (
+        <div className={section === 'maps' ? 'block' : 'hidden'}>
+          <InteractiveMapViewer
+            searchQuery={sectionQueries.maps}
+            gameVersion={gameVersion}
+          />
+        </div>
+      )}
 
       {/* ==================== 模块 3：蓝莓联盟社 30 位 NPC 互动奖励与彩蛋 ==================== */}
-      {section === 'league_club' && (
-        <div className="space-y-2.5">
+      {visitedSections.has('league_club') && (
+        <div className={section === 'league_club' ? 'space-y-2.5' : 'hidden space-y-2.5'}>
           {/* 席蓝特例 & 规则提示横幅 */}
           <section className="rounded-xl border border-amber-200/80 dark:border-amber-800/50 bg-amber-50/60 dark:bg-amber-950/25 p-3 text-xs text-amber-900 dark:text-amber-200 space-y-1">
             <div className="font-semibold">
@@ -476,11 +536,18 @@ export const GuideTab: React.FC<GuideTabProps> = ({
               <button
                 key={g.id}
                 type="button"
-                onClick={() => setClubGroup(g.id)}
+                onClick={() => {
+                  setClubGroup(g.id);
+                  if (clubQuery) {
+                    setSectionQueries((prev) => ({ ...prev, league_club: '' }));
+                  }
+                }}
                 className={`px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition shrink-0 ${
-                  clubGroup === g.id
+                  !clubQuery && clubGroup === g.id
                     ? 'bg-[var(--academy-primary)] text-white'
-                    : 'bg-[#f2eee8] dark:bg-[#121524] text-slate-600 dark:text-slate-300'
+                    : clubQuery && g.id === 'all'
+                      ? 'bg-[var(--academy-primary)]/15 text-[var(--academy-text)] border border-[var(--academy-soft-border)]'
+                      : 'bg-[#f2eee8] dark:bg-[#121524] text-slate-600 dark:text-slate-300'
                 }`}
               >
                 {g.label}
@@ -505,7 +572,12 @@ export const GuideTab: React.FC<GuideTabProps> = ({
 
           {/* 30 位 NPC 卡片列表 */}
           <div className="space-y-2">
-            {filteredClubNpcs.map((npc) => {
+            {filteredClubNpcs.length === 0 ? (
+              <div className="rotom-card p-5 text-center text-xs text-slate-500 dark:text-slate-400">
+                未找到匹配的联盟社教员或礼物，试试「甜秘传 / 特性膏药 / 紫竽 / 青木」。
+              </div>
+            ) : (
+              filteredClubNpcs.map((npc) => {
               const isHighlighted = highlightedPartnerIds.has(npc.id);
               const isFocus = highlightedNpcId === npc.id;
               return (
@@ -602,13 +674,18 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                   </p>
                 </div>
               );
-            })}
+            })
+            )}
           </div>
         </div>
       )}
 
       {/* ==================== 模块 4：18 属性刷闪菜谱 + 交互式全食力三明治生成器 ==================== */}
-      {section === 'shiny_tips' && <SandwichStudio searchQuery={query} />}
+      {visitedSections.has('shiny_tips') && (
+        <div className={section === 'shiny_tips' ? 'block' : 'hidden'}>
+          <SandwichStudio searchQuery={sectionQueries.shiny_tips} />
+        </div>
+      )}
     </div>
   );
 };

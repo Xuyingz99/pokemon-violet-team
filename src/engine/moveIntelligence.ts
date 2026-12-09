@@ -217,6 +217,7 @@ const PIERCE_ATK_MOVES = new Set([
   '虫之抵抗',
   '灵魂冲击',
   '猛扑',
+  '魔法火焰',
 ]);
 const SHIELD_BLOCKED_STATUS_MOVES = new Set([
   '金属音',
@@ -357,7 +358,8 @@ export function autoInferRosterBuild(
     rawMovesJoined.includes('泼冷水') ||
     rawMovesJoined.includes('广域破坏') ||
     rawMovesJoined.includes('大声咆哮') ||
-    rawMovesJoined.includes('虫之抵抗')
+    rawMovesJoined.includes('虫之抵抗') ||
+    rawMovesJoined.includes('魔法火焰')
   ) {
     caps.add('pierce_atk_down');
   }

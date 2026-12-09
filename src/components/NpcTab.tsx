@@ -55,28 +55,39 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
   );
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
 
+  const categoryAll = useMemo(
+    () => filterNpcs(npcs, category, ''),
+    [npcs, category]
+  );
+
   const categoryFiltered = useMemo(
     () => filterNpcs(npcs, category, query),
     [npcs, category, query]
   );
 
-  // 提取当前大类下的章节细分标签（如 冠军之路·道馆 / 星尘之路·天星队 / 北上鬼面组 等）
+  // 基于当前大类全量条目提取有序细分胶囊及人数（搜索时不闪烁消失）
   const availableSubGroups = useMemo(() => {
     if (category === 'all') return [];
-    const set = new Set<string>();
-    for (const item of categoryFiltered) {
+    const counts = new Map<string, number>();
+    for (const item of categoryAll) {
       const sg = getSubGroup(item);
-      if (sg) set.add(sg);
+      if (sg) counts.set(sg, (counts.get(sg) ?? 0) + 1);
     }
-    return Array.from(set);
-  }, [category, categoryFiltered]);
+    return Array.from(counts.entries()).map(([label, count]) => ({
+      label,
+      count,
+    }));
+  }, [category, categoryAll]);
 
+  const hasSearchQuery = query.trim().length > 0;
+
+  // 有搜索词时在当前大类全分组内直出命中（避免先选了某细分导致跨组人物搜不到）
   const filteredNpcs = useMemo(() => {
-    if (subGroupFilter === 'all' || availableSubGroups.length <= 1) {
+    if (hasSearchQuery || subGroupFilter === 'all' || availableSubGroups.length <= 1) {
       return categoryFiltered;
     }
     return categoryFiltered.filter((n) => getSubGroup(n) === subGroupFilter);
-  }, [categoryFiltered, subGroupFilter, availableSubGroups]);
+  }, [categoryFiltered, subGroupFilter, availableSubGroups, hasSearchQuery]);
 
   const activeTrainer = useMemo(() => {
     const exact = filteredNpcs.find((n) => n.id === selectedId);
@@ -280,21 +291,22 @@ export const NpcTab: React.FC<NpcTabProps> = ({ roster, npcs }) => {
             >
               全部章节
             </button>
-            {availableSubGroups.map((sg) => (
+            {availableSubGroups.map(({ label, count }) => (
               <button
-                key={sg}
+                key={label}
                 type="button"
                 onClick={() => {
-                  setSubGroupFilter(sg);
+                  setSubGroupFilter(label);
                   setFormatOverride(null);
+                  if (query.trim()) setQuery('');
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
-                  subGroupFilter === sg
+                  !hasSearchQuery && subGroupFilter === label
                     ? 'bg-sky-600 text-white dark:bg-sky-500'
                     : 'bg-slate-100 dark:bg-[#15192b] text-slate-500 dark:text-slate-400'
                 }`}
               >
-                {sg}
+                {label}({count})
               </button>
             ))}
           </div>

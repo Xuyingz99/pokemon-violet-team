@@ -7,13 +7,14 @@ const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const ACADEMY_STORAGE_KEY = 'pokemon_sv_academy_v3';
 const DARK_MODE_STORAGE_KEY = 'pokemon_sv_dark_mode_v3';
 const ADVISOR_DISMISSED_KEY = 'pokemon_sv_advisor_dismissed_v1';
-const ROSTER_SCHEMA_VERSION = 7;
+const ROSTER_SCHEMA_VERSION = 8;
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
   { version: 3, ids: ['archaludon', 'kyogre'] },
   { version: 4, ids: ['sylveon'] },
   { version: 5, ids: ['skeledirge'] },
   { version: 6, ids: ['scizor-shiny', 'kingambit-shiny'] },
   { version: 7, ids: ['scizor-shiny', 'kingambit-shiny'] },
+  { version: 8, ids: ['hatterene'] },
 ];
 
 function normalizeRosterItem(
@@ -264,7 +265,7 @@ export function useAppStore() {
     setRoster([]);
   }, []);
 
-  /** 清除本机所有修改缓存，恢复出厂 29 只初始队伍 */
+  /** 清除本机所有修改缓存，恢复出厂 30 只初始队伍 */
   const resetRoster = useCallback(() => {
     setRoster(DEFAULT_ROSTER);
     try {

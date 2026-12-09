@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { BookOpen, Compass, Layers, Moon, Sun, Swords } from 'lucide-react';
 import pokedexData from './data/pokedex_sv.json';
 import npcsData from './data/npcs_sv.json';
@@ -56,6 +56,33 @@ const RotomPhoneEmblem: React.FC = () => (
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('raid');
+  const [visitedTabs, setVisitedTabs] = useState<Set<ActiveTab>>(
+    () => new Set<ActiveTab>(['raid'])
+  );
+  const tabScrollRef = useRef<Record<ActiveTab, number>>({
+    raid: 0,
+    npc: 0,
+    roster: 0,
+    guide: 0,
+  });
+
+  const handleSelectTab = (nextTab: ActiveTab) => {
+    if (nextTab === activeTab) return;
+    tabScrollRef.current[activeTab] = window.scrollY;
+    setVisitedTabs((prev) => {
+      if (prev.has(nextTab)) return prev;
+      const next = new Set(prev);
+      next.add(nextTab);
+      return next;
+    });
+    setActiveTab(nextTab);
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: tabScrollRef.current[nextTab] ?? 0,
+        behavior: 'instant' as ScrollBehavior,
+      });
+    });
+  };
   const {
     roster,
     darkMode,
@@ -89,27 +116,29 @@ export const App: React.FC = () => {
           <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[var(--academy-primary)]/50 via-sky-400/50 to-[var(--academy-primary)]/30 pointer-events-none" />
 
           <div className="max-w-lg mx-auto px-3.5 h-12 flex items-center justify-between gap-2 relative">
-            {/* 右侧半透明洛托姆图鉴球环底纹 */}
+            {/* 位于标题与右侧切换区留白处的洛托姆精灵球水印（斜倾双环不被按钮遮挡） */}
             <svg
               viewBox="0 0 100 100"
-              className="absolute right-24 -top-5 w-20 h-20 text-[var(--academy-primary)]/[0.08] dark:text-sky-400/[0.07] pointer-events-none"
+              className="absolute right-[156px] top-1/2 -translate-y-1/2 -rotate-12 w-10 h-10 text-[var(--academy-primary)]/[0.15] dark:text-sky-400/[0.14] pointer-events-none select-none"
               fill="none"
               stroke="currentColor"
-              strokeWidth="7"
+              strokeWidth="6.5"
             >
-              <circle cx="50" cy="50" r="40" />
-              <line x1="10" y1="50" x2="90" y2="50" />
-              <circle cx="50" cy="50" r="13" />
+              <circle cx="50" cy="50" r="39" />
+              <line x1="11" y1="50" x2="36" y2="50" />
+              <line x1="64" y1="50" x2="89" y2="50" />
+              <circle cx="50" cy="50" r="14" />
+              <circle cx="50" cy="50" r="5" fill="currentColor" stroke="none" />
             </svg>
 
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="relative z-10 flex items-center gap-2 min-w-0">
               <RotomPhoneEmblem />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight truncate">
                     宝可梦朱紫对战助手
                   </h1>
-                  <span className="hidden xs:inline-block px-1.5 py-[1px] rounded text-[9px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300 border border-sky-500/20">
+                  <span className="hidden min-[440px]:inline-block px-1.5 py-[1px] rounded text-[9px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300 border border-sky-500/20">
                     ROTOM OS
                   </span>
                 </div>
@@ -153,35 +182,47 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* 主体区域 */}
+      {/* 主体区域（全 Tab 保活挂载 + 独立滚动记忆，切页不重置所选 NPC / Boss / 地图缩放） */}
       <main className="flex-1 w-full max-w-lg mx-auto px-3.5 pt-3.5 pb-20">
-        {activeTab === 'raid' && <RaidTab roster={roster} pokedex={pokedex} />}
-        {activeTab === 'npc' && <NpcTab roster={roster} npcs={npcs} />}
-        {activeTab === 'roster' && (
-          <RosterTab
-            roster={roster}
-            pokedex={pokedex}
-            onToggleEnabled={togglePokemonEnabled}
-            onChangeOgerponMask={setOgerponMaskMode}
-            onUpdatePokemon={updatePokemon}
-            onAddCustom={addCustomPokemon}
-            onDeletePokemon={deletePokemon}
-            onClearCustom={clearCustomOnly}
-            onClearDisabled={clearDisabledOnly}
-            onClearAll={clearAllRoster}
-            onReset={resetRoster}
-            onImportJson={importRosterJson}
-            onExportJson={exportRosterJson}
-          />
+        {visitedTabs.has('raid') && (
+          <div className={activeTab === 'raid' ? 'block' : 'hidden'}>
+            <RaidTab roster={roster} pokedex={pokedex} />
+          </div>
         )}
-        {activeTab === 'guide' && (
-          <GuideTab
-            roster={roster}
-            gameVersion={gameVersion}
-            dismissedAdvisorIds={dismissedAdvisorIds}
-            onDismissAdvisor={dismissAdvisorCandidate}
-            onResetDismissedAdvisor={resetDismissedAdvisor}
-          />
+        {visitedTabs.has('npc') && (
+          <div className={activeTab === 'npc' ? 'block' : 'hidden'}>
+            <NpcTab roster={roster} npcs={npcs} />
+          </div>
+        )}
+        {visitedTabs.has('roster') && (
+          <div className={activeTab === 'roster' ? 'block' : 'hidden'}>
+            <RosterTab
+              roster={roster}
+              pokedex={pokedex}
+              onToggleEnabled={togglePokemonEnabled}
+              onChangeOgerponMask={setOgerponMaskMode}
+              onUpdatePokemon={updatePokemon}
+              onAddCustom={addCustomPokemon}
+              onDeletePokemon={deletePokemon}
+              onClearCustom={clearCustomOnly}
+              onClearDisabled={clearDisabledOnly}
+              onClearAll={clearAllRoster}
+              onReset={resetRoster}
+              onImportJson={importRosterJson}
+              onExportJson={exportRosterJson}
+            />
+          </div>
+        )}
+        {visitedTabs.has('guide') && (
+          <div className={activeTab === 'guide' ? 'block' : 'hidden'}>
+            <GuideTab
+              roster={roster}
+              gameVersion={gameVersion}
+              dismissedAdvisorIds={dismissedAdvisorIds}
+              onDismissAdvisor={dismissAdvisorCandidate}
+              onResetDismissedAdvisor={resetDismissedAdvisor}
+            />
+          </div>
         )}
       </main>
 
@@ -206,7 +247,7 @@ export const App: React.FC = () => {
               <button
                 key={id}
                 type="button"
-                onClick={() => setActiveTab(id)}
+                onClick={() => handleSelectTab(id)}
                 className={`relative flex flex-col items-center justify-center gap-0.5 text-xs transition ${
                   active
                     ? 'text-[var(--academy-primary)] dark:text-sky-300 font-semibold'

@@ -13,7 +13,7 @@ import {
   NEUTRAL_CANDIDATE_POOL,
   analyzeTeamGapsAndRecommend,
 } from '../engine/gapAdvisorEngine';
-import { filterNpcs, searchPokedex } from '../engine/search';
+import { filterNpcs, scoreSmartMatch, searchPokedex } from '../engine/search';
 import mapsData from '../data/maps_sv.json';
 import leagueClubData from '../data/league_club_30.json';
 import {
@@ -123,9 +123,9 @@ describe('1. 18×18 属性相克矩阵全量验证与易错双属性测试', () 
   });
 });
 
-describe('2. 现役 29 只国家队纯净名册与自定义扩展性测试', () => {
-  it('默认内置 29 只现役主力（物攻/物防 16 只 + 特攻 13 只），含双巨钳螳螂分工与闪光仆刀将军，严禁混入超梦或月亮伊布', () => {
-    expect(DEFAULT_ROSTER).toHaveLength(29);
+describe('2. 现役 30 只国家队纯净名册与自定义扩展性测试', () => {
+  it('默认内置 30 只现役主力（物攻/物防 16 只 + 特攻 14 只），含双巨钳螳螂分工、闪光仆刀将军与布莉姆温，严禁混入超梦或月亮伊布', () => {
+    expect(DEFAULT_ROSTER).toHaveLength(30);
     expect(DEFAULT_ROSTER.every((p) => p.enabled && !p.isReserveTemplate)).toBe(true);
 
     const physicalAndDef = DEFAULT_ROSTER.filter(
@@ -133,7 +133,7 @@ describe('2. 现役 29 只国家队纯净名册与自定义扩展性测试', () 
     );
     const special = DEFAULT_ROSTER.filter((p) => p.role === 'special_attacker');
     expect(physicalAndDef).toHaveLength(16);
-    expect(special).toHaveLength(13);
+    expect(special).toHaveLength(14);
 
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
     expect(allNames).toContain('盖欧卡');
@@ -143,9 +143,17 @@ describe('2. 现役 29 只国家队纯净名册与自定义扩展性测试', () 
     expect(allNames).toContain('闪光巨钳螳螂');
     expect(allNames).toContain('巨钳螳螂');
     expect(allNames).toContain('闪光仆刀将军');
+    expect(allNames).toContain('布莉姆温');
     expect(allNames).not.toContain('超梦');
     expect(allNames).not.toContain('月亮伊布');
     expect(allNames).not.toContain('波荡水');
+
+    const hatterene = DEFAULT_ROSTER.find((p) => p.id === 'hatterene')!;
+    expect(hatterene.level).toBe(100);
+    expect(hatterene.teraType).toBe('妖精');
+    expect(hatterene.ability).toBe('魔法镜');
+    expect(hatterene.item).toBe('节拍器');
+    expect(hatterene.moves).toEqual(['冥想', '吸取之吻', '辅助力量', '魔法火焰']);
 
     const bugScizor = DEFAULT_ROSTER.find((p) => p.id === 'scizor')!;
     const steelScizor = DEFAULT_ROSTER.find((p) => p.id === 'scizor-shiny')!;
@@ -920,12 +928,67 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(scizorDex.hiddenAbility).toBe('轻金属');
     expect(gholdDex.hiddenAbility).toBeUndefined();
 
-    // 默认队伍 29 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
+    // 默认队伍 30 只全员能精确解析其对应图鉴条目以渲染专属本命特性下拉框
     for (const member of DEFAULT_ROSTER) {
       const matched = findDexEntryForMember(member, pokedex);
       expect(matched, `${member.nameZh} 未能解析本命图鉴条目`).not.toBeNull();
       expect(matched!.abilities.length).toBeGreaterThanOrEqual(1);
     }
+
+    // 布莉姆温 Tab 1 实战机制联动验证：魔法镜反变化/催眠/鬼火、节拍器+吸取之吻连击、冥想+辅助力量、魔法火焰穿盾降特攻
+    const hattBaseDark = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '恶',
+      bossEntry: null,
+      manualBaseTypes: [],
+      starLevel: '6star',
+      playMode: 'solo',
+    });
+    const hattDarkRec = hattBaseDark.greenList.find((r) => r.pokemon.id === 'hatterene');
+    expect(hattDarkRec).toBeDefined();
+    expect(hattDarkRec!.reasons).toContain('节拍器+吸血招连点最高2.0×增伤');
+    expect(hattDarkRec!.reasons).toContain('魔法镜反弹变化干扰');
+    expect(hattDarkRec!.reasons).toContain('冥想+辅助力量叠层爆发');
+
+    const hattSleep = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '恶',
+      bossEntry: null,
+      manualBaseTypes: ['草'],
+      starLevel: '6star',
+      playMode: 'solo',
+      manualHazards: ['sleep'],
+    });
+    const hattSleepRec = [...hattSleep.greenList, ...hattSleep.yellowList].find(
+      (r) => r.pokemon.id === 'hatterene'
+    );
+    expect(hattSleepRec).toBeDefined();
+    expect(hattSleepRec!.reasons).toContain('魔法镜反弹催眠/哈欠/孢子');
+
+    const hattWispSpa = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '恶',
+      bossEntry: null,
+      manualBaseTypes: ['恶'],
+      starLevel: '6star',
+      playMode: 'solo',
+      manualHazards: ['will_o_wisp', 'high_spa'],
+    });
+    const hattWispRec = [...hattWispSpa.greenList, ...hattWispSpa.yellowList].find(
+      (r) => r.pokemon.id === 'hatterene'
+    );
+    expect(hattWispRec).toBeDefined();
+    expect(hattWispRec!.reasons).toContain('魔法镜反弹鬼火');
+    expect(hattWispRec!.shieldAdvice).toContain('穿盾降攻生效');
+
+    const hattPureHighSpa = evaluateRaidMatchup(DEFAULT_ROSTER, {
+      teraType: '龙',
+      bossEntry: null,
+      manualBaseTypes: ['超能'],
+      starLevel: '6star',
+      playMode: 'solo',
+      manualHazards: ['high_spa'],
+    });
+    const hattHighSpaRec = hattPureHighSpa.greenList.find((r) => r.pokemon.id === 'hatterene');
+    expect(hattHighSpaRec).toBeDefined();
+    expect(hattHighSpaRec!.reasons).toContain('魔法火焰穿盾降敌特攻');
 
     // 2. 太晶坑等级拦截：Lv.50 新手宝可梦不可进 6★(Lv.90) 坑，但可正常参与 3–4★(Lv.45) 坑推荐
     const lv50IronHands: RosterPokemon = {
@@ -1092,12 +1155,33 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
 
     // 1. 葡萄学院（《宝可梦 紫》）模式：全池客观排序、静态面板正面上限 ≤ +16、硬性补短板门槛生效
     const violetReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [], 5, false);
-    expect(violetReport.enabledCount).toBe(29);
+    expect(violetReport.enabledCount).toBe(30);
     expect(violetReport.academyLabel).toBe('葡萄学院（紫）');
     expect(violetReport.recommendations.length).toBe(5);
     expect(
       violetReport.recommendations.every((r) => r.candidate.versionAvailability !== 'scarlet')
     ).toBe(true);
+
+    // 确认已入队的布莉姆温被自动剔除，且魔法镜/黄金之躯计数(+1=2)、自带稳定回复与穿盾降防/降攻均正确统计
+    expect(violetReport.recommendations.map((r) => r.candidate.nameZh)).not.toContain('布莉姆温');
+    const withoutHatt = analyzeTeamGapsAndRecommend(
+      DEFAULT_ROSTER.filter((p) => p.id !== 'hatterene'),
+      'violet',
+      [],
+      5,
+      false
+    );
+    const getMechCnt = (rep: typeof violetReport, id: string) =>
+      rep.mechanismStatus.find((m) => m.id === id)!.teamCount;
+    expect(getMechCnt(violetReport, 'anti_status_bounce')).toBe(
+      getMechCnt(withoutHatt, 'anti_status_bounce') + 1
+    );
+    expect(getMechCnt(violetReport, 'reliable_recovery')).toBe(
+      getMechCnt(withoutHatt, 'reliable_recovery') + 1
+    );
+    expect(getMechCnt(violetReport, 'pierce_debuff')).toBe(
+      getMechCnt(withoutHatt, 'pierce_debuff') + 1
+    );
 
     // 赛道自动去重
     const violetTracks = violetReport.recommendations.map((r) => r.trackKey);
@@ -1254,10 +1338,50 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(fs.existsSync(path.join(mapsDir, 'terarium.webp'))).toBe(true);
 
     expect(mapsData.snacksworth).toHaveLength(25);
-    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'violet_solo')).toHaveLength(13);
-    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'violet_group')).toHaveLength(12);
+    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'both_solo')).toHaveLength(4);
+    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'violet_solo')).toHaveLength(9);
+    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'scarlet_solo')).toHaveLength(9);
+    expect(mapsData.snacksworth.filter((s) => s.unlockMode === 'both_group')).toHaveLength(3);
     expect(mapsData.ruinStakes).toHaveLength(36);
     expect(mapsData.ruinStakes.filter((r) => r.isShrine)).toHaveLength(4);
+
+    // 帕底亚 68 传送点已全量具名（零泛化占位），北上乡修正藤花原，海岸广场位于北侧小岛(y<25)
+    expect(mapsData.paldeaFly).toHaveLength(68);
+    expect(
+      mapsData.paldeaFly.some(
+        (p) => p.name === '宝可梦中心传送点' || p.name === '野外飞行传送点 / 瞭望塔'
+      )
+    ).toBe(false);
+    expect(mapsData.kitakamiFly.map((k) => k.name)).toContain('藤花原');
+    const coastalPlaza = mapsData.terariumFly.find((t) => t.name === '海岸广场')!;
+    expect(coastalPlaza.y).toBeLessThan(25);
+
+    // Tab 2 特别讲师 27 条全部细分归类（馆主8 / 联盟高层与老师14 / 好友5）
+    const specialCoaches = npcs.filter((n) => n.category === 'special_coach');
+    expect(specialCoaches).toHaveLength(27);
+    expect(specialCoaches.filter((n) => n.subGroup === '帕底亚馆主')).toHaveLength(8);
+    expect(specialCoaches.filter((n) => n.subGroup === '联盟高层与老师')).toHaveLength(14);
+    expect(specialCoaches.filter((n) => n.subGroup === '帕底亚好友')).toHaveLength(5);
+
+    // 语义搜索校验：联盟社「甜秘传」可精确匹配阿枫，「特性膏药」匹配辛俐，且姓名精确输入排首位
+    expect(
+      scoreSmartMatch(
+        [
+          { text: '阿枫', weight: 120 },
+          { text: '秘传：甜味料 × 3', weight: 100 },
+        ],
+        '甜秘传'
+      )
+    ).toBeGreaterThan(0);
+    expect(
+      scoreSmartMatch(
+        [
+          { text: '辛俐', weight: 120 },
+          { text: '特性膏药 × 1', weight: 100 },
+        ],
+        '特性膏药'
+      )
+    ).toBeGreaterThan(0);
 
     expect(leagueClubData).toHaveLength(30);
     const lacey = leagueClubData.find((c) => c.nameZh === '紫竽')!;

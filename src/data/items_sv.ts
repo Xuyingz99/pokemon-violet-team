@@ -884,8 +884,18 @@ export function evaluateRaidItemImpact(
 
   // 5. 节拍器连点加成
   if (rawItem.includes('节拍器') && (hasNaturalHeal || context.hasClearSmog)) {
-    scoreDelta += 10;
-    reasons.push('节拍器连点最高2.0×增伤');
+    if (
+      movesStr.includes('吸取之吻') ||
+      movesStr.includes('悔念剑') ||
+      movesStr.includes('吸收拳') ||
+      movesStr.includes('抛物面充电')
+    ) {
+      scoreDelta += 14;
+      reasons.push('节拍器+吸血招连点最高2.0×增伤');
+    } else {
+      scoreDelta += 10;
+      reasons.push('节拍器连点最高2.0×增伤');
+    }
   }
 
   // 6. 讲究系列锁招与强化招冲突检测

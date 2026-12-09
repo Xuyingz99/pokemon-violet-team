@@ -10,8 +10,17 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "鸭嘴宝宝（先机球 · 搭档奖章）",
     "tradeSpriteId": 240,
-    "easterEggPartners": ["lc-amarys", "lc-lacey", "lc-drayton", "lc-kieran", "lc-carmine", "lc-saguaro", "lc-arven"],
-    "note": "料理部核心成员，与萨瓦罗、派帕同场会聊料理与辣味三明治彩蛋。"
+    "easterEggPartners": [
+      "lc-amarys",
+      "lc-lacey",
+      "lc-drayton",
+      "lc-kieran",
+      "lc-carmine",
+      "lc-saguaro",
+      "lc-arven"
+    ],
+    "note": "料理部核心成员，与萨瓦罗、派帕同场会聊料理与辣味三明治彩蛋。",
+    "pinyinInitials": "cs,hyq20,yzbbxjqddjz,lmlmstwh"
   },
   {
     "id": "lc-amarys",
@@ -24,8 +33,16 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "盔甲鸟（沉重球 · 搭档奖章）",
     "tradeSpriteId": 227,
-    "easterEggPartners": ["lc-crispin", "lc-lacey", "lc-drayton", "lc-carmine", "lc-kieran", "lc-penny"],
-    "note": "钢系四天王（Amarys），严谨克制；与丹瑜、乌栗同场会触发学院旧事彩蛋。"
+    "easterEggPartners": [
+      "lc-crispin",
+      "lc-lacey",
+      "lc-drayton",
+      "lc-carmine",
+      "lc-kieran",
+      "lc-penny"
+    ],
+    "note": "钢系四天王（Amarys），严谨克制；与丹瑜、乌栗同场会触发学院旧事彩蛋。",
+    "pinyinInitials": "nl,bxpzdz,kjnczqddjz,lmlmstwg"
   },
   {
     "id": "lc-lacey",
@@ -38,8 +55,16 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "布鲁（巢穴球 · 搭档奖章）",
     "tradeSpriteId": 209,
-    "easterEggPartners": ["lc-crispin", "lc-amarys", "lc-drayton", "lc-carmine", "lc-kieran", "lc-katy"],
-    "note": "妖精系四天王（Lacey，合众道馆馆主菊老大之女）；偏爱可爱系宝可梦。"
+    "easterEggPartners": [
+      "lc-crispin",
+      "lc-amarys",
+      "lc-drayton",
+      "lc-carmine",
+      "lc-kieran",
+      "lc-katy"
+    ],
+    "note": "妖精系四天王（Lacey，合众道馆馆主菊老大之女）；偏爱可爱系宝可梦。",
+    "pinyinInitials": "zy,lmsjkb,blcxqddjz,lmlmstwyj"
   },
   {
     "id": "lc-drayton",
@@ -52,8 +77,17 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "铝钢龙（搭档奖章，可进化铝钢桥龙）",
     "tradeSpriteId": 884,
-    "easterEggPartners": ["lc-crispin", "lc-amarys", "lc-lacey", "lc-kieran", "lc-carmine", "lc-hassel", "lc-larry"],
-    "note": "交换的铝钢龙进化为铝钢桥龙即您现役的格斗太晶持久力扑击主力！"
+    "easterEggPartners": [
+      "lc-crispin",
+      "lc-amarys",
+      "lc-lacey",
+      "lc-kieran",
+      "lc-carmine",
+      "lc-hassel",
+      "lc-larry"
+    ],
+    "note": "交换的铝钢龙进化为铝钢桥龙即您现役的格斗太晶持久力扑击主力！",
+    "pinyinInitials": "dr,ydfhj,lglddjzkjhlgql,lmlmstwl"
   },
   {
     "id": "lc-carmine",
@@ -66,8 +100,16 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "斯魔茶（搭档奖章）",
     "tradeSpriteId": 1012,
-    "easterEggPartners": ["lc-kieran", "lc-amarys", "lc-lacey", "lc-drayton", "lc-nemona", "lc-arven"],
-    "note": "与弟弟乌栗、好友妮莫/派帕同场会触发多段性格反差彩蛋。"
+    "easterEggPartners": [
+      "lc-kieran",
+      "lc-amarys",
+      "lc-lacey",
+      "lc-drayton",
+      "lc-nemona",
+      "lc-arven"
+    ],
+    "note": "与弟弟乌栗、好友妮莫/派帕同场会触发多段性格反差彩蛋。",
+    "pinyinInitials": "dy,ggyjlbcck,smcddjz,bsxcslmxyxs"
   },
   {
     "id": "lc-kieran",
@@ -80,8 +122,16 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "啃果虫（搭档奖章，可进化蜜集大蛇）",
     "tradeSpriteId": 840,
-    "easterEggPartners": ["lc-carmine", "lc-drayton", "lc-crispin", "lc-amarys", "lc-lacey", "lc-nemona"],
-    "note": "番外篇后恢复开朗心态，与妮莫同场会聊对战狂热彩蛋。"
+    "easterEggPartners": [
+      "lc-carmine",
+      "lc-drayton",
+      "lc-crispin",
+      "lc-amarys",
+      "lc-lacey",
+      "lc-nemona"
+    ],
+    "note": "番外篇后恢复开朗心态，与妮莫同场会聊对战狂热彩蛋。",
+    "pinyinInitials": "wl,lmsjkh,kgcddjzkjhmjds,qlmlmgj"
   },
   {
     "id": "lc-cyrano",
@@ -95,8 +145,12 @@
     "tradePokemon": "闪光斑斑马（异色 · 搭档奖章 · 必闪！）",
     "tradeSpriteId": 522,
     "tradeIsShiny": true,
-    "easterEggPartners": ["lc-clavell", "lc-geeta"],
-    "note": "特例机制：完成 10 次交换后首次打赢直接给彗星碎片×3 并免费换闪光斑斑马，无需再约 3 次；与克拉韦尔校长同场触发老友彩蛋。"
+    "easterEggPartners": [
+      "lc-clavell",
+      "lc-geeta"
+    ],
+    "note": "特例机制：完成 10 次交换后首次打赢直接给彗星碎片×3 并免费换闪光斑斑马，无需再约 3 次；与克拉韦尔校长同场触发老友彩蛋。",
+    "pinyinInitials": "xl,hxsp3dyd1cjzjcfjh,sgbbmysddjzbs,lmxyxzyczjjb"
   },
   {
     "id": "lc-katy",
@@ -109,8 +163,14 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "三蜜蜂（雌性 · 搭档奖章）",
     "tradeSpriteId": 415,
-    "easterEggPartners": ["lc-kofu", "lc-saguaro", "lc-tulip", "lc-lacey"],
-    "note": "必刷秘传调味料来源！与海岱、萨瓦罗同场会聊甜点与料理。"
+    "easterEggPartners": [
+      "lc-kofu",
+      "lc-saguaro",
+      "lc-tulip",
+      "lc-lacey"
+    ],
+    "note": "必刷秘传调味料来源！与海岱、萨瓦罗同场会聊甜点与料理。",
+    "pinyinInitials": "af,mctwl3,smfcxddjz,ymdggzc"
   },
   {
     "id": "lc-brassius",
@@ -123,8 +183,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "向日花怪（搭档奖章）",
     "tradeSpriteId": 192,
-    "easterEggPartners": ["lc-hassel", "lc-grusha", "lc-ryme"],
-    "note": "与美术老师八朔是至交，两人同场触发艺术灵感彩蛋。"
+    "easterEggPartners": [
+      "lc-hassel",
+      "lc-grusha",
+      "lc-ryme"
+    ],
+    "note": "与美术老师八朔是至交，两人同场触发艺术灵感彩蛋。",
+    "pinyinInitials": "ks,txxrhgsjk,xrhgddjz,sbdggzc"
   },
   {
     "id": "lc-iono",
@@ -137,8 +202,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "小磁怪（搭档奖章）",
     "tradeSpriteId": 81,
-    "easterEggPartners": ["lc-grusha", "lc-tulip", "lc-penny"],
-    "note": "古鲁夏是奇树的忠实观众，两人同场触发直播粉丝彩蛋！"
+    "easterEggPartners": [
+      "lc-grusha",
+      "lc-tulip",
+      "lc-penny"
+    ],
+    "note": "古鲁夏是奇树的忠实观众，两人同场触发直播粉丝彩蛋！",
+    "pinyinInitials": "qs,qsqssjk,xcgddjz,ngdggzd"
   },
   {
     "id": "lc-kofu",
@@ -151,8 +221,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "轻身鳕（搭档奖章）",
     "tradeSpriteId": 976,
-    "easterEggPartners": ["lc-katy", "lc-larry", "lc-saguaro"],
-    "note": "必刷秘传调味料来源！与青木同场触发食堂常客对话。"
+    "easterEggPartners": [
+      "lc-katy",
+      "lc-larry",
+      "lc-saguaro"
+    ],
+    "note": "必刷秘传调味料来源！与青木同场触发食堂常客对话。",
+    "pinyinInitials": "hd,mclwl3,qsxddjz,bpdggzs"
   },
   {
     "id": "lc-larry",
@@ -165,8 +240,16 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "土龙节节（搭档奖章）",
     "tradeSpriteId": 982,
-    "easterEggPartners": ["lc-kofu", "lc-rika", "lc-poppy", "lc-hassel", "lc-geeta", "lc-drayton"],
-    "note": "全游戏最高价值首胜礼（咸味料×3 直接做刷闪三明治）！与上司也慈、四天王同僚彩蛋极多。"
+    "easterEggPartners": [
+      "lc-kofu",
+      "lc-rika",
+      "lc-poppy",
+      "lc-hassel",
+      "lc-geeta",
+      "lc-drayton"
+    ],
+    "note": "全游戏最高价值首胜礼（咸味料×3 直接做刷闪三明治）！与上司也慈、四天王同僚彩蛋极多。",
+    "pinyinInitials": "qm,mcxwl3,tljjddjz,jhdggzybstwfx"
   },
   {
     "id": "lc-ryme",
@@ -179,8 +262,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "墓仔狗（搭档奖章）",
     "tradeSpriteId": 971,
-    "easterEggPartners": ["lc-tyme", "lc-brassius", "lc-salvatore"],
-    "note": "泰姆老师的亲妹妹，与泰姆同场触发姐妹深情彩蛋！"
+    "easterEggPartners": [
+      "lc-tyme",
+      "lc-brassius",
+      "lc-salvatore"
+    ],
+    "note": "泰姆老师的亲妹妹，与泰姆同场触发姐妹深情彩蛋！",
+    "pinyinInitials": "lm,ylydx,mzgddjz,bgdggzylsd"
   },
   {
     "id": "lc-tulip",
@@ -193,8 +281,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "飘飘雏（搭档奖章）",
     "tradeSpriteId": 955,
-    "easterEggPartners": ["lc-dendra", "lc-iono", "lc-katy"],
-    "note": "与对战学老师凰檗是童年闺蜜，同场触发超萌闺蜜吐槽彩蛋。"
+    "easterEggPartners": [
+      "lc-dendra",
+      "lc-iono",
+      "lc-katy"
+    ],
+    "note": "与对战学老师凰檗是童年闺蜜，同场触发超萌闺蜜吐槽彩蛋。",
+    "pinyinInitials": "lp,xtg1,ppcddjz,bgdggzcn"
   },
   {
     "id": "lc-grusha",
@@ -207,8 +300,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "走鲸（搭档奖章）",
     "tradeSpriteId": 974,
-    "easterEggPartners": ["lc-iono", "lc-brassius", "lc-rika"],
-    "note": "与奇树同场会暴露自己看直播的粉丝属性。"
+    "easterEggPartners": [
+      "lc-iono",
+      "lc-brassius",
+      "lc-rika"
+    ],
+    "note": "与奇树同场会暴露自己看直播的粉丝属性。",
+    "pinyinInitials": "glx,sdzqj5,zjddjz,smsdggzb"
   },
   {
     "id": "lc-rika",
@@ -221,8 +319,15 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "帕底亚乌波（搭档奖章）",
     "tradeSpriteId": 10253,
-    "easterEggPartners": ["lc-poppy", "lc-larry", "lc-hassel", "lc-geeta", "lc-grusha"],
-    "note": "首胜直接送价值连城的特性膏药！与波琵、也慈、青木均有专属对话。"
+    "easterEggPartners": [
+      "lc-poppy",
+      "lc-larry",
+      "lc-hassel",
+      "lc-geeta",
+      "lc-grusha"
+    ],
+    "note": "首胜直接送价值连城的特性膏药！与波琵、也慈、青木均有专属对话。",
+    "pinyinInitials": "xl,txgy1,pdywbddjz,pdystwdm"
   },
   {
     "id": "lc-poppy",
@@ -235,8 +340,14 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "巧锻匠（搭档奖章）",
     "tradeSpriteId": 958,
-    "easterEggPartners": ["lc-rika", "lc-larry", "lc-hassel", "lc-geeta"],
-    "note": "与辛俐、八朔同场会触发被宠爱的小妹妹日常彩蛋。"
+    "easterEggPartners": [
+      "lc-rika",
+      "lc-larry",
+      "lc-hassel",
+      "lc-geeta"
+    ],
+    "note": "与辛俐、八朔同场会触发被宠爱的小妹妹日常彩蛋。",
+    "pinyinInitials": "bp,sqtg10,qdjddjz,pdystwg"
   },
   {
     "id": "lc-hassel",
@@ -249,8 +360,15 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "冻脊龙（搭档奖章）",
     "tradeSpriteId": 997,
-    "easterEggPartners": ["lc-brassius", "lc-rika", "lc-poppy", "lc-larry", "lc-drayton"],
-    "note": "与寇沙、龙系四天王杜若同场均触发专属彩蛋。"
+    "easterEggPartners": [
+      "lc-brassius",
+      "lc-rika",
+      "lc-poppy",
+      "lc-larry",
+      "lc-drayton"
+    ],
+    "note": "与寇沙、龙系四天王杜若同场均触发专属彩蛋。",
+    "pinyinInitials": "bs,gdllpzdz,djlddjz,pdystwlmsls"
   },
   {
     "id": "lc-geeta",
@@ -263,8 +381,16 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "晶光芽（搭档奖章）",
     "tradeSpriteId": 969,
-    "easterEggPartners": ["lc-larry", "lc-rika", "lc-poppy", "lc-nemona", "lc-cyrano", "lc-clavell"],
-    "note": "与青木同场触发经典上下级职场吐槽，与妮莫、席蓝均有彩蛋。"
+    "easterEggPartners": [
+      "lc-larry",
+      "lc-rika",
+      "lc-poppy",
+      "lc-nemona",
+      "lc-cyrano",
+      "lc-clavell"
+    ],
+    "note": "与青木同场触发经典上下级职场吐槽，与妮莫、席蓝均有彩蛋。",
+    "pinyinInitials": "yc,gjst,jgyddjz,pdybkmlmsxgj"
   },
   {
     "id": "lc-clavell",
@@ -277,8 +403,14 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "布土拨（搭档奖章）",
     "tradeSpriteId": 922,
-    "easterEggPartners": ["lc-cyrano", "lc-geeta", "lc-jacq", "lc-penny"],
-    "note": "与老友席蓝校长、曾经并肩调查天星队的牡丹同场有爆笑彩蛋。"
+    "easterEggPartners": [
+      "lc-cyrano",
+      "lc-geeta",
+      "lc-jacq",
+      "lc-penny"
+    ],
+    "note": "与老友席蓝校长、曾经并肩调查天星队的牡丹同场有爆笑彩蛋。",
+    "pinyinInitials": "klwe,nkjffjtzx,btbddjz,ptjzxyxz"
   },
   {
     "id": "lc-jacq",
@@ -291,8 +423,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "溶食兽（搭档奖章）",
     "tradeSpriteId": 316,
-    "easterEggPartners": ["lc-clavell", "lc-raifort", "lc-miriam"],
-    "note": "与蕾荷、克拉韦尔同场触发教师办公室日常对话。"
+    "easterEggPartners": [
+      "lc-clavell",
+      "lc-raifort",
+      "lc-miriam"
+    ],
+    "note": "与蕾荷、克拉韦尔同场触发教师办公室日常对话。",
+    "pinyinInitials": "jny,ljyj,rssddjz,swlszjbzr"
   },
   {
     "id": "lc-raifort",
@@ -305,8 +442,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "索财灵（搭档奖章）",
     "tradeSpriteId": 999,
-    "easterEggPartners": ["lc-jacq", "lc-salvatore", "lc-tyme"],
-    "note": "会聊四灾兽传说与古代宝藏，赠送自带搭档奖章的索财灵。"
+    "easterEggPartners": [
+      "lc-jacq",
+      "lc-salvatore",
+      "lc-tyme"
+    ],
+    "note": "会聊四灾兽传说与古代宝藏，赠送自带搭档奖章的索财灵。",
+    "pinyinInitials": "lh,hxsp1,sclddjz,lsls"
   },
   {
     "id": "lc-tyme",
@@ -319,8 +461,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "岩狗狗（搭档奖章）",
     "tradeSpriteId": 744,
-    "easterEggPartners": ["lc-ryme", "lc-raifort", "lc-dendra"],
-    "note": "必刷秘传调味料来源！与亲妹妹莱姆同场触发专属姐妹彩蛋。"
+    "easterEggPartners": [
+      "lc-ryme",
+      "lc-raifort",
+      "lc-dendra"
+    ],
+    "note": "必刷秘传调味料来源！与亲妹妹莱姆同场触发专属姐妹彩蛋。",
+    "pinyinInitials": "tm,mckwl3,yggddjz,sxlsqysgz"
   },
   {
     "id": "lc-salvatore",
@@ -333,8 +480,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "阿罗拉喵喵（搭档奖章）",
     "tradeSpriteId": 10107,
-    "easterEggPartners": ["lc-raifort", "lc-ryme", "lc-saguaro"],
-    "note": "交换获得极稀有的搭档奖章阿罗拉形态喵喵。"
+    "easterEggPartners": [
+      "lc-raifort",
+      "lc-ryme",
+      "lc-saguaro"
+    ],
+    "note": "交换获得极稀有的搭档奖章阿罗拉形态喵喵。",
+    "pinyinInitials": "sj,pptsj1,allmmddjz,yyxls"
   },
   {
     "id": "lc-dendra",
@@ -347,8 +499,13 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "玛沙那（搭档奖章）",
     "tradeSpriteId": 307,
-    "easterEggPartners": ["lc-tulip", "lc-miriam", "lc-tyme"],
-    "note": "与莉普、校医米莫莎同场均触发闺蜜彩蛋。"
+    "easterEggPartners": [
+      "lc-tulip",
+      "lc-miriam",
+      "lc-tyme"
+    ],
+    "note": "与莉普、校医米莫莎同场均触发闺蜜彩蛋。",
+    "pinyinInitials": "hb,gjzqj5,msnddjz,dzxls"
   },
   {
     "id": "lc-saguaro",
@@ -361,8 +518,14 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "提布莉姆（搭档奖章）",
     "tradeSpriteId": 857,
-    "easterEggPartners": ["lc-katy", "lc-kofu", "lc-crispin", "lc-arven"],
-    "note": "必刷秘传调味料来源！硬汉外表下的甜品爱好者，与阿枫/赤松/派帕聊料理。"
+    "easterEggPartners": [
+      "lc-katy",
+      "lc-kofu",
+      "lc-crispin",
+      "lc-arven"
+    ],
+    "note": "必刷秘传调味料来源！硬汉外表下的甜品爱好者，与阿枫/赤松/派帕聊料理。",
+    "pinyinInitials": "swl,mcswl3,tblmddjz,jzxls"
   },
   {
     "id": "lc-miriam",
@@ -375,8 +538,12 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "好坏星（搭档奖章）",
     "tradeSpriteId": 747,
-    "easterEggPartners": ["lc-dendra", "lc-jacq"],
-    "note": "与凰檗、吉尼亚同场触发教师间趣闻对话。"
+    "easterEggPartners": [
+      "lc-dendra",
+      "lc-jacq"
+    ],
+    "note": "与凰檗、吉尼亚同场触发教师间趣闻对话。",
+    "pinyinInitials": "mms,zmccpzdz,hhxddjz,bjsxy"
   },
   {
     "id": "lc-nemona",
@@ -389,8 +556,15 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "帕底亚肯泰罗（斗战种 · 搭档奖章）",
     "tradeSpriteId": 10250,
-    "easterEggPartners": ["lc-arven", "lc-penny", "lc-carmine", "lc-kieran", "lc-geeta"],
-    "note": "与派帕、牡丹、丹瑜、乌栗、也慈均有超多隐藏彩蛋对话！"
+    "easterEggPartners": [
+      "lc-arven",
+      "lc-penny",
+      "lc-carmine",
+      "lc-kieran",
+      "lc-geeta"
+    ],
+    "note": "与派帕、牡丹、丹瑜、乌栗、也慈均有超多隐藏彩蛋对话！",
+    "pinyinInitials": "nm,qspd1,pdyktldzzddjz,gjjjdxshz"
   },
   {
     "id": "lc-arven",
@@ -403,8 +577,15 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "贪心栗鼠（搭档奖章）",
     "tradeSpriteId": 819,
-    "easterEggPartners": ["lc-nemona", "lc-penny", "lc-carmine", "lc-crispin", "lc-saguaro"],
-    "note": "与赤松、萨瓦罗聊料理，与丹瑜、妮莫、牡丹聊冒险回忆。"
+    "easterEggPartners": [
+      "lc-nemona",
+      "lc-penny",
+      "lc-carmine",
+      "lc-crispin",
+      "lc-saguaro"
+    ],
+    "note": "与赤松、萨瓦罗聊料理，与丹瑜、妮莫、牡丹聊冒险回忆。",
+    "pinyinInitials": "pp,smzsjktz,txlsddjz,pdyxzlldr"
   },
   {
     "id": "lc-penny",
@@ -417,7 +598,14 @@
     "repeatReward": "金珠 × 3 或 营养饮料 × 2（随机）",
     "tradePokemon": "伊布（搭档奖章，可进化仙子伊布！）",
     "tradeSpriteId": 133,
-    "easterEggPartners": ["lc-nemona", "lc-arven", "lc-clavell", "lc-iono", "lc-amarys"],
-    "note": "交换的伊布进化为您现役的搭档奖章仙子伊布；与克拉韦尔、纳莉、奇树有隐藏彩蛋。"
+    "easterEggPartners": [
+      "lc-nemona",
+      "lc-arven",
+      "lc-clavell",
+      "lc-iono",
+      "lc-amarys"
+    ],
+    "note": "交换的伊布进化为您现役的搭档奖章仙子伊布；与克拉韦尔、纳莉、奇树有隐藏彩蛋。",
+    "pinyinInitials": "md,xlybq20,ybddjzkjhxzyb,txdzldxh"
   }
 ]

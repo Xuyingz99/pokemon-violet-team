@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PokemonType } from '../types/pokemon';
 import { ALL_POKEMON_TYPES } from '../engine/typeChart';
+import { scoreSmartMatch } from '../engine/search';
 import {
   GENERATOR_POWER_OPTIONS,
   GeneratorPowerId,
@@ -83,22 +84,32 @@ export const SandwichStudio: React.FC<SandwichStudioProps> = ({
   const [selectedLevel, setSelectedLevel] = useState<1 | 2 | 3>(2);
   const [selectedType, setSelectedType] = useState<PokemonType>('超能');
 
-  const q = searchQuery.trim().toLowerCase();
+  const q = searchQuery.trim();
 
   const filteredShinyRecipes = useMemo(() => {
     if (!q) return SHINY_18_RECIPES;
-    return SHINY_18_RECIPES.filter((r) => {
+    const scored = SHINY_18_RECIPES.map((r) => {
       const fNames = [
         ...r.isolatedMinimal.fillings,
         ...r.isolatedMinimal.condiments,
+        ...r.isolatedNoSalty.fillings,
+        ...r.isolatedNoSalty.condiments,
         ...r.outbreakHumungo.condiments,
       ]
         .map((x) => `${x.item.nameZh} ${x.item.nameEn}`)
         .join(' ');
-      return `${r.type} ${r.mainFilling.nameZh} ${fNames}`
-        .toLowerCase()
-        .includes(q);
-    });
+      const score = scoreSmartMatch(
+        [
+          { text: r.type, weight: 100 },
+          { text: r.mainFilling.nameZh, weight: 90 },
+          { text: `${r.mainFilling.nameEn} ${fNames}`, weight: 65 },
+        ],
+        q
+      );
+      return { r, score };
+    }).filter((x) => x.score > 0);
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map((x) => x.r);
   }, [q]);
 
   const activePowerMeta = useMemo(
@@ -157,36 +168,35 @@ export const SandwichStudio: React.FC<SandwichStudioProps> = ({
         {shinyTrack === 'isolated' ? (
           <div className="space-y-2">
             <div className="p-2.5 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/50 text-[11px] text-emerald-900 dark:text-emerald-200 leading-relaxed">
-              <strong>默认极简方案：</strong>每份均仅需 <strong>1 份主食材 ＋ 2 颗秘传</strong>；其中火/电/草/毒/岩/恶/钢 7 系因主食材自带苦味，双咸会歪成经验力，已按游戏真实机制校准为 <strong>「1咸＋1辣」</strong>。
+              <strong>最省料极简 1+2：</strong>仅放 1 份主食材 ＋ 2 颗秘传即可稳出（系统已为火/电/草/毒/岩/恶/钢 7 个苦味系自动避开双咸改为<strong>咸＋辣</strong>）。
             </div>
 
-            <div className="grid grid-cols-1 gap-1.5">
-              {filteredShinyRecipes.map((rec) => (
-                <div
-                  key={rec.type}
-                  className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 space-y-1"
-                >
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
+            {filteredShinyRecipes.length === 0 ? (
+              <div className="p-4 text-center text-[11px] text-slate-400">
+                未匹配到刷闪配方（可搜索属性、食材如「酪梨/牛油果」「甜秘传」，或使用下方全食力生成器）。
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-1.5">
+                {filteredShinyRecipes.map((rec) => (
+                  <div
+                    key={rec.type}
+                    className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap"
+                  >
                     <TypeBadge type={rec.type} size="xs" />
                     <FormulaChipsRow formula={rec.isolatedMinimal} compact />
                   </div>
-                  {rec.isolatedMinimal.note && (
-                    <div className="text-[10px] text-amber-700 dark:text-amber-300">
-                      校准说明：{rec.isolatedMinimal.note}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
-            {/* 轻量折叠：无咸秘传通用版 */}
+            {/* 轻量折叠：任意两秘传通用公式（只需避开 甜+酸 / 双甜 / 双酸） */}
             <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
               <button
                 type="button"
                 onClick={() => setShowNoSaltyFallback((v) => !v)}
                 className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-50/80 dark:bg-[#141728]"
               >
-                <span>无咸秘传通用版（咸秘传耗尽时展开）</span>
+                <span>任意两秘传通用垫底公式（仅需避开 甜+酸 / 双甜 / 双酸）</span>
                 {showNoSaltyFallback ? (
                   <ChevronUp className="w-4 h-4 text-slate-400" />
                 ) : (
@@ -196,7 +206,7 @@ export const SandwichStudio: React.FC<SandwichStudioProps> = ({
               {showNoSaltyFallback && (
                 <div className="p-2.5 space-y-2 bg-white/80 dark:bg-[#121524]">
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    任意<strong>含「辣」或「苦」的 2 颗非咸秘传</strong>均 100% 稳出（严禁「甜＋酸 / 双甜 / 双酸」，否则会歪成捕获力）。下方以「辣＋苦」示例：
+                    加入「小黄瓜 + 酸黄瓜 + 主食材×3」后，任意<strong>含咸/辣/苦的 2 颗秘传（含 咸+甜、辣+甜、苦+酸 等 12/15 组合）</strong>均对全 18 属性 100% 稳出；<strong>唯一只需避开「甜+酸 / 双甜 / 双酸」</strong>（会歪成捕获力）。下方以「辣+苦」示例：
                   </p>
                   <div className="grid grid-cols-1 gap-1.5">
                     {filteredShinyRecipes.map((rec) => (
@@ -216,20 +226,26 @@ export const SandwichStudio: React.FC<SandwichStudioProps> = ({
         ) : (
           <div className="space-y-2">
             <div className="p-2.5 rounded-xl bg-amber-50/75 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
-              <strong>大大力歪团战力 Bug 已修复：</strong>传统「1 食材 + 2 秘传」在一般/冰/超能/幽灵/龙等属性会歪成<strong>团战力</strong>。统一改用 <strong>「主食材 ×1 ＋ 辣秘传 ＋ 苦秘传 ＋ 芥末酱」</strong>，全 18 属性 100% 稳出闪 3 + 称 3 + 大大 3！
+              <strong>大大力 3 通解方案：</strong>主食材 ×1 ＋ <strong>辣秘传 ＋ 苦秘传 ＋ 芥末酱</strong>，全 18 属性 100% 稳出闪 3 + 称 3 + 大大 3（一般/冰/超能/幽灵/龙 5 系仅放「主食材+双辣」会歪成团体战力）。
             </div>
 
-            <div className="grid grid-cols-1 gap-1.5">
-              {filteredShinyRecipes.map((rec) => (
-                <div
-                  key={`${rec.type}-outbreak`}
-                  className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap"
-                >
-                  <TypeBadge type={rec.type} size="xs" />
-                  <FormulaChipsRow formula={rec.outbreakHumungo} compact />
-                </div>
-              ))}
-            </div>
+            {filteredShinyRecipes.length === 0 ? (
+              <div className="p-4 text-center text-[11px] text-slate-400">
+                未匹配到刷闪配方。
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-1.5">
+                {filteredShinyRecipes.map((rec) => (
+                  <div
+                    key={`${rec.type}-outbreak`}
+                    className="p-2 rounded-xl bg-slate-50/90 dark:bg-[#141728] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap"
+                  >
+                    <TypeBadge type={rec.type} size="xs" />
+                    <FormulaChipsRow formula={rec.outbreakHumungo} compact />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </section>

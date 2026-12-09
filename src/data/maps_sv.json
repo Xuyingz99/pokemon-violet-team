@@ -3,11 +3,12 @@
     {
       "id": "mesagoza",
       "name": "桌台市（全功能核心）",
-      "x": 48.0,
+      "x": 48,
       "y": 74.8,
       "kind": "hub",
       "tag": "核心功能店",
-      "desc": "体型评判员（西门喷泉旁）/ 信使鸟包包（全携带道具）/ 吉利蛋蛋（营养饮料·薄荷）/ 葡萄学院"
+      "desc": "体型评判员（西门喷泉旁）/ 信使鸟包包（全携带道具）/ 吉利蛋蛋（营养饮料·薄荷）/ 葡萄或橙子学院",
+      "pinyinInitials": "ztsqgnhx,hxgnd"
     },
     {
       "id": "medali",
@@ -16,16 +17,18 @@
       "y": 45.6,
       "kind": "hub",
       "tag": "改太晶属性",
-      "desc": "宝食堂厨师：消耗 50 个对应太晶碎块更改宝可梦太晶属性（一般道馆所在地）"
+      "desc": "宝食堂厨师：消耗 50 个对应太晶碎块更改宝可梦太晶属性（一般道馆所在地）",
+      "pinyinInitials": "jhzbstgtj,gtjsx"
     },
     {
       "id": "montenevera",
       "name": "冰柜镇（极限特训）",
       "x": 54.4,
-      "y": 28.0,
+      "y": 28,
       "kind": "hub",
       "tag": "极限特训",
-      "desc": "宝可梦中心旁暴雪王 NPC：使用银色/金色王冠进行极限特训（个体值拉满 6V）"
+      "desc": "宝可梦中心旁暴雪王 NPC：使用银色/金色王冠进行极限特训（个体值拉满 6V）",
+      "pinyinInitials": "bgzjxtx,jxtx"
     },
     {
       "id": "levincia",
@@ -34,25 +37,28 @@
       "y": 56.8,
       "kind": "hub",
       "tag": "买药/薄荷",
-      "desc": "吉利蛋蛋买全套努力值营养饮料与性格薄荷、信使鸟包包买道具（电道馆奇树）"
+      "desc": "吉利蛋蛋买全套努力值营养饮料与性格薄荷、信使鸟包包买道具（电道馆奇树）",
+      "pinyinInitials": "ngsmybhdj,mybh"
     },
     {
       "id": "cascarrafa",
       "name": "玻瓶市（信使鸟包包）",
-      "x": 30.0,
-      "y": 53.0,
+      "x": 30,
+      "y": 53,
       "kind": "hub",
       "tag": "道具/水馆",
-      "desc": "信使鸟包包全道具 + 喷泉广场（水道馆海岱）"
+      "desc": "信使鸟包包全道具 + 喷泉广场（水道馆海岱）",
+      "pinyinInitials": "bpsxsnbb,djsg"
     },
     {
       "id": "porto-marinada",
-      "name": "渍沁镇（拍卖场）",
+      "name": "渍沁镇（拍卖场·灯塔）",
       "x": 9.8,
       "y": 48.2,
       "kind": "hub",
       "tag": "拍卖场",
-      "desc": "市场竞拍柑果球、降低努力值树果、金银王冠与专属神兽道具"
+      "desc": "市场竞拍柑果球、降低努力值树果、金银王冠与专属神兽道具（西侧附带渍沁灯塔传送点）",
+      "pinyinInitials": "zqzpmcdt,pmc"
     },
     {
       "id": "zero-gate",
@@ -61,7 +67,8 @@
       "y": 66.4,
       "kind": "hub",
       "tag": "第零区",
-      "desc": "由此进入帕底亚巨坑内部第 1～4 观测站与零区深处（见下方垂直分层卡）"
+      "desc": "由此进入帕底亚巨坑内部第 1～4 观测站与零区深处（见下方垂直分层卡）",
+      "pinyinInitials": "lqdmdlqrk,dlq"
     },
     {
       "id": "cortondo",
@@ -70,7 +77,8 @@
       "y": 75.4,
       "kind": "town",
       "tag": "道馆城镇",
-      "desc": "阿枫虫道馆、橄榄滚滚场地"
+      "desc": "阿枫虫道馆、橄榄滚滚场地",
+      "pinyinInitials": "ymzcdg,dgcz"
     },
     {
       "id": "artazon",
@@ -79,7 +87,8 @@
       "y": 74.6,
       "kind": "town",
       "tag": "道馆城镇",
-      "desc": "寇沙草道馆"
+      "desc": "寇沙草道馆",
+      "pinyinInitials": "sbzcdg,dgcz"
     },
     {
       "id": "alfornada",
@@ -88,7 +97,8 @@
       "y": 87.8,
       "kind": "town",
       "tag": "道馆城镇",
-      "desc": "莉普超能道馆"
+      "desc": "莉普超能道馆，镇南连接焙固空洞",
+      "pinyinInitials": "bgzcndg,dgcz"
     },
     {
       "id": "glaseado-gym",
@@ -97,7 +107,8 @@
       "y": 37.8,
       "kind": "town",
       "tag": "道馆城镇",
-      "desc": "古鲁夏冰道馆"
+      "desc": "古鲁夏冰道馆",
+      "pinyinInitials": "smsdgbdg,dgcz"
     },
     {
       "id": "pokemon-league",
@@ -106,16 +117,18 @@
       "y": 64.2,
       "kind": "town",
       "tag": "联盟",
-      "desc": "帕底亚四天王与首席冠军也慈挑战地"
+      "desc": "帕底亚四天王与首席冠军也慈挑战地",
+      "pinyinInitials": "bkmlm,lm"
     },
     {
       "id": "cabo-poco",
       "name": "小匙镇 / 学院起点",
-      "x": 49.0,
+      "x": 49,
       "y": 92.5,
       "kind": "town",
       "tag": "起始城镇",
-      "desc": "主角家、妮莫家与小匙灯塔（闪电鸟点位附近）"
+      "desc": "主角家、妮莫家与小匙灯塔一带",
+      "pinyinInitials": "xczxyqd,qscz"
     },
     {
       "id": "los-platos",
@@ -124,493 +137,548 @@
       "y": 85.4,
       "kind": "town",
       "tag": "城镇",
-      "desc": "南第 1 区前哨城镇"
+      "desc": "南第 1 区前哨城镇（含宝可梦中心）",
+      "pinyinInitials": "pdz,cz"
     },
     {
       "id": "p-fly-4",
-      "name": "宝可梦中心传送点",
+      "name": "桌台市·南 宝可梦中心",
       "x": 48.44,
       "y": 82.22,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "桌台市南门大桥南端，直通平碟镇与南第1区（治疗/商店/TM机床）",
+      "pinyinInitials": "ztsnbkmzx,bkmzx"
     },
     {
       "id": "p-fly-6",
-      "name": "野外飞行传送点 / 瞭望塔",
-      "x": 43.0,
+      "name": "达利札帕通道·西谷池畔",
+      "x": 43,
       "y": 50.2,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "秘境传送点",
+      "desc": "位于大坑西北缘与锦汇镇东侧雪坡之间的高地小池畔",
+      "pinyinInitials": "dlzptdxgcp,mjcsd"
     },
     {
       "id": "p-fly-7",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "小匙镇·南海岸（主角家门口）",
       "x": 46.22,
       "y": 95.1,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "地标",
+      "desc": "帕底亚大陆最南端海角，主角家附近起始点",
+      "pinyinInitials": "xcznhazjjmk,db"
     },
     {
       "id": "p-fly-8",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "小匙灯塔（派帕研究所）",
       "x": 51.54,
       "y": 91.66,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "灯塔地标",
+      "desc": "小匙小径尽头海崖灯塔，点心大叔闪电鸟亦刷新于塔顶平台",
+      "pinyinInitials": "xcdtppyjs,dtdb"
     },
     {
       "id": "p-fly-11",
-      "name": "宝可梦中心传送点",
+      "name": "桌台市·东 宝可梦中心",
       "x": 52.38,
       "y": 76.42,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "桌台市东门外缘，通往南第3区与深钵镇方向",
+      "pinyinInitials": "ztsdbkmzx,bkmzx"
     },
     {
       "id": "p-fly-13",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "桌台市·西门桥头（南第2区东缘）",
       "x": 41.36,
       "y": 76.82,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "区域要道",
+      "desc": "出桌台市西门跨河大桥处的交通传送点，连接橄榄农园道",
+      "pinyinInitials": "ztsxmqtnd2qdy,qyyd"
     },
     {
       "id": "p-fly-14",
-      "name": "宝可梦中心传送点",
+      "name": "南第2区 宝可梦中心",
       "x": 36.88,
       "y": 78.7,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "圆模镇与桌台市西门之间的野外中心（治疗/商店/TM机床）",
+      "pinyinInitials": "nd2qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-15",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "南第2区 瞭望塔",
       "x": 35.74,
       "y": 76.98,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "位于南第2区宝可梦中心正北公路旁，塔顶有索财灵宝箱与道具",
+      "pinyinInitials": "nd2qlwt,lwt"
     },
     {
       "id": "p-fly-16",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "橄榄大农园（帕底亚十景）",
       "x": 34.94,
       "y": 72.92,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "圆模镇东北方高台，俯瞰整片南第2区橄榄种植园（互动告示牌解锁）",
+      "pinyinInitials": "gldnypdysj,pdysj"
     },
     {
       "id": "p-fly-18",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "桌台市·东门外大道（南第3区西缘）",
       "x": 54.84,
       "y": 76.78,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "区域要道",
+      "desc": "桌台市东门外河岸斜坡驿站，通往南第3区岩石小径",
+      "pinyinInitials": "ztsdmwddnd3qxy,qyyd"
     },
     {
       "id": "p-fly-19",
-      "name": "宝可梦中心传送点",
+      "name": "南第3区 宝可梦中心",
       "x": 59.98,
       "y": 75.22,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "桌台市东侧至深钵镇中段要道宝可梦中心（治疗/商店/TM机床）",
+      "pinyinInitials": "nd3qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-20",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "南第3区 瞭望塔",
       "x": 65.42,
       "y": 72.08,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "南第3区宝可梦中心与深钵镇之间半途，向正南可远眺南第5区瞭望塔",
+      "pinyinInitials": "nd3qlwt,lwt"
     },
     {
       "id": "p-fly-21",
-      "name": "宝可梦中心传送点",
+      "name": "深钵镇·西 宝可梦中心",
       "x": 72.32,
       "y": 74.8,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "深钵镇（草道馆）西门入口宝可梦中心（治疗/商店/TM机床）",
+      "pinyinInitials": "sbzxbkmzx,bkmzx"
     },
     {
       "id": "p-fly-23",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "南第4区 瞭望塔",
       "x": 34.68,
       "y": 86.68,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "南第4区中央连绵山丘顶部，圆模镇南下可达（联盟NPC奖励凹凸头盔）",
+      "pinyinInitials": "nd4qlwt,lwt"
     },
     {
       "id": "p-fly-24",
-      "name": "宝可梦中心传送点",
+      "name": "南第5区 宝可梦中心",
       "x": 68.6,
       "y": 89.32,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "帕底亚东南部海岸边陲中心（治疗/商店/TM机床）",
+      "pinyinInitials": "nd5qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-25",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "僻静海滩（帕底亚十景）",
       "x": 71.96,
       "y": 87.26,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "南第5区东北边缘隐蔽海湾沙滩（互动告示牌解锁）",
+      "pinyinInitials": "pjhtpdysj,pdysj"
     },
     {
       "id": "p-fly-26",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "南第5区 瞭望塔",
       "x": 65.98,
       "y": 80.96,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "南第5区北部高原峭壁上（与南第3区瞭望塔遥遥相望），可刷索财灵硬币",
+      "pinyinInitials": "nd5qlwt,lwt"
     },
     {
       "id": "p-fly-27",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "淅洒斜塔（帕底亚十景）",
       "x": 19.46,
       "y": 83.34,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "南第6区焙固镇北侧水塘中央倾斜古塔，需从山坡池岸解锁",
+      "pinyinInitials": "xsxtpdysj,pdysj"
     },
     {
       "id": "p-fly-29",
-      "name": "宝可梦中心传送点",
+      "name": "西第1区·中央 宝可梦中心",
       "x": 16.14,
       "y": 70.18,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "西部山地中段主干道中心（治疗/商店/TM机床）",
+      "pinyinInitials": "xd1qzybkmzx,bkmzx"
     },
     {
       "id": "p-fly-30",
-      "name": "宝可梦中心传送点",
+      "name": "西第1区·北 宝可梦中心",
       "x": 20.64,
       "y": 60.72,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "烘烘沙漠南缘山脚驿站（治疗/商店/TM机床）",
+      "pinyinInitials": "xd1qbbkmzx,bkmzx"
     },
     {
       "id": "p-fly-31",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "西第1区 瞭望塔",
       "x": 24.78,
       "y": 61.06,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "西第1区·北宝可梦中心东侧古迹内，可眺望烘烘沙漠南界",
+      "pinyinInitials": "xd1qlwt,lwt"
     },
     {
       "id": "p-fly-34",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "烘烘沙漠 瞭望塔",
       "x": 20.34,
       "y": 52.2,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "半埋于烘烘沙漠中央沙海的倾斜瞭望塔，需借助坐骑能力登顶",
+      "pinyinInitials": "hhsmlwt,lwt"
     },
     {
       "id": "p-fly-36",
-      "name": "宝可梦中心传送点",
+      "name": "渍沁镇·东 宝可梦中心",
       "x": 12.54,
       "y": 47.1,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "渍沁镇东侧斜坡入口中心（前往市场拍卖场/西第2区必经）",
+      "pinyinInitials": "zqzdbkmzx,bkmzx"
     },
     {
       "id": "p-fly-37",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "列柱洞（帕底亚十景）",
       "x": 18.98,
       "y": 45.78,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "西第2区北侧天然石柱洞窟拱门通道（渍沁镇东北方向）",
+      "pinyinInitials": "lzdpdysj,pdysj"
     },
     {
       "id": "p-fly-40",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "东第1区 瞭望塔",
       "x": 86.34,
       "y": 65.76,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "东第1区东北海岸悬崖，可俯瞰东帕底亚海与浅海小岛",
+      "pinyinInitials": "dd1qlwt,lwt"
     },
     {
       "id": "p-fly-41",
-      "name": "宝可梦中心传送点",
+      "name": "东第1区 宝可梦中心",
       "x": 79.02,
       "y": 69.62,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "深钵镇东北沿岸公路宝可梦中心（治疗/商店/TM机床）",
+      "pinyinInitials": "dd1qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-42",
-      "name": "宝可梦中心传送点",
+      "name": "东第2区 宝可梦中心",
       "x": 71.94,
       "y": 64.98,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "跨过东帕底亚河流后的东第2区中心（近天星队火帮基地北侧）",
+      "pinyinInitials": "dd2qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-43",
-      "name": "宝可梦中心传送点",
+      "name": "酿光市·北 宝可梦中心",
       "x": 82.12,
       "y": 54.16,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "酿光市北出口，接东第3区矿山坡道（买药/薄荷极便）",
+      "pinyinInitials": "ngsbbkmzx,bkmzx"
     },
     {
       "id": "p-fly-44",
-      "name": "宝可梦中心传送点",
+      "name": "酿光市·南 宝可梦中心",
       "x": 80.84,
       "y": 60.98,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "酿光市南入口大桥旁（治疗/商店/TM机床）",
+      "pinyinInitials": "ngsnbkmzx,bkmzx"
     },
     {
       "id": "p-fly-45",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "酿光灯塔（东第2区海岸岬角）",
       "x": 86.96,
       "y": 54.1,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "灯塔地标",
+      "desc": "酿光市东侧海湾 promontory 灯塔，爬至顶层可打卡高空海景",
+      "pinyinInitials": "ngdtdd2qhajj,dtdb"
     },
     {
       "id": "p-fly-46",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "百万伏特夜景（帕底亚十景）",
       "x": 77.72,
       "y": 55.48,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "东第3区南缘高崖观景点，西望全城俯瞰酿光市霓虹全景",
+      "pinyinInitials": "bwftyjpdysj,pdysj"
     },
     {
       "id": "p-fly-47",
-      "name": "宝可梦中心传送点",
+      "name": "东第3区 宝可梦中心",
       "x": 68.64,
       "y": 47.2,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "东第3区荒漠矿场北缘交通中心（治疗/商店/TM机床）",
+      "pinyinInitials": "dd3qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-48",
-      "name": "宝可梦中心传送点",
+      "name": "穴扎镇·西（换进化铠甲）",
       "x": 60.82,
       "y": 52.96,
       "kind": "pc",
-      "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "tag": "重要城镇",
+      "desc": "穴扎镇西侧宝可梦中心！镇内喷泉边NPC可用铜镜怪碎片/来悲茶碎片换「庆祝之铠 / 咒术之铠」",
+      "pinyinInitials": "xzzxhjhkj,zycz"
     },
     {
       "id": "p-fly-49",
-      "name": "宝可梦中心传送点",
+      "name": "穴扎镇·东 宝可梦中心",
       "x": 64.3,
       "y": 53.28,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "穴扎镇东侧入口中心，衔接东第3区荒原",
+      "pinyinInitials": "xzzdbkmzx,bkmzx"
     },
     {
       "id": "p-fly-50",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "东第3区·矿坑南高台",
       "x": 74.26,
       "y": 53.96,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "地标",
+      "desc": "东第3区矿坑南部高地折返处，近潜钢宝主与百万伏特夜景山道",
+      "pinyinInitials": "dd3qkkngt,db"
     },
     {
       "id": "p-fly-51",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "东第3区 瞭望塔",
       "x": 75.84,
       "y": 50.54,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "东第3区中央荒原螺旋矿道旁（潜钢宝主拖拖蚓出没区附近）",
+      "pinyinInitials": "dd3qlwt,lwt"
     },
     {
       "id": "p-fly-52",
-      "name": "野外飞行传送点 / 瞭望塔",
-      "x": 68.0,
+      "name": "霜抹山 瞭望塔",
+      "x": 68,
       "y": 32.78,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "霜抹山东缘雪坡，位于北第1区宝可梦中心正西方向",
+      "pinyinInitials": "smslwt,lwt"
     },
     {
       "id": "p-fly-53",
-      "name": "宝可梦中心传送点",
+      "name": "北第1区 宝可梦中心",
       "x": 71.64,
       "y": 33.06,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "北第1区与标记森林北缘交界山脊中心（治疗/商店/TM机床）",
+      "pinyinInitials": "bd1qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-54",
-      "name": "宝可梦中心传送点",
+      "name": "北第2区 宝可梦中心",
       "x": 81.54,
-      "y": 34.0,
+      "y": 34,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "北第2区竹林谷地中心（狂欢竹林刷花岩怪/啃果虫极方便）",
+      "pinyinInitials": "bd2qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-55",
-      "name": "宝可梦中心传送点",
+      "name": "霜抹山 宝可梦中心",
       "x": 57.76,
       "y": 34.38,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "霜抹山雪山主道中心，紧邻冰道馆（治疗/商店/TM机床）",
+      "pinyinInitials": "smsbkmzx,bkmzx"
     },
     {
       "id": "p-fly-56",
-      "name": "宝可梦中心传送点",
+      "name": "达利札帕通道 宝可梦中心",
       "x": 52.46,
       "y": 46.26,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "霜抹山南坡隧道中段休息站，西侧废墟附近即点心大叔灵幽马刷点",
+      "pinyinInitials": "dlzptdbkmzx,bkmzx"
     },
     {
       "id": "p-fly-58",
-      "name": "宝可梦中心传送点",
+      "name": "霜抹山·西坡 宝可梦中心",
       "x": 44.58,
       "y": 27.68,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "霜抹山西麓近冰柜镇方向中心，下坡即大锅大瀑布与霜抹之手",
+      "pinyinInitials": "smsxpbkmzx,bkmzx"
     },
     {
       "id": "p-fly-59",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "霜抹之手（帕底亚十景）",
       "x": 42.74,
       "y": 29.52,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "霜抹山西麓形似巨大手掌的雪岩峭壁，俯瞰整座大锅湖",
+      "pinyinInitials": "smzspdysj,pdysj"
     },
     {
       "id": "p-fly-60",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "帕底亚最高峰（帕底亚十景）",
       "x": 58.96,
       "y": 32.8,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "霜抹山绝对最高雪顶（冰道馆东北方向攀登即达），可俯瞰大半帕底亚",
+      "pinyinInitials": "pdyzgfpdysj,pdysj"
     },
     {
       "id": "p-fly-61",
-      "name": "野外飞行传送点 / 瞭望塔",
-      "x": 26.0,
+      "name": "大锅湖·中心岛屿",
+      "x": 26,
       "y": 28.96,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "地标",
+      "desc": "大锅湖湖心核心小岛（水君 / 吃吼霸与米立龙伪龙宝主所在地附近）",
+      "pinyinInitials": "dghzxdy,db"
     },
     {
       "id": "p-fly-62",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "名福其石（帕底亚十景）",
       "x": 13.48,
       "y": 21.08,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "北帕底亚海西北端红土海岸神秘立石群（近盖欧卡外海与尘土祠堂）",
+      "pinyinInitials": "mfqspdysj,pdysj"
     },
     {
       "id": "p-fly-63",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "大锅大瀑布（帕底亚十景）",
       "x": 37.06,
       "y": 26.74,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "自霜抹山雪原倾泻入大锅湖东北角的壮阔瀑布顶崖观景点",
+      "pinyinInitials": "dgdpbpdysj,pdysj"
     },
     {
       "id": "p-fly-64",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "大锅第3瞭望塔",
       "x": 39.44,
       "y": 28.4,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "大锅大瀑布与霜抹之手之间的雪岸高崖上（前往大锅湖跳板）",
+      "pinyinInitials": "dgd3lwt,lwt"
     },
     {
       "id": "p-fly-65",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "大锅第2瞭望塔",
       "x": 35.68,
       "y": 34.26,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "大锅湖东南侧高地瞭望塔（塔下联盟NPC挑战湖区训练家送TM）",
+      "pinyinInitials": "dgd2lwt,lwt"
     },
     {
       "id": "p-fly-66",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "大锅第1瞭望塔",
       "x": 26.84,
       "y": 41.08,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "大锅湖南岸与西第2区交界处高台瞭望塔",
+      "pinyinInitials": "dgd1lwt,lwt"
     },
     {
       "id": "p-fly-67",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "北第1区 瞭望塔",
       "x": 81.46,
       "y": 28.48,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "瞭望塔",
+      "desc": "位于北第2区宝可梦中心正北方的湖畔高崖顶端",
+      "pinyinInitials": "bd1qlwt,lwt"
     },
     {
       "id": "p-fly-68",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "乱击瀑布（帕底亚十景）",
       "x": 80.5,
       "y": 37.46,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "帕底亚十景",
+      "desc": "北第2区深山双股分合瀑布（瀑布水潭附近为熊徒弟/勾帕路翁点位，隐蔽洞窟即火难祠堂）",
+      "pinyinInitials": "ljpbpdysj,pdysj"
     },
     {
       "id": "p-fly-69",
-      "name": "宝可梦中心传送点",
+      "name": "北第3区 宝可梦中心",
       "x": 45.12,
       "y": 20.82,
       "kind": "pc",
       "tag": "宝可梦中心",
-      "desc": "帕底亚官方飞行传送点（宝可梦中心含恢复/招式学习机制作机/商店）"
+      "desc": "霜抹山北麓海岸通道中心，正北通往天星队妖精班基地",
+      "pinyinInitials": "bd3qbkmzx,bkmzx"
     },
     {
       "id": "p-fly-71",
-      "name": "野外飞行传送点 / 瞭望塔",
+      "name": "天星队·鲁恰队基地（妖精班）",
       "x": 44.86,
       "y": 12.34,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "帕底亚野外飞行地标 / 瞭望塔传送点"
+      "tag": "天星队基地",
+      "desc": "帕底亚最北端海湾内的妖精帮基地（Boss 奥尔迪加，支持直接传送）",
+      "pinyinInitials": "txdlqdjdyjb,txdjd"
     }
   ],
   "kitakamiFly": [
@@ -621,7 +689,8 @@
       "y": 74.56,
       "kind": "hub",
       "tag": "主城",
-      "desc": "北上乡核心城镇：桃泽商店、公民馆、宝可梦中心"
+      "desc": "北上乡核心村落：桃泽商店、公民馆、宝可梦中心",
+      "pinyinInitials": "clzzczx,zc"
     },
     {
       "id": "k-fly-1",
@@ -630,7 +699,8 @@
       "y": 57.13,
       "kind": "hub",
       "tag": "鬼退治",
-      "desc": "打气球刷能力羽毛、清爽年糕与闪光小卡比兽"
+      "desc": "照烧山半山神社广场：打气球刷能力羽毛、清爽年糕与闪光小卡比兽",
+      "pinyinInitials": "bszxgtz,gtz"
     },
     {
       "id": "k-fly-2",
@@ -639,7 +709,8 @@
       "y": 82.7,
       "kind": "hub",
       "tag": "蜜汁苹果摊位",
-      "desc": "河滩东南角无人摊位：500 金币购买「蜜汁苹果」，用于进化啃果虫 → 裹蜜虫！"
+      "desc": "河滩东南角无人摊位：500 金币购买「蜜汁苹果」，进化啃果虫 → 裹蜜虫！",
+      "pinyinInitials": "hlhtmzpgwrtw,mzpgtw"
     },
     {
       "id": "k-fly-3",
@@ -648,79 +719,88 @@
       "y": 82.93,
       "kind": "fly",
       "tag": "飞行点",
-      "desc": "北上乡南部苹果园与啃果虫刷闪区"
+      "desc": "翠绿镇西南侧苹果果园大道与啃果虫刷闪区",
+      "pinyinInitials": "pgql,fxd"
     },
     {
       "id": "k-fly-4",
-      "name": "藤原原野",
+      "name": "藤花原",
       "x": 42.43,
       "y": 69.29,
       "kind": "fly",
       "tag": "飞行点",
-      "desc": "翠绿镇西侧高地传送点"
+      "desc": "翠绿镇西侧紫藤花草坡原野（Wistful Fields，剧情拍照与探索路点）",
+      "pinyinInitials": "thy,fxd"
     },
     {
       "id": "k-fly-5",
-      "name": "北上原始林入口",
+      "name": "狂欢小径（鬼面祭台阶道）",
       "x": 72.17,
       "y": 63.18,
       "kind": "fly",
       "tag": "飞行点",
-      "desc": "通往北上中心东侧步道"
+      "desc": "连接翠绿镇与北上中心神社长阶的石头祭典山道",
+      "pinyinInitials": "khxjgmjtjd,fxd"
     },
     {
       "id": "k-fly-6",
-      "name": "晶光池（鬼山山顶）",
+      "name": "晶光池（北上六选 · 鬼山山顶）",
       "x": 48.54,
       "y": 47.22,
       "kind": "hub",
-      "tag": "地标",
-      "desc": "鬼山之巅晶光池，剧情决战与太晶晶簇聚集地"
+      "tag": "北上六选",
+      "desc": "鬼山之巅神秘晶光水池，主线与桃歹郎相关核心地标",
+      "pinyinInitials": "jgcbslxgssd,bslx"
     },
     {
       "id": "k-fly-7",
-      "name": "恐吓洞穴",
+      "name": "地狱谷（北上六选）",
       "x": 37.6,
       "y": 60.55,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "厄诡椪栖息山洞传送点"
+      "tag": "北上六选",
+      "desc": "鬼山西南侧火山蒸汽石道，连接忠诚广场与晶光池山路",
+      "pinyinInitials": "dygbslx,bslx"
     },
     {
       "id": "k-fly-8",
-      "name": "忠诚广场",
+      "name": "忠诚广场（北上六选）",
       "x": 19.19,
       "y": 76.95,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "三伴侣石碑与剧情决战地"
+      "tag": "北上六选",
+      "desc": "西南角供奉「宝伴三杰」石碑的小广场，外缘通往北上野生道",
+      "pinyinInitials": "zcgcbslx,bslx"
     },
     {
       "id": "k-fly-9",
-      "name": "乐园荒地",
+      "name": "乐园荒地（北上六选）",
       "x": 22.17,
       "y": 26.27,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "北上乡西北荒地与丑丑鱼洞窟入口方向"
+      "tag": "北上六选",
+      "desc": "北上乡西北角赤土陨石坑荒原，主线剧情交锋地",
+      "pinyinInitials": "lyhdbslx,bslx"
     },
     {
       "id": "k-fly-10",
-      "name": "地狱谷",
+      "name": "北上原野（北上六选 · 冷冽山麓）",
       "x": 44.85,
       "y": 20.95,
       "kind": "fly",
-      "tag": "飞行点",
-      "desc": "鬼山北侧温泉与洞窟群"
+      "tag": "北上六选",
+      "desc": "鬼山北麓与冷冽水头外缘原野告示牌，通往东北森林",
+      "pinyinInitials": "bsyybslxllsl,bslx"
     },
     {
       "id": "k-fly-11",
-      "name": "永久森林",
+      "name": "鬼角峡谷 / 永久森林南口（北上六选）",
       "x": 80.1,
       "y": 46.6,
       "kind": "hub",
-      "tag": "赫月熊任务",
-      "desc": "摄影师沙俪赫月月月熊支线任务所在密林"
+      "tag": "北上六选 · 赫月熊线",
+      "desc": "鬼角峡谷河中岩石「断角」传送点；向北即达永久森林（赫月月月熊支线所在地）",
+      "pinyinInitials": "gjxgyjslnkbslx,bslxhyxx"
     }
   ],
   "terariumFly": [
@@ -731,7 +811,8 @@
       "y": 51.15,
       "kind": "hub",
       "tag": "核心枢纽",
-      "desc": "四生态区交汇中心：回复站、自动贩卖机、快速前往任意生态区"
+      "desc": "四生态区交汇中心：回复站、自动贩卖机、快速直达任意生态区",
+      "pinyinInitials": "zxgcstjdzz,hxsn"
     },
     {
       "id": "t-fly-1",
@@ -740,7 +821,8 @@
       "y": 91.4,
       "kind": "hub",
       "tag": "点心大叔",
-      "desc": "入口右侧站着点心大叔（领取 25 只历代传说宝可梦点心），内部通往联盟社"
+      "desc": "入口右侧站着点心大叔（领取 25 只历代传说宝可梦点心），内部通往联盟社",
+      "pinyinInitials": "lmxyrkdxds,dxds"
     },
     {
       "id": "t-fly-2",
@@ -749,7 +831,8 @@
       "y": 77.8,
       "kind": "fly",
       "tag": "草原区",
-      "desc": "生态巨蛋东南部草原区传送点"
+      "desc": "生态巨蛋东南部草原区外围回复休息站",
+      "pinyinInitials": "cyxxq1,cyq"
     },
     {
       "id": "t-fly-3",
@@ -758,7 +841,8 @@
       "y": 79.5,
       "kind": "hub",
       "tag": "草原四天王",
-      "desc": "赤松（火系四天王）所在草原广场"
+      "desc": "赤松（火系四天王）所在草原战斗广场",
+      "pinyinInitials": "cygc,cystw"
     },
     {
       "id": "t-fly-4",
@@ -767,7 +851,8 @@
       "y": 63.7,
       "kind": "fly",
       "tag": "草原区",
-      "desc": "草原区北侧高地传送点"
+      "desc": "草原区中部高地休息站",
+      "pinyinInitials": "cyxxq2,cyq"
     },
     {
       "id": "t-fly-5",
@@ -776,7 +861,8 @@
       "y": 54.9,
       "kind": "fly",
       "tag": "草原区",
-      "desc": "靠近中心广场的草原野外教室"
+      "desc": "靠近中心广场的草原野外教室",
+      "pinyinInitials": "cyywjs,cyq"
     },
     {
       "id": "t-fly-6",
@@ -785,25 +871,28 @@
       "y": 38.8,
       "kind": "fly",
       "tag": "海岸区",
-      "desc": "海岸区西南侧传送点"
+      "desc": "海岸区中央热带植被处野外教室",
+      "pinyinInitials": "haywjs,haq"
     },
     {
       "id": "t-fly-7",
-      "name": "海岸广场",
-      "x": 83.0,
+      "name": "海岸休息区",
+      "x": 83,
       "y": 38.55,
-      "kind": "hub",
-      "tag": "海岸四天王",
-      "desc": "紫竽（妖精系四天王）所在海岸广场"
+      "kind": "fly",
+      "tag": "海岸区",
+      "desc": "海岸区东端海岸线回复与贩卖机休息站",
+      "pinyinInitials": "haxxq,haq"
     },
     {
       "id": "t-fly-8",
-      "name": "海岸休息区",
+      "name": "海岸广场",
       "x": 61.7,
       "y": 20.35,
-      "kind": "fly",
-      "tag": "海岸区",
-      "desc": "海岸区北侧海岛传送点"
+      "kind": "hub",
+      "tag": "海岸四天王",
+      "desc": "紫竽（妖精系四天王）所在北侧岛屿海岸战斗广场",
+      "pinyinInitials": "hagc,hastw"
     },
     {
       "id": "t-fly-9",
@@ -812,7 +901,8 @@
       "y": 16.35,
       "kind": "fly",
       "tag": "极地区",
-      "desc": "极地区东北冰原传送点"
+      "desc": "极地区北部冰原外海崖休息站",
+      "pinyinInitials": "jdxxq1,jdq"
     },
     {
       "id": "t-fly-10",
@@ -821,7 +911,8 @@
       "y": 24.05,
       "kind": "hub",
       "tag": "极地四天王",
-      "desc": "杜若（龙系四天王）所在极地广场"
+      "desc": "杜若（龙系四天王）所在极地战斗广场",
+      "pinyinInitials": "jdgc,jdstw"
     },
     {
       "id": "t-fly-11",
@@ -830,7 +921,8 @@
       "y": 36.15,
       "kind": "fly",
       "tag": "极地区",
-      "desc": "极地区中部冰川教室"
+      "desc": "极地区中部雪坡野外教室",
+      "pinyinInitials": "jdywjs,jdq"
     },
     {
       "id": "t-fly-12",
@@ -839,7 +931,8 @@
       "y": 45.95,
       "kind": "fly",
       "tag": "极地区",
-      "desc": "极地区西侧山脊传送点"
+      "desc": "极地区西南侧雪崖休息站（临近峡谷交界）",
+      "pinyinInitials": "jdxxq2,jdq"
     },
     {
       "id": "t-fly-13",
@@ -848,7 +941,8 @@
       "y": 54.6,
       "kind": "fly",
       "tag": "峡谷区",
-      "desc": "峡谷区北侧传送点（近电石洞窟入口）"
+      "desc": "峡谷区北侧高台休息站（近电石洞窟入口）",
+      "pinyinInitials": "xgxxq1,xgq"
     },
     {
       "id": "t-fly-14",
@@ -857,7 +951,8 @@
       "y": 52.6,
       "kind": "fly",
       "tag": "峡谷区",
-      "desc": "峡谷区高地野外教室"
+      "desc": "峡谷区东北部高地野外教室",
+      "pinyinInitials": "xgywjs,xgq"
     },
     {
       "id": "t-fly-15",
@@ -866,7 +961,8 @@
       "y": 74.75,
       "kind": "hub",
       "tag": "峡谷四天王",
-      "desc": "纳莉（钢系四天王）所在峡谷广场"
+      "desc": "纳莉（钢系四天王）所在峡谷战斗广场",
+      "pinyinInitials": "xggc,xgstw"
     },
     {
       "id": "t-fly-16",
@@ -875,7 +971,8 @@
       "y": 81.1,
       "kind": "fly",
       "tag": "峡谷区",
-      "desc": "峡谷区南侧低地传送点"
+      "desc": "峡谷区南部崖底湿地休息站",
+      "pinyinInitials": "xgxxq2,xgq"
     }
   ],
   "snacksworth": [
@@ -885,9 +982,10 @@
       "spriteId": 144,
       "x": 49.32,
       "y": 27.36,
-      "unlockMode": "violet_solo",
-      "location": "霜抹山（冰柜镇西北雪坡瀑布旁）",
-      "note": "双版本单人蓝乐活均可解锁；锁闪"
+      "unlockMode": "both_solo",
+      "location": "霜抹山（冰柜镇西侧峭壁池塘瀑布旁）",
+      "note": "双版本单人蓝乐活均可解锁；锁闪",
+      "pinyinInitials": "jdn,smsbgzxcqbctpbp"
     },
     {
       "id": "leg-zapdos",
@@ -895,9 +993,10 @@
       "spriteId": 145,
       "x": 52.04,
       "y": 91.56,
-      "unlockMode": "violet_solo",
+      "unlockMode": "both_solo",
       "location": "小匙小径（小匙灯塔顶部平台）",
-      "note": "双版本单人蓝乐活均可解锁；锁闪"
+      "note": "双版本单人蓝乐活均可解锁；锁闪",
+      "pinyinInitials": "sdn,xcxjxcdtdbpt"
     },
     {
       "id": "leg-moltres",
@@ -905,9 +1004,10 @@
       "spriteId": 146,
       "x": 18.84,
       "y": 49.38,
-      "unlockMode": "violet_solo",
-      "location": "烘烘沙漠（西侧海边悬崖岩柱顶）",
-      "note": "双版本单人蓝乐活均可解锁；锁闪"
+      "unlockMode": "both_solo",
+      "location": "烘烘沙漠（西北侧高耸岩柱 cliff 顶）",
+      "note": "双版本单人蓝乐活均可解锁；锁闪",
+      "pinyinInitials": "hyn,hhsmxbcgsyzcliffd"
     },
     {
       "id": "leg-raikou",
@@ -915,9 +1015,10 @@
       "spriteId": 243,
       "x": 11.4,
       "y": 63.4,
-      "unlockMode": "violet_group",
-      "location": "西第1区（冻裂祠堂附近南侧山坡）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "西第1区（冻裂祠堂东北侧圆形小湖崖坡）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "lg,xd1qdlctdbcyxxhyp"
     },
     {
       "id": "leg-entei",
@@ -925,9 +1026,10 @@
       "spriteId": 244,
       "x": 90.7,
       "y": 49.24,
-      "unlockMode": "violet_group",
-      "location": "东第3区（东海岸最东端礁石崖顶）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "东第3区（东海岸最东端突出礁石崖顶）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "yd,dd3qdhazddtcjsyd"
     },
     {
       "id": "leg-suicune",
@@ -935,9 +1037,10 @@
       "spriteId": 245,
       "x": 19.42,
       "y": 30.04,
-      "unlockMode": "violet_group",
-      "location": "大锅湖（湖心小岛南侧水面）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "大锅湖（西侧湖心小岛岸边草滩）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "sj,dghxchxxdabct"
     },
     {
       "id": "leg-lugia",
@@ -946,8 +1049,9 @@
       "x": 75.2,
       "y": 17.42,
       "unlockMode": "violet_solo",
-      "location": "帕底亚东北外海（北第1区东北小岛海面）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "北帕底亚海（霜抹山东北外海小岛海域）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "lqy,bpdyhsmsdbwhxdhy"
     },
     {
       "id": "leg-hooh",
@@ -955,9 +1059,10 @@
       "spriteId": 250,
       "x": 27.12,
       "y": 90.58,
-      "unlockMode": "violet_group",
-      "location": "南第4区（西南海岸孤立高崖顶）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "南第4区（西南海岸孤立海崖高台）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "fw,nd4qxnhaglhygt"
     },
     {
       "id": "leg-latias",
@@ -966,8 +1071,9 @@
       "x": 33.52,
       "y": 91.94,
       "unlockMode": "violet_solo",
-      "location": "南第4区南部海滩（焙固镇东南海岸）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "南第4区（南部海湾白色沙滩崖下）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "ldys,nd4qnbhwbsstyx"
     },
     {
       "id": "leg-latios",
@@ -975,9 +1081,10 @@
       "spriteId": 381,
       "x": 78.3,
       "y": 42.06,
-      "unlockMode": "violet_group",
-      "location": "北第2区（东北部山涧水潭旁）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "北第2区（东南山涧小湖潭北高台，近东第3区）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "ldos,bd2qdnsjxhtbgtjdd3q"
     },
     {
       "id": "leg-kyogre",
@@ -986,8 +1093,9 @@
       "x": 14.82,
       "y": 19.4,
       "unlockMode": "violet_solo",
-      "location": "大锅湖西北外海（帕底亚西北角海域）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "北帕底亚海（大锅湖西北方名福其石外海面）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "gok,bpdyhdghxbfmfqswhm"
     },
     {
       "id": "leg-groudon",
@@ -995,9 +1103,10 @@
       "spriteId": 383,
       "x": 19.4,
       "y": 89.32,
-      "unlockMode": "violet_group",
-      "location": "焙固空洞深处（西南洞窟内部岩台）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "焙固空洞（焙固镇东南方向地下洞窟深处岩台）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "gld,bgkdbgzdnfxdxdkscyt"
     },
     {
       "id": "leg-rayquaza",
@@ -1005,9 +1114,10 @@
       "spriteId": 384,
       "x": 58.56,
       "y": 71.14,
-      "unlockMode": "violet_group",
-      "location": "南第3区（帕底亚大坑东南缘孤峰顶）",
-      "note": "双版本均需集友圈联机蓝乐活解锁"
+      "unlockMode": "both_group",
+      "location": "南第3区（帕底亚大坑东南缘孤立尖峰顶）",
+      "note": "双版本均需集友圈联机蓝乐活解锁；锁闪",
+      "pinyinInitials": "lkz,nd3qpdydkdnygljfd"
     },
     {
       "id": "leg-cobalion",
@@ -1016,8 +1126,9 @@
       "x": 79.84,
       "y": 38.06,
       "unlockMode": "violet_solo",
-      "location": "北第2区（火难祠堂附近瀑布高台）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "北第2区（乱击瀑布南侧瀑布崖台，近火难祠堂）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "gplw,bd2qljpbncpbytjhnct"
     },
     {
       "id": "leg-terrakion",
@@ -1026,8 +1137,9 @@
       "x": 33.6,
       "y": 61.14,
       "unlockMode": "violet_solo",
-      "location": "西第1区（玻瓶市东南风车坡高台）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "西第1区（帕底亚巨坑西外缘山脊石台）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "dljw,xd1qpdyjkxwysjst"
     },
     {
       "id": "leg-virizion",
@@ -1036,8 +1148,9 @@
       "x": 71.62,
       "y": 40.08,
       "unlockMode": "violet_solo",
-      "location": "标记森林（北侧溪流林间空地）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "标记森林（北第2区南部/东3区交界林间空地）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "bljw,bjslbd2qnbd3qjjljkd"
     },
     {
       "id": "leg-reshiram",
@@ -1045,9 +1158,10 @@
       "spriteId": 643,
       "x": 63.38,
       "y": 57.88,
-      "unlockMode": "violet_group",
-      "location": "东第2区（酿光市西侧高台坡顶）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "东第2区（穴扎镇南侧溪谷崖壁顶部）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "lxlm,dd2qxzzncxgybdb"
     },
     {
       "id": "leg-zekrom",
@@ -1056,8 +1170,9 @@
       "x": 72.82,
       "y": 81.74,
       "unlockMode": "violet_solo",
-      "location": "南第5区（深钵镇南侧高耸岩柱顶）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "南第5区（深钵镇东南方高耸平顶岩柱）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "jklm,nd5qsbzdnfgspdyz"
     },
     {
       "id": "leg-kyurem",
@@ -1065,9 +1180,10 @@
       "spriteId": 646,
       "x": 50.78,
       "y": 42.52,
-      "unlockMode": "violet_group",
-      "location": "霜抹山穴内部（大坑北侧洞窟深处）",
-      "note": "双版本均需集友圈联机蓝乐活解锁"
+      "unlockMode": "both_group",
+      "location": "达利札帕通道（霜抹山南洞窟内部寒冰空洞）",
+      "note": "双版本均需集友圈联机蓝乐活解锁；锁闪",
+      "pinyinInitials": "qlm,dlzptdsmsndknbhbkd"
     },
     {
       "id": "leg-solgaleo",
@@ -1075,9 +1191,10 @@
       "spriteId": 791,
       "x": 38.96,
       "y": 67.56,
-      "unlockMode": "violet_group",
-      "location": "宝可梦联盟屋顶（需攀崖/滑翔登顶）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "宝可梦联盟（联盟大厦屋顶战台，需滑翔登顶）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "sejlo,bkmlmlmdswdztxhxdd"
     },
     {
       "id": "leg-lunala",
@@ -1086,8 +1203,9 @@
       "x": 11.38,
       "y": 40.8,
       "unlockMode": "violet_solo",
-      "location": "西第2区（渍沁镇北侧海岸崖壁）",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "西第2区（渍沁镇正北海岸悬崖顶）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "lnyl,xd2qzqzzbhaxyd"
     },
     {
       "id": "leg-necrozma",
@@ -1095,9 +1213,10 @@
       "spriteId": 800,
       "x": 24.4,
       "y": 20.26,
-      "unlockMode": "violet_group",
-      "location": "大锅湖东北山顶（十景山崖顶）",
-      "note": "双版本均需集友圈联机蓝乐活解锁"
+      "unlockMode": "both_group",
+      "location": "红土小径（大锅湖北岸瀑布崖顶，紧邻尘土祠堂）",
+      "note": "双版本均需集友圈联机蓝乐活解锁；锁闪",
+      "pinyinInitials": "nklzm,htxjdghbapbydjlctct"
     },
     {
       "id": "leg-kubfu",
@@ -1105,9 +1224,10 @@
       "spriteId": 891,
       "x": 80.86,
       "y": 37.02,
-      "unlockMode": "violet_solo",
-      "location": "北第2区（竹林东北角瀑布上方）",
-      "note": "双版本单人蓝乐活均可解锁；锁闪（玻瓶拍卖场买挂轴进化）"
+      "unlockMode": "both_solo",
+      "location": "北第2区（乱击瀑布东北竹林瀑顶石台）",
+      "note": "双版本单人蓝乐活均可解锁；锁闪（玻瓶拍卖场买挂轴进化）",
+      "pinyinInitials": "xtd,bd2qljpbdbzlpdst"
     },
     {
       "id": "leg-glastrier",
@@ -1115,9 +1235,10 @@
       "spriteId": 896,
       "x": 57.12,
       "y": 39.3,
-      "unlockMode": "violet_group",
-      "location": "霜抹山（冰道馆南侧雪原废墟）",
-      "note": "《紫》需集友圈联机蓝乐活解锁（《朱》单人）"
+      "unlockMode": "scarlet_solo",
+      "location": "霜抹山（冰道馆南坡松林雪原石墙废墟）",
+      "note": "《朱》单人蓝乐活解锁 / 《紫》需集友圈联机；锁闪",
+      "pinyinInitials": "xbm,smsbdgnpslxysqfx"
     },
     {
       "id": "leg-spectrier",
@@ -1126,8 +1247,9 @@
       "x": 48.88,
       "y": 46.86,
       "unlockMode": "violet_solo",
-      "location": "焙固空洞外/霜抹山南坡废墟附近",
-      "note": "《紫》单人蓝乐活可解锁；锁闪"
+      "location": "达利札帕通道 / 霜抹山南麓（宝可梦中心西攀崖石屋废墟）",
+      "note": "《紫》单人蓝乐活解锁 / 《朱》需集友圈联机；锁闪",
+      "pinyinInitials": "lym,dlzptdsmsnlbkmzxxpyswfx"
     }
   ],
   "ruinStakes": [
@@ -1141,7 +1263,8 @@
       "name": "紫桩 #1",
       "x": 47.2,
       "y": 89.56,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz1,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-2",
@@ -1153,7 +1276,8 @@
       "name": "紫桩 #2",
       "x": 50.96,
       "y": 85.84,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz2,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-3",
@@ -1165,7 +1289,8 @@
       "name": "紫桩 #3",
       "x": 56.52,
       "y": 83.84,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz3,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-4",
@@ -1177,7 +1302,8 @@
       "name": "紫桩 #4",
       "x": 54.36,
       "y": 79.92,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz4,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-5",
@@ -1189,7 +1315,8 @@
       "name": "紫桩 #5",
       "x": 56.56,
       "y": 75.6,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz5,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-6",
@@ -1201,7 +1328,8 @@
       "name": "紫桩 #6",
       "x": 64.12,
       "y": 69.24,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz6,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-7",
@@ -1213,7 +1341,8 @@
       "name": "紫桩 #7",
       "x": 72.36,
       "y": 75.56,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz7,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-8",
@@ -1224,8 +1353,9 @@
       "index": 8,
       "name": "紫桩 #8",
       "x": 63.12,
-      "y": 91.0,
-      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "y": 91,
+      "desc": "位于南第1/3/5区与桌台市东南山丘，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "zz8,gjwfxctzz"
     },
     {
       "id": "ruin-wochien-shrine",
@@ -1237,7 +1367,8 @@
       "name": "腐朽祠堂（古简蜗）",
       "x": 61.6,
       "y": 91.34,
-      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古简蜗（草 / 恶，锁闪）"
+      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古简蜗（草 / 恶，锁闪）",
+      "pinyinInitials": "fxctgjw,gjwfxctzz"
     },
     {
       "id": "ruin-chienpao-1",
@@ -1249,7 +1380,8 @@
       "name": "黄桩 #1",
       "x": 31.74,
       "y": 54.84,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz1,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-2",
@@ -1261,7 +1393,8 @@
       "name": "黄桩 #2",
       "x": 33.12,
       "y": 63.96,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz2,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-3",
@@ -1273,7 +1406,8 @@
       "name": "黄桩 #3",
       "x": 26.52,
       "y": 62.34,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz3,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-4",
@@ -1284,8 +1418,9 @@
       "index": 4,
       "name": "黄桩 #4",
       "x": 12.36,
-      "y": 69.0,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "y": 69,
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz4,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-5",
@@ -1297,7 +1432,8 @@
       "name": "黄桩 #5",
       "x": 18.3,
       "y": 72.96,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz5,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-6",
@@ -1309,7 +1445,8 @@
       "name": "黄桩 #6",
       "x": 19.74,
       "y": 79.2,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz6,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-7",
@@ -1321,7 +1458,8 @@
       "name": "黄桩 #7",
       "x": 19.86,
       "y": 82.32,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz7,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-8",
@@ -1333,7 +1471,8 @@
       "name": "黄桩 #8",
       "x": 27.96,
       "y": 87.96,
-      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于西第1区与南第2/4/6区西南部，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "hz8,gjbdlcthz"
     },
     {
       "id": "ruin-chienpao-shrine",
@@ -1345,7 +1484,8 @@
       "name": "冻裂祠堂（古剑豹）",
       "x": 7.7,
       "y": 64.5,
-      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古剑豹（冰 / 恶，锁闪）"
+      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古剑豹（冰 / 恶，锁闪）",
+      "pinyinInitials": "dlctgjb,gjbdlcthz"
     },
     {
       "id": "ruin-tinglu-1",
@@ -1357,7 +1497,8 @@
       "name": "绿桩 #1",
       "x": 11.36,
       "y": 23.12,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz1,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-2",
@@ -1369,7 +1510,8 @@
       "name": "绿桩 #2",
       "x": 29.04,
       "y": 18.52,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz2,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-3",
@@ -1381,7 +1523,8 @@
       "name": "绿桩 #3",
       "x": 46.68,
       "y": 35.52,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz3,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-4",
@@ -1393,7 +1536,8 @@
       "name": "绿桩 #4",
       "x": 28.72,
       "y": 29.64,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz4,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-5",
@@ -1405,7 +1549,8 @@
       "name": "绿桩 #5",
       "x": 27.84,
       "y": 33.72,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz5,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-6",
@@ -1417,7 +1562,8 @@
       "name": "绿桩 #6",
       "x": 26.04,
       "y": 42.68,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz6,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-7",
@@ -1429,7 +1575,8 @@
       "name": "绿桩 #7",
       "x": 24.2,
       "y": 44.64,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz7,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-8",
@@ -1441,7 +1588,8 @@
       "name": "绿桩 #8",
       "x": 12.48,
       "y": 37.68,
-      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于大锅湖与西第3区西北部山地，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz8,gdlctctlz"
     },
     {
       "id": "ruin-tinglu-shrine",
@@ -1453,7 +1601,8 @@
       "name": "尘土祠堂（古鼎鹿）",
       "x": 22.92,
       "y": 19.84,
-      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古鼎鹿（地面 / 恶，锁闪）"
+      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古鼎鹿（地面 / 恶，锁闪）",
+      "pinyinInitials": "ctctgdl,gdlctctlz"
     },
     {
       "id": "ruin-chiyu-1",
@@ -1465,7 +1614,8 @@
       "name": "蓝桩 #1",
       "x": 67.5,
       "y": 18.54,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz1,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-2",
@@ -1477,7 +1627,8 @@
       "name": "蓝桩 #2",
       "x": 73.2,
       "y": 29.16,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz2,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-3",
@@ -1489,7 +1640,8 @@
       "name": "蓝桩 #3",
       "x": 82.56,
       "y": 33.54,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz3,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-4",
@@ -1501,7 +1653,8 @@
       "name": "蓝桩 #4",
       "x": 81.6,
       "y": 38.52,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz4,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-5",
@@ -1513,7 +1666,8 @@
       "name": "蓝桩 #5",
       "x": 88.2,
       "y": 42.66,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz5,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-6",
@@ -1525,7 +1679,8 @@
       "name": "蓝桩 #6",
       "x": 85.98,
       "y": 52.92,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz6,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-7",
@@ -1536,8 +1691,9 @@
       "index": 7,
       "name": "蓝桩 #7",
       "x": 69.3,
-      "y": 39.0,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "y": 39,
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz7,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-8",
@@ -1549,7 +1705,8 @@
       "name": "蓝桩 #8",
       "x": 58.02,
       "y": 43.86,
-      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除"
+      "desc": "位于北第1/2区与东第3区东北部山谷，建议解锁故勒顿/密勒顿攀崖与滑翔后按编号顺路拔除",
+      "pinyinInitials": "lz8,gyyhnctlz"
     },
     {
       "id": "ruin-chiyu-shrine",
@@ -1561,29 +1718,30 @@
       "name": "火难祠堂（古玉鱼）",
       "x": 80.96,
       "y": 38.3,
-      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古玉鱼（火 / 恶，锁闪）"
+      "desc": "拔完该色全部 8 根木桩后开启祠堂封印，捕捉 Lv.60 古玉鱼（火 / 恶，锁闪）",
+      "pinyinInitials": "hnctgyy,gyyhnctlz"
     }
   ],
   "areaZeroLevels": [
     {
       "station": "第 1 观测站",
       "depth": "上层草原",
-      "highlights": "铁包袱 / 铁毒蛾 / 铁臂膀基础刷闪区"
+      "highlights": "紫：铁包袱 / 铁毒蛾 / 铁臂膀 ｜ 朱：雄伟牙 / 吼叫尾 / 猛恶菇 / 爬地翅 / 沙铁皮"
     },
     {
       "station": "第 2 观测站",
       "depth": "中上层岩坡",
-      "highlights": "铁臂膀 / 铁荆棘高密度出没区"
+      "highlights": "紫：铁臂膀 / 铁荆棘高密度刷闪坡道 ｜ 朱：沙铁皮 / 雄伟牙"
     },
     {
       "station": "第 3 观测站",
-      "depth": "中下层洞口",
-      "highlights": "隐藏岩洞（铁武者 / 轰鸣月专属刷闪洞窟入口在 3 号站出站左转巨石缝）"
+      "depth": "中下层隐藏岩洞",
+      "highlights": "出 3 号站左转巨石缝进隐藏洞窟：紫版刷「铁武者」、朱版刷「轰鸣月」专属洞窟"
     },
     {
       "station": "第 4 观测站",
-      "depth": "底层晶洞",
-      "highlights": "振翼发（朱）/ 铁脖颈 / 晶光花，往下直通第零区最深处与太乐巴戈斯大空洞"
+      "depth": "底层晶洞深处",
+      "highlights": "紫：铁脖颈 / 晶光花 ｜ 朱：振翼发（超热门刷闪洞窟），往下直通第零区最深处太乐巴戈斯大空洞"
     }
   ]
 }

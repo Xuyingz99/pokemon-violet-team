@@ -1141,7 +1141,7 @@ function countRosterMechanisms(
       counts.anti_status_bounce++;
     }
     if (
-      /酸液炸弹|琉光冲激|流光冲激|苹果酸|火焰鞭|泼冷水|广域破坏|大声咆哮|虫之抵抗|猛扑|灵魂冲击/.test(
+      /酸液炸弹|琉光冲激|流光冲激|苹果酸|火焰鞭|泼冷水|广域破坏|大声咆哮|虫之抵抗|猛扑|灵魂冲击|魔法火焰/.test(
         mvStr
       )
     ) {
