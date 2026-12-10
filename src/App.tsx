@@ -111,6 +111,7 @@ export const App: React.FC = () => {
   const {
     roster,
     rosterSource,
+    hasCustomizedRoster,
     canUndoRosterReplace,
     darkMode,
     gameVersion,
@@ -129,7 +130,6 @@ export const App: React.FC = () => {
     clearCustomOnly,
     clearDisabledOnly,
     clearAllRoster,
-    resetRoster,
     undoRosterReplace,
     importRosterJson,
     exportRosterJson,
@@ -284,6 +284,7 @@ export const App: React.FC = () => {
             <RosterTab
               roster={roster}
               rosterSource={rosterSource}
+              hasCustomizedRoster={hasCustomizedRoster}
               pokedex={pokedex}
               canUndoRosterReplace={canUndoRosterReplace}
               onToggleEnabled={togglePokemonEnabled}
@@ -296,7 +297,6 @@ export const App: React.FC = () => {
               onClearCustom={clearCustomOnly}
               onClearDisabled={clearDisabledOnly}
               onClearAll={clearAllRoster}
-              onReset={resetRoster}
               onUndoRosterReplace={undoRosterReplace}
               onImportJson={importRosterJson}
               onExportJson={exportRosterJson}
@@ -316,6 +316,12 @@ export const App: React.FC = () => {
             />
           </div>
         )}
+
+        {/* 页面最底部极简免责声明（滚到底才可见，首屏 0 占位） */}
+        <footer className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800/70 text-center text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
+          <p>本工具为玩家自制非盈利同人攻略助手，与 Nintendo / Creatures / GAME FREAK / The Pokémon Company 无关。</p>
+          <p>页面中宝可梦立绘、名称及游戏数据版权均归原权利方所有。</p>
+        </footer>
       </main>
 
       {/* 底部洛托姆应用坞四栏导航 */}

@@ -6,7 +6,6 @@ import {
   Download,
   Edit3,
   Plus,
-  RotateCcw,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -50,6 +49,7 @@ import type { RosterSource } from '../store/useAppStore';
 interface RosterTabProps {
   roster: RosterPokemon[];
   rosterSource?: RosterSource;
+  hasCustomizedRoster?: boolean;
   pokedex: PokedexEntry[];
   canUndoRosterReplace?: boolean;
   onToggleEnabled: (id: string) => void;
@@ -62,7 +62,6 @@ interface RosterTabProps {
   onClearCustom: () => void;
   onClearDisabled: () => void;
   onClearAll: () => void;
-  onReset: () => void;
   onUndoRosterReplace?: () => void;
   onImportJson: (jsonStr: string) => { ok: boolean; message: string };
   onExportJson: () => string;
@@ -158,6 +157,7 @@ const OGERPON_MASK_BUTTONS: { mode: OgerponMaskMode; label: string; dot: string 
 export const RosterTab: React.FC<RosterTabProps> = ({
   roster,
   rosterSource = 'custom',
+  hasCustomizedRoster = true,
   pokedex,
   canUndoRosterReplace = false,
   onToggleEnabled,
@@ -170,7 +170,6 @@ export const RosterTab: React.FC<RosterTabProps> = ({
   onClearCustom,
   onClearDisabled,
   onClearAll,
-  onReset,
   onUndoRosterReplace,
   onImportJson,
   onExportJson,
@@ -533,6 +532,14 @@ export const RosterTab: React.FC<RosterTabProps> = ({
         )}
       </section>
 
+      {!hasCustomizedRoster && (
+        <div className="px-3 py-1.5 rounded-xl bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-[11px] text-[var(--academy-text)] flex items-center justify-between gap-2">
+          <span>
+            当前为作者示例队，点右上角「队伍方案」可 10 秒快选换成你的队伍
+          </span>
+        </div>
+      )}
+
       {canUndoRosterReplace && onUndoRosterReplace && (
         <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--academy-soft-bg)] border border-[var(--academy-soft-border)] text-xs">
           <span className="text-[var(--academy-text)] font-medium">
@@ -555,18 +562,15 @@ export const RosterTab: React.FC<RosterTabProps> = ({
       {roster.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-[#191d26]/60 p-8 text-center space-y-3">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            当前队伍列表已清空，可点击上方「新增」录入您的宝可梦，或一键恢复初始 30 只队伍。
+            当前队伍列表为空，可点「⚡ 10 秒快选建队」直接勾出你练过的宝可梦，或点右上角「新增」手动录入。
           </p>
           <button
             type="button"
-            onClick={() => {
-              onReset();
-              showToast('已恢复初始 30 只默认队伍');
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#5c50b6] text-white"
+            onClick={() => setShowQuickPickModal(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--academy-primary)] text-white"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            恢复初始 30 只队伍
+            <Zap className="w-3.5 h-3.5" />
+            10 秒快选建队
           </button>
         </div>
       )}
@@ -788,37 +792,17 @@ export const RosterTab: React.FC<RosterTabProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onReset();
                   setShowPlanModal(false);
-                  showToast('已载入作者 30 人国家队');
+                  setShowQuickPickModal(true);
                 }}
                 className="w-full p-3 rounded-xl border border-[var(--academy-soft-border)] bg-[var(--academy-soft-bg)] text-left flex items-center justify-between hover:opacity-95"
               >
                 <div>
                   <div className="font-semibold text-[var(--academy-text)]">
-                    ⭐ 载入作者国家队（30 只）
-                  </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                    一键带入完整满配国家队（支持撤回上一步）
-                  </div>
-                </div>
-                <RotateCcw className="w-4 h-4 text-[var(--academy-primary)] shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPlanModal(false);
-                  setShowQuickPickModal(true);
-                }}
-                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60"
-              >
-                <div>
-                  <div className="font-semibold text-slate-800 dark:text-slate-100">
                     ⚡ 勾选头像 10 秒快选建队
                   </div>
-                  <div className="text-[11px] text-slate-500">
-                    点击头像快速追加新怪或从零组建标准队伍
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    120 只热门预设 + 全图鉴 779 只可选，点击头像立即成型
                   </div>
                 </div>
                 <Zap className="w-4 h-4 text-[var(--academy-primary)] shrink-0" />
@@ -969,28 +953,6 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                     清空所有宝可梦，按您的存档重新添加
                   </div>
                 </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.confirm('确认恢复初始 30 只默认队伍吗？')) {
-                    onReset();
-                    setShowCleanupModal(false);
-                    showToast('已恢复初始 30 只默认队伍');
-                  }
-                }}
-                className="w-full p-3 rounded-xl border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-50/50 dark:bg-indigo-950/30 text-left flex items-center justify-between hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
-              >
-                <div>
-                  <div className="font-semibold text-[#4c41a3] dark:text-indigo-300">
-                    恢复初始 30 只默认队伍
-                  </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                    清除本机改动，还原初始预设配置
-                  </div>
-                </div>
-                <RotateCcw className="w-4 h-4 text-[#5c50b6] dark:text-indigo-400" />
               </button>
             </div>
           </div>
@@ -1558,7 +1520,7 @@ export const RosterTab: React.FC<RosterTabProps> = ({
                     rows={3}
                     value={shareCodeInput}
                     onChange={(e) => setShareCodeInput(e.target.value)}
-                    placeholder="在此粘贴 SVT1: 开头的队伍短口令码..."
+                    placeholder="在此粘贴队伍短口令码..."
                     className="w-full p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-[#12151c] border border-slate-200 dark:border-slate-700 focus:outline-none"
                   />
 

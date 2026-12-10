@@ -205,7 +205,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['刷刷茶炮', '诡计', '反射壁', '力量吸取'],
+    moves: ['刷刷茶炮', '诡计', '反射壁', '吸取力量'],
     versionAvailability: 'both',
     obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['reliable_recovery'],
@@ -321,7 +321,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 特防 4',
     item: '贝壳之铃',
-    moves: ['地震', '诅咒', '自我再生', '酸液炸弹'],
+    moves: ['地震', '咒术', '自我再生', '酸液炸弹'],
     versionAvailability: 'both',
     obtainByVersion: OB_SOLO_LEAGUE_CLUB,
     mechanismTags: ['unaware', 'pierce_debuff', 'reliable_recovery'],
@@ -337,7 +337,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['地震', '诅咒', '自我再生', '泼冷水'],
+    moves: ['地震', '咒术', '自我再生', '泼冷水'],
     versionAvailability: 'both',
     obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['unaware', 'pierce_debuff', 'reliable_recovery'],
@@ -744,7 +744,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['碰撞冲击', '吸收拳', '剑舞', '广域破坏'],
+    moves: ['全开猛撞', '吸收拳', '剑舞', '广域破坏'],
     versionAvailability: 'scarlet',
     obtainByVersion: OB_SOLO_SCARLET_ONLY,
     mechanismTags: ['pierce_debuff', 'reliable_recovery'],
@@ -810,7 +810,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     nature: '固执（+物攻 -特攻）',
     evs: 'HP 252 / 物攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['水流裂破', '诅咒', '泼冷水', '睡觉'],
+    moves: ['水流裂破', '咒术', '泼冷水', '睡觉'],
     versionAvailability: 'both',
     obtainByVersion: OB_SOLO_COMMON,
     mechanismTags: ['unaware', 'pierce_debuff'],
@@ -876,7 +876,7 @@ export const NEUTRAL_CANDIDATE_POOL: NeutralCandidateSpec[] = [
     nature: '内敛（+特攻 -物攻）',
     evs: 'HP 252 / 特攻 252 / 物防 4',
     item: '贝壳之铃',
-    moves: ['酸液炸弹', '污泥波', '烈焰舞', '晨光'],
+    moves: ['酸液炸弹', '污泥波', '火之舞', '晨光'],
     versionAvailability: 'violet',
     obtainByVersion: OB_SOLO_VIOLET_ONLY,
     mechanismTags: ['pierce_debuff', 'attack_boost', 'reliable_recovery'],
@@ -1553,13 +1553,13 @@ function countRosterMechanisms(
     }
     // 严格限定「攻击同时高概率/必然提升己方攻击/特攻等级」的招式（剔除 20% 概率彗星拳及愤怒之拳/辅助力量/蓄能焰袭误判）
     if (
-      /闪焰高歌|烈焰舞|流星光束|电光束|增强拳/.test(mvStr) ||
+      /闪焰高歌|火之舞|烈焰舞|流星光束|电光束|增强拳/.test(mvStr) ||
       (ab.includes('唱反调') && mvStr.includes('飞叶风暴'))
     ) {
       counts.attack_boost++;
     }
     if (
-      /自我再生|羽栖|偷懒|月光|晨光|光合作用|吸取之吻|终极吸取|吸收拳|悔念剑|抛物面充电|生命水滴|刷刷茶炮|力量吸取|水流环|生蛋|木角/.test(
+      /自我再生|羽栖|偷懒|月光|晨光|光合作用|吸取之吻|终极吸取|吸收拳|悔念剑|抛物面充电|生命水滴|刷刷茶炮|吸取力量|力量吸取|水流环|生蛋|木角/.test(
         mvStr
       )
     ) {

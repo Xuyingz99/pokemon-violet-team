@@ -52,7 +52,12 @@ import {
   isEvUnallocated,
 } from '../engine/levelCalc';
 import { findDexEntryForMember } from '../components/RosterTab';
+import {
+  buildFallbackQuickPickForDex,
+  buildHotQuickPickCatalog,
+} from '../components/QuickTeamBuilderModal';
 import pokedexData from '../data/pokedex_sv.json';
+import movesData from '../data/moves_sv.json';
 import npcsData from '../data/npcs_sv.json';
 import {
   NpcTrainer,
@@ -1674,5 +1679,91 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     expect(rSand.guide?.power).toBe('Humungo');
     expect(rSand.guide?.lv).toBe(3);
     expect(rSand.guide?.stype).toBe('幽灵');
+  });
+
+  it('隐藏暗号 1120210798 可绕过口令格式直接载入 30 人作者国家队', () => {
+    const res = decodeTeamShareCode('  1120210798  ');
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.roster).toHaveLength(30);
+      expect(res.rosterSource).toBe('author');
+      expect(res.roster.map((p) => p.spriteId)).toEqual(
+        DEFAULT_ROSTER.map((p) => p.spriteId)
+      );
+    }
+
+    const bad = decodeTeamShareCode('1120210799');
+    expect(bad.ok).toBe(false);
+  });
+
+  it('快选建队 120 热门模板无重复且招式合法 + 全图鉴 779 只保底模板生成正确', () => {
+    const hotCatalog = buildHotQuickPickCatalog(pokedex);
+    expect(hotCatalog).toHaveLength(120);
+    const dedupSet = new Set(
+      hotCatalog.map((t) => `${t.spriteId}-${t.teraType}`)
+    );
+    expect(dedupSet.size).toBe(120);
+
+    const moveNameSet = new Set(
+      (movesData as Array<{ name: string }>).map((m) => m.name)
+    );
+    for (const item of hotCatalog) {
+      const built = item.buildPokemon(1, false);
+      expect(built.moves.length).toBeGreaterThanOrEqual(4);
+      for (const mv of built.moves) {
+        for (const alt of mv.split('/').map((s) => s.trim()).filter(Boolean)) {
+          expect(moveNameSet.has(alt)).toBe(true);
+        }
+      }
+    }
+
+    // 全图鉴保底生成测试：随机覆盖非 120 热门池与双攻代表宝可梦
+    expect(pokedex.length).toBe(779);
+    const hotSpriteSet = new Set(hotCatalog.map((t) => t.spriteId));
+    const nonHot = pokedex.filter((d) => !hotSpriteSet.has(d.spriteId));
+    expect(nonHot.length).toBeGreaterThan(600);
+
+    for (const entry of nonHot) {
+      const tpl = buildFallbackQuickPickForDex(entry);
+      const built = tpl.buildPokemon(1, false);
+      expect(built.teraType).toBe(entry.types[0]);
+      expect(built.item).toBe('贝壳之铃');
+      expect(['固执', '内敛']).toContain(built.nature);
+      expect(built.evs.startsWith('HP 252 /')).toBe(true);
+      expect(built.moves.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('maps_sv.json 四灾厄 32 根木桩描述唯一率 100% 且全地图无遗留英文/占位文案', () => {
+    const allStakes = (
+      mapsData.ruinStakes as Array<{
+        id: string;
+        name: string;
+        desc: string;
+        isShrine?: boolean;
+      }>
+    ).filter((p) => !p.isShrine);
+    const allShrines = (
+      mapsData.ruinStakes as Array<{
+        id: string;
+        name: string;
+        desc: string;
+        isShrine?: boolean;
+      }>
+    ).filter((p) => Boolean(p.isShrine));
+
+    expect(allShrines).toHaveLength(4);
+    expect(allStakes).toHaveLength(32);
+
+    const uniqueDescs = new Set(allStakes.map((s) => s.desc.trim()));
+    expect(uniqueDescs.size).toBe(32);
+
+    for (const s of allStakes) {
+      expect(s.desc.length).toBeGreaterThanOrEqual(15);
+      expect(s.desc).not.toContain('建议解锁故勒顿/密勒顿攀崖');
+    }
+
+    const fullJsonText = JSON.stringify(mapsData);
+    expect(fullJsonText).not.toMatch(/promontory|Wistful|cliff/i);
   });
 });

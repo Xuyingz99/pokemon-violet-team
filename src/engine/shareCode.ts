@@ -14,6 +14,7 @@ import { MoveEntry, autoInferRosterBuild } from './moveIntelligence';
 import type { RosterSource } from '../store/useAppStore';
 
 export const SHARE_CODE_PREFIX = 'SVT1:';
+const AUTHOR_PASSCODE = '1120210798';
 const HEADER_MAGIC = 0xa7;
 const CODEC_VERSION = 1;
 const MAX_TEAM_SIZE = 180;
@@ -469,7 +470,25 @@ export type ShareCodeDecodeResult =
 export function decodeTeamShareCode(rawText: string): ShareCodeDecodeResult {
   const trimmed = rawText.trim();
   if (!trimmed) {
-    return { ok: false, message: '请先粘贴 SVT1: 开头的队伍短口令码' };
+    return { ok: false, message: '请先粘贴短口令码' };
+  }
+
+  if (trimmed === AUTHOR_PASSCODE) {
+    const cloned = DEFAULT_ROSTER.map((p) => ({
+      ...p,
+      moves: [...p.moves],
+      coverageTypes: [...p.coverageTypes],
+      subCoverageTypes: p.subCoverageTypes ? [...p.subCoverageTypes] : undefined,
+      capabilityTags: [...p.capabilityTags],
+      notes: [...p.notes],
+    }));
+    return {
+      ok: true,
+      count: cloned.length,
+      rosterSource: 'author',
+      previewNames: cloned.map((p) => p.nameZh),
+      roster: cloned,
+    };
   }
 
   const match = trimmed.match(/SVT1:([A-Za-z0-9_-]+)/);

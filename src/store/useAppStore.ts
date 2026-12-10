@@ -7,6 +7,7 @@ const LEGACY_ROSTER_KEY_V1 = 'pokemon_sv_violet_roster_v1';
 const ACADEMY_STORAGE_KEY = 'pokemon_sv_academy_v3';
 const DARK_MODE_STORAGE_KEY = 'pokemon_sv_dark_mode_v3';
 const ADVISOR_DISMISSED_KEY = 'pokemon_sv_advisor_dismissed_v1';
+const ROSTER_CUSTOMIZED_KEY = 'pokemon_sv_roster_customized_v1';
 const ROSTER_SCHEMA_VERSION = 9;
 export type RosterSource = 'author' | 'custom';
 const VERSIONED_ADDED_DEFAULT_IDS: { version: number; ids: string[] }[] = [
@@ -145,6 +146,22 @@ export function useAppStore() {
   const [rosterSource, setRosterSource] = useState<RosterSource>(
     initialState.rosterSource
   );
+  const [hasCustomizedRoster, setHasCustomizedRoster] = useState<boolean>(() => {
+    try {
+      if (localStorage.getItem(ROSTER_CUSTOMIZED_KEY) === '1') return true;
+      return initialState.rosterSource === 'custom';
+    } catch {
+      return initialState.rosterSource === 'custom';
+    }
+  });
+  const markRosterCustomized = useCallback(() => {
+    setHasCustomizedRoster(true);
+    try {
+      localStorage.setItem(ROSTER_CUSTOMIZED_KEY, '1');
+    } catch {
+      // Ignore
+    }
+  }, []);
   const [undoSnapshot, setUndoSnapshot] = useState<{
     roster: RosterPokemon[];
     rosterSource: RosterSource;
@@ -263,21 +280,33 @@ export function useAppStore() {
     );
   }, []);
 
-  const updatePokemon = useCallback((updated: RosterPokemon) => {
-    setRoster((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
-  }, []);
+  const updatePokemon = useCallback(
+    (updated: RosterPokemon) => {
+      setRoster((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      markRosterCustomized();
+    },
+    [markRosterCustomized]
+  );
 
-  const addCustomPokemon = useCallback((newPoke: RosterPokemon) => {
-    setRoster((prev) => {
-      if (prev.length === 0) setRosterSource('custom');
-      return [...prev, newPoke];
-    });
-  }, []);
+  const addCustomPokemon = useCallback(
+    (newPoke: RosterPokemon) => {
+      setRoster((prev) => {
+        if (prev.length === 0) setRosterSource('custom');
+        return [...prev, newPoke];
+      });
+      markRosterCustomized();
+    },
+    [markRosterCustomized]
+  );
 
   /** 支持删除任意队员（含内置队员与自建队员） */
-  const deletePokemon = useCallback((id: string) => {
-    setRoster((prev) => prev.filter((p) => p.id !== id));
-  }, []);
+  const deletePokemon = useCallback(
+    (id: string) => {
+      setRoster((prev) => prev.filter((p) => p.id !== id));
+      markRosterCustomized();
+    },
+    [markRosterCustomized]
+  );
 
   /** 仅清除自建新增的队员 */
   const clearCustomOnly = useCallback(() => {
@@ -294,7 +323,8 @@ export function useAppStore() {
     setUndoSnapshot({ roster, rosterSource });
     setRoster([]);
     setRosterSource('custom');
-  }, [roster, rosterSource]);
+    markRosterCustomized();
+  }, [roster, rosterSource, markRosterCustomized]);
 
   /** 批量追加队员（保存撤回快照，供头像网格快选「追加到当前队伍」使用） */
   const appendRosterBatch = useCallback(
@@ -308,8 +338,9 @@ export function useAppStore() {
         ...prev,
         ...additions.map((p, idx) => ({ ...p, order: prev.length + idx + 1 })),
       ]);
+      markRosterCustomized();
     },
-    [roster, rosterSource]
+    [roster, rosterSource, markRosterCustomized]
   );
 
   /** 整队替换（保存撤回快照，供短口令码导入及头像快选「替换新建队伍」使用） */
@@ -318,8 +349,11 @@ export function useAppStore() {
       setUndoSnapshot({ roster, rosterSource });
       setRoster(nextRoster.map((p, idx) => ({ ...p, order: idx + 1 })));
       setRosterSource(nextSource);
+      if (nextSource !== 'author') {
+        markRosterCustomized();
+      }
     },
-    [roster, rosterSource]
+    [roster, rosterSource, markRosterCustomized]
   );
 
   /** 清除本机所有修改缓存，一键带入/还原作者 30 只国家队 */
@@ -375,6 +409,9 @@ export function useAppStore() {
         setUndoSnapshot({ roster, rosterSource });
         setRoster(normalized);
         setRosterSource(importedSource);
+        if (importedSource !== 'author') {
+          markRosterCustomized();
+        }
         return { ok: true, message: `已恢复 ${normalized.length} 只队伍数据` };
       } catch (e) {
         return {
@@ -383,7 +420,7 @@ export function useAppStore() {
         };
       }
     },
-    [roster, rosterSource]
+    [roster, rosterSource, markRosterCustomized]
   );
 
   const exportRosterJson = useCallback((): string => {
@@ -403,6 +440,7 @@ export function useAppStore() {
   return {
     roster,
     rosterSource,
+    hasCustomizedRoster,
     canUndoRosterReplace: undoSnapshot !== null,
     darkMode,
     gameVersion,
