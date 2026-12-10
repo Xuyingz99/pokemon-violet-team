@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  BookOpen,
   Check,
   ChevronDown,
   ChevronUp,
@@ -25,6 +26,8 @@ import {
   DlcRegionId,
   GuideDeepLinkState,
   MapTopicId,
+  RegionalDexFilterId,
+  RegionalDexId,
   RuinGroupId,
   buildGuideShareQuery,
 } from '../engine/deepLink';
@@ -33,10 +36,16 @@ import { scoreSmartMatch } from '../engine/search';
 import leagueClubData from '../data/league_club_30.json';
 import { InteractiveMapViewer } from './InteractiveMapViewer';
 import { PokemonAvatar } from './PokemonAvatar';
+import { RegionalDexStudio } from './RegionalDexStudio';
 import { SandwichStudio } from './SandwichStudio';
 import { TypeBadge } from './TypeBadge';
 
-type GuideSection = 'advisor' | 'maps' | 'league_club' | 'shiny_tips';
+type GuideSection =
+  | 'advisor'
+  | 'maps'
+  | 'league_club'
+  | 'shiny_tips'
+  | 'regional_dex';
 type ClubGroupFilter = 'all' | 'blueberry' | 'gym' | 'league_staff' | 'friends';
 
 interface LeagueClubNpcEntry {
@@ -87,10 +96,12 @@ export const GuideTab: React.FC<GuideTabProps> = ({
     maps: string;
     league_club: string;
     shiny_tips: string;
+    regional_dex: string;
   }>(() => ({
     maps: startSection === 'maps' ? initialRoute?.q ?? '' : '',
     league_club: startSection === 'league_club' ? initialRoute?.q ?? '' : '',
     shiny_tips: startSection === 'shiny_tips' ? initialRoute?.q ?? '' : '',
+    regional_dex: startSection === 'regional_dex' ? initialRoute?.q ?? '' : '',
   }));
   const [clubGroup, setClubGroup] = useState<ClubGroupFilter>(
     initialRoute?.clubGroup ?? 'all'
@@ -125,6 +136,14 @@ export const GuideTab: React.FC<GuideTabProps> = ({
     stype: initialRoute?.stype ?? '超能',
   });
 
+  const [regionalDexShareState, setRegionalDexShareState] = useState<{
+    dex: RegionalDexId;
+    dfilter: RegionalDexFilterId;
+  }>({
+    dex: initialRoute?.dex ?? 'paldea',
+    dfilter: initialRoute?.dfilter ?? 'all',
+  });
+
   const handleCopyGuideLink = async () => {
     const queryStr = buildGuideShareQuery({
       sec: section,
@@ -137,6 +156,8 @@ export const GuideTab: React.FC<GuideTabProps> = ({
       power: sandwichShareState.power,
       lv: sandwichShareState.lv,
       stype: sandwichShareState.stype,
+      dex: regionalDexShareState.dex,
+      dfilter: regionalDexShareState.dfilter,
       q: section === 'advisor' ? undefined : sectionQueries[section],
     });
     const url = `${window.location.origin}${window.location.pathname}${queryStr}`;
@@ -233,12 +254,13 @@ export const GuideTab: React.FC<GuideTabProps> = ({
 
       {/* 顶部快速攻略子模块导航 + 搜索 */}
       <section className="rotom-card p-3 space-y-2.5">
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-5 gap-1">
           {[
             { id: 'advisor' as const, label: '动态补强', Icon: TrendingUp },
             { id: 'maps' as const, label: '高清地图', Icon: MapIcon },
-            { id: 'league_club' as const, label: '联盟社30人', Icon: Gift },
+            { id: 'league_club' as const, label: '联盟社', Icon: Gift },
             { id: 'shiny_tips' as const, label: '刷闪秘籍', Icon: Sparkles },
+            { id: 'regional_dex' as const, label: '全图鉴', Icon: BookOpen },
           ].map(({ id, label, Icon }) => {
             const active = section === id;
             return (
@@ -246,13 +268,13 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                 key={id}
                 type="button"
                 onClick={() => handleSelectSection(id)}
-                className={`py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition ${
+                className={`py-2 px-0.5 rounded-xl text-[10.5px] sm:text-[11px] font-semibold flex flex-col items-center justify-center gap-1 whitespace-nowrap transition ${
                   active
                     ? 'bg-[var(--academy-primary)] text-white shadow-sm'
                     : 'bg-slate-100/90 dark:bg-[#121524] text-slate-600 dark:text-slate-300'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{label}</span>
               </button>
             );
@@ -272,7 +294,9 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                     ? '搜索地图点位/瞭望塔/十景/神兽（如 改太晶 / 蜜汁苹果 / 固拉多）...'
                     : section === 'league_club'
                       ? '搜索 30 位 NPC、甜秘传、特性膏药、交换宠（如 青木 / 甜秘传）...'
-                      : '搜索刷闪属性、食材或秘传（如 幽灵 / 酪梨 / 豆腐）...'
+                      : section === 'regional_dex'
+                        ? '搜索图鉴号(#138 / 036)、中文名或拼音（如 赛富豪 / sfh / 铝钢桥龙）...'
+                        : '搜索刷闪属性、食材或秘传（如 幽灵 / 酪梨 / 豆腐）...'
                 }
                 className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-slate-100/80 dark:bg-[#111422] border border-transparent focus:border-[var(--academy-primary)]/60 focus:bg-white dark:focus:bg-[#191d2e] focus:outline-none"
               />
@@ -815,6 +839,19 @@ export const GuideTab: React.FC<GuideTabProps> = ({
             initialLevel={initialRoute?.lv}
             initialType={initialRoute?.stype}
             onStateChange={setSandwichShareState}
+          />
+        </div>
+      )}
+
+      {/* ==================== 模块 5：帕底亚 400 + 北上乡 200 + 蓝莓 243 全图鉴 ==================== */}
+      {visitedSections.has('regional_dex') && (
+        <div className={section === 'regional_dex' ? 'block' : 'hidden'}>
+          <RegionalDexStudio
+            gameVersion={gameVersion}
+            searchQuery={sectionQueries.regional_dex}
+            initialDex={initialRoute?.dex}
+            initialFilter={initialRoute?.dfilter}
+            onStateChange={setRegionalDexShareState}
           />
         </div>
       )}

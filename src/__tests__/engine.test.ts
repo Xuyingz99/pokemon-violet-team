@@ -1766,4 +1766,76 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     const fullJsonText = JSON.stringify(mapsData);
     expect(fullJsonText).not.toMatch(/promontory|Wistful|cliff/i);
   });
+
+  it('Tab 4 全图鉴 843 条（帕底亚400/北上乡200/蓝莓243）防敷衍质检、立绘完整与 URL 直达校验', () => {
+    const regionalDir = path.resolve(__dirname, '../data/regional');
+    const spriteDir = path.resolve(__dirname, '../../public/sprites/dex');
+    const specs: Array<{ id: string; expected: number }> = [
+      { id: 'paldea', expected: 400 },
+      { id: 'kitakami', expected: 200 },
+      { id: 'blueberry', expected: 243 },
+    ];
+
+    let totalEntries = 0;
+    for (const { id, expected } of specs) {
+      const list = JSON.parse(
+        fs.readFileSync(path.join(regionalDir, `${id}.json`), 'utf8')
+      ) as Array<{
+        n: number;
+        sp: number;
+        zh: string;
+        en: string;
+        ty: string[];
+        tags: string[];
+        ver: string;
+        how?: string;
+        howS?: string;
+        howV?: string;
+        cross?: string;
+      }>;
+
+      expect(list).toHaveLength(expected);
+      totalEntries += list.length;
+
+      list.forEach((item, idx) => {
+        expect(item.n).toBe(idx + 1);
+        expect(item.zh.length).toBeGreaterThan(0);
+        expect(item.ty.length).toBeGreaterThan(0);
+        expect(item.tags.length).toBeGreaterThan(0);
+        expect(fs.existsSync(path.join(spriteDir, `${item.sp}.webp`))).toBe(true);
+
+        const hows = [item.how, item.howS, item.howV].filter(Boolean) as string[];
+        expect(hows.length).toBeGreaterThan(0);
+        for (const h of hows) {
+          expect(h.length).toBeGreaterThanOrEqual(6);
+          expect(h).not.toContain('可在野外捕捉或进化获得');
+          expect(h).not.toContain('本图鉴无直接获取方式');
+          expect(h).not.toMatch(
+            /Alfornada Cavern|Inlet Grotto|Kitakami Road|Oni's Maw|Dreaded Den|Torchlit Labyrinth|Cabo Poco/
+          );
+        }
+      });
+
+      if (id === 'blueberry') {
+        const bpStarters = list.filter((x) => x.tags.includes('蓝莓生态区扩建'));
+        expect(bpStarters).toHaveLength(72);
+      }
+    }
+
+    expect(totalEntries).toBe(843);
+
+    // URL 直达分享双向解析校验
+    const qDex = buildGuideShareQuery({
+      sec: 'regional_dex',
+      dex: 'kitakami',
+      dfilter: 'exclusive',
+      q: '121',
+    });
+    const rDex = parseAppDeepLink(qDex);
+    expect(rDex.tab).toBe('guide');
+    expect(rDex.guide?.sec).toBe('regional_dex');
+    expect(rDex.guide?.dex).toBe('kitakami');
+    expect(rDex.guide?.dfilter).toBe('exclusive');
+    expect(rDex.guide?.q).toBe('121');
+  });
 });

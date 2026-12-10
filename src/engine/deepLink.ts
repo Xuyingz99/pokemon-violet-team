@@ -3,7 +3,14 @@ import { ALL_POKEMON_TYPES } from './typeChart';
 import { GENERATOR_POWER_OPTIONS, GeneratorPowerId } from './sandwichEngine';
 
 export type ActiveTabId = 'raid' | 'npc' | 'roster' | 'guide';
-export type GuideSectionId = 'advisor' | 'maps' | 'league_club' | 'shiny_tips';
+export type GuideSectionId =
+  | 'advisor'
+  | 'maps'
+  | 'league_club'
+  | 'shiny_tips'
+  | 'regional_dex';
+export type RegionalDexId = 'paldea' | 'kitakami' | 'blueberry';
+export type RegionalDexFilterId = 'all' | 'exclusive' | 'special';
 export type MapTopicId =
   | 'paldea_fly'
   | 'dlc_fly'
@@ -30,6 +37,8 @@ export interface GuideDeepLinkState {
   power?: GeneratorPowerId;
   lv?: 1 | 2 | 3;
   stype?: PokemonType;
+  dex?: RegionalDexId;
+  dfilter?: RegionalDexFilterId;
   q?: string;
 }
 
@@ -47,6 +56,17 @@ const VALID_GUIDE_SECS = new Set<GuideSectionId>([
   'maps',
   'league_club',
   'shiny_tips',
+  'regional_dex',
+]);
+const VALID_REGIONAL_DEX = new Set<RegionalDexId>([
+  'paldea',
+  'kitakami',
+  'blueberry',
+]);
+const VALID_DEX_FILTERS = new Set<RegionalDexFilterId>([
+  'all',
+  'exclusive',
+  'special',
 ]);
 const VALID_MAP_TOPICS = new Set<MapTopicId>([
   'paldea_fly',
@@ -90,8 +110,11 @@ export function parseAppDeepLink(searchStr: string): AppDeepLinkRoute {
     const rawMap = params.get('map');
     const rawPower = params.get('power');
     const rawTrack = params.get('track');
+    const rawDex = params.get('dex');
 
-    const hasGuideSignal = Boolean(rawSec || rawMap || rawPower || rawTrack);
+    const hasGuideSignal = Boolean(
+      rawSec || rawMap || rawPower || rawTrack || rawDex
+    );
 
     let tab: ActiveTabId = 'raid';
     if (
@@ -128,6 +151,8 @@ export function parseAppDeepLink(searchStr: string): AppDeepLinkRoute {
         sec = 'maps';
       } else if (rawPower || rawTrack) {
         sec = 'shiny_tips';
+      } else if (rawDex) {
+        sec = 'regional_dex';
       }
 
       const map =
@@ -164,6 +189,15 @@ export function parseAppDeepLink(searchStr: string): AppDeepLinkRoute {
         rawLv === 1 || rawLv === 2 || rawLv === 3 ? rawLv : undefined;
       const rawStype = params.get('stype');
       const stype = isPokemonType(rawStype) ? rawStype : undefined;
+      const dex =
+        rawDex && VALID_REGIONAL_DEX.has(rawDex as RegionalDexId)
+          ? (rawDex as RegionalDexId)
+          : undefined;
+      const rawDfilter = params.get('dfilter');
+      const dfilter =
+        rawDfilter && VALID_DEX_FILTERS.has(rawDfilter as RegionalDexFilterId)
+          ? (rawDfilter as RegionalDexFilterId)
+          : undefined;
       const rawQ = (params.get('q') ?? '').trim();
 
       guide = {
@@ -177,6 +211,8 @@ export function parseAppDeepLink(searchStr: string): AppDeepLinkRoute {
         power,
         lv,
         stype,
+        dex,
+        dfilter,
         q: rawQ || undefined,
       };
     }
@@ -218,6 +254,12 @@ export function buildGuideShareQuery(state: GuideDeepLinkState): string {
     if (state.power) params.set('power', state.power);
     if (state.lv) params.set('lv', String(state.lv));
     if (state.stype && state.power !== 'Egg') params.set('stype', state.stype);
+    if (state.q?.trim()) params.set('q', state.q.trim());
+  } else if (state.sec === 'regional_dex') {
+    if (state.dex && state.dex !== 'paldea') params.set('dex', state.dex);
+    if (state.dfilter && state.dfilter !== 'all') {
+      params.set('dfilter', state.dfilter);
+    }
     if (state.q?.trim()) params.set('q', state.q.trim());
   }
 
