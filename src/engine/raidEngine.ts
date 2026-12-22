@@ -418,10 +418,13 @@ export function deriveRaidMoveRotation(
   const damagingMoves = resolved.filter(
     (m) => m.cat !== 'status' && getEffectiveBp(m.name, m.bp, m.type) >= 50
   );
-  if (hasMv('太晶星晶爆发')) {
+  const isStellarTeraBlast =
+    hasMv('太晶星晶爆发') || (pokemon.teraType === '星晶' && hasMv('太晶爆发'));
+  if (isStellarTeraBlast) {
+    const stellarName = hasMv('太晶星晶爆发') ? '太晶星晶爆发' : '太晶爆发';
     damagingMoves.unshift({
-      name: '太晶星晶爆发',
-      py: 'tjxjbf',
+      name: stellarName,
+      py: stellarName === '太晶星晶爆发' ? 'tjxjbf' : 'tjbf',
       type: '星晶',
       cat: pokemon.damageClass,
       bp: 100,
@@ -456,8 +459,9 @@ export function deriveRaidMoveRotation(
     [...damagingMoves].sort(sortByEffBp)[0]?.name ??
     '主攻招';
 
-  if (pokemon.teraType === '星晶' && hasMv('太晶星晶爆发')) {
-    mainAtk = '太晶星晶爆发';
+  if (pokemon.teraType === '星晶') {
+    if (hasMv('太晶星晶爆发')) mainAtk = '太晶星晶爆发';
+    else if (hasMv('太晶爆发')) mainAtk = '太晶爆发';
   }
 
   const secondaryAtk =
@@ -471,13 +475,25 @@ export function deriveRaidMoveRotation(
   // 0. 专职辅助流
   if (traits.role === 'dedicated_support') {
     const wall = pickFirst(['反射壁', '光墙', '极光幕', '薄雾场地']);
+    const hasTaunt = hasMv('挑衅');
+    const heal = pickFirst(['生命水滴', '花粉团', '治愈波动']) ?? '啦啦应援';
+    if (!wall && hasTaunt && (statusDefDrop || pierceSpa || pierceAtk)) {
+      const debuffPart = [
+        statusDefDrop ? `${statusDefDrop}破物防` : null,
+        pierceSpa ? `${pierceSpa}穿盾降特攻` : null,
+        pierceAtk ? `${pierceAtk}穿盾降物攻` : null,
+      ]
+        .filter(Boolean)
+        .join('/');
+      const helpPart = hasMv('帮助') ? '帮助增伤队友' : '辅佐队友';
+      return `开局挑衅防变化 → ${debuffPart} → ${helpPart}（残血${heal}保排）`;
+    }
     const assist =
       statusDefDrop ??
       pierceAtk ??
       pierceSpa ??
       pickFirst(['帮助', '挑衅']) ??
       '变化招';
-    const heal = pickFirst(['生命水滴', '花粉团', '治愈波动']) ?? '啦啦应援';
     return `${wall ? `开局${wall}减伤 → ` : ''}${assist}辅佐队友破盾 → 残血用${heal}保排`;
   }
 
@@ -517,7 +533,22 @@ export function deriveRaidMoveRotation(
   // 3. 边打边强化流（闪焰高歌 / 增强拳 / 唱反调自降招）
   if (scaleAttack) {
     const abPrefix =
-      traits.cleanAbility === '纯朴' ? '纯朴无视敌强化，' : '';
+      traits.cleanAbility === '纯朴'
+        ? '纯朴无视敌强化，'
+        : traits.cleanAbility === '唱反调'
+          ? '唱反调'
+          : '';
+    const gastroNote = hasMv('胃液') ? '(棘手特性补胃液)' : '';
+    const drainNote = drainMove ? `（低血${drainMove}）` : '';
+    if (
+      traits.cleanAbility === '唱反调' &&
+      pokemon.teraType === '星晶' &&
+      isStellarTeraBlast
+    ) {
+      const stellarMove = hasMv('太晶星晶爆发') ? '太晶星晶爆发' : '太晶爆发';
+      const sustain = isShellBell ? '配贝壳之铃续航' : '';
+      return `${abPrefix}${scaleAttack}叠攻攒满3珠${gastroNote}${drainNote} → 开星晶太晶连打${stellarMove}反升双攻破盾${sustain}`;
+    }
     const mitigation =
       statusBurn && pierceSpa
         ? `${statusBurn}/${pierceSpa}压攻 → `
@@ -528,13 +559,15 @@ export function deriveRaidMoveRotation(
             : '';
     const healNote = healStatus
       ? `（残血${healStatus}兜底）`
-      : isShellBell
-        ? '配贝壳之铃续航'
-        : '';
+      : drainMove && drainMove !== scaleAttack
+        ? drainNote
+        : isShellBell
+          ? '配贝壳之铃续航'
+          : '';
     if (ctx.usingOffTeraMove && mainAtk !== scaleAttack) {
-      return `${abPrefix}${mitigation}连点${scaleAttack}攒珠叠攻 → 切${mainAtk}克制输出${healNote}`;
+      return `${abPrefix}${mitigation}连点${scaleAttack}攒珠叠攻${gastroNote} → 切${mainAtk}克制输出${healNote}`;
     }
-    return `${abPrefix}${mitigation}连点${scaleAttack}叠攻攒珠 → 开${teraLabel}持续贯通${healNote}`;
+    return `${abPrefix}${mitigation}连点${scaleAttack}叠攻攒珠${gastroNote} → 开${teraLabel}持续贯通${healNote}`;
   }
 
   // 4. 穿盾降防速攒珠流（酸液炸弹 / 琉光冲激等）
@@ -1020,11 +1053,19 @@ export function evaluateRaidMatchup(
       reasons.push(playMode === 'online' ? '联机辅助保排' : '辅助定位');
     } else if (primaryTeraAtkMult >= 2) {
       if (pokemon.teraType === '星晶') {
-        score += 22;
-        reasons.push('星晶兜底(需3珠开太晶)');
-        cautionNotes.push(
-          '兜底定位：星晶需先攒满 3 珠开太晶且每发星晶爆发自降双攻，有专精克制打手时请优先使用专精手'
-        );
+        if (traits.hasContraryBoost) {
+          score += 36;
+          reasons.push('唱反调+星晶爆发反升双攻');
+          cautionNotes.push(
+            '唱反调配合星晶「太晶爆发」可边破盾边+1双攻；注意清特性回合暂停盲点自降招'
+          );
+        } else {
+          score += 22;
+          reasons.push('星晶兜底(需3珠开太晶)');
+          cautionNotes.push(
+            '兜底定位：星晶需先攒满 3 珠开太晶且每发星晶爆发自降双攻，有专精克制打手时请优先使用专精手'
+          );
+        }
       } else {
         const isNativeStab = pokemon.types.includes(pokemon.teraType as PokemonType);
         score += isNativeStab ? 58 : 52;

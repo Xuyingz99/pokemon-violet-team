@@ -29,6 +29,7 @@ import {
   RegionalDexFilterId,
   RegionalDexId,
   RuinGroupId,
+  TrainerRegionId,
   buildGuideShareQuery,
 } from '../engine/deepLink';
 import { GeneratorPowerId } from '../engine/sandwichEngine';
@@ -117,10 +118,12 @@ export const GuideTab: React.FC<GuideTabProps> = ({
   const [mapShareState, setMapShareState] = useState<{
     map: MapTopicId;
     dlc: DlcRegionId;
+    tregion?: TrainerRegionId;
     ruin?: RuinGroupId;
   }>({
     map: initialRoute?.map ?? 'paldea_fly',
     dlc: initialRoute?.dlc ?? 'kitakami',
+    tregion: initialRoute?.tregion ?? 'paldea',
     ruin: initialRoute?.ruin,
   });
 
@@ -150,6 +153,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({
       solo: onlySoloCatchable,
       map: mapShareState.map,
       dlc: mapShareState.dlc,
+      tregion: mapShareState.tregion,
       ruin: mapShareState.ruin,
       clubGroup,
       shinyTrack: sandwichShareState.shinyTrack,
@@ -291,7 +295,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({
                 onChange={(e) => setActiveQuery(e.target.value)}
                 placeholder={
                   section === 'maps'
-                    ? '搜索地图点位/瞭望塔/十景/神兽（如 改太晶 / 蜜汁苹果 / 固拉多）...'
+                    ? '搜索点位/神兽/训练家职业（如 改太晶 / 驯龙 / 商务人士 / 村正）...'
                     : section === 'league_club'
                       ? '搜索 30 位 NPC、甜秘传、特性膏药、交换宠（如 青木 / 甜秘传）...'
                       : section === 'regional_dex'
@@ -662,8 +666,10 @@ export const GuideTab: React.FC<GuideTabProps> = ({
           <InteractiveMapViewer
             searchQuery={sectionQueries.maps}
             gameVersion={gameVersion}
+            roster={roster}
             initialTopic={initialRoute?.map}
             initialDlcRegion={initialRoute?.dlc}
+            initialTrainerRegion={initialRoute?.tregion}
             initialRuinGroup={initialRoute?.ruin}
             onStateChange={setMapShareState}
           />

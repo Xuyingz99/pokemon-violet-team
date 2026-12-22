@@ -23,6 +23,10 @@ export const BUILTIN_ROSTER_SPRITE_ID: Record<string, number> = {
   archaludon: 1018,
   'scizor-shiny': 212,
   'kingambit-shiny': 983,
+  'umbreon-shiny': 197,
+  'serperior-shiny': 497,
+  groudon: 383,
+  rayquaza: 384,
   gholdengo: 1000,
   armarouge: 936,
   miraidon: 1008,
@@ -91,7 +95,9 @@ export const PokemonAvatar: React.FC<PokemonAvatarProps> = ({
     rosterId === 'azumarill-fairy' ||
     rosterId === 'corviknight' ||
     rosterId === 'scizor-shiny' ||
-    rosterId === 'kingambit-shiny';
+    rosterId === 'kingambit-shiny' ||
+    rosterId === 'umbreon-shiny' ||
+    rosterId === 'serperior-shiny';
 
   useEffect(() => {
     setImgFailed(false);

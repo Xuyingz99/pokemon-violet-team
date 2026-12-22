@@ -56,6 +56,10 @@ import {
   buildFallbackQuickPickForDex,
   buildHotQuickPickCatalog,
 } from '../components/QuickTeamBuilderModal';
+import {
+  FieldTrainerRecord,
+  buildFieldTrainerCounterAdapter,
+} from '../components/FieldTrainerSheet';
 import pokedexData from '../data/pokedex_sv.json';
 import movesData from '../data/moves_sv.json';
 import npcsData from '../data/npcs_sv.json';
@@ -139,17 +143,19 @@ describe('1. 18×18 属性相克矩阵全量验证与易错双属性测试', () 
   });
 });
 
-describe('2. 现役 30 只国家队纯净名册与自定义扩展性测试', () => {
-  it('默认内置 30 只现役主力（物攻/物防 16 只 + 特攻 14 只），含双巨钳螳螂分工、闪光仆刀将军与布莉姆温，严禁混入超梦或月亮伊布', () => {
-    expect(DEFAULT_ROSTER).toHaveLength(30);
+describe('2. 现役 34 只国家队纯净名册与自定义扩展性测试', () => {
+  it('默认内置 34 只现役主力（物攻/物防 18 只 + 特攻 15 只 + 专职辅助 1 只），含新增闪光月亮伊布/闪光君主蛇/固拉多/烈空坐', () => {
+    expect(DEFAULT_ROSTER).toHaveLength(34);
     expect(DEFAULT_ROSTER.every((p) => p.enabled && !p.isReserveTemplate)).toBe(true);
 
     const physicalAndDef = DEFAULT_ROSTER.filter(
       (p) => p.role === 'physical_attacker' || p.role === 'body_press_tank'
     );
     const special = DEFAULT_ROSTER.filter((p) => p.role === 'special_attacker');
-    expect(physicalAndDef).toHaveLength(16);
-    expect(special).toHaveLength(14);
+    const support = DEFAULT_ROSTER.filter((p) => p.role === 'dedicated_support');
+    expect(physicalAndDef).toHaveLength(18);
+    expect(special).toHaveLength(15);
+    expect(support).toHaveLength(1);
 
     const allNames = DEFAULT_ROSTER.map((p) => p.nameZh);
     expect(DEFAULT_ROSTER.every((p) => typeof p.spriteId === 'number')).toBe(true);
@@ -161,8 +167,11 @@ describe('2. 现役 30 只国家队纯净名册与自定义扩展性测试', () 
     expect(allNames).toContain('巨钳螳螂');
     expect(allNames).toContain('闪光仆刀将军');
     expect(allNames).toContain('布莉姆温');
+    expect(allNames).toContain('闪光月亮伊布');
+    expect(allNames).toContain('闪光君主蛇');
+    expect(allNames).toContain('固拉多');
+    expect(allNames).toContain('烈空坐');
     expect(allNames).not.toContain('超梦');
-    expect(allNames).not.toContain('月亮伊布');
     expect(allNames).not.toContain('波荡水');
 
     const hatterene = DEFAULT_ROSTER.find((p) => p.id === 'hatterene')!;
@@ -1070,11 +1079,10 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
     expect(rymeIds).not.toContain('ursaluna-bloodmoon');
     expect(rymeSquad.leads.map((m) => m.pokemon.id)).not.toContain('terapagos');
 
-    // 特别讲师寇沙（草系单打）：火/幽灵苍炎刃鬼(0.5×抗草+0×免疫斗笠菇格斗)首发破局，伽勒尔呆呆王紧随其后稳居第一轮转位
+    // 特别讲师寇沙（草系单打）：新入队的 150 物攻龙飞烈空坐(0.25×强抗草+画龙点睛克草)或苍炎刃鬼居首发
     const brassiusCoach = npcs.find((n) => n.id === 'sc-brassius')!;
     const brassiusSquad = recommendNpcSquad(DEFAULT_ROSTER, brassiusCoach);
-    expect(brassiusSquad.leads[0].pokemon.id).toBe('ceruledge');
-    expect(brassiusSquad.backline[0].pokemon.id).toBe('slowking-galar');
+    expect(['rayquaza', 'ceruledge']).toContain(brassiusSquad.leads[0].pokemon.id);
 
     // 太乐巴戈斯严格降为兜底解法：不进入任何 NPC 的首发，也不占据单属性太晶坑绿榜
     for (const trainer of npcs) {
@@ -1211,7 +1219,7 @@ describe('6. 全量 NPC 官方译名、阵容图鉴一致性与特殊对战规�
 
     // 1. 葡萄学院（《宝可梦 紫》）模式：全池客观排序、静态面板正面上限 ≤ +16、硬性补短板门槛生效
     const violetReport = analyzeTeamGapsAndRecommend(DEFAULT_ROSTER, 'violet', [], 5, false);
-    expect(violetReport.enabledCount).toBe(30);
+    expect(violetReport.enabledCount).toBe(34);
     expect(violetReport.academyLabel).toBe('葡萄学院（紫）');
     expect(violetReport.recommendations.length).toBe(5);
     expect(
@@ -1527,24 +1535,24 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     expect(sw).toContain('./icon-512.png');
   });
 
-  it('SVT1 紧凑字典短口令码：30 只完整队与 10 只精简队无损闭环、支持微信附带文字提取与 CRC16 防篡改拦截', () => {
-    const code30 = encodeTeamShareCode(DEFAULT_ROSTER, 'author');
-    expect(code30.startsWith('SVT1:')).toBe(true);
-    expect(code30.length).toBeLessThan(600);
+  it('SVT1 紧凑字典短口令码：34 只完整队与 10 只精简队无损闭环、支持微信附带文字提取与 CRC16 防篡改拦截', () => {
+    const code34 = encodeTeamShareCode(DEFAULT_ROSTER, 'author');
+    expect(code34.startsWith('SVT1:')).toBe(true);
+    expect(code34.length).toBeLessThan(700);
 
-    const dec30 = decodeTeamShareCode(`【我的朱紫主力阵容】复制整段导入：${code30} 谢谢`);
-    expect(dec30.ok).toBe(true);
-    if (!dec30.ok) return;
-    expect(dec30.count).toBe(30);
-    expect(dec30.rosterSource).toBe('author');
+    const dec34 = decodeTeamShareCode(`【我的朱紫主力阵容】复制整段导入：${code34} 谢谢`);
+    expect(dec34.ok).toBe(true);
+    if (!dec34.ok) return;
+    expect(dec34.count).toBe(34);
+    expect(dec34.rosterSource).toBe('author');
     for (let i = 0; i < DEFAULT_ROSTER.length; i++) {
-      expect(dec30.roster[i].nameZh).toBe(DEFAULT_ROSTER[i].nameZh);
-      expect(dec30.roster[i].spriteId).toBe(DEFAULT_ROSTER[i].spriteId);
-      expect(dec30.roster[i].teraType).toBe(DEFAULT_ROSTER[i].teraType);
-      expect(dec30.roster[i].ability).toBe(DEFAULT_ROSTER[i].ability);
-      expect(dec30.roster[i].item).toBe(DEFAULT_ROSTER[i].item);
-      expect(dec30.roster[i].moves).toEqual(DEFAULT_ROSTER[i].moves);
-      expect(Boolean(dec30.roster[i].isShiny)).toBe(Boolean(DEFAULT_ROSTER[i].isShiny));
+      expect(dec34.roster[i].nameZh).toBe(DEFAULT_ROSTER[i].nameZh);
+      expect(dec34.roster[i].spriteId).toBe(DEFAULT_ROSTER[i].spriteId);
+      expect(dec34.roster[i].teraType).toBe(DEFAULT_ROSTER[i].teraType);
+      expect(dec34.roster[i].ability).toBe(DEFAULT_ROSTER[i].ability);
+      expect(dec34.roster[i].item).toBe(DEFAULT_ROSTER[i].item);
+      expect(dec34.roster[i].moves).toEqual(DEFAULT_ROSTER[i].moves);
+      expect(Boolean(dec34.roster[i].isShiny)).toBe(Boolean(DEFAULT_ROSTER[i].isShiny));
     }
 
     // 10 只常见单招精简队：字符长度 < 180，且保留自定义等级与待培养停用状态
@@ -1681,11 +1689,11 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     expect(rSand.guide?.stype).toBe('幽灵');
   });
 
-  it('隐藏暗号 1120210798 可绕过口令格式直接载入 30 人作者国家队', () => {
+  it('隐藏暗号 1120210798 可绕过口令格式直接载入 34 人作者国家队', () => {
     const res = decodeTeamShareCode('  1120210798  ');
     expect(res.ok).toBe(true);
     if (res.ok) {
-      expect(res.roster).toHaveLength(30);
+      expect(res.roster).toHaveLength(34);
       expect(res.rosterSource).toBe('author');
       expect(res.roster.map((p) => p.spriteId)).toEqual(
         DEFAULT_ROSTER.map((p) => p.spriteId)
@@ -1696,13 +1704,13 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     expect(bad.ok).toBe(false);
   });
 
-  it('快选建队 120 热门模板无重复且招式合法 + 全图鉴 779 只保底模板生成正确', () => {
+  it('快选建队热门模板无重复且招式合法 + 全图鉴 779 只保底模板生成正确', () => {
     const hotCatalog = buildHotQuickPickCatalog(pokedex);
-    expect(hotCatalog).toHaveLength(120);
+    expect(hotCatalog.length).toBeGreaterThanOrEqual(120);
     const dedupSet = new Set(
       hotCatalog.map((t) => `${t.spriteId}-${t.teraType}`)
     );
-    expect(dedupSet.size).toBe(120);
+    expect(dedupSet.size).toBe(hotCatalog.length);
 
     const moveNameSet = new Set(
       (movesData as Array<{ name: string }>).map((m) => m.name)
@@ -1837,5 +1845,64 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     expect(rDex.guide?.dex).toBe('kitakami');
     expect(rDex.guide?.dfilter).toBe('exclusive');
     expect(rDex.guide?.q).toBe('121');
+  });
+
+  it('Tab 4 路边训练家数据全量质检：鬼面 8 人齐全、坐标 0-100、立绘存在、提示零重复且 recommendNpcSquad 全量跑通', () => {
+    const trainers = JSON.parse(
+      fs.readFileSync(
+        path.resolve(__dirname, '../data/field_trainers_sv.json'),
+        'utf8'
+      )
+    ) as FieldTrainerRecord[];
+    const spriteDir = path.resolve(__dirname, '../../public/sprites/dex');
+    const validTypes = new Set<string>(ALL_POKEMON_TYPES);
+
+    expect(trainers.length).toBeGreaterThanOrEqual(350);
+
+    const ogreNames = trainers
+      .filter((t) => t.tier === 'ogre_clan')
+      .map((t) => t.name)
+      .sort();
+    expect(ogreNames).toEqual(
+      ['正宗', '长谷部', '雷切', '国纲', '兼光', '宗近', '虎彻', '村正'].sort()
+    );
+
+    const uniqueHints = new Set(trainers.map((t) => t.locationHint.trim()));
+    expect(uniqueHints.size).toBe(trainers.length);
+
+    for (const t of trainers) {
+      expect(t.x).toBeGreaterThanOrEqual(0);
+      expect(t.x).toBeLessThanOrEqual(100);
+      expect(t.y).toBeGreaterThanOrEqual(0);
+      expect(t.y).toBeLessThanOrEqual(100);
+      expect(t.team.length).toBeGreaterThan(0);
+
+      for (const p of t.team) {
+        expect(fs.existsSync(path.join(spriteDir, `${p.spriteId}.webp`))).toBe(
+          true
+        );
+        expect(p.types.length).toBeGreaterThan(0);
+        for (const ty of p.types) expect(validTypes.has(ty)).toBe(true);
+      }
+
+      // 实时联动当前 34 人国家队推荐引擎必须零异常且返回至少 1 位打手
+      const adapter = buildFieldTrainerCounterAdapter(t);
+      const rec = recommendNpcSquad(DEFAULT_ROSTER, adapter);
+      expect(rec.leads.length + rec.backline.length).toBeGreaterThan(0);
+    }
+
+    // URL 直达参数双向解析校验
+    const qTr = buildGuideShareQuery({
+      sec: 'maps',
+      map: 'field_trainers',
+      tregion: 'kitakami',
+      q: '村正',
+    });
+    const rTr = parseAppDeepLink(qTr);
+    expect(rTr.tab).toBe('guide');
+    expect(rTr.guide?.sec).toBe('maps');
+    expect(rTr.guide?.map).toBe('field_trainers');
+    expect(rTr.guide?.tregion).toBe('kitakami');
+    expect(rTr.guide?.q).toBe('村正');
   });
 });

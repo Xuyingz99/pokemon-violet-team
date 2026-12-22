@@ -15,8 +15,10 @@ export type MapTopicId =
   | 'paldea_fly'
   | 'dlc_fly'
   | 'snacksworth'
-  | 'ruin_stakes';
+  | 'ruin_stakes'
+  | 'field_trainers';
 export type DlcRegionId = 'kitakami' | 'terarium';
+export type TrainerRegionId = 'paldea' | 'kitakami' | 'terarium';
 export type RuinGroupId = 'wochien' | 'chienpao' | 'tinglu' | 'chiyu';
 export type ClubGroupId =
   | 'all'
@@ -31,6 +33,7 @@ export interface GuideDeepLinkState {
   solo?: boolean;
   map?: MapTopicId;
   dlc?: DlcRegionId;
+  tregion?: TrainerRegionId;
   ruin?: RuinGroupId;
   clubGroup?: ClubGroupId;
   shinyTrack?: ShinyTrackId;
@@ -73,8 +76,14 @@ const VALID_MAP_TOPICS = new Set<MapTopicId>([
   'dlc_fly',
   'snacksworth',
   'ruin_stakes',
+  'field_trainers',
 ]);
 const VALID_DLC_REGIONS = new Set<DlcRegionId>(['kitakami', 'terarium']);
+const VALID_TRAINER_REGIONS = new Set<TrainerRegionId>([
+  'paldea',
+  'kitakami',
+  'terarium',
+]);
 const VALID_RUIN_GROUPS = new Set<RuinGroupId>([
   'wochien',
   'chienpao',
@@ -164,6 +173,11 @@ export function parseAppDeepLink(searchStr: string): AppDeepLinkRoute {
         rawDlc && VALID_DLC_REGIONS.has(rawDlc as DlcRegionId)
           ? (rawDlc as DlcRegionId)
           : undefined;
+      const rawTreg = params.get('tregion');
+      const tregion =
+        rawTreg && VALID_TRAINER_REGIONS.has(rawTreg as TrainerRegionId)
+          ? (rawTreg as TrainerRegionId)
+          : undefined;
       const rawRuin = params.get('ruin');
       const ruin =
         rawRuin && VALID_RUIN_GROUPS.has(rawRuin as RuinGroupId)
@@ -205,6 +219,7 @@ export function parseAppDeepLink(searchStr: string): AppDeepLinkRoute {
         solo: params.get('solo') === '1',
         map,
         dlc,
+        tregion,
         ruin,
         clubGroup,
         shinyTrack,
@@ -237,6 +252,13 @@ export function buildGuideShareQuery(state: GuideDeepLinkState): string {
     if (state.map && state.map !== 'paldea_fly') params.set('map', state.map);
     if (state.map === 'dlc_fly' && state.dlc && state.dlc !== 'kitakami') {
       params.set('dlc', state.dlc);
+    }
+    if (
+      state.map === 'field_trainers' &&
+      state.tregion &&
+      state.tregion !== 'paldea'
+    ) {
+      params.set('tregion', state.tregion);
     }
     if (state.map === 'ruin_stakes' && state.ruin) {
       params.set('ruin', state.ruin);
