@@ -881,25 +881,24 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
             : '双指捏合/点击标点查看详情'}
         </div>
 
-        {/* 4096×4096 官方底图独立缩放层（仅拖拽时临时开启 GPU 合成层，静止时按当前倍率高清重绘） */}
-        <div
-          className={`relative w-full h-full origin-center ${
+        {/* 4096×4096 官方底图真实像素宽高定位层（移除 transform: scale()，直接按当前倍率从原图清晰采样） */}
+        <img
+          src={mapSrc}
+          alt="宝可梦朱紫 4K 官方地图"
+          draggable={false}
+          decoding="async"
+          className={`absolute max-w-none max-h-none pointer-events-none select-none ${
             isDragging
-              ? 'will-change-transform transition-none'
-              : 'transition-transform duration-150 ease-out'
+              ? 'transition-none'
+              : 'transition-[left,top,width,height] duration-150 ease-out'
           }`}
           style={{
-            transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
+            left: `${viewW / 2 - (viewW * scale) / 2 + offset.x}px`,
+            top: `${viewH / 2 - (viewH * scale) / 2 + offset.y}px`,
+            width: `${viewW * scale}px`,
+            height: `${viewH * scale}px`,
           }}
-        >
-          <img
-            src={mapSrc}
-            alt="宝可梦朱紫 4K 官方地图"
-            draggable={false}
-            decoding="async"
-            className="w-full h-full object-cover pointer-events-none"
-          />
-        </div>
+        />
 
         {/* 1:1 屏幕像素高清标注层（完全脱离 scale() 容器，文字与图标在任何倍率下保持原生 Retina 清晰度） */}
         <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">

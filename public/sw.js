@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pokemon-sv-assistant-v7';
+const CACHE_NAME = 'pokemon-sv-assistant-v8';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

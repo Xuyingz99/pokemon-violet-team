@@ -1530,7 +1530,7 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
     expect(html).toContain('twitter:image');
 
     const sw = fs.readFileSync(path.resolve(process.cwd(), 'public/sw.js'), 'utf8');
-    expect(sw).toContain('pokemon-sv-assistant-v7');
+    expect(sw).toContain('pokemon-sv-assistant-v8');
     expect(sw).toContain('./icon-180.png');
     expect(sw).toContain('./icon-512.png');
   });
