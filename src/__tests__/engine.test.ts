@@ -1876,6 +1876,9 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
       expect(t.y).toBeGreaterThanOrEqual(0);
       expect(t.y).toBeLessThanOrEqual(100);
       expect(t.team.length).toBeGreaterThan(0);
+      // 严禁机翻或英文残留：386 位姓名与职业必须为 100% 官方简体中文
+      expect(t.name).not.toMatch(/[A-Za-z]/);
+      expect(t.trainerClass).not.toMatch(/[A-Za-z]/);
 
       for (const p of t.team) {
         expect(fs.existsSync(path.join(spriteDir, `${p.spriteId}.webp`))).toBe(
@@ -1889,6 +1892,46 @@ describe('7. 短口令码 SVT1 字典编解码、动态 1 行出招节奏、URL 
       const adapter = buildFieldTrainerCounterAdapter(t);
       const rec = recommendNpcSquad(DEFAULT_ROSTER, adapter);
       expect(rec.leads.length + rec.backline.length).toBeGreaterThan(0);
+    }
+
+    // 抽检关键官方 ROM 简中译名与重名消歧
+    const findByEn = (en: string, region?: string) =>
+      trainers.find((t) => t.nameEn === en && (!region || t.region === region));
+    expect(findByEn('Severino')?.name).toBe('弘春');
+    expect(findByEn('Tamara')?.name).toBe('美娜');
+    expect(findByEn('Mario')?.name).toBe('隼太');
+    expect(findByEn('Carmela')?.name).toBe('菈葛');
+    expect(findByEn("O'Nare")?.name).toBe('馥好');
+    expect(findByEn('Max', 'paldea')?.name).toBe('小空');
+    expect(findByEn('Max', 'terarium')?.name).toBe('麦斯');
+    expect(findByEn('Alex', 'paldea')?.name).toBe('照幸');
+    expect(findByEn('Alex', 'terarium')?.name).toBe('亚历克斯');
+    expect(findByEn('Leo', 'paldea')?.name).toBe('功太');
+    expect(findByEn('Leo', 'terarium')?.name).toBe('利昂');
+    expect(findByEn('Michael', 'terarium')?.name).toBe('迈克尔');
+    expect(findByEn('Muramasa')?.trainerClass).toBe('北上鬼面组');
+    expect(findByEn('Carmela')?.trainerClass).toBe('联盟社');
+
+    // 三张本地官方高清地图底图必须达到 4096×4096
+    const mapsDir = path.resolve(__dirname, '../../public/maps');
+    for (const file of ['paldea.webp', 'kitakami.webp', 'terarium.webp']) {
+      const b = fs.readFileSync(path.join(mapsDir, file));
+      const tag = b.toString('ascii', 12, 16);
+      let w = 0;
+      let h = 0;
+      if (tag === 'VP8X') {
+        w = 1 + (b[24] | (b[25] << 8) | (b[26] << 16));
+        h = 1 + (b[27] | (b[28] << 8) | (b[29] << 16));
+      } else if (tag === 'VP8 ') {
+        w = b.readUInt16LE(26) & 0x3fff;
+        h = b.readUInt16LE(28) & 0x3fff;
+      } else if (tag === 'VP8L') {
+        const bits = b.readUInt32LE(21);
+        w = 1 + (bits & 0x3fff);
+        h = 1 + ((bits >> 14) & 0x3fff);
+      }
+      expect(w).toBeGreaterThanOrEqual(4096);
+      expect(h).toBeGreaterThanOrEqual(4096);
     }
 
     // URL 直达参数双向解析校验

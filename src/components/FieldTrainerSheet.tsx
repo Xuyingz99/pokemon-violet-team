@@ -37,6 +37,8 @@ export interface FieldTrainerRecord {
   area: string;
   trainerClass: string;
   name: string;
+  nameEn?: string;
+  pinyinInitials?: string;
   tier: TrainerTier;
   battleFormat: 'singles' | 'doubles';
   x: number;

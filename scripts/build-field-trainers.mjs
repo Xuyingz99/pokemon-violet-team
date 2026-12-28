@@ -7,11 +7,62 @@
 // 用法：node scripts/build-field-trainers.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { pinyin } from 'pinyin-pro';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PAGES_DIR = path.join(ROOT, 'scratch', 'trainers', 'pages');
 const OGRE_FILE = path.join(ROOT, 'scratch', 'trainers', 'scarletviolet_kitakamiogreclan.shtml');
+const CORPUS_DIR = path.join(ROOT, 'scratch', 'trainers');
 const OUT_FILE = path.join(ROOT, 'src', 'data', 'field_trainers_sv.json');
+
+// 加载《宝可梦 朱／紫》v3.0.1 官方 ROM 多语言文本表（en / zh-Hans / qid 逐行对齐，零机翻）
+const corpusEn = fs.readFileSync(path.join(CORPUS_DIR, 'pc_en_common.txt'), 'utf8').replace(/\r/g, '').split('\n');
+const corpusZh = fs.readFileSync(path.join(CORPUS_DIR, 'pc_zh-Hans_common.txt'), 'utf8').replace(/\r/g, '').split('\n');
+const corpusQid = fs.readFileSync(path.join(CORPUS_DIR, 'pc_qid_common.txt'), 'utf8').replace(/\r/g, '').split('\n');
+const normApostrophe = (s) => s.replace(/[\u2018\u2019'`]/g, "'").trim();
+
+const TRNAME_BY_EN = new Map(); // normalized EN -> [{ qid, zh }]
+for (let i = 0; i < corpusQid.length; i++) {
+  if (!corpusQid[i].startsWith('sv.trname.')) continue;
+  const k = normApostrophe(corpusEn[i]);
+  if (!TRNAME_BY_EN.has(k)) TRNAME_BY_EN.set(k, []);
+  TRNAME_BY_EN.get(k).push({ qid: corpusQid[i], zh: corpusZh[i] });
+}
+
+// 跨区重名精准消歧表（基于官方 qid 中地区/DLC 编码）
+const HOMONYM_RESOLVER = {
+  'paldea:dalizapapassage:Max': '小空', // TRNAME_AREA17_TRAINER_SCH_BOY_1
+  'terarium:coastalbiome:Max': '麦斯', // TRNAME_area02_dlc2_trainer_b_youth_m
+  'paldea:southprovinceareatwo:Alex': '照幸', // TRNAME_AREA04_TRAINER_BACKPACKER
+  'terarium:polarbiome:Alex': '亚历克斯', // TRNAME_area04_dlc2_trainer_b_adult_m_2
+  'paldea:westprovinceareaone:Leo': '功太', // TRNAME_AREA09_TRAINER_SCH_BOY_2
+  'terarium:coastalbiome:Leo': '利昂', // TRNAME_area02_dlc2_trainer_b_adult_m
+  'terarium:savannabiome:Michael': '迈克尔', // TRNAME_area01_dlc2_trainer_b_adult_m（非电道馆裕之）
+};
+
+function resolveOfficialTrainerZh(region, slug, nameEn) {
+  const override = HOMONYM_RESOLVER[`${region}:${slug}:${nameEn}`];
+  if (override) return { zh: override, qid: 'override' };
+  const hits = TRNAME_BY_EN.get(normApostrophe(nameEn)) ?? [];
+  if (hits.length === 0) {
+    throw new Error(`官方 ROM 文本表未找到训练家名: ${region}/${slug}/${nameEn}`);
+  }
+  const uniqZh = [...new Set(hits.map((h) => h.zh))];
+  if (uniqZh.length === 1) return { zh: uniqZh[0], qid: hits[0].qid };
+  // 兜底：若为 DLC2 区域优先匹配 dlc2 qid
+  const dlc2Hit = region === 'terarium' ? hits.find((h) => /dlc2/i.test(h.qid)) : null;
+  if (dlc2Hit) return { zh: dlc2Hit.zh, qid: dlc2Hit.qid };
+  const dlc1Hit = region === 'kitakami' ? hits.find((h) => /dlc1/i.test(h.qid)) : null;
+  if (dlc1Hit) return { zh: dlc1Hit.zh, qid: dlc1Hit.qid };
+  throw new Error(`存在未消歧的跨区重名训练家: ${region}/${slug}/${nameEn} => ${JSON.stringify(hits)}`);
+}
+
+function toPinyinInitials(str) {
+  return pinyin(str, { pattern: 'first', toneType: 'none', type: 'array' })
+    .join('')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
 
 const pokedex = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/pokedex_sv.json'), 'utf8'));
 const DEX_BY_SPRITE = new Map();
@@ -155,38 +206,39 @@ const HOLD_ITEM_ZH = {
   'Rindo Berry': '罗子果',
 };
 
+// 严格对齐官方 sv.trtype.* 简体中文职业译名（零手写/零机翻）
 const CLASS_ZH = {
   'Student': '学生',
-  'League Club': '蓝莓联盟社',
-  'Hiker': '登山男',
+  'League Club': '联盟社',
+  'Hiker': '登山女孩',
   'Black Belt': '空手道王',
   'Backpacker': '背包客',
   'Dragon Tamer': '驯龙师',
   'Courier': '快递员',
-  'Poké Maniac': '宝可梦狂',
+  'Poké Maniac': '怪兽狂',
   'Youngster': '短裤小子',
-  'Musician': '音乐人',
+  'Musician': '音乐家',
   'Office Worker': '商务人士',
-  'Office Lady': '上班族',
+  'Office Lady': 'ＯＬ',
   'Scientist': '研究员',
   'Worker': '工人',
   'Model': '模特',
   'Artist': '艺术家',
   'Cabbie': '出租车司机',
-  'Cook': '厨师',
-  'Waitress': '女服务员',
-  'Waiter': '男服务员',
-  'Janitor': '保洁员',
-  'Glitterati': '名媛',
-  'Festival Boy': '祭典男孩',
-  'Festival Girl': '祭典女孩',
-  'Delinquent': '不良青年',
-  'Ruffian': '小混混',
+  'Cook': '西餐厨师',
+  'Waitress': '女服务生',
+  'Waiter': '服务生',
+  'Janitor': '清洁员',
+  'Glitterati': '名流',
+  'Festival Boy': '祭典少年',
+  'Festival Girl': '祭典少女',
+  'Delinquent': '可怕的姐姐',
+  'Ruffian': '可怕的哥哥',
   'Businessman': '商务人士',
   'Grandfather': '老爷爷',
   'Grandmother': '老奶奶',
-  'Photographer': '摄影师',
-  'Kitakami Ogre Clan': '鬼面组',
+  'Photographer': '摄影家',
+  'Kitakami Ogre Clan': '北上鬼面组',
 };
 
 // 排除剧情/主线/学校/星团基地角色，仅收录野外/路边与蓝莓生态区训练家
@@ -401,8 +453,10 @@ for (const t of ogreTables) {
     id: `ogre-${nameEn.toLowerCase()}`,
     region: 'kitakami',
     area: meta.area,
-    trainerClass: '鬼面组',
+    trainerClass: '北上鬼面组',
     name: meta.zh,
+    nameEn,
+    pinyinInitials: `${toPinyinInitials(meta.zh)},bsgmz,${toPinyinInitials(meta.area)}`,
     tier: 'ogre_clan',
     battleFormat: 'singles',
     x: meta.x,
@@ -439,23 +493,26 @@ for (const f of fs.readdirSync(PAGES_DIR).sort()) {
 
   rawList.forEach((t, idx) => {
     const { clsEn, nameEn } = splitClassAndName(t.fullName);
-    const trainerClass = CLASS_ZH[clsEn];
+    const { zh: nameZh, qid } = resolveOfficialTrainerZh(region, slug, nameEn);
+    const trainerClass = /_OL$/i.test(qid) ? 'ＯＬ' : CLASS_ZH[clsEn];
     const hasHoldItem = t.team.some((p) => Boolean(p.holdItem));
     const isStrongPaldea =
       region === 'paldea' && (t.team.length >= 3 || hasHoldItem);
     const { x, y } = spreadCoord(meta.x, meta.y, meta.r, idx, rawList.length);
     const hint =
       region === 'terarium'
-        ? `位于「${meta.zh}」第 ${idx + 1} 处双打点（${trainerClass} ${nameEn}；Pokéarth 未附精确站立坐标，标点按分区范围散布）`
+        ? `位于「${meta.zh}」第 ${idx + 1} 处双打点（${trainerClass} ${nameZh}；Pokéarth 未附精确站立坐标，标点按分区范围散布）`
         : isStrongPaldea
-          ? `位于「${meta.zh}」第 ${idx + 1} 处强敌点（${trainerClass} ${nameEn} · ${t.team.length}只${hasHoldItem ? '且携道具' : ''}；标点按官方分区散布）`
-          : `位于「${meta.zh}」第 ${idx + 1} 处沿路点（${trainerClass} ${nameEn}；Pokéarth 未附精确站立坐标，标点按分区范围散布）`;
+          ? `位于「${meta.zh}」第 ${idx + 1} 处强敌点（${trainerClass} ${nameZh} · ${t.team.length}只${hasHoldItem ? '且携道具' : ''}；标点按官方分区散布）`
+          : `位于「${meta.zh}」第 ${idx + 1} 处沿路点（${trainerClass} ${nameZh}；Pokéarth 未附精确站立坐标，标点按分区范围散布）`;
     trainers.push({
       id: `${region}-${slug}-${idx + 1}`,
       region,
       area: meta.zh,
       trainerClass,
-      name: nameEn,
+      name: nameZh,
+      nameEn,
+      pinyinInitials: `${toPinyinInitials(nameZh)},${toPinyinInitials(trainerClass)},${toPinyinInitials(meta.zh)}`,
       tier: isStrongPaldea ? 'strong' : 'normal',
       battleFormat: region === 'terarium' || t.isDouble ? 'doubles' : 'singles',
       x,

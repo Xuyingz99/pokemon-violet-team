@@ -262,9 +262,34 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
 
   // 缩放与平移状态（最高 600% + 动态容器宽高边界，保证高倍下四角可顺滑拖到）
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [containerSize, setContainerSize] = useState({ w: 360, h: 360 });
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+
+  // 实时跟踪容器物理像素尺寸，供 1:1 高清标注层精确投射屏幕坐标
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const syncSize = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setContainerSize((prev) =>
+          Math.abs(prev.w - rect.width) < 0.5 && Math.abs(prev.h - rect.height) < 0.5
+            ? prev
+            : { w: rect.width, h: rect.height }
+        );
+      }
+    };
+    syncSize();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncSize);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', syncSize);
+    return () => window.removeEventListener('resize', syncSize);
+  }, [isFullscreen, topic, trainersLoading]);
   const dragRef = useRef<{
     dragging: boolean;
     startX: number;
@@ -397,11 +422,13 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
         const teamText = t.team
           .map((p) => `${p.nameZh} ${p.types.join(' ')}`)
           .join(' ');
+        const pyParts = (t.pinyinInitials ?? '').split(',');
         const score = scoreSmartMatch(
           [
-            { text: t.name, weight: 120 },
-            { text: t.trainerClass, weight: 110 },
-            { text: t.area, weight: 90 },
+            { text: t.name, weight: 120, pinyin: pyParts[0] },
+            { text: t.trainerClass, weight: 110, pinyin: pyParts[1] },
+            { text: t.area, weight: 90, pinyin: pyParts[2] },
+            { text: t.nameEn ?? '', weight: 80 },
             { text: teamText, weight: 75 },
             { text: t.locationHint, weight: 45 },
           ],
@@ -788,228 +815,209 @@ export const InteractiveMapViewer: React.FC<InteractiveMapViewerProps> = ({
     );
   };
 
-  // 逆缩放系数：确保在 200%–600% 高倍放大时，SVG 标点/描边/标签保持精致针尖视觉大小
-  const invScale = 1 / Math.max(1, scale);
+  const renderCanvas = () => {
+    const viewW = containerSize.w || 360;
+    const viewH = containerSize.h || 360;
 
-  const renderCanvas = () => (
-    <div
-      ref={containerRef}
-      className={`relative w-full aspect-square overflow-hidden rounded-xl bg-[#276b7e] border border-slate-300/70 dark:border-slate-700 select-none ${
-        scale > 1 ? 'cursor-grab active:cursor-grabbing touch-none' : 'touch-pan-y'
-      }`}
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerLeave={onPointerUp}
-    >
-      {/* 缩放控制浮层 */}
-      <div className="absolute top-2 right-2 z-20 flex flex-col gap-1">
-        <button
-          type="button"
-          onClick={() => handleZoomBy(0.8)}
-          className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
-          title="放大（最高 600%）"
-        >
-          <ZoomIn className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => handleZoomBy(-0.8)}
-          className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
-          title="缩小"
-        >
-          <ZoomOut className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={resetViewport}
-          className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
-          title="重置视图"
-        >
-          <RotateCcw className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setIsFullscreen((v) => !v)}
-          className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
-          title={isFullscreen ? '退出全屏' : '全屏放大'}
-        >
-          {isFullscreen ? (
-            <Minimize2 className="w-4 h-4" />
-          ) : (
-            <Maximize2 className="w-4 h-4" />
-          )}
-        </button>
-      </div>
-
-      {/* 底部缩放倍率与手势提示 */}
-      <div className="absolute bottom-2 left-2 z-20 px-2 py-0.5 rounded-md bg-slate-900/70 text-[10px] text-white/90 font-mono backdrop-blur-sm pointer-events-none">
-        {Math.round(scale * 100)}% / 600% ·{' '}
-        {topic === 'field_trainers' && scale < 2 && !q && trainerFilter !== 'elite'
-          ? '点分区气泡或放大≥200%展开标点'
-          : '双指捏合/点击标点查看详情'}
-      </div>
-
-      {/* 官方底图 + 逆缩放高 DPI SVG 针尖标点层 */}
+    return (
       <div
-        className={`relative w-full h-full origin-center will-change-transform ${
-          isDragging ? 'transition-none' : 'transition-transform duration-150 ease-out'
+        ref={containerRef}
+        className={`relative w-full aspect-square overflow-hidden rounded-xl bg-[#276b7e] border border-slate-300/70 dark:border-slate-700 select-none ${
+          scale > 1 ? 'cursor-grab active:cursor-grabbing touch-none' : 'touch-pan-y'
         }`}
-        style={{
-          transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
-        }}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerLeave={onPointerUp}
       >
-        <img
-          src={mapSrc}
-          alt="宝可梦朱紫官方地图"
-          draggable={false}
-          decoding="async"
-          className="w-full h-full object-cover pointer-events-none"
-        />
+        {/* 缩放控制浮层 */}
+        <div className="absolute top-2 right-2 z-30 flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={() => handleZoomBy(0.8)}
+            className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
+            title="放大（最高 600%）"
+          >
+            <ZoomIn className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleZoomBy(-0.8)}
+            className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
+            title="缩小"
+          >
+            <ZoomOut className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={resetViewport}
+            className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
+            title="重置视图"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            className="p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 shadow backdrop-blur-sm"
+            title={isFullscreen ? '退出全屏' : '全屏放大'}
+          >
+            {isFullscreen ? (
+              <Minimize2 className="w-4 h-4" />
+            ) : (
+              <Maximize2 className="w-4 h-4" />
+            )}
+          </button>
+        </div>
 
-        <svg
-          viewBox="0 0 1000 1000"
-          className="absolute inset-0 w-full h-full"
+        {/* 底部缩放倍率与手势提示 */}
+        <div className="absolute bottom-2 left-2 z-30 px-2 py-0.5 rounded-md bg-slate-900/75 text-[10px] text-white/95 font-mono backdrop-blur-sm pointer-events-none">
+          {Math.round(scale * 100)}% / 600% ·{' '}
+          {topic === 'field_trainers' && scale < 2 && !q && trainerFilter !== 'elite'
+            ? '点分区气泡或放大≥200%展开标点'
+            : '双指捏合/点击标点查看详情'}
+        </div>
+
+        {/* 4096×4096 官方底图独立缩放层（仅拖拽时临时开启 GPU 合成层，静止时按当前倍率高清重绘） */}
+        <div
+          className={`relative w-full h-full origin-center ${
+            isDragging
+              ? 'will-change-transform transition-none'
+              : 'transition-transform duration-150 ease-out'
+          }`}
+          style={{
+            transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
+          }}
         >
+          <img
+            src={mapSrc}
+            alt="宝可梦朱紫 4K 官方地图"
+            draggable={false}
+            decoding="async"
+            className="w-full h-full object-cover pointer-events-none"
+          />
+        </div>
+
+        {/* 1:1 屏幕像素高清标注层（完全脱离 scale() 容器，文字与图标在任何倍率下保持原生 Retina 清晰度） */}
+        <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
           {pins.map((pin) => {
-            const cx = pin.x * 10;
-            const cy = pin.y * 10;
+            const screenX = viewW / 2 + (pin.x / 100 - 0.5) * viewW * scale + offset.x;
+            const screenY = viewH / 2 + (pin.y / 100 - 0.5) * viewH * scale + offset.y;
+            if (
+              screenX < -60 ||
+              screenX > viewW + 60 ||
+              screenY < -60 ||
+              screenY > viewH + 60
+            ) {
+              return null;
+            }
             const isSel = selectedPinId === pin.id;
 
             // 分区聚合气泡（低倍率防“麻子脸”）
             if (pin.isCluster && pin.shortLabel) {
-              const w = Math.max(108, pin.shortLabel.length * 14 + 26);
               return (
-                <g
+                <button
                   key={pin.id}
-                  transform={`translate(${cx}, ${cy}) scale(${invScale})`}
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     focusCoord(pin.x, pin.y, pin.clusterZoom ?? 2.6);
                   }}
-                  className="cursor-pointer"
+                  className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[11px] font-bold text-white shadow-md whitespace-nowrap active:scale-95 transition-transform"
+                  style={{
+                    left: `${screenX}px`,
+                    top: `${screenY}px`,
+                    backgroundColor: pin.color,
+                    border: `2px solid ${pin.strokeColor ?? '#ffffff'}`,
+                  }}
                 >
-                  <rect
-                    x={-w / 2}
-                    y={-18}
-                    width={w}
-                    height={36}
-                    rx={18}
-                    fill={pin.color}
-                    fillOpacity={0.92}
-                    stroke={pin.strokeColor ?? '#ffffff'}
-                    strokeWidth={3}
-                  />
-                  <text
-                    x={0}
-                    y={6}
-                    textAnchor="middle"
-                    fontSize={16}
-                    fontWeight={700}
-                    fill="#ffffff"
-                  >
-                    {pin.shortLabel}
-                  </text>
-                </g>
+                  {pin.shortLabel}
+                </button>
               );
             }
 
-            // 针尖标点（逆缩放后半径在 300%–600% 依旧保持精致视觉大小 + 大透明点击热区方便手指点击）
-            const r = isSel
+            const dotSize = isSel
               ? 18
               : pin.emphasis
                 ? topic === 'snacksworth'
                   ? 14
                   : 13
-                : 9.5;
+                : 10;
             const showLabel =
               Boolean(pin.shortLabel) &&
               (isSel ||
                 (topic === 'field_trainers'
-                  ? scale >= 2.6 || Boolean(q) || pin.trainerRecord?.tier === 'ogre_clan'
+                  ? scale >= 2.4 || Boolean(q) || pin.trainerRecord?.tier === 'ogre_clan'
                   : pin.emphasis || scale >= 1.6));
 
             return (
-              <g
+              <div
                 key={pin.id}
-                transform={`translate(${cx}, ${cy}) scale(${invScale})`}
-                opacity={pin.opacity ?? 1}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedPinId(pin.id);
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{
+                  left: `${screenX}px`,
+                  top: `${screenY}px`,
+                  opacity: pin.opacity ?? 1,
+                  zIndex: isSel ? 25 : pin.emphasis ? 15 : 10,
                 }}
-                className="cursor-pointer"
               >
-                {/* 透明点击热区（确保手机端高倍放大后针尖缩小依然好点） */}
-                <circle cx={0} cy={0} r={24} fill="transparent" />
-
-                {isSel && (
-                  <circle
-                    cx={0}
-                    cy={0}
-                    r={r + 8}
-                    fill={pin.color}
-                    fillOpacity={0.32}
-                    stroke="#ffffff"
-                    strokeWidth={3}
-                  />
-                )}
-                <circle
-                  cx={0}
-                  cy={0}
-                  r={r}
-                  fill={pin.color}
-                  stroke={pin.strokeColor ?? '#ffffff'}
-                  strokeWidth={isSel ? 3.5 : 2.5}
-                />
-                {topic === 'ruin_stakes' && !pin.emphasis && (
-                  <text
-                    x={0}
-                    y={4}
-                    textAnchor="middle"
-                    fontSize={12}
-                    fontWeight={700}
-                    fill="#ffffff"
-                    pointerEvents="none"
+                {/* 清晰原生标签（脱离缩放容器，Retina 级锐利） */}
+                {showLabel && pin.shortLabel && (
+                  <div
+                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-[1px] rounded bg-slate-900/90 text-white text-[10.5px] font-semibold leading-tight shadow-sm border border-white/15"
+                    style={{ bottom: `${dotSize / 2 + 5}px` }}
                   >
                     {pin.shortLabel}
-                  </text>
+                  </div>
                 )}
-                {showLabel && pin.shortLabel && (() => {
-                  const lblW = Math.min(180, pin.shortLabel.length * 13.5 + 16);
-                  return (
-                    <g pointerEvents="none">
-                      <rect
-                        x={-lblW / 2}
-                        y={-r - 27}
-                        width={lblW}
-                        height={22}
-                        rx={5}
-                        fill="rgba(15,23,42,0.86)"
-                      />
-                      <text
-                        x={0}
-                        y={-r - 12}
-                        textAnchor="middle"
-                        fontSize={13}
-                        fontWeight={600}
-                        fill="#ffffff"
-                      >
+
+                {/* 40×40px 透明触控热区 + 高清针尖圆点 */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedPinId(pin.id);
+                  }}
+                  aria-label={pin.label}
+                  className="pointer-events-auto relative w-10 h-10 -m-5 flex items-center justify-center cursor-pointer"
+                >
+                  {isSel && (
+                    <span
+                      className="absolute rounded-full border-2 border-white"
+                      style={{
+                        width: `${dotSize + 10}px`,
+                        height: `${dotSize + 10}px`,
+                        backgroundColor: pin.color,
+                        opacity: 0.32,
+                      }}
+                    />
+                  )}
+                  <span
+                    className="relative flex items-center justify-center rounded-full shadow-sm"
+                    style={{
+                      width: `${dotSize}px`,
+                      height: `${dotSize}px`,
+                      backgroundColor: pin.color,
+                      border: `${isSel ? 2.5 : 2}px solid ${pin.strokeColor ?? '#ffffff'}`,
+                    }}
+                  >
+                    {topic === 'ruin_stakes' && !pin.emphasis && (
+                      <span className="text-[8.5px] font-bold text-white leading-none">
                         {pin.shortLabel}
-                      </text>
-                    </g>
-                  );
-                })()}
-              </g>
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </div>
             );
           })}
-        </svg>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-3">
